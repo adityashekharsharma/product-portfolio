@@ -39,10 +39,10 @@ function SchoolMockup() {
 
 function IumsMockup() {
   const layers = [
-    { label: 'Single Sign-On · University & College Portals', status: '52 Modules' },
-    { label: 'Academics, LMS, Exams & Convocation', status: 'OTP Verified' },
+    { label: 'OIDC Single Sign-On · University & Colleges', status: '52 Modules' },
+    { label: 'Counselling, Cutoff Ranks & Exam Analytics', status: 'Live Tracker' },
+    { label: 'College Affiliation, LMS & Procurement', status: 'OTP Verified' },
     { label: 'Student & Faculty Mobile Apps', status: 'Live Sync' },
-    { label: 'Finance, HR, Estate & Research Grants', status: 'Audit Ready' },
   ];
   return (
     <div className="space-y-2.5">
@@ -74,17 +74,17 @@ function FinanceMockup() {
     >
       <div className="flex items-center justify-between mb-4 pb-3 border-b border-black/10">
         <span className="font-mono-tag text-[11px] uppercase tracking-wider font-semibold text-emerald-700">
-          AI-Assisted Accounting
+          AI Copilot · 9-Tab Intelligence
         </span>
         <span className="font-mono-tag text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold">
-          Tally Synced
+          Tally Import
         </span>
       </div>
       <div className="space-y-2.5">
         {[
-          { label: 'Live Budget & Maker-Checker', val: 'Multi-Level' },
-          { label: 'GST, TDS, e-Invoice & e-Way', val: 'Compliant' },
-          { label: 'Trial Balance, P&L & Audit Trail', val: 'PDF / XLS' },
+          { label: 'Accounting, DDO Payments & PO/GRN', val: 'Multi-Office' },
+          { label: 'GSTR-1/2/3B, TDS-GST & TDS 194Q', val: 'Compliant' },
+          { label: 'Bank Reco, Trial Balance & P&L', val: 'Audit Ready' },
         ].map((r) => (
           <div
             key={r.label}
@@ -109,18 +109,18 @@ function HrBridgeMockup() {
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-violet-600" />
           <span className="text-xs font-bold tracking-tight" style={{ color: 'var(--ink)' }}>
-            HR Bridge · Accounting Center Console
+            HR Bridge · 23 Modules + HR Bridge AI
           </span>
         </div>
         <span className="font-mono-tag text-[10px] px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-600 font-semibold">
-          Role-Based
+          PSU Ready
         </span>
       </div>
       <div className="grid grid-cols-3 gap-2.5 mb-3">
         {[
-          { k: 'Service Book', v: 'Digital' },
-          { k: 'Payroll', v: 'Automated' },
-          { k: 'Cashbook', v: 'Synced' },
+          { k: 'Posts & Staff', v: 'Sanctioned' },
+          { k: 'Payroll & GPF', v: 'Automated' },
+          { k: 'AI Assistant', v: 'HR Bridge AI' },
         ].map((item) => (
           <div key={item.k} className="p-3 rounded-xl" style={{ backgroundColor: 'var(--surface)' }}>
             <div className="text-[10px] font-mono-tag uppercase" style={{ color: 'var(--ink-muted)' }}>
@@ -133,7 +133,7 @@ function HrBridgeMockup() {
         ))}
       </div>
       <div className="text-xs font-medium px-3 py-2 rounded-xl" style={{ backgroundColor: 'var(--surface)', color: 'var(--ink-secondary)' }}>
-        ✓ Multi-office postings, leave workflows &amp; real-time alerts
+        ✓ Increments, RTI, Grievances, Estate, Internal Audit &amp; Asset Returns
       </div>
     </div>
   );

@@ -223,7 +223,10 @@ export default function ProductDetailPage({
             >
               {product.stats.map((s) => (
                 <div key={s.label}>
-                  <div className="text-2xl sm:text-3xl font-bold" style={{ color: 'var(--ink)' }}>
+                  <div
+                    className="text-lg sm:text-xl font-bold whitespace-nowrap"
+                    style={{ color: 'var(--ink)' }}
+                  >
                     <Counter value={s.value} />
                   </div>
                   <div
