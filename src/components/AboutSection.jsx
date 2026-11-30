@@ -1,142 +1,230 @@
-import { motion } from 'framer-motion';
-import { FadeUp, AnimatedCounter } from './animations';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FadeUp, Counter } from './animations';
 
-const whys = [
+const reasons = [
   {
-    icon: '🏛️',
-    title: 'Built for Bharat',
-    description: 'Designed from the ground up for Indian government and enterprise compliance — GST, TDS, GFR, NIC standards, and more.',
-    color: '#6366f1',
+    icon: 'pi-verified',
+    title: 'Compliance-Ready for India',
+    description: 'Built from day one for GST, TDS, GFR guidelines, NIC standards, and government audit trails.',
   },
   {
-    icon: '⚡',
-    title: 'Blazing Performance',
-    description: 'High-availability infrastructure with 99.9% uptime SLA, capable of handling thousands of concurrent users.',
-    color: '#10b981',
+    icon: 'pi-sparkles',
+    title: 'AI-Assisted Anomaly Checks',
+    description: 'Smart alerts catch duplicate bills, payroll variances, and unusual logins before they escalate.',
   },
   {
-    icon: '🔐',
-    title: 'Security First',
-    description: 'Role-based access, multi-factor authentication, end-to-end encryption, and comprehensive audit trails.',
-    color: '#f59e0b',
+    icon: 'pi-mobile',
+    title: 'Mobile-Compatible Workflows',
+    description: 'Approve vouchers, review leave requests, and inspect live dashboards from any phone or tablet.',
   },
   {
-    icon: '🔗',
-    title: 'Deeply Integrated',
-    description: 'All products share a unified data layer — Finance talks to HRMS talks to Procurement, without silos.',
-    color: '#c084fc',
+    icon: 'pi-database',
+    title: 'Zero-Silo Unified Data',
+    description: 'FinancePro, HRMSuite, and IUMSystem share one live database — no manual CSV exports.',
   },
   {
-    icon: '📊',
-    title: 'Actionable Insights',
-    description: 'Real-time dashboards and AI-assisted reports that help leadership make faster, smarter decisions.',
-    color: '#38bdf8',
+    icon: 'pi-shield',
+    title: 'Enterprise SSO & RBAC',
+    description: 'Centralized authentication via IUMS with multi-factor security and role-level governance.',
   },
   {
-    icon: '🤝',
-    title: 'Dedicated Support',
-    description: 'On-ground implementation, training, and 24/7 support — not just software, but a true technology partner.',
-    color: '#fb923c',
+    icon: 'pi-users',
+    title: 'Dedicated Rollout Team',
+    description: 'End-to-end onboarding, data migration, staff training, and 24/7 SLA support included.',
   },
 ];
 
-const bigStats = [
-  { value: '100+', label: 'Organizations', sub: 'trusting our platform' },
-  { value: '50K+', label: 'Active Users', sub: 'across deployments' },
-  { value: '10+', label: 'Years', sub: 'of enterprise experience' },
-  { value: '99.9%', label: 'Uptime', sub: 'guaranteed SLA' },
+const testimonials = [
+  {
+    quote:
+      'CoreSuite unified our finance ledgers, payroll, and user access into one predictable system. Month-end reconciliation that used to take days now finishes in hours.',
+    author: 'Rajeshwar Verma',
+    role: 'Chief Finance Officer · State Infrastructure PSU',
+  },
+  {
+    quote:
+      'Managing 10,000+ employee service books and monthly payroll across regional offices used to require three separate vendors. HRMSuite replaced all of them seamlessly.',
+    author: 'Meenakshi Iyer',
+    role: 'Director of Human Resources · Public Sector Undertaking',
+  },
+  {
+    quote:
+      'With IUMSystem, we enforced single sign-on and granular role permissions across every internal portal in under two weeks without disrupting daily operations.',
+    author: 'Vikramaditya Nair',
+    role: 'Head of IT & Security · Autonomous Authority',
+  },
 ];
 
 export default function AboutSection() {
+  const [quoteIdx, setQuoteIdx] = useState(0);
+
+  const prevQuote = () => setQuoteIdx((i) => (i - 1 + testimonials.length) % testimonials.length);
+  const nextQuote = () => setQuoteIdx((i) => (i + 1) % testimonials.length);
+
   return (
-    <section id="about" className="relative py-28 px-6 overflow-hidden">
-      {/* BG accent */}
-      <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px opacity-20"
-        style={{ background: 'linear-gradient(90deg, transparent, #6366f1, transparent)' }}
-      />
-
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
+    <section id="about" className="relative py-20 md:py-28 px-6">
+      <div className="max-w-6xl mx-auto space-y-20">
+        {/* Clean ss-2 style Dark Gradient Block (Uniform width, borderless centered 3x2 icons) */}
         <FadeUp>
-          <div className="text-center mb-20">
-            <div
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-6 text-xs font-semibold uppercase tracking-widest"
-              style={{
-                background: 'rgba(16,185,129,0.1)',
-                border: '1px solid rgba(16,185,129,0.3)',
-                color: '#34d399',
-              }}
-            >
-              Why TServer
+          <div
+            className="rounded-[32px] px-7 py-14 sm:px-12 sm:py-16 md:px-16 md:py-20 text-white relative overflow-hidden"
+            style={{
+              background:
+                'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(91, 94, 244, 0.22) 0%, transparent 65%), linear-gradient(160deg, #090b14 0%, #0e1326 55%, #070910 100%)',
+              border: '1px solid rgba(255,255,255,0.08)',
+              boxShadow: '0 32px 72px -24px rgba(10, 12, 24, 0.4)',
+            }}
+          >
+            <div className="relative z-10 text-center max-w-2xl mx-auto mb-16">
+              <h2
+                className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-white"
+                style={{ letterSpacing: '-0.03em' }}
+              >
+                6 Reasons why Teams
+                <br />
+                Trust CoreSuite
+              </h2>
             </div>
-            <h2
-              className="text-4xl md:text-6xl font-bold text-white mb-5"
-              style={{ fontFamily: 'Syne, sans-serif', letterSpacing: '-0.02em' }}
-            >
-              The enterprise partner
-              <br />
-              <span className="grad-text-green">you can rely on</span>
-            </h2>
-            <p className="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
-              We don't just build software — we build long-term technology partnerships with organizations that need to get things right the first time.
-            </p>
-          </div>
-        </FadeUp>
 
-        {/* Big stats */}
-        <FadeUp delay={0.1}>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-20">
-            {bigStats.map((s) => (
-              <div
-                key={s.label}
-                className="glass rounded-3xl p-6 text-center hover:scale-105 transition-transform duration-300"
-              >
-                <div
-                  className="text-4xl font-bold grad-text mb-1"
-                  style={{ fontFamily: 'Syne, sans-serif' }}
+            {/* Borderless Centered 3x2 Icon Grid (Matching ss-2) */}
+            <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12 mb-16">
+              {reasons.map((r, idx) => (
+                <motion.div
+                  key={r.title}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: idx * 0.06 }}
+                  className="text-center flex flex-col items-center"
                 >
-                  <AnimatedCounter value={s.value} />
+                  <div
+                    className="w-12 h-12 rounded-2xl flex items-center justify-center mb-4"
+                    style={{
+                      backgroundColor: 'rgba(255,255,255,0.06)',
+                      border: '1px solid rgba(255,255,255,0.14)',
+                      color: '#ffffff',
+                    }}
+                  >
+                    <i className={`pi ${r.icon} text-base`} />
+                  </div>
+                  <h3 className="text-base font-bold text-white mb-2">{r.title}</h3>
+                  <p className="text-xs sm:text-sm leading-relaxed text-slate-300/80 max-w-xs">
+                    {r.description}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Clean Bottom Metric Strip */}
+            <div
+              className="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-6 pt-10 border-t"
+              style={{ borderColor: 'rgba(255,255,255,0.1)' }}
+            >
+              {[
+                { value: '100+', label: 'Organizations' },
+                { value: '50K+', label: 'Active Users' },
+                { value: '10+', label: 'Years Experience' },
+                { value: '99.9%', label: 'Uptime SLA' },
+              ].map((m) => (
+                <div key={m.label} className="text-center">
+                  <div
+                    className="text-3xl sm:text-4xl font-bold text-white mb-1"
+                    style={{ fontFamily: 'Syne, sans-serif' }}
+                  >
+                    <Counter value={m.value} />
+                  </div>
+                  <div className="font-mono-tag text-[11px] uppercase tracking-wider text-slate-400">
+                    {m.label}
+                  </div>
                 </div>
-                <div className="text-white font-semibold text-sm mb-0.5">{s.label}</div>
-                <div className="text-slate-500 text-xs">{s.sub}</div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </FadeUp>
 
-        {/* Why cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {whys.map((item, i) => (
-            <motion.div
-              key={item.title}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -4 }}
-              className="glass rounded-2xl p-6 group cursor-default"
-              style={{ border: '1px solid rgba(255,255,255,0.06)' }}
-            >
-              <div
-                className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-4"
-                style={{
-                  background: `${item.color}18`,
-                  border: `1px solid ${item.color}33`,
-                }}
-              >
-                {item.icon}
-              </div>
+        {/* Testimonial / Social Proof Section */}
+        <FadeUp delay={0.1}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-5">
+              <span className="mono-badge mb-4">Customer Impact</span>
               <h3
-                className="text-lg font-bold text-white mb-2 group-hover:text-indigo-300 transition-colors"
-                style={{ fontFamily: 'Syne, sans-serif' }}
+                className="text-3xl sm:text-4xl font-bold leading-tight mb-4"
+                style={{ color: 'var(--ink)', letterSpacing: '-0.03em' }}
               >
-                {item.title}
+                Teams across India rely on CoreSuite every day.
               </h3>
-              <p className="text-slate-400 text-sm leading-relaxed">{item.description}</p>
-            </motion.div>
-          ))}
-        </div>
+              <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
+                From state highway authorities to large public sector finance departments, our
+                platforms power daily operations with zero compromise.
+              </p>
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="card-box rounded-3xl p-8 sm:p-10 relative">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={quoteIdx}
+                    initial={{ opacity: 0, x: 16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -16 }}
+                    transition={{ duration: 0.25 }}
+                  >
+                    <i
+                      className="pi pi-quote-left text-2xl mb-4 block"
+                      style={{ color: 'var(--accent)' }}
+                    />
+                    <p
+                      className="text-lg sm:text-xl font-medium leading-relaxed mb-8"
+                      style={{ color: 'var(--ink)' }}
+                    >
+                      &ldquo;{testimonials[quoteIdx].quote}&rdquo;
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+
+                <div className="flex items-center justify-between gap-4 pt-5 border-t" style={{ borderColor: 'var(--border)' }}>
+                  <div>
+                    <div className="text-sm font-bold" style={{ color: 'var(--ink)' }}>
+                      {testimonials[quoteIdx].author}
+                    </div>
+                    <div className="text-xs" style={{ color: 'var(--ink-muted)' }}>
+                      {testimonials[quoteIdx].role}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={prevQuote}
+                      aria-label="Previous testimonial"
+                      className="w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer"
+                      style={{
+                        backgroundColor: 'var(--surface)',
+                        color: 'var(--ink)',
+                        border: '1px solid var(--border-strong)',
+                      }}
+                    >
+                      <i className="pi pi-chevron-left text-xs" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={nextQuote}
+                      aria-label="Next testimonial"
+                      className="w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer"
+                      style={{
+                        backgroundColor: 'var(--pill-bg)',
+                        color: 'var(--pill-ink)',
+                      }}
+                    >
+                      <i className="pi pi-chevron-right text-xs" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </FadeUp>
       </div>
     </section>
   );

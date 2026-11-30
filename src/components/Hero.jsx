@@ -1,231 +1,348 @@
-import { motion } from 'framer-motion';
-import { useEffect, useRef } from 'react';
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { useRef, useState, useEffect } from 'react';
 
-// Animated orbiting dots background
-function FloatingOrbs() {
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {/* Large blurry orbs */}
-      <motion.div
-        className="absolute w-96 h-96 rounded-full"
-        style={{
-          background: 'radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%)',
-          top: '-10%',
-          left: '-5%',
-        }}
-        animate={{ x: [0, 30, 0], y: [0, 20, 0] }}
-        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      <motion.div
-        className="absolute w-80 h-80 rounded-full"
-        style={{
-          background: 'radial-gradient(circle, rgba(245,158,11,0.1) 0%, transparent 70%)',
-          bottom: '10%',
-          right: '5%',
-        }}
-        animate={{ x: [0, -20, 0], y: [0, -30, 0] }}
-        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-      />
-      <motion.div
-        className="absolute w-64 h-64 rounded-full"
-        style={{
-          background: 'radial-gradient(circle, rgba(16,185,129,0.1) 0%, transparent 70%)',
-          top: '50%',
-          right: '20%',
-        }}
-        animate={{ x: [0, 25, 0], y: [0, 15, 0] }}
-        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-      />
+const HERO_WORDS = [
+  { text: 'enterprise', color: '#5b5ef4' },
+  { text: 'financial', color: '#8183f4' },
+  { text: 'workforce', color: '#059669' },
+  { text: 'identity', color: '#d97706' },
+];
 
-      {/* Grid lines */}
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)',
-          backgroundSize: '60px 60px',
-        }}
-      />
-    </div>
-  );
-}
-
-// Animated typewriter for the tagline
-function TypewriterText({ texts }) {
-  const textRef = useRef(null);
-  const idx = useRef(0);
-  const charIdx = useRef(0);
-  const deleting = useRef(false);
+function DynamicHeroWord() {
+  const [idx, setIdx] = useState(0);
 
   useEffect(() => {
-    const el = textRef.current;
-    if (!el) return;
-    const tick = () => {
-      const current = texts[idx.current];
-      if (!deleting.current) {
-        el.textContent = current.slice(0, ++charIdx.current);
-        if (charIdx.current === current.length) {
-          deleting.current = true;
-          setTimeout(tick, 2200);
-          return;
-        }
-      } else {
-        el.textContent = current.slice(0, --charIdx.current);
-        if (charIdx.current === 0) {
-          deleting.current = false;
-          idx.current = (idx.current + 1) % texts.length;
-        }
-      }
-      setTimeout(tick, deleting.current ? 40 : 70);
-    };
-    setTimeout(tick, 800);
+    const id = setInterval(() => setIdx((i) => (i + 1) % HERO_WORDS.length), 2400);
+    return () => clearInterval(id);
   }, []);
 
+  const current = HERO_WORDS[idx];
+
   return (
-    <span
-      ref={textRef}
-      className="grad-text"
-      style={{ borderRight: '2px solid #818cf8', paddingRight: '2px' }}
-    />
+    <span className="inline-block relative align-bottom">
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={current.text}
+          initial={{ opacity: 0, y: 18, filter: 'blur(6px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          exit={{ opacity: 0, y: -18, filter: 'blur(6px)' }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="inline-block"
+          style={{ color: current.color }}
+        >
+          {current.text}
+        </motion.span>
+      </AnimatePresence>
+    </span>
   );
 }
 
+const PREVIEW_TABS = [
+  {
+    id: 'finance',
+    label: 'FinancePro',
+    badge: 'FINANCE & BUDGETING',
+    url: 'https://financeproduct.tserver.co.in/',
+    accent: '#5b5ef4',
+    headline: 'Real-time Treasury, Ledgers & GST/TDS',
+    metrics: [
+      { label: 'Daily Vouchers', value: '₹42.8 Cr', delta: '+14.2%' },
+      { label: 'Budget Utilized', value: '78.4%', delta: 'On Track' },
+      { label: 'Compliance Score', value: '99.9%', delta: 'Audit Ready' },
+    ],
+    rows: [
+      { dept: 'Capital Works — Phase II', ref: 'FIN-2026-884', amount: '₹1,24,50,000', status: 'Approved' },
+      { dept: 'GST & TDS Statutory Batch', ref: 'TAX-2026-312', amount: '₹18,90,400', status: 'Filed' },
+      { dept: 'Vendor Settlement Cycle', ref: 'PAY-2026-905', amount: '₹64,12,000', status: 'Cleared' },
+    ],
+  },
+  {
+    id: 'hrms',
+    label: 'HRMSuite',
+    badge: 'WORKFORCE & PAYROLL',
+    url: 'https://nhai-demo.tserver.co.in/User/AdminDashBoardpages.aspx',
+    accent: '#059669',
+    headline: 'Complete Employee Lifecycle & Payroll Engine',
+    metrics: [
+      { label: 'Active Workforce', value: '10,480', delta: '50+ Units' },
+      { label: 'Payroll Disbursed', value: '100%', delta: 'Zero Delay' },
+      { label: 'Leave & Attendance', value: '96.2%', delta: 'Synced' },
+    ],
+    rows: [
+      { dept: 'Monthly Payroll Run — HQ & Regional', ref: 'PAY-NOV-26', amount: '10,480 Staff', status: 'Processed' },
+      { dept: 'Digital Service Book Updates', ref: 'HR-SVC-441', amount: '318 Records', status: 'Verified' },
+      { dept: 'Annual Appraisal Cycle', ref: 'APR-2026-Q4', amount: '94% Complete', status: 'Active' },
+    ],
+  },
+  {
+    id: 'iums',
+    label: 'IUMSystem',
+    badge: 'IDENTITY & ACCESS',
+    url: 'https://ums-app.tserver.co.in',
+    accent: '#d97706',
+    headline: 'Unified Single Sign-On & Role Governance',
+    metrics: [
+      { label: 'Provisioned Users', value: '25,200+', delta: 'SSO Active' },
+      { label: 'Connected Apps', value: '42 Apps', delta: 'Zero Trust' },
+      { label: 'Auth Uptime', value: '99.95%', delta: 'MFA Enforced' },
+    ],
+    rows: [
+      { dept: 'SSO Token Gateway (OAuth2 / SAML)', ref: 'AUTH-CORE', amount: '1.2M Req/Day', status: 'Healthy' },
+      { dept: 'Role-Based Access Matrix', ref: 'RBAC-SYNC', amount: '184 Roles', status: 'Enforced' },
+      { dept: 'Security Audit Trail', ref: 'LOG-STREAM', amount: 'Immutable', status: 'Monitored' },
+    ],
+  },
+];
+
 export default function Hero({ productCount }) {
-  const scrollToProducts = () => {
-    document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const containerRef = useRef(null);
+  const [activeTab, setActiveTab] = useState(PREVIEW_TABS[0]);
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end start'],
+  });
+
+  // Subtle AfterNow-inspired scale expansion on scroll
+  const cardScale = useTransform(scrollYProgress, [0, 0.55], [0.97, 1.02]);
 
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col items-center justify-center mesh-bg overflow-hidden"
+      ref={containerRef}
+      className="relative pt-32 pb-20 md:pt-40 md:pb-28 px-6 overflow-hidden editorial-grid"
     >
-      <FloatingOrbs />
-
-      <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-        {/* Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 glass"
-          style={{ border: '1px solid rgba(99,102,241,0.3)' }}
-        >
-          <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-          <span className="text-sm text-slate-300" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
-            Enterprise Suite · {productCount} Products
-          </span>
-        </motion.div>
-
-        {/* Headline */}
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[1.05] mb-6"
-          style={{ fontFamily: 'Syne, sans-serif', letterSpacing: '-0.03em' }}
-        >
-          Software that
-          <br />
-          <TypewriterText
-            texts={[
-              'transforms orgs',
-              'scales with you',
-              'drives decisions',
-              'just works',
-            ]}
-          />
-        </motion.h1>
-
-        {/* Sub-headline */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.5 }}
-          className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-12 leading-relaxed"
-        >
-          A unified suite of enterprise applications built for government bodies, PSUs, and large organizations —
-          from finance to HR, procurement to asset management.
-        </motion.p>
-
-        {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.65 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <button
-            onClick={scrollToProducts}
-            className="group relative px-8 py-4 rounded-2xl text-white font-semibold text-base overflow-hidden transition-all duration-300 hover:scale-105"
-            style={{
-              background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
-              boxShadow: '0 0 40px rgba(99,102,241,0.35)',
-            }}
-          >
-            <span className="relative z-10 flex items-center gap-2">
-              Explore All Products
-              <motion.span
-                animate={{ x: [0, 4, 0] }}
-                transition={{ duration: 1.5, repeat: Infinity }}
-              >
-                →
-              </motion.span>
-            </span>
-          </button>
-          <button
-            onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
-            className="px-8 py-4 rounded-2xl text-slate-300 font-medium text-base glass hover:text-white transition-all duration-300 hover:scale-105"
-            style={{ border: '1px solid rgba(255,255,255,0.1)' }}
-          >
-            About Us
-          </button>
-        </motion.div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        >
-          <span className="text-xs text-slate-600 tracking-widest uppercase">Scroll</span>
+      <div className="max-w-6xl mx-auto">
+        {/* Top Editorial Intro */}
+        <div className="max-w-4xl mx-auto text-center mb-14 md:mb-16">
           <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="w-5 h-8 rounded-full border border-slate-700 flex items-start justify-center pt-1.5"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55 }}
+            className="mb-6 flex justify-center"
           >
-            <div className="w-1 h-1.5 rounded-full bg-indigo-400" />
+            <span className="mono-badge">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              Enterprise Software Suite · {productCount} Integrated Products
+            </span>
           </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="text-4xl sm:text-6xl md:text-7xl font-bold leading-[1.06] mb-6"
+            style={{ color: 'var(--ink)', letterSpacing: '-0.04em' }}
+          >
+            Partners in your
+            <br />
+            <DynamicHeroWord /> operations.
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.2 }}
+            className="text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-10"
+            style={{ color: 'var(--ink-muted)' }}
+          >
+            One unified software ecosystem for Finance, HRMS, and Identity (IUMS) — engineered for
+            government bodies, PSUs, and large enterprises.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="flex flex-wrap items-center justify-center gap-3.5"
+          >
+            <button
+              onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })}
+              className="px-7 py-3.5 rounded-full text-sm font-semibold btn-primary-pill flex items-center gap-2 cursor-pointer"
+            >
+              <span>Explore All Products</span>
+              <i className="pi pi-arrow-right text-xs" />
+            </button>
+            <a
+              href="https://financeproduct.tserver.co.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-7 py-3.5 rounded-full text-sm font-semibold btn-secondary-pill flex items-center gap-2"
+            >
+              <i className="pi pi-play-circle text-sm" />
+              <span>Launch Live Demo</span>
+            </a>
+          </motion.div>
+        </div>
+
+        {/* Centered Interactive Product Preview Card (MailMind + AfterNow Hybrid) */}
+        <motion.div
+          style={{ scale: cardScale }}
+          initial={{ opacity: 0, y: 36 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="card-box rounded-3xl overflow-hidden max-w-5xl mx-auto"
+        >
+          {/* Browser / App Top Chrome */}
+          <div
+            className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-4 border-b"
+            style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
+          >
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80" />
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+              <span className="font-mono-tag text-[11px] ml-3 hidden sm:inline" style={{ color: 'var(--ink-muted)' }}>
+                app.coresuite.in / {activeTab.id}
+              </span>
+            </div>
+
+            {/* Interactive Product Switcher Tabs */}
+            <div className="flex items-center gap-1.5">
+              {PREVIEW_TABS.map((tab) => {
+                const isSelected = activeTab.id === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab)}
+                    className="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer"
+                    style={{
+                      backgroundColor: isSelected ? 'var(--pill-bg)' : 'transparent',
+                      color: isSelected ? 'var(--pill-ink)' : 'var(--ink-muted)',
+                    }}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Interactive Preview Body */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.25 }}
+              className="p-6 md:p-8"
+              style={{ backgroundColor: 'var(--surface-card)' }}
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                  <span
+                    className="font-mono-tag text-[11px] uppercase tracking-wider font-semibold"
+                    style={{ color: activeTab.accent }}
+                  >
+                    {activeTab.badge}
+                  </span>
+                  <h3
+                    className="text-xl md:text-2xl font-bold mt-1"
+                    style={{ color: 'var(--ink)' }}
+                  >
+                    {activeTab.headline}
+                  </h3>
+                </div>
+                <a
+                  href={activeTab.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono-tag uppercase tracking-wider font-semibold shrink-0 transition-transform hover:scale-105"
+                  style={{
+                    backgroundColor: 'var(--surface)',
+                    color: 'var(--ink)',
+                    border: '1px solid var(--border-strong)',
+                  }}
+                >
+                  <span>Open Live App</span>
+                  <i className="pi pi-arrow-up-right text-[10px]" />
+                </a>
+              </div>
+
+              {/* 3 Live Metric Tiles */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                {activeTab.metrics.map((m) => (
+                  <div
+                    key={m.label}
+                    className="p-4 rounded-2xl"
+                    style={{
+                      backgroundColor: 'var(--surface)',
+                      border: '1px solid var(--border)',
+                    }}
+                  >
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-xs font-medium" style={{ color: 'var(--ink-muted)' }}>
+                        {m.label}
+                      </span>
+                      <span
+                        className="font-mono-tag text-[10px] px-2 py-0.5 rounded-full"
+                        style={{
+                          backgroundColor: `${activeTab.accent}1a`,
+                          color: activeTab.accent,
+                        }}
+                      >
+                        {m.delta}
+                      </span>
+                    </div>
+                    <div
+                      className="text-2xl font-bold"
+                      style={{ color: 'var(--ink)', fontFamily: 'Syne, sans-serif' }}
+                    >
+                      {m.value}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Clean Activity Table */}
+              <div
+                className="rounded-2xl overflow-hidden border"
+                style={{ borderColor: 'var(--border)' }}
+              >
+                {activeTab.rows.map((row, idx) => (
+                  <div
+                    key={row.ref}
+                    className={`px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm ${
+                      idx < activeTab.rows.length - 1 ? 'border-b' : ''
+                    }`}
+                    style={{ borderColor: 'var(--border)' }}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span
+                        className="w-2 h-2 rounded-full shrink-0"
+                        style={{ backgroundColor: activeTab.accent }}
+                      />
+                      <span className="font-medium" style={{ color: 'var(--ink)' }}>
+                        {row.dept}
+                      </span>
+                      <span className="font-mono-tag text-xs hidden md:inline" style={{ color: 'var(--ink-muted)' }}>
+                        {row.ref}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-4">
+                      <span className="font-mono-tag text-xs font-semibold" style={{ color: 'var(--ink)' }}>
+                        {row.amount}
+                      </span>
+                      <span
+                        className="font-mono-tag text-[11px] px-2.5 py-0.5 rounded-full"
+                        style={{
+                          backgroundColor: 'var(--surface)',
+                          color: 'var(--ink-secondary)',
+                          border: '1px solid var(--border)',
+                        }}
+                      >
+                        {row.status}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </motion.div>
       </div>
-
-      {/* Stats ribbon */}
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.9 }}
-        className="relative z-10 mt-20 w-full max-w-4xl mx-auto px-6"
-      >
-        <div className="glass rounded-2xl grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-white/5">
-          {[
-            { label: 'Products', value: '6+' },
-            { label: 'Organizations', value: '100+' },
-            { label: 'Users', value: '50K+' },
-            { label: 'Uptime', value: '99.9%' },
-          ].map((s) => (
-            <div key={s.label} className="px-6 py-5 text-center">
-              <div
-                className="text-2xl font-bold grad-text mb-1"
-                style={{ fontFamily: 'Syne, sans-serif' }}
-              >
-                {s.value}
-              </div>
-              <div className="text-xs text-slate-500 uppercase tracking-wider">{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </motion.div>
     </section>
   );
 }

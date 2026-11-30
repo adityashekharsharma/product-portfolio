@@ -1,75 +1,72 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef, useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 
-// ── Fade-up on scroll ───────────────────────────────────────────────
-export function FadeUp({ children, delay = 0, className = '' }) {
+/* ── Fade-up on scroll ──────────────────────────────────────────── */
+export function FadeUp({ children, delay = 0, className = '', from = 40 }) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: from }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, margin: '-70px' }}
+      transition={{ duration: .8, delay, ease: [.22,1,.36,1] }}
     >
       {children}
     </motion.div>
   );
 }
 
-// ── Stagger children ────────────────────────────────────────────────
-export const staggerContainer = {
+/* ── Fade-in from side ──────────────────────────────────────────── */
+export function FadeFrom({ children, dir = 'left', delay = 0, className = '' }) {
+  const x = dir === 'left' ? -50 : 50;
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, x }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: .85, delay, ease: [.22,1,.36,1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/* ── Stagger container ──────────────────────────────────────────── */
+export const stagger = {
   hidden: {},
-  show: {
-    transition: { staggerChildren: 0.1, delayChildren: 0.1 },
-  },
+  show: { transition: { staggerChildren: .1, delayChildren: .05 } },
 };
-export const staggerItem = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
+export const staggerChild = {
+  hidden: { opacity: 0, y: 28 },
+  show: { opacity: 1, y: 0, transition: { duration: .65, ease: [.22,1,.36,1] } },
 };
 
-// ── Animated counter ────────────────────────────────────────────────
-export function AnimatedCounter({ value, duration = 1.5 }) {
+/* ── Animated counter ───────────────────────────────────────────── */
+export function Counter({ value, duration = 1.8 }) {
   const [count, setCount] = useState(0);
   const ref = useRef(null);
   const [inView, setInView] = useState(false);
-
-  const numericValue = parseFloat(value.replace(/[^0-9.]/g, ''));
+  const num   = parseFloat(value.replace(/[^0-9.]/g, ''));
   const suffix = value.replace(/[0-9.]/g, '');
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setInView(true); },
-      { threshold: 0.3 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setInView(true); }, { threshold: .4 });
+    if (ref.current) obs.observe(ref.current);
+    return () => obs.disconnect();
   }, []);
 
   useEffect(() => {
     if (!inView) return;
-    const start = Date.now();
-    const timer = setInterval(() => {
-      const elapsed = (Date.now() - start) / 1000;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.floor(eased * numericValue));
-      if (progress >= 1) clearInterval(timer);
+    const t0 = Date.now();
+    const id = setInterval(() => {
+      const p = Math.min((Date.now()-t0)/1000/duration, 1);
+      const e = 1 - Math.pow(1-p, 3);
+      setCount(Math.floor(e * num));
+      if (p >= 1) clearInterval(id);
     }, 16);
-    return () => clearInterval(timer);
-  }, [inView, numericValue, duration]);
+    return () => clearInterval(id);
+  }, [inView, num, duration]);
 
   return <span ref={ref}>{count}{suffix}</span>;
-}
-
-// ── Parallax wrapper ────────────────────────────────────────────────
-export function Parallax({ children, speed = 0.3, className = '' }) {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], ['0%', `${speed * 100}%`]);
-  return (
-    <motion.div ref={ref} style={{ y }} className={className}>
-      {children}
-    </motion.div>
-  );
 }
