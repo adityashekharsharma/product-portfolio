@@ -1,15 +1,23 @@
-export default function Footer({ company, products }) {
-  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+import type { CompanyInfo, Product } from '../types/product';
+
+const CURRENT_YEAR = new Date().getFullYear();
+
+interface FooterProps {
+  company: CompanyInfo;
+  products: Product[];
+}
+
+export default function Footer({ company, products }: FooterProps) {
+  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   return (
     <footer className="bg-black text-white pt-20 pb-12 px-6">
-      <div className="max-w-6xl mx-auto">
-        {/* Top Row: Bold AfterNow-style CTA + Links */}
+      <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-16 border-b border-white/10">
           <div className="md:col-span-6">
             <h3
               className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6 leading-tight"
-              style={{ letterSpacing: '-0.03em' }}
+              style={{ letterSpacing: '-0.025em' }}
             >
               Let&apos;s explore
               <br />
@@ -38,11 +46,11 @@ export default function Footer({ company, products }) {
                       rel="noopener noreferrer"
                       className="text-sm text-neutral-300 hover:text-white transition-colors inline-flex items-center gap-1.5"
                     >
-                      <span>{p.name}</span>
+                      <span>{p.shortName}</span>
                       <i className="pi pi-arrow-up-right text-[10px] text-neutral-500" />
                     </a>
                   ) : (
-                    <span className="text-sm text-neutral-600">{p.name}</span>
+                    <span className="text-sm text-neutral-400">{p.shortName}</span>
                   )}
                 </li>
               ))}
@@ -73,7 +81,6 @@ export default function Footer({ company, products }) {
           </div>
         </div>
 
-        {/* Bottom Row: Mono Legal + Giant Wordmark (AfterNow signature) */}
         <div className="pt-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-xs text-emerald-400 font-mono-tag uppercase tracking-wider">
@@ -81,14 +88,11 @@ export default function Footer({ company, products }) {
               All Enterprise Systems Operational
             </div>
             <p className="font-mono-tag text-[11px] uppercase tracking-wider text-neutral-500">
-              © {new Date().getFullYear()} {company.name}. All rights reserved.
+              © {CURRENT_YEAR} {company.name}. All rights reserved.
             </p>
           </div>
 
-          <div
-            className="text-4xl sm:text-6xl font-bold tracking-tighter text-white select-none"
-            style={{ fontFamily: 'Syne, sans-serif' }}
-          >
+          <div className="text-4xl sm:text-6xl font-bold tracking-tighter text-white select-none">
             CORESUITE<span className="text-indigo-500">.</span>
           </div>
         </div>

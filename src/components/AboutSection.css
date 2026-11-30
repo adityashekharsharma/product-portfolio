@@ -1,0 +1,24 @@
+.about-dark-block {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(91, 94, 244, 0.22) 0%, transparent 65%),
+    linear-gradient(160deg, #090b14 0%, #0e1326 55%, #070910 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 32px 72px -24px rgba(10, 12, 24, 0.4);
+}
+
+.about-reason-icon {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.testimonial-orb {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.18) 0%, rgba(99, 102, 241, 0.06) 65%, transparent 100%);
+}
+
+.testimonial-quote-badge {
+  background-color: #eef0ff;
+  color: #5b5ef4;
+  border: 1px solid rgba(91, 94, 244, 0.18);
+  box-shadow: 0 8px 20px -6px rgba(91, 94, 244, 0.25);
+}

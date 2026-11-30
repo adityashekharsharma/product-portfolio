@@ -1,0 +1,21 @@
+.bento-dark-school {
+  background: linear-gradient(155deg, #0b0e1c 0%, #131936 65%, #090b12 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 24px 56px -20px rgba(10, 12, 24, 0.35);
+}
+
+.bento-dark-hr {
+  background: linear-gradient(155deg, #120d21 0%, #1e1538 65%, #0a0812 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 24px 56px -20px rgba(10, 12, 24, 0.35);
+}
+
+.bento-light-card {
+  background: linear-gradient(160deg, var(--surface) 0%, var(--surface-card) 100%);
+}
+
+.bento-mockup-light {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #0a0a0c;
+}

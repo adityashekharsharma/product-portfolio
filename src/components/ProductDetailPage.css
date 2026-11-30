@@ -1,0 +1,16 @@
+.detail-desktop-frame {
+  background: linear-gradient(155deg, #0b0e1c 0%, #141933 65%, #090b12 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.detail-mobile-frame {
+  background-color: var(--surface-card);
+  border: 2px solid var(--border-strong);
+}
+
+.detail-ai-banner {
+  background:
+    radial-gradient(ellipse 75% 70% at 10% 10%, rgba(91, 94, 244, 0.22) 0%, transparent 65%),
+    linear-gradient(155deg, #0b0e1c 0%, #131936 70%, #090b12 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}

@@ -1,0 +1,15 @@
+.hero-ambient-gradient {
+  background:
+    radial-gradient(ellipse 65% 50% at 50% 0%, rgba(91, 94, 244, 0.12), transparent 68%),
+    radial-gradient(ellipse 65% 55% at 14% 96%, rgba(14, 165, 233, 0.17), transparent 65%),
+    radial-gradient(ellipse 65% 55% at 86% 96%, rgba(91, 94, 244, 0.18), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 50% 92%, rgba(16, 185, 129, 0.13), transparent 62%);
+}
+
+.hero-dot-matrix {
+  background-image: radial-gradient(var(--border-strong) 1.25px, transparent 1.25px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 32%, black 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 32%, black 100%);
+  opacity: 0.75;
+}

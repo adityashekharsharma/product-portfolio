@@ -1,17 +1,42 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
+import type { ThemeMode } from '../types/product';
+import './Navbar.css';
 
-const PRODUCT_SUBLINKS = [
-  { id: 'finance', label: 'FinancePro', sub: 'Budgeting, Ledgers & GST/TDS', icon: 'pi-wallet', color: '#5b5ef4' },
-  { id: 'hrms', label: 'HRMSuite', sub: 'Payroll, Service Books & HR', icon: 'pi-users', color: '#059669' },
-  { id: 'iums', label: 'IUMSystem', sub: 'Unified SSO & Access Control', icon: 'pi-shield', color: '#d97706' },
+interface ProductSublink {
+  id: string;
+  label: string;
+  sub: string;
+  icon: string;
+  color: string;
+}
+
+const PRODUCT_SUBLINKS: ProductSublink[] = [
+  { id: 'school-erp', label: 'School Education ERP', sub: 'School, Staff, Student & 4 Apps', icon: 'pi-building-columns', color: '#5b5ef4' },
+  { id: 'iums', label: 'University IUMS', sub: '52 Campus Modules & SSO', icon: 'pi-graduation-cap', color: '#d97706' },
+  { id: 'finance', label: 'Budget & Finance', sub: 'AI Ledgers, Tax & Inventory', icon: 'pi-wallet', color: '#059669' },
+  { id: 'hr-bridge', label: 'HR Bridge', sub: 'HR, Service Books & Payroll', icon: 'pi-users', color: '#7c3aed' },
 ];
 
-export default function Navbar({ theme, onToggleTheme, activeProductId, onNavigateHome, onOpenProduct }) {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [productsMenuOpen, setProductsMenuOpen] = useState(false);
-  const dropdownRef = useRef(null);
+interface NavbarProps {
+  theme: ThemeMode;
+  onToggleTheme: () => void;
+  activeProductId: string | null;
+  onNavigateHome: (sectionId?: string) => void;
+  onOpenProduct: (id: string) => void;
+}
+
+export default function Navbar({
+  theme,
+  onToggleTheme,
+  activeProductId,
+  onNavigateHome,
+  onOpenProduct,
+}: NavbarProps) {
+  const [scrolled, setScrolled] = useState<boolean>(false);
+  const [open, setOpen] = useState<boolean>(false);
+  const [productsMenuOpen, setProductsMenuOpen] = useState<boolean>(false);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -20,8 +45,8 @@ export default function Navbar({ theme, onToggleTheme, activeProductId, onNaviga
   }, []);
 
   useEffect(() => {
-    const onClickOutside = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+    const onClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setProductsMenuOpen(false);
       }
     };
@@ -29,7 +54,7 @@ export default function Navbar({ theme, onToggleTheme, activeProductId, onNaviga
     return () => document.removeEventListener('mousedown', onClickOutside);
   }, []);
 
-  const goSection = (id) => {
+  const goSection = (id: string) => {
     setOpen(false);
     setProductsMenuOpen(false);
     if (activeProductId) {
@@ -50,11 +75,11 @@ export default function Navbar({ theme, onToggleTheme, activeProductId, onNaviga
       initial={{ y: -60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 top-0 z-50 flex justify-center px-4"
-      style={{ paddingTop: scrolled ? 12 : 20, transition: 'padding 0.35s ease' }}
+      className="navbar-header fixed inset-x-0 top-0 z-50 flex justify-center px-4"
+      style={{ paddingTop: scrolled ? 12 : 20 }}
     >
       <div
-        className={`w-full max-w-6xl flex items-center justify-between px-5 py-2.5 rounded-full transition-all duration-300 ${
+        className={`navbar-pill-bar w-full max-w-7xl flex items-center justify-between px-5 py-2.5 rounded-full ${
           scrolled || activeProductId ? 'nav-pill shadow-lg' : 'bg-transparent'
         }`}
       >
@@ -65,25 +90,17 @@ export default function Navbar({ theme, onToggleTheme, activeProductId, onNaviga
         >
           <div
             className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm"
-            style={{
-              backgroundColor: 'var(--pill-bg)',
-              color: 'var(--pill-ink)',
-              fontFamily: 'Syne, sans-serif',
-            }}
+            style={{ backgroundColor: 'var(--pill-bg)', color: 'var(--pill-ink)' }}
           >
             C
           </div>
-          <span
-            className="font-bold text-base tracking-tight"
-            style={{ color: 'var(--ink)', fontFamily: 'Syne, sans-serif' }}
-          >
+          <span className="font-bold text-base tracking-tight" style={{ color: 'var(--ink)' }}>
             CORESUITE<span style={{ color: 'var(--accent)' }}>.</span>
           </span>
         </button>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-1">
-          {/* Products Dropdown */}
           <div
             ref={dropdownRef}
             className="relative"
@@ -93,15 +110,12 @@ export default function Navbar({ theme, onToggleTheme, activeProductId, onNaviga
             <button
               type="button"
               onClick={() => setProductsMenuOpen((v) => !v)}
-              className="font-mono-tag px-3.5 py-2 text-[11px] uppercase tracking-wider rounded-full transition-colors duration-200 hover:bg-black/5 dark:hover:bg-white/5 inline-flex items-center gap-1.5 cursor-pointer"
-              style={{
-                color: activeProductId ? 'var(--ink)' : 'var(--ink-secondary)',
-                fontWeight: activeProductId ? 600 : 500,
-              }}
+              className="px-4 py-2 text-sm font-semibold rounded-full transition-colors duration-200 hover:bg-black/5 dark:hover:bg-white/5 inline-flex items-center gap-1.5 cursor-pointer"
+              style={{ color: 'var(--ink)' }}
             >
               <span>Products</span>
               <i
-                className={`pi pi-chevron-down text-[9px] transition-transform duration-200 ${
+                className={`pi pi-chevron-down text-[10px] transition-transform duration-200 ${
                   productsMenuOpen ? 'rotate-180' : ''
                 }`}
               />
@@ -116,13 +130,7 @@ export default function Navbar({ theme, onToggleTheme, activeProductId, onNaviga
                   transition={{ duration: 0.18 }}
                   className="absolute left-0 top-full pt-2 w-72 z-50"
                 >
-                  <div
-                    className="rounded-2xl p-2 shadow-2xl"
-                    style={{
-                      backgroundColor: 'var(--surface-card)',
-                      border: '1px solid var(--border-strong)',
-                    }}
-                  >
+                  <div className="navbar-dropdown rounded-2xl p-2 shadow-2xl">
                     {PRODUCT_SUBLINKS.map((p) => {
                       const isCurrent = activeProductId === p.id;
                       return (
@@ -134,9 +142,7 @@ export default function Navbar({ theme, onToggleTheme, activeProductId, onNaviga
                             setProductsMenuOpen(false);
                           }}
                           className="w-full text-left p-2.5 rounded-xl flex items-center gap-3 transition-colors cursor-pointer hover:bg-black/5 dark:hover:bg-white/5"
-                          style={{
-                            backgroundColor: isCurrent ? 'var(--surface)' : 'transparent',
-                          }}
+                          style={{ backgroundColor: isCurrent ? 'var(--surface)' : 'transparent' }}
                         >
                           <div
                             className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
@@ -177,27 +183,22 @@ export default function Navbar({ theme, onToggleTheme, activeProductId, onNaviga
             <button
               key={item.id}
               onClick={() => goSection(item.id)}
-              className="font-mono-tag px-3.5 py-2 text-[11px] uppercase tracking-wider rounded-full transition-colors duration-200 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer"
-              style={{ color: 'var(--ink-secondary)' }}
+              className="px-4 py-2 text-sm font-semibold rounded-full transition-colors duration-200 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer"
+              style={{ color: 'var(--ink)' }}
             >
               {item.label}
             </button>
           ))}
         </nav>
 
-        {/* Right Controls: Theme Toggle + CTA */}
+        {/* Right Controls */}
         <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={onToggleTheme}
             aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
             title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-medium transition-all duration-200 hover:scale-105 cursor-pointer"
-            style={{
-              backgroundColor: 'var(--surface)',
-              color: 'var(--ink)',
-              border: '1px solid var(--border-strong)',
-            }}
+            className="navbar-theme-btn flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-medium transition-all duration-200 hover:scale-105 cursor-pointer"
           >
             <i className={`pi ${theme === 'light' ? 'pi-moon' : 'pi-sun'} text-xs`} />
             <span className="font-mono-tag hidden sm:inline uppercase tracking-wider text-[11px]">
@@ -207,13 +208,12 @@ export default function Navbar({ theme, onToggleTheme, activeProductId, onNaviga
 
           <button
             onClick={() => goSection('contact')}
-            className="hidden sm:inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold font-mono-tag uppercase tracking-wider btn-primary-pill cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold btn-primary-pill cursor-pointer"
           >
             <span>Request Demo</span>
             <i className="pi pi-arrow-right text-[10px]" />
           </button>
 
-          {/* Mobile Hamburger */}
           <button
             className="md:hidden p-2 rounded-full cursor-pointer"
             style={{ color: 'var(--ink)' }}
