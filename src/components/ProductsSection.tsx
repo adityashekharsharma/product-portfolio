@@ -4,7 +4,7 @@ import { FadeUp } from './animations';
 import ProductCard from './ProductCard';
 import type { Product } from '../types/product';
 
-const FILTERS: string[] = ['All', 'Education', 'University', 'Finance', 'HR & Payroll'];
+const FILTERS: string[] = ['All', 'Education', 'Finance', 'HR & Payroll'];
 
 interface ProductsSectionProps {
   products: Product[];
@@ -52,8 +52,7 @@ export default function ProductsSection({
                 className="text-sm sm:text-base leading-relaxed lg:text-right max-w-md"
                 style={{ color: 'var(--ink-muted)' }}
               >
-                Scroll through our full-width platforms — built to scale cleanly as new products
-                join the suite.
+                Pick a platform to explore its modules, dashboards, and mobile workflows.
               </p>
 
               <div

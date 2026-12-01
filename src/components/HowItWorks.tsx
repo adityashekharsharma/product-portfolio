@@ -30,7 +30,7 @@ const pillars: PillarItem[] = [
     tag: 'Connected',
     title: 'Integrate Into One System',
     description:
-      'Need Finance synced with HR payroll, banking, or Tally? Connect platforms seamlessly under unified role-based access.',
+      'Sync HR payroll with Finance ledgers, bank reconciliation, and Tally under one login.',
     chips: ['HR + Finance Sync', 'Tally & Bank API', 'Unified SSO'],
     icon: 'pi-link',
     color: '#059669',

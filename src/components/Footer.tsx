@@ -5,10 +5,11 @@ const CURRENT_YEAR = new Date().getFullYear();
 interface FooterProps {
   company: CompanyInfo;
   products: Product[];
+  onNavigateHome: (sectionId?: string) => void;
 }
 
-export default function Footer({ company, products }: FooterProps) {
-  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+export default function Footer({ company, products, onNavigateHome }: FooterProps) {
+  const scrollTo = (id: string) => onNavigateHome(id);
 
   return (
     <footer className="bg-black text-white pt-20 pb-12 px-6">
@@ -65,7 +66,7 @@ export default function Footer({ company, products }: FooterProps) {
               {[
                 { label: 'Products', id: 'products' },
                 { label: 'How it Works', id: 'how-it-works' },
-                { label: 'Why CoreSuite', id: 'about' },
+                { label: 'Why Saral', id: 'about' },
                 { label: 'Contact', id: 'contact' },
               ].map((l) => (
                 <li key={l.id}>
@@ -92,8 +93,8 @@ export default function Footer({ company, products }: FooterProps) {
             </p>
           </div>
 
-          <div className="text-4xl sm:text-6xl font-bold tracking-tighter text-white select-none">
-            CORESUITE<span className="text-indigo-500">.</span>
+          <div className="text-4xl sm:text-6xl font-bold tracking-wide text-white select-none">
+            SARAL<span className="text-indigo-500">.</span>
           </div>
         </div>
       </div>

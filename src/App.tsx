@@ -8,6 +8,7 @@ import HowItWorks from './components/HowItWorks';
 import ProductsSection from './components/ProductsSection';
 import PlatformDifferentiators from './components/PlatformDifferentiators';
 import AboutSection from './components/AboutSection';
+import FaqSection from './components/FaqSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import ProductDetailPage from './components/ProductDetailPage';
@@ -91,7 +92,7 @@ export default function App() {
           />
         ) : (
           <>
-            <Hero onOpenProduct={openProduct} />
+            <Hero products={products} onOpenProduct={openProduct} />
             <TrustBar />
             <HowItWorks />
             <ProductsSection
@@ -101,6 +102,7 @@ export default function App() {
             />
             <PlatformDifferentiators />
             <AboutSection />
+            <FaqSection />
             <ContactSection
               key={selectedProduct}
               company={companyInfo}
@@ -110,7 +112,7 @@ export default function App() {
         )}
       </div>
 
-      <Footer company={companyInfo} products={products} />
+      <Footer company={companyInfo} products={products} onNavigateHome={navigateHome} />
       <ScrollToTop />
     </div>
   );

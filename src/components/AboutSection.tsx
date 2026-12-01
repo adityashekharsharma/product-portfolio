@@ -51,13 +51,13 @@ const reasons: ReasonItem[] = [
 const testimonials: TestimonialItem[] = [
   {
     quote:
-      'CoreSuite unified our finance ledgers, payroll, and user access into one predictable system. Month-end reconciliation that used to take days now finishes in hours.',
+      'Before Saral, our finance ledgers and payroll lived in separate sheets. Month-end reconciliation that took days now wraps up before evening.',
     author: 'Rajeshwar Verma',
     role: 'Chief Finance Officer · State Infrastructure PSU',
   },
   {
     quote:
-      'Managing 10,000+ employee service books and monthly payroll across regional offices used to require three separate vendors. HR Bridge replaced all of them seamlessly.',
+      'Managing 10,000+ employee service books and monthly payroll across regional offices used to mean juggling three vendors. HR Bridge brought it all into one place.',
     author: 'Meenakshi Iyer',
     role: 'Director of Human Resources · Public Sector Undertaking',
   },
@@ -77,7 +77,7 @@ export default function AboutSection() {
 
   return (
     <section id="about" className="relative pt-20 pb-14 md:pt-28 md:pb-16 px-6">
-      <div className="max-w-7xl mx-auto space-y-28">
+      <div className="max-w-7xl mx-auto space-y-16 md:space-y-20">
         <FadeUp>
           <div className="about-dark-block rounded-4xl px-7 py-14 sm:px-12 sm:py-16 md:px-16 md:py-20 text-white relative overflow-hidden">
             <div className="relative z-10 text-center max-w-2xl mx-auto mb-16">
@@ -87,7 +87,7 @@ export default function AboutSection() {
               >
                 6 Reasons why Teams
                 <br />
-                Trust CoreSuite
+                Trust Saral
               </h2>
             </div>
 
@@ -115,7 +115,8 @@ export default function AboutSection() {
         </FadeUp>
 
         <FadeUp delay={0.1}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="surface-box rounded-4xl p-7 sm:p-10 md:p-12 overflow-hidden">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Side (ss-1 style) */}
             <div className="lg:col-span-5">
               <span
@@ -133,11 +134,11 @@ export default function AboutSection() {
                 className="text-3xl sm:text-4xl font-bold leading-tight mb-4"
                 style={{ color: 'var(--ink)', letterSpacing: '-0.025em' }}
               >
-                Teams across India rely on CoreSuite every day.
+                Built for teams that can&apos;t afford downtime.
               </h3>
               <p className="text-sm sm:text-base leading-relaxed mb-7" style={{ color: 'var(--ink-muted)' }}>
-                From state education departments and universities to public sector finance teams,
-                CoreSuite is trusted for reliability and support.
+                Schools, universities, finance teams, and HR departments use Saral to get daily work
+                done without chasing multiple vendors.
               </p>
               <button
                 type="button"
@@ -247,6 +248,7 @@ export default function AboutSection() {
                   />
                 ))}
               </div>
+            </div>
             </div>
           </div>
         </FadeUp>

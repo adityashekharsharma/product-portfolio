@@ -66,7 +66,7 @@ export default function Navbar({
 
   const navItems = [
     { label: 'How it Works', id: 'how-it-works' },
-    { label: 'Why CoreSuite', id: 'about' },
+    { label: 'Why Saral', id: 'about' },
     { label: 'Contact', id: 'contact' },
   ];
 
@@ -92,10 +92,10 @@ export default function Navbar({
             className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm"
             style={{ backgroundColor: 'var(--pill-bg)', color: 'var(--pill-ink)' }}
           >
-            C
+            S
           </div>
-          <span className="font-bold text-base tracking-tight" style={{ color: 'var(--ink)' }}>
-            CORESUITE<span style={{ color: 'var(--accent)' }}>.</span>
+          <span className="font-bold text-base tracking-wide" style={{ color: 'var(--ink)' }}>
+            SARAL<span style={{ color: 'var(--accent)' }}>.</span>
           </span>
         </button>
 

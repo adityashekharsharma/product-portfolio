@@ -3,29 +3,29 @@ import { FadeUp } from './animations';
 interface ComparisonRow {
   feature: string;
   legacy: string;
-  coresuite: string;
+  saral: string;
 }
 
 const comparisonRows: ComparisonRow[] = [
   {
     feature: 'AI Anomaly & Forecast Engine',
     legacy: 'Manual Excel checks',
-    coresuite: 'Built-in AI Alerts & Forecasting',
+    saral: 'Built-in AI Alerts & Forecasting',
   },
   {
     feature: 'Mobile Approvals & Access',
     legacy: 'Desktop-only portals',
-    coresuite: '100% Mobile-Responsive & On-the-Go',
+    saral: '100% Mobile-Responsive & On-the-Go',
   },
   {
     feature: 'Cross-Department Sync',
     legacy: 'Siloed vendors & CSVs',
-    coresuite: 'Unified Education, Finance, HR & SSO',
+    saral: 'Unified Education, Finance, HR & SSO',
   },
   {
     feature: 'Indian Statutory Compliance',
     legacy: 'Heavy custom plugins',
-    coresuite: 'GST, TDS & GFR Out-of-the-Box',
+    saral: 'GST, TDS & GFR Out-of-the-Box',
   },
 ];
 
@@ -54,7 +54,7 @@ export default function PlatformDifferentiators() {
                 <span style={{ color: 'var(--accent)' }}> &amp; mobile.</span>
               </h2>
               <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                Every CoreSuite application ships with built-in AI anomaly detection and a
+                Every Saral application ships with built-in AI anomaly detection and a
                 responsive mobile interface — so officers, faculty, HR heads, and admins can
                 review, approve, and audit from anywhere.
               </p>
@@ -135,7 +135,7 @@ export default function PlatformDifferentiators() {
                       How We Differ
                     </span>
                     <h3 className="text-xl font-bold mt-1" style={{ color: 'var(--ink)' }}>
-                      CoreSuite vs Legacy ERPs
+                      Saral vs Legacy ERPs
                     </h3>
                   </div>
                   <span className="mono-badge">Desktop + Mobile</span>
@@ -165,7 +165,7 @@ export default function PlatformDifferentiators() {
                         style={{ color: '#047857' }}
                       >
                         <i className="pi pi-check-circle text-[10px]" />
-                        <span>{row.coresuite}</span>
+                        <span>{row.saral}</span>
                       </div>
                     </div>
                   ))}

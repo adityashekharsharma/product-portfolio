@@ -4,6 +4,203 @@ import { Counter } from './animations';
 import type { Product } from '../types/product';
 import './ProductDetailPage.css';
 
+interface ProductPlan {
+  name: string;
+  audience: string;
+  priceLabel: string;
+  annualNote: string;
+  multiyearNote: string;
+  variant: 'light' | 'dark';
+  features: string[];
+}
+
+const PRODUCT_PLANS: Record<string, ProductPlan[]> = {
+  'school-erp': [
+    {
+      name: 'Standard',
+      audience: 'Private & Independent Schools',
+      priceLabel: 'Custom Quote',
+      annualNote: 'Annual subscription · Cloud hosted',
+      multiyearNote: 'Multi-year lock-in · GST invoice',
+      variant: 'light',
+      features: [
+        'Admissions, Online TC & Child Tracking',
+        'Employee E-Service Book & Payroll',
+        'Managed cloud hosting & daily backups',
+        'Guided onboarding & ticket support',
+      ],
+    },
+    {
+      name: 'Enterprise',
+      audience: 'School Groups & Multi-Campus Chains',
+      priceLabel: 'Custom Quote',
+      annualNote: 'Volume licensing · Dedicated setup',
+      multiyearNote: 'Multi-year SLA · Priority roadmap',
+      variant: 'dark',
+      features: [
+        'All School ERP & Exam modules included',
+        'Hamare Shikshak & field mobile apps',
+        'Face Recognition & GPS attendance checks',
+        'Grant, Hostel, Transport & LMS suite',
+        'Priority SLA & dedicated success lead',
+      ],
+    },
+    {
+      name: 'Government & PSU',
+      audience: 'State Education Depts & Sankul Clusters',
+      priceLabel: 'PO / Tender Ready',
+      annualNote: 'Cloud or On-Premise deployment',
+      multiyearNote: 'GeM, Tender & PO-based procurement',
+      variant: 'light',
+      features: [
+        '5-tier State-to-School OIS hierarchy',
+        'VTP & Shramodaya manpower mobile apps',
+        'Dedicated Cloud or On-Premise servers',
+        'GeM, Tender & Purchase Order billing',
+        'Data migration & district training workshops',
+      ],
+    },
+  ],
+  iums: [
+    {
+      name: 'Standard',
+      audience: 'Autonomous Colleges & Institutes',
+      priceLabel: 'Custom Quote',
+      annualNote: 'Annual subscription · Cloud hosted',
+      multiyearNote: 'Multi-year lock-in · GST invoice',
+      variant: 'light',
+      features: [
+        'Admissions, Timetable & LMS workflows',
+        'Exam management & result processing',
+        'Managed cloud hosting & daily backups',
+        'Guided onboarding & ticket support',
+      ],
+    },
+    {
+      name: 'Enterprise',
+      audience: 'Private & Deemed Universities',
+      priceLabel: 'Custom Quote',
+      annualNote: 'Volume licensing · Dedicated setup',
+      multiyearNote: 'Multi-year SLA · Priority roadmap',
+      variant: 'dark',
+      features: [
+        'All 52+ IUMS campus modules included',
+        'Student & Faculty mobile apps',
+        'OIDC Single Sign-On & Global Search',
+        'Live Admission & Cutoff rank analytics',
+        'Priority SLA & dedicated success lead',
+      ],
+    },
+    {
+      name: 'Government & PSU',
+      audience: 'State Universities & Affiliated Networks',
+      priceLabel: 'PO / Tender Ready',
+      annualNote: 'Cloud or On-Premise deployment',
+      multiyearNote: 'GeM, Tender & PO-based procurement',
+      variant: 'light',
+      features: [
+        'College Affiliation & DTE/JEE counselling',
+        'Dedicated Cloud or On-Premise servers',
+        'GeM, Tender & Purchase Order billing',
+        'Legacy records migration & staff training',
+        'Dedicated onsite/remote rollout team',
+      ],
+    },
+  ],
+  finance: [
+    {
+      name: 'Standard',
+      audience: 'Growing SMEs, Trusts & Firms',
+      priceLabel: 'Custom Quote',
+      annualNote: 'Annual subscription · Cloud hosted',
+      multiyearNote: 'Multi-year lock-in · GST invoice',
+      variant: 'light',
+      features: [
+        'Accounting Heads, Vouchers & Ledgers',
+        'GSTR-1/2/3B, TDS-GST & 194Q reports',
+        'Bank statement template reconciliation',
+        'Guided onboarding & ticket support',
+      ],
+    },
+    {
+      name: 'Enterprise',
+      audience: 'Multi-Branch Enterprises & Institutions',
+      priceLabel: 'Custom Quote',
+      annualNote: 'Volume licensing · Dedicated setup',
+      multiyearNote: 'Multi-year SLA · Priority roadmap',
+      variant: 'dark',
+      features: [
+        'All 9 Financial Intelligence Dashboards',
+        'Purchase Orders, GRN & Inventory control',
+        'AI Copilot & Ops Agents for cash flow',
+        'One-click Tally Import & audit logs',
+        'Priority SLA & dedicated success lead',
+      ],
+    },
+    {
+      name: 'Government & PSU',
+      audience: 'Public Bodies, PSUs & Departments',
+      priceLabel: 'PO / Tender Ready',
+      annualNote: 'Cloud or On-Premise deployment',
+      multiyearNote: 'GeM, Tender & PO-based procurement',
+      variant: 'light',
+      features: [
+        'DDO Payment & live budget utilization',
+        'Scheme, Cost-Center & GFR compliance',
+        'Dedicated Cloud or On-Premise servers',
+        'GeM, Tender & Purchase Order billing',
+        'Dedicated finance migration & rollout team',
+      ],
+    },
+  ],
+  'hr-bridge': [
+    {
+      name: 'Standard',
+      audience: 'Growing Companies & Mid-Size Teams',
+      priceLabel: 'Custom Quote',
+      annualNote: 'Annual subscription · Cloud hosted',
+      multiyearNote: 'Multi-year lock-in · GST invoice',
+      variant: 'light',
+      features: [
+        'Personal Management, Leave & Attendance',
+        'Monthly PayRoll & Salary Slip runs',
+        'Role-based access & full audit trail',
+        'Guided onboarding & ticket support',
+      ],
+    },
+    {
+      name: 'Enterprise',
+      audience: 'Multi-Location Enterprises & Corporates',
+      priceLabel: 'Custom Quote',
+      annualNote: 'Volume licensing · Dedicated setup',
+      multiyearNote: 'Multi-year SLA · Priority roadmap',
+      variant: 'dark',
+      features: [
+        'All 23 HR, Payroll & Finance modules',
+        'Mobile employee self-service & approvals',
+        'HR Bridge AI assistant & alert queues',
+        'Increments, Travel Claims & Asset tracking',
+        'Priority SLA & dedicated success lead',
+      ],
+    },
+    {
+      name: 'Government & PSU',
+      audience: 'PSUs, Authorities & Public Undertakings',
+      priceLabel: 'PO / Tender Ready',
+      annualNote: 'Cloud or On-Premise deployment',
+      multiyearNote: 'GeM, Tender & PO-based procurement',
+      variant: 'light',
+      features: [
+        'Sanctioned vs. Working Post analytics',
+        'GPF & Pension Accounts, RTI & Internal Audit',
+        'Regular, Contract, Deputation & Work-Charge',
+        'Dedicated Cloud or On-Premise + GeM / PO',
+        'Legacy service-book migration & training',
+      ],
+    },
+  ],
+};
+
 interface DeviceShowcaseProps {
   product: Product;
 }
@@ -129,6 +326,7 @@ export default function ProductDetailPage({
   onRequestDemo,
 }: ProductDetailPageProps) {
   const [activeModIdx, setActiveModIdx] = useState<number>(0);
+  const [billingCycle, setBillingCycle] = useState<'annual' | 'multiyear'>('annual');
   const otherProducts = allProducts.filter((p) => p.id !== product.id);
   const activeMod = product.modules[activeModIdx] ?? product.modules[0];
   const hasLink = Boolean(product.link && product.link !== '#');
@@ -274,7 +472,7 @@ export default function ProductDetailPage({
               </h2>
             </div>
             <p className="text-sm max-w-sm" style={{ color: 'var(--ink-muted)' }}>
-              Click any module below to inspect how it streamlines day-to-day enterprise workflows.
+              Select a module to see what it handles day to day.
             </p>
           </div>
 
@@ -348,21 +546,27 @@ export default function ProductDetailPage({
                         href={product.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-mono-tag text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5"
+                        className="group font-mono-tag text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5"
                         style={{ color: product.color }}
                       >
                         <span>Explore Now</span>
-                        <i className="pi pi-arrow-up-right text-[10px]" />
+                        <i
+                          className="pi pi-arrow-up-right text-[13px] font-bold transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          style={{ WebkitTextStroke: '0.5px currentColor' }}
+                        />
                       </a>
                     ) : (
                       <button
                         type="button"
                         onClick={() => onRequestDemo(product.name)}
-                        className="font-mono-tag text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer"
+                        className="group font-mono-tag text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer"
                         style={{ color: product.color }}
                       >
                         <span>Request Walkthrough</span>
-                        <i className="pi pi-arrow-right text-[10px]" />
+                        <i
+                          className="pi pi-arrow-right text-[13px] font-bold transition-transform duration-200 group-hover:translate-x-1"
+                          style={{ WebkitTextStroke: '0.5px currentColor' }}
+                        />
                       </button>
                     )}
                   </div>
@@ -377,25 +581,56 @@ export default function ProductDetailPage({
             <div className="lg:col-span-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 font-mono-tag text-[11px] uppercase tracking-widest mb-4">
                 <i className="pi pi-sparkles text-xs" />
-                <span>Built-in AI Intelligence</span>
+                <span>Smart Monitoring</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3 leading-tight">
-                Smarter checks, built right in.
+                Proactive checks, powered by built-in AI.
               </h2>
               <p className="text-sm text-slate-300 leading-relaxed">
-                {product.shortName} continuously monitors your data to catch errors, anomalies, and
-                risks automatically before they reach approval.
+                {product.shortName} checks entries as they come in, flagging mismatches and missing
+                approvals early.
               </p>
             </div>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {product.aiCapabilities.map((ai) => (
-                <div key={ai.title} className="p-6 rounded-2xl bg-white/5 border border-white/10">
-                  <i className="pi pi-bolt text-indigo-300 text-base mb-3 block" />
-                  <h4 className="text-base font-bold text-white mb-2">{ai.title}</h4>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{ai.desc}</p>
-                </div>
-              ))}
+              {product.aiCapabilities.map((ai, idx) => {
+                const isPrimary = idx === 0;
+                return (
+                  <div
+                    key={ai.title}
+                    className={`p-6 rounded-2xl ${
+                      isPrimary
+                        ? 'bg-white text-[#111214] shadow-xl'
+                        : 'bg-white/6 border border-white/12 text-white'
+                    }`}
+                  >
+                    <div
+                      className="w-9 h-9 rounded-xl flex items-center justify-center mb-4"
+                      style={
+                        isPrimary
+                          ? { backgroundColor: product.colorLight, color: product.color }
+                          : { backgroundColor: 'rgba(129, 140, 248, 0.16)', color: '#a5b4fc' }
+                      }
+                    >
+                      <i className={`pi ${isPrimary ? 'pi-sparkles' : 'pi-bell'} text-sm`} />
+                    </div>
+                    <h4
+                      className={`font-sans text-[17px] font-bold tracking-tight mb-2 ${
+                        isPrimary ? 'text-[#111214]' : 'text-white'
+                      }`}
+                    >
+                      {ai.title}
+                    </h4>
+                    <p
+                      className={`text-xs sm:text-sm leading-relaxed ${
+                        isPrimary ? 'text-[#424349]' : 'text-slate-300'
+                      }`}
+                    >
+                      {ai.desc}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -467,6 +702,158 @@ export default function ProductDetailPage({
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+
+        {/* Deployment & Licensing Plans */}
+        <div className="surface-box rounded-4xl p-6 sm:p-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <span className="mono-badge mb-3">Deployment &amp; Licensing</span>
+              <h2
+                className="text-3xl sm:text-4xl font-bold"
+                style={{ color: 'var(--ink)', letterSpacing: '-0.02em' }}
+              >
+                Flexible plans for every scale.
+              </h2>
+            </div>
+
+            <div
+              className="p-1 rounded-full inline-flex items-center gap-1 self-start md:self-auto"
+              style={{
+                backgroundColor: 'var(--surface-card)',
+                border: '1px solid var(--border)',
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => setBillingCycle('annual')}
+                className="px-4 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer"
+                style={{
+                  backgroundColor: billingCycle === 'annual' ? 'var(--pill-bg)' : 'transparent',
+                  color: billingCycle === 'annual' ? 'var(--pill-ink)' : 'var(--ink-muted)',
+                }}
+              >
+                Annual Licensing
+              </button>
+              <button
+                type="button"
+                onClick={() => setBillingCycle('multiyear')}
+                className="px-4 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer"
+                style={{
+                  backgroundColor: billingCycle === 'multiyear' ? 'var(--pill-bg)' : 'transparent',
+                  color: billingCycle === 'multiyear' ? 'var(--pill-ink)' : 'var(--ink-muted)',
+                }}
+              >
+                Multi-Year / PO
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+            {(PRODUCT_PLANS[product.id] ?? PRODUCT_PLANS['hr-bridge']).map((plan) => {
+              const isDark = plan.variant === 'dark';
+              const billingNote = billingCycle === 'annual' ? plan.annualNote : plan.multiyearNote;
+              return (
+                <div
+                  key={plan.name}
+                  className="rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden transition-transform duration-300 hover:-translate-y-1"
+                  style={{
+                    backgroundColor: isDark ? '#0c0c14' : 'var(--surface-card)',
+                    border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid var(--border)',
+                    boxShadow: isDark ? 'var(--shadow-lg)' : 'var(--shadow-card)',
+                  }}
+                >
+                  {isDark ? (
+                    <div
+                      className="pointer-events-none absolute bottom-0 right-0 w-44 h-44"
+                      style={{
+                        backgroundImage:
+                          'radial-gradient(rgba(255, 255, 255, 0.34) 1.4px, transparent 1.4px)',
+                        backgroundSize: '14px 14px',
+                        maskImage: 'radial-gradient(circle at 100% 100%, black 22%, transparent 80%)',
+                        WebkitMaskImage:
+                          'radial-gradient(circle at 100% 100%, black 22%, transparent 80%)',
+                      }}
+                    />
+                  ) : null}
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <h3
+                        className="font-sans text-xl font-bold"
+                        style={{ color: isDark ? '#ffffff' : 'var(--ink)' }}
+                      >
+                        {plan.name}
+                      </h3>
+                      {isDark ? (
+                        <span
+                          className="font-mono-tag text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs"
+                          style={{ backgroundColor: '#ffffff', color: product.color }}
+                        >
+                          Recommended
+                        </span>
+                      ) : null}
+                    </div>
+                    <p
+                      className="text-xs mb-5"
+                      style={{ color: isDark ? 'rgba(226, 232, 240, 0.78)' : 'var(--ink-muted)' }}
+                    >
+                      {plan.audience}
+                    </p>
+
+                    <div className="mb-5">
+                      <div
+                        className="text-2xl font-bold"
+                        style={{ color: isDark ? '#ffffff' : 'var(--ink)' }}
+                      >
+                        {plan.priceLabel}
+                      </div>
+                      <div
+                        className="text-[11px] mt-0.5"
+                        style={{ color: isDark ? 'rgba(203, 213, 225, 0.75)' : 'var(--ink-muted)' }}
+                      >
+                        {billingNote}
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => onRequestDemo(`${product.name} (${plan.name})`)}
+                      className={`w-full py-2.5 px-4 rounded-xl text-xs font-mono-tag uppercase tracking-wider font-semibold cursor-pointer mb-6 transition-opacity hover:opacity-90 ${
+                        isDark ? 'bg-white text-[#111214]' : 'btn-secondary-pill'
+                      }`}
+                    >
+                      Request Quote
+                    </button>
+
+                    <ul className="space-y-2.5">
+                      {plan.features.map((feat) => (
+                        <li
+                          key={feat}
+                          className="flex items-start gap-2.5 text-xs sm:text-[13px]"
+                          style={{
+                            color: isDark ? 'rgba(226, 232, 240, 0.9)' : 'var(--ink-secondary)',
+                          }}
+                        >
+                          <i
+                            className="pi pi-check text-[10px] mt-1 shrink-0"
+                            style={{ color: isDark ? '#a5b4fc' : product.color }}
+                          />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div
+            className="mt-6 text-center font-mono-tag text-[11px] uppercase tracking-wider"
+            style={{ color: 'var(--ink-muted)' }}
+          >
+            ✓ GST-Compliant Invoicing · ✓ PO &amp; Tender Ready · ✓ Cloud or On-Premise Deployment
           </div>
         </div>
       </div>

@@ -73,7 +73,7 @@ export default function ContactSection({ selectedProduct }: ContactSectionProps)
             </h2>
 
             <p className="text-base leading-relaxed max-w-md mb-8" style={{ color: 'var(--ink-muted)' }}>
-              Book a personalized demo and discover how CoreSuite can transform your institution.
+              Tell us which product you&apos;re looking at, and our team will walk you through a live setup.
             </p>
 
             {/* Subtle 6x3 dot grid */}
