@@ -14,7 +14,6 @@ export const products: Product[] = [
     colorLight: 'rgba(91, 94, 244, 0.12)',
     colorBorder: 'rgba(91, 94, 244, 0.28)',
     icon: 'pi-building-columns',
-    status: 'Enterprise Suite',
     features: [
       'School, Sankul & Grant Management',
       'Employee E-Service Book & Payroll',
@@ -78,7 +77,6 @@ export const products: Product[] = [
     colorLight: 'rgba(217, 119, 6, 0.10)',
     colorBorder: 'rgba(217, 119, 6, 0.28)',
     icon: 'pi-graduation-cap',
-    status: 'Live Demo',
     features: [
       'OIDC Single Sign-On & Global Search',
       'Admission & Cutoff Rank Analytics',
@@ -142,7 +140,6 @@ export const products: Product[] = [
     colorLight: 'rgba(5, 150, 105, 0.10)',
     colorBorder: 'rgba(5, 150, 105, 0.28)',
     icon: 'pi-wallet',
-    status: 'Live Demo',
     features: [
       '9-Tab Financial Intelligence Dashboards',
       'BharatKosh AI Copilot & Ops Agents',
@@ -198,63 +195,62 @@ export const products: Product[] = [
     name: 'HR Bridge (HR & Payroll Management)',
     shortName: 'HR Bridge',
     category: 'HR & Payroll',
-    tagline: '23-module PSU & enterprise HR, Payroll, GPF/Pension & HR Bridge AI',
+    tagline: 'Unified workforce governance, payroll & AI operations for modern enterprises',
     description:
-      'Manages sanctioned vs working posts, payroll accounting, GPF & pension, increments, RTI, grievances, estate & internal audit — powered by HR Bridge AI.',
+      'Track sanctioned vs. working strength, automate monthly salary runs, and resolve employee requests from one central portal.',
     link: 'https://nhai-demo.tserver.co.in/',
     color: '#7c3aed',
     colorLight: 'rgba(124, 58, 237, 0.10)',
     colorBorder: 'rgba(124, 58, 237, 0.28)',
     icon: 'pi-users',
-    status: 'Live Demo',
     features: [
-      'HR Bridge AI Conversational Assistant',
-      'Sanctioned Posts, Payroll & GPF/Pension',
-      'Increments, Time Scale & Asset Returns',
-      'RTI, Grievances, Audit & Estate Suite',
+      'Sanctioned vs. Working Post Analytics',
+      'Month-Wise Salary & GPF/Pension Ledger',
+      'RTI, Grievances, Legal & Internal Audit',
+      'Built-In HR Bridge AI Chat Assistant',
     ],
     stats: [
-      { label: 'Core Modules', value: '23+' },
-      { label: 'AI Assistant', value: 'HR Bridge AI' },
-      { label: 'Governance', value: 'PSU Ready' },
+      { label: 'Integrated Modules', value: '23' },
+      { label: 'Employee Classes', value: 'All 4 Classes' },
+      { label: 'AI Quick Actions', value: 'Instant' },
     ],
     modules: [
       {
-        title: 'Personnel & Sanctioned Post Tracking',
-        desc: 'Tracks sanctioned vs working vs vacant posts, employee type & class breakdowns, upcoming retirements, relieving, and asset return queues.',
+        title: 'Workforce & Establishment',
+        desc: 'Personal Management, Organization Management, Admin & Utility — sanctioned vs. working posts, Regular/Contract/Deputation/Daily-Wage/Work-Charge rosters, relieving, and retired-staff asset returns.',
       },
       {
-        title: 'Payroll Accounting, GPF & Pension',
-        desc: 'Month-wise salary expenditure analytics, increments & time-scale approvals, travel claims, GPF & pension accounts, and balance sheets.',
+        title: 'Payroll, GPF & Financial Accounting',
+        desc: 'PayRoll Accounting, GPF & Pension Accounts, Financial Accounting, Balance Sheet, Budget & REFUND (MPONLINE) — monthly salary runs, increments, time-scale promotions, travel claims, and annual ledgers.',
       },
       {
-        title: 'PSU Governance, RTI & Grievances',
-        desc: 'Dedicated modules for Right to Information (RTI), employee grievances, internal audit, legal cases, circulars, and review meetings.',
+        title: 'Governance, RTI & Audit',
+        desc: 'Right To Information Act, Employee Grievances, Internal Audit, Legal, Circular & Review Meeting — structured compliance tracking, case resolution, and executive meeting minutes.',
       },
       {
-        title: 'Estate, Materials & Project Admin',
-        desc: 'Integrated Estate Management, Construction Projects, PMIS, Materials Management, and Budget tracking across regional offices.',
+        title: 'Estate, Construction & PMIS',
+        desc: 'Estate Management, Construction Projects, Architecture, Materials Management, Public Relation, PMIS & EM Review Meeting — infrastructure, inventory, and project monitoring.',
       },
     ],
     aiCapabilities: [
       {
-        title: 'HR Bridge AI Assistant',
-        desc: 'Built-in conversational AI widget inside the portal to query HR & payroll status, pending approvals, and quick commands in seconds.',
+        title: 'HR Bridge AI Quick Commands',
+        desc: 'Employees query Leave Balance, Salary Slip, PF/NPS Contributions, and Tax Paid directly inside the portal chat widget.',
       },
       {
-        title: 'Actionable HR Alert Queues',
-        desc: 'Surfaces pending leave, training, travel claims, increments, time-scale promotions, and retired-staff asset returns automatically.',
+        title: 'Proactive Alert Dashboard',
+        desc: 'Automatically surfaces pending leave applications, training requests, travel claims, increments due, and retiring staff asset returns.',
       },
     ],
     mobileFeatures: [
-      'Mobile-responsive employee self-service for payslips, leave & travel claims',
-      'Quick manager approvals for increments, relieving & HR queues on any device',
-      'Real-time notifications for circulars, review meetings & pending actions',
+      'Download monthly payslips, check leave balances, and submit travel claims on mobile',
+      'Approve increments, relieving orders, and time-scale requests from anywhere',
+      'Instant notifications for new circulars, review meetings, and grievance updates',
     ],
     competitorEdge: [
-      '23 integrated modules covering HR, Payroll, GPF/Pension, RTI, Audit & Estate in one portal',
-      'Tracks Regular, Contract, Deputation, Daily Wage & Work-Charge staff hierarchies natively',
-      'Includes built-in HR Bridge AI assistant and live month-wise salary expenditure charts',
+      'Replaces disconnected HR, finance, RTI, and estate spreadsheets with a single login',
+      'Supports enterprise, government & PSU hierarchies, establishment rules, and audit trails',
+      'Live month-wise expenditure visibility helps finance teams spot anomalies early',
     ],
   },
 ];
@@ -264,6 +260,6 @@ export const companyInfo: CompanyInfo = {
   tagline: 'Enterprise Software. Reimagined.',
   description:
     'We build unified, AI-ready, mobile-compatible enterprise platforms for education departments, universities, government bodies, and large organizations.',
-  email: 'hello@coresuite.in',
+  email: 'info@tserver.co.in',
   website: 'https://tserver.co.in',
 };

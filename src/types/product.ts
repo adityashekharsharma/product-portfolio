@@ -27,7 +27,6 @@ export interface Product {
   colorLight: string;
   colorBorder: string;
   icon: string;
-  status: string;
   features: string[];
   stats: ProductStat[];
   modules: ProductModule[];

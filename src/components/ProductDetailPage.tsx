@@ -19,7 +19,7 @@ function DeviceShowcase({ product }: DeviceShowcaseProps) {
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
           </div>
           <span className="font-mono-tag text-[10px] text-slate-400">
-            {product.id}.coresuite.in
+            {product.shortName} · Workspace
           </span>
           <span
             className="font-mono-tag text-[9px] px-2 py-0.5 rounded-full uppercase"
@@ -30,30 +30,44 @@ function DeviceShowcase({ product }: DeviceShowcaseProps) {
         </div>
 
         <div className="space-y-3 mb-4">
-          <div className="grid grid-cols-3 gap-2.5">
-            {product.stats.map((s) => (
-              <div key={s.label} className="p-3 rounded-xl bg-white/5 border border-white/10">
-                <div className="font-mono-tag text-[9px] uppercase text-slate-400">{s.label}</div>
-                <div className="text-base sm:text-lg font-bold text-white mt-0.5">{s.value}</div>
-              </div>
-            ))}
+          <div className="p-3.5 rounded-xl bg-white/5 border border-white/10">
+            <div className="flex items-center justify-between mb-2.5">
+              <span className="font-mono-tag text-[9px] uppercase tracking-wider text-slate-400">
+                {product.category} · Live Telemetry
+              </span>
+              <span className="font-mono-tag text-[9px] text-emerald-400 uppercase">
+                Synced
+              </span>
+            </div>
+            <div className="grid grid-cols-7 gap-1.5 items-end h-10">
+              {[48, 66, 58, 82, 74, 92, 86].map((pct, i) => (
+                <div
+                  key={i}
+                  className="rounded-t-sm transition-all"
+                  style={{
+                    height: `${pct}%`,
+                    backgroundColor: i === 5 ? product.color : 'rgba(255, 255, 255, 0.16)',
+                  }}
+                />
+              ))}
+            </div>
           </div>
 
           <div className="space-y-2">
-            {product.modules.slice(0, 3).map((m, idx) => (
+            {product.features.slice(0, 4).map((feat, idx) => (
               <div
-                key={m.title}
-                className="px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-2"
+                key={feat}
+                className="px-3.5 py-2.5 rounded-xl bg-white/4 border border-white/10 flex items-center justify-between gap-2"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span
                     className="w-2 h-2 rounded-full shrink-0"
                     style={{ backgroundColor: product.color }}
                   />
-                  <span className="text-xs font-medium text-slate-200 truncate">{m.title}</span>
+                  <span className="text-xs font-medium text-slate-200 truncate">{feat}</span>
                 </div>
                 <span className="font-mono-tag text-[9px] text-emerald-400 uppercase shrink-0">
-                  {idx === 0 ? 'Active' : 'Synced'}
+                  {idx === 0 ? 'Active' : 'Ready'}
                 </span>
               </div>
             ))}
@@ -65,7 +79,7 @@ function DeviceShowcase({ product }: DeviceShowcaseProps) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.2 }}
-        className="detail-mobile-frame hidden sm:block absolute -bottom-2 right-0 w-48 rounded-[24px] p-3.5 shadow-2xl"
+        className="detail-mobile-frame hidden sm:block absolute -bottom-2 right-0 w-48 rounded-3xl p-3.5 shadow-2xl"
       >
         <div
           className="w-10 h-1 rounded-full mx-auto mb-3 opacity-25"
@@ -173,7 +187,7 @@ export default function ProductDetailPage({
                 className="font-mono-tag text-[11px] font-semibold uppercase tracking-widest px-3 py-1 rounded-full"
                 style={{ backgroundColor: `${product.color}18`, color: product.color }}
               >
-                {product.shortName} · {product.status}
+                {product.shortName}
               </span>
               <span className="mono-badge">AI-Ready · Mobile-Compatible</span>
             </div>
@@ -185,7 +199,10 @@ export default function ProductDetailPage({
               {product.name}
             </h1>
 
-            <p className="text-lg font-semibold mb-3" style={{ color: product.color }}>
+            <p
+              className="text-[15px] sm:text-base font-semibold tracking-wide mb-3"
+              style={{ color: product.color }}
+            >
               {product.tagline}
             </p>
 
@@ -201,7 +218,7 @@ export default function ProductDetailPage({
                   rel="noopener noreferrer"
                   className="px-7 py-3.5 rounded-full text-xs font-mono-tag uppercase tracking-wider font-semibold btn-primary-pill inline-flex items-center gap-2"
                 >
-                  <span>Launch Live Product</span>
+                  <span>Explore Now</span>
                   <i className="pi pi-arrow-up-right text-[11px]" />
                 </a>
               ) : null}
@@ -245,8 +262,8 @@ export default function ProductDetailPage({
           </div>
         </div>
 
-        <div className="surface-box rounded-4xl p-7 sm:p-10 md:p-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div className="surface-box rounded-4xl p-6 sm:p-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
             <div>
               <span className="mono-badge mb-3">Interactive Module Explorer</span>
               <h2
@@ -297,10 +314,10 @@ export default function ProductDetailPage({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.22 }}
-                  className="card-box rounded-3xl p-7 sm:p-9 h-full flex flex-col justify-between"
+                  className="card-box rounded-3xl p-5 sm:p-6 h-full flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-3 mb-5">
+                    <div className="flex items-center justify-between gap-3 mb-3.5">
                       <span
                         className="font-mono-tag text-[11px] uppercase tracking-widest font-semibold px-3 py-1 rounded-full"
                         style={{ backgroundColor: `${product.color}18`, color: product.color }}
@@ -311,16 +328,16 @@ export default function ProductDetailPage({
                         ● Production Ready
                       </span>
                     </div>
-                    <h3 className="text-2xl font-bold mb-3" style={{ color: 'var(--ink)' }}>
+                    <h3 className="text-2xl font-bold mb-2.5" style={{ color: 'var(--ink)' }}>
                       {activeMod.title}
                     </h3>
-                    <p className="text-base leading-relaxed mb-6" style={{ color: 'var(--ink-muted)' }}>
+                    <p className="text-[15px] leading-relaxed mb-4" style={{ color: 'var(--ink-muted)' }}>
                       {activeMod.desc}
                     </p>
                   </div>
 
                   <div
-                    className="pt-5 border-t flex flex-wrap items-center justify-between gap-3"
+                    className="pt-4 border-t flex flex-wrap items-center justify-between gap-3"
                     style={{ borderColor: 'var(--border)' }}
                   >
                     <span className="font-mono-tag text-[11px]" style={{ color: 'var(--ink-muted)' }}>
@@ -334,7 +351,7 @@ export default function ProductDetailPage({
                         className="font-mono-tag text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5"
                         style={{ color: product.color }}
                       >
-                        <span>Try in Live Demo</span>
+                        <span>Explore Now</span>
                         <i className="pi pi-arrow-up-right text-[10px]" />
                       </a>
                     ) : (
@@ -373,7 +390,7 @@ export default function ProductDetailPage({
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {product.aiCapabilities.map((ai) => (
-                <div key={ai.title} className="p-6 rounded-2xl bg-white/[0.05] border border-white/10">
+                <div key={ai.title} className="p-6 rounded-2xl bg-white/5 border border-white/10">
                   <i className="pi pi-bolt text-indigo-300 text-base mb-3 block" />
                   <h4 className="text-base font-bold text-white mb-2">{ai.title}</h4>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{ai.desc}</p>
@@ -384,7 +401,7 @@ export default function ProductDetailPage({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-8 border-t" style={{ borderColor: 'var(--border)' }}>
-          <div className="card-box rounded-3xl p-7 sm:p-9">
+          <div className="card-box rounded-3xl p-5 sm:p-6">
             <div className="flex items-center gap-2.5 mb-5">
               <div
                 className="w-10 h-10 rounded-xl flex items-center justify-center"
@@ -418,7 +435,7 @@ export default function ProductDetailPage({
             </ul>
           </div>
 
-          <div className="card-box rounded-3xl p-7 sm:p-9">
+          <div className="card-box rounded-3xl p-5 sm:p-6">
             <div className="flex items-center gap-2.5 mb-5">
               <div
                 className="w-10 h-10 rounded-xl flex items-center justify-center"

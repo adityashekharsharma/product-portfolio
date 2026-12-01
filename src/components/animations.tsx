@@ -53,9 +53,10 @@ export function Counter({ value, duration = 1.8 }: CounterProps) {
   const [count, setCount] = useState<number>(0);
   const ref = useRef<HTMLSpanElement | null>(null);
   const [inView, setInView] = useState<boolean>(false);
-  const numeric = parseFloat(value.replace(/[^0-9.]/g, ''));
-  const hasDecimal = value.includes('.');
-  const suffix = value.replace(/[0-9.]/g, '');
+  const match = value.trim().match(/^(\d+(?:\.\d+)?)(.*)$/);
+  const numeric = match ? parseFloat(match[1]) : Number.NaN;
+  const hasDecimal = match ? match[1].includes('.') : false;
+  const suffix = match ? match[2] : '';
 
   useEffect(() => {
     const obs = new IntersectionObserver(

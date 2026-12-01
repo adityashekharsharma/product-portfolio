@@ -208,16 +208,6 @@ export default function ProductCard({
                 >
                   0{index + 1} · {product.shortName}
                 </span>
-                <span
-                  className="font-mono-tag text-[10px] uppercase tracking-widest font-semibold px-3 py-1 rounded-full"
-                  style={
-                    isDarkCard
-                      ? { backgroundColor: 'rgba(16,185,129,0.18)', color: '#6ee7b7' }
-                      : { backgroundColor: 'rgba(5,150,105,0.12)', color: 'var(--green)' }
-                  }
-                >
-                  {product.status}
-                </span>
               </div>
 
               <h3
@@ -296,7 +286,7 @@ export default function ProductCard({
                     isDarkCard ? 'bg-white text-black' : 'btn-primary-pill'
                   }`}
                 >
-                  <span>Open Live</span>
+                  <span>Explore Now</span>
                   <i className="pi pi-arrow-up-right text-[10px]" />
                 </a>
               ) : (
