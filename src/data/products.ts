@@ -143,7 +143,7 @@ export const products: Product[] = [
     features: [
       'Maker & Checker Approval Workflows',
       'Office & Role-Based Login',
-      'GSTR-1/2/3B, TDS-GST & TDS 194Q',
+      'GST, TDS & Tax Return Reports',
       'One-Click Tally & Bank Statement Import',
     ],
     stats: [

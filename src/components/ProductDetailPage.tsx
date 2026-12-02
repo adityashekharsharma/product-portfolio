@@ -117,7 +117,7 @@ const PRODUCT_PLANS: Record<string, ProductPlan[]> = {
       variant: 'light',
       features: [
         'Accounting Heads, Vouchers & Ledgers',
-        'GSTR-1/2/3B, TDS-GST & 194Q reports',
+        'GST, TDS & Tax Return Reports',
         'Bank statement template reconciliation',
         'Guided onboarding & ticket support',
       ],
