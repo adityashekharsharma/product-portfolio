@@ -55,11 +55,11 @@ export const products: Product[] = [
     ],
     mobileFeatures: [
       'Hamare Shikshak App — Face & GPS attendance, leave, grievances & asset reports',
-      'VTP & Outsource Manpower Apps — Geo-tagged duty logs with daily photo proof',
+      'Field & Outsourced Staff Apps — Geo-tagged duty logs with daily photo proof',
       'Shramodaya Manpower App — Staff attendance, document uploads & leave approvals',
     ],
     competitorEdge: [
-      'Built specifically for State Education Departments with Sankul & OIS hierarchy',
+      'Built for State Education Departments with State, District, Block & Sankul levels',
       'Includes Exam Management (Classes 9 & 11), Teacher Recruitment & Medical Claims',
       'Four specialized Android/mobile apps integrated directly into central dashboards',
     ],
@@ -78,15 +78,15 @@ export const products: Product[] = [
     colorBorder: 'rgba(217, 119, 6, 0.28)',
     icon: 'pi-graduation-cap',
     features: [
-      'Unified SSO Login & Global Record Search',
+      'Single Sign-On Login & Global Search',
       'Customizable Service Tiles (Core, HR, Finance, Ops)',
-      'Multi-Tier Organization Unit & Role Permissions',
+      'University, College & Role Access',
       'Student & Faculty Android Mobile Apps',
     ],
     stats: [
       { label: 'Campus Modules', value: '52+' },
       { label: 'Mobile Apps', value: '2 Apps' },
-      { label: 'Auth', value: 'OIDC SSO' },
+      { label: 'Access', value: 'Single Sign-On' },
     ],
     modules: [
       {
@@ -113,7 +113,7 @@ export const products: Product[] = [
       },
       {
         title: 'Smart Approval & Audit Controls',
-        desc: 'Enforces role-scoped permissions, mandatory approval remarks, OTP verification, and complete activity audit trails.',
+        desc: 'Enforces role-based approvals, mandatory remarks, OTP verification, and complete activity audit trails.',
       },
     ],
     mobileFeatures: [
@@ -142,7 +142,7 @@ export const products: Product[] = [
     icon: 'pi-wallet',
     features: [
       'Maker & Checker Approval Workflows',
-      'Multi-Location & Role Session Switching',
+      'Office & Role-Based Login',
       'GSTR-1/2/3B, TDS-GST & TDS 194Q',
       'One-Click Tally & Bank Statement Import',
     ],
@@ -186,7 +186,7 @@ export const products: Product[] = [
     ],
     competitorEdge: [
       'Combines full double-entry accounting, inventory, POs, and GST/TDS in one portal',
-      'DDO payment tracking, live budget utilization & scheme-wise cost controls',
+      'Department & DDO payment tracking, live budget utilization & scheme-wise cost controls',
       'Custom Bank Statement Template mapping & Tally master/transaction import',
     ],
   },

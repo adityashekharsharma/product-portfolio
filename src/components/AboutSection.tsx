@@ -38,7 +38,7 @@ const reasons: ReasonItem[] = [
   },
   {
     icon: 'pi-shield',
-    title: 'Enterprise SSO & RBAC',
+    title: 'Single Sign-On & Role Access',
     description: 'Centralized authentication with OTP verification, MFA security, and role-level governance.',
   },
   {
