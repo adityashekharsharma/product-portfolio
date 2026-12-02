@@ -1,63 +1,44 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { FadeUp } from './animations';
 
-interface PillarItem {
-  num: string;
-  tag: string;
-  title: string;
-  description: string;
-  chips: string[];
+interface PillarStyle {
   icon: string;
   color: string;
   textColor: string;
 }
 
-const pillars: PillarItem[] = [
-  {
-    num: '01',
-    tag: 'Modular',
-    title: 'Use Standalone Platforms',
-    description:
-      'Every product works independently. Deploy only School ERP, IUMS, Budget & Finance, or HR Bridge based on your exact need.',
-    chips: ['Zero Bloat', 'Fast Rollout', 'Department-Ready'],
-    icon: 'pi-box',
-    color: '#d97706',
-    textColor: '#92400e',
-  },
-  {
-    num: '02',
-    tag: 'Connected',
-    title: 'Integrate Into One System',
-    description:
-      'Sync HR payroll with Finance ledgers, bank reconciliation, and Tally under one login.',
-    chips: ['HR + Finance Sync', 'Tally & Bank API', 'Unified SSO'],
-    icon: 'pi-link',
-    color: '#059669',
-    textColor: '#065f46',
-  },
-  {
-    num: '03',
-    tag: 'Compliant',
-    title: 'Audit & Governance Ready',
-    description:
-      'Built for Indian institutional norms with maker-checker approvals, OTP verification, and tamper-evident change logs.',
-    chips: ['GST, TDS & GFR', 'Maker-Checker', 'Full Audit Trail'],
-    icon: 'pi-verified',
-    color: '#5b5ef4',
-    textColor: '#3730a3',
-  },
+const PILLAR_STYLES: PillarStyle[] = [
+  { icon: 'pi-box', color: '#d97706', textColor: '#92400e' },
+  { icon: 'pi-link', color: '#059669', textColor: '#065f46' },
+  { icon: 'pi-verified', color: '#5b5ef4', textColor: '#3730a3' },
 ];
 
+interface PillarText {
+  num: string;
+  tag: string;
+  title: string;
+  description: string;
+  chips: string[];
+}
+
 export default function HowItWorks() {
+  const { t } = useTranslation();
   const [activeIdx, setActiveIdx] = useState<number>(0);
   const [paused, setPaused] = useState<boolean>(false);
+
+  const pillarTexts = t('howItWorks.pillars', { returnObjects: true }) as PillarText[];
+  const pillars = PILLAR_STYLES.map((style, idx) => ({
+    ...style,
+    ...(pillarTexts[idx] ?? { num: `0${idx + 1}`, tag: '', title: '', description: '', chips: [] }),
+  }));
 
   useEffect(() => {
     if (paused) return;
     const id = setInterval(() => setActiveIdx((i) => (i + 1) % pillars.length), 3200);
     return () => clearInterval(id);
-  }, [paused]);
+  }, [paused, pillars.length]);
 
   return (
     <section id="how-it-works" className="relative py-20 md:py-24 px-4 sm:px-6">
@@ -74,21 +55,20 @@ export default function HowItWorks() {
                 }}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-600" />
-                Flexible Architecture
+                {t('howItWorks.badge')}
               </span>
               <h2
                 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.08]"
                 style={{ color: 'var(--ink)', letterSpacing: '-0.025em' }}
               >
-                Use them independently,
+                {t('howItWorks.titleLine1')}
                 <br />
-                or unified as one.
+                {t('howItWorks.titleLine2')}
               </h2>
             </div>
             <div className="lg:col-span-5">
               <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
-                Start with one platform for a single department, or connect all of them as your
-                organization grows.
+                {t('howItWorks.subtitle')}
               </p>
             </div>
           </div>

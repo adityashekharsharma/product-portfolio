@@ -1,211 +1,44 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { Counter } from './animations';
 import type { Product } from '../types/product';
 import './ProductDetailPage.css';
 
+function renderBoldInline(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={idx} className="font-semibold" style={{ color: 'var(--ink)' }}>
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return part;
+  });
+}
+
 interface ProductPlan {
   name: string;
   audience: string;
-  priceLabel: string;
   annualNote: string;
   multiyearNote: string;
   variant: 'light' | 'dark';
   features: string[];
 }
 
-const PRODUCT_PLANS: Record<string, ProductPlan[]> = {
-  'school-erp': [
-    {
-      name: 'Standard',
-      audience: 'Private & Independent Schools',
-      priceLabel: 'Custom Quote',
-      annualNote: 'Annual subscription · Cloud hosted',
-      multiyearNote: 'Multi-year lock-in · GST invoice',
-      variant: 'light',
-      features: [
-        'Admissions, Online TC & Child Tracking',
-        'Employee E-Service Book & Payroll',
-        'Managed cloud hosting & daily backups',
-        'Guided onboarding & ticket support',
-      ],
-    },
-    {
-      name: 'Enterprise',
-      audience: 'School Groups & Multi-Campus Chains',
-      priceLabel: 'Custom Quote',
-      annualNote: 'Multi-team licensing · Dedicated setup',
-      multiyearNote: 'Multi-year support · Priority roadmap',
-      variant: 'dark',
-      features: [
-        'All School ERP & Exam modules included',
-        'Hamare Shikshak & field mobile apps',
-        'Face Recognition & GPS attendance checks',
-        'Grant, Hostel, Transport & LMS suite',
-        'Priority support & dedicated success lead',
-      ],
-    },
-    {
-      name: 'Government & PSU',
-      audience: 'State Education Depts & Sankul Clusters',
-      priceLabel: 'PO / Tender Ready',
-      annualNote: 'Cloud or On-Premise deployment',
-      multiyearNote: 'GeM, Tender & PO-based procurement',
-      variant: 'light',
-      features: [
-        '5-tier State-to-School hierarchy',
-        'Field & Shramodaya staff mobile apps',
-        'Dedicated Cloud or On-Premise servers',
-        'GeM, Tender & Purchase Order billing',
-        'Data migration & district training workshops',
-      ],
-    },
-  ],
-  iums: [
-    {
-      name: 'Standard',
-      audience: 'Autonomous Colleges & Institutes',
-      priceLabel: 'Custom Quote',
-      annualNote: 'Annual subscription · Cloud hosted',
-      multiyearNote: 'Multi-year lock-in · GST invoice',
-      variant: 'light',
-      features: [
-        'Admissions, Timetable & LMS workflows',
-        'Exam management & result processing',
-        'Managed cloud hosting & daily backups',
-        'Guided onboarding & ticket support',
-      ],
-    },
-    {
-      name: 'Enterprise',
-      audience: 'Private & Deemed Universities',
-      priceLabel: 'Custom Quote',
-      annualNote: 'Multi-team licensing · Dedicated setup',
-      multiyearNote: 'Multi-year support · Priority roadmap',
-      variant: 'dark',
-      features: [
-        'All 52+ IUMS campus modules included',
-        'Student & Faculty mobile apps',
-        'Single Sign-On & Global Search',
-        'Live Admission & Cutoff rank analytics',
-        'Priority support & dedicated success lead',
-      ],
-    },
-    {
-      name: 'Government & PSU',
-      audience: 'State Universities & Affiliated Networks',
-      priceLabel: 'PO / Tender Ready',
-      annualNote: 'Cloud or On-Premise deployment',
-      multiyearNote: 'GeM, Tender & PO-based procurement',
-      variant: 'light',
-      features: [
-        'College Affiliation & DTE/JEE counselling',
-        'Dedicated Cloud or On-Premise servers',
-        'GeM, Tender & Purchase Order billing',
-        'Legacy records migration & staff training',
-        'Dedicated onsite/remote rollout team',
-      ],
-    },
-  ],
-  finance: [
-    {
-      name: 'Standard',
-      audience: 'Growing SMEs, Trusts & Firms',
-      priceLabel: 'Custom Quote',
-      annualNote: 'Annual subscription · Cloud hosted',
-      multiyearNote: 'Multi-year lock-in · GST invoice',
-      variant: 'light',
-      features: [
-        'Accounting Heads, Vouchers & Ledgers',
-        'GST, TDS & Tax Return Reports',
-        'Bank statement template reconciliation',
-        'Guided onboarding & ticket support',
-      ],
-    },
-    {
-      name: 'Enterprise',
-      audience: 'Multi-Branch Enterprises & Institutions',
-      priceLabel: 'Custom Quote',
-      annualNote: 'Multi-team licensing · Dedicated setup',
-      multiyearNote: 'Multi-year support · Priority roadmap',
-      variant: 'dark',
-      features: [
-        'All 9 Financial Intelligence Dashboards',
-        'Purchase Orders, GRN & Inventory control',
-        'AI Copilot & Ops Agents for cash flow',
-        'One-click Tally Import & audit logs',
-        'Priority support & dedicated success lead',
-      ],
-    },
-    {
-      name: 'Government & PSU',
-      audience: 'Public Bodies, PSUs & Departments',
-      priceLabel: 'PO / Tender Ready',
-      annualNote: 'Cloud or On-Premise deployment',
-      multiyearNote: 'GeM, Tender & PO-based procurement',
-      variant: 'light',
-      features: [
-        'DDO Payment & live budget utilization',
-        'Scheme, Cost-Center & GFR compliance',
-        'Dedicated Cloud or On-Premise servers',
-        'GeM, Tender & Purchase Order billing',
-        'Dedicated finance migration & rollout team',
-      ],
-    },
-  ],
-  'hr-bridge': [
-    {
-      name: 'Standard',
-      audience: 'Growing Companies & Mid-Size Teams',
-      priceLabel: 'Custom Quote',
-      annualNote: 'Annual subscription · Cloud hosted',
-      multiyearNote: 'Multi-year lock-in · GST invoice',
-      variant: 'light',
-      features: [
-        'Personal Management, Leave & Attendance',
-        'Monthly PayRoll & Salary Slip runs',
-        'Role-based access & full audit trail',
-        'Guided onboarding & ticket support',
-      ],
-    },
-    {
-      name: 'Enterprise',
-      audience: 'Multi-Location Enterprises & Corporates',
-      priceLabel: 'Custom Quote',
-      annualNote: 'Multi-team licensing · Dedicated setup',
-      multiyearNote: 'Multi-year support · Priority roadmap',
-      variant: 'dark',
-      features: [
-        'All 23 HR, Payroll & Finance modules',
-        'Mobile employee self-service & approvals',
-        'HR Bridge AI assistant & alert queues',
-        'Increments, Travel Claims & Asset tracking',
-        'Priority support & dedicated success lead',
-      ],
-    },
-    {
-      name: 'Government & PSU',
-      audience: 'PSUs, Authorities & Public Undertakings',
-      priceLabel: 'PO / Tender Ready',
-      annualNote: 'Cloud or On-Premise deployment',
-      multiyearNote: 'GeM, Tender & PO-based procurement',
-      variant: 'light',
-      features: [
-        'Sanctioned vs. Working Post analytics',
-        'GPF & Pension Accounts, RTI & Internal Audit',
-        'Regular, Contract, Deputation & Work-Charge',
-        'Dedicated Cloud or On-Premise + GeM / PO',
-        'Legacy service-book migration & training',
-      ],
-    },
-  ],
-};
-
 interface DeviceShowcaseProps {
   product: Product;
 }
 
 function DeviceShowcase({ product }: DeviceShowcaseProps) {
+  const { t } = useTranslation();
+  const mobileCard = t(`detail.mobileCard.${product.id}`, { returnObjects: true }) as {
+    title: string;
+    sub: string;
+    badge: string;
+  };
   return (
     <div className="relative pt-2 pb-8 sm:pr-6">
       <div className="detail-desktop-frame rounded-3xl p-5 sm:p-6 text-white relative overflow-hidden shadow-2xl">
@@ -229,11 +62,11 @@ function DeviceShowcase({ product }: DeviceShowcaseProps) {
         <div className="space-y-3 mb-4">
           <div className="p-3.5 rounded-xl bg-white/5 border border-white/10">
             <div className="flex items-center justify-between mb-2.5">
-              <span className="font-mono-tag text-[9px] uppercase tracking-wider text-slate-400">
-                {product.category} · Live Telemetry
+              <span className="font-mono-tag text-[11px] uppercase tracking-wider text-slate-300">
+                {product.category} · {t('detail.overviewLabel')}
               </span>
-              <span className="font-mono-tag text-[9px] text-emerald-400 uppercase">
-                Synced
+              <span className="font-mono-tag text-[11px] text-emerald-400 uppercase">
+                {t('detail.statusActive')}
               </span>
             </div>
             <div className="grid grid-cols-7 gap-1.5 items-end h-10">
@@ -261,10 +94,10 @@ function DeviceShowcase({ product }: DeviceShowcaseProps) {
                     className="w-2 h-2 rounded-full shrink-0"
                     style={{ backgroundColor: product.color }}
                   />
-                  <span className="text-xs font-medium text-slate-200 truncate">{feat}</span>
+                  <span className="text-xs font-medium text-slate-200 leading-snug">{feat}</span>
                 </div>
-                <span className="font-mono-tag text-[9px] text-emerald-400 uppercase shrink-0">
-                  {idx === 0 ? 'Active' : 'Ready'}
+                <span className="font-mono-tag text-[10px] text-emerald-400 uppercase shrink-0">
+                  {idx === 0 ? t('detail.statusActive') : t('detail.statusReady')}
                 </span>
               </div>
             ))}
@@ -276,34 +109,34 @@ function DeviceShowcase({ product }: DeviceShowcaseProps) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.2 }}
-        className="detail-mobile-frame hidden sm:block absolute -bottom-2 right-0 w-48 rounded-3xl p-3.5 shadow-2xl"
+        className="detail-mobile-frame hidden sm:block absolute -bottom-2 right-0 w-56 rounded-3xl p-4 shadow-2xl"
       >
         <div
           className="w-10 h-1 rounded-full mx-auto mb-3 opacity-25"
           style={{ backgroundColor: 'var(--ink)' }}
         />
         <div className="flex items-center justify-between mb-2.5">
-          <span className="font-mono-tag text-[9px] uppercase font-bold" style={{ color: product.color }}>
-            Mobile View
+          <span className="font-mono-tag text-[11px] uppercase font-bold" style={{ color: product.color }}>
+            {t('detail.mobileAppTitle')}
           </span>
-          <i className="pi pi-mobile text-[10px]" style={{ color: 'var(--ink-muted)' }} />
+          <i className="pi pi-mobile text-xs" style={{ color: 'var(--ink-muted)' }} />
         </div>
         <div
-          className="p-2.5 rounded-xl mb-2"
+          className="p-3 rounded-xl mb-2.5"
           style={{ backgroundColor: 'var(--surface)', border: '1px solid var(--border)' }}
         >
-          <div className="text-[10px] font-bold mb-0.5 truncate" style={{ color: 'var(--ink)' }}>
-            {product.shortName}
+          <div className="text-xs font-bold mb-1" style={{ color: 'var(--ink)' }}>
+            {mobileCard.title}
           </div>
-          <div className="text-[9px]" style={{ color: 'var(--ink-muted)' }}>
-            1-Tap Approvals Ready
+          <div className="text-[11px] leading-snug" style={{ color: 'var(--ink-muted)' }}>
+            {mobileCard.sub}
           </div>
         </div>
         <div
-          className="py-1.5 rounded-lg text-center font-mono-tag text-[9px] font-semibold uppercase"
+          className="py-2 px-2.5 rounded-lg text-center font-mono-tag text-[11px] font-semibold uppercase"
           style={{ backgroundColor: product.color, color: '#ffffff' }}
         >
-          Approve Now ✓
+          {mobileCard.badge}
         </div>
       </motion.div>
     </div>
@@ -325,11 +158,14 @@ export default function ProductDetailPage({
   onSelectProduct,
   onRequestDemo,
 }: ProductDetailPageProps) {
+  const { t } = useTranslation();
   const [activeModIdx, setActiveModIdx] = useState<number>(0);
   const [billingCycle, setBillingCycle] = useState<'annual' | 'multiyear'>('annual');
   const otherProducts = allProducts.filter((p) => p.id !== product.id);
   const activeMod = product.modules[activeModIdx] ?? product.modules[0];
   const hasLink = Boolean(product.link && product.link !== '#');
+  const plans = (t(`detail.plans.${product.id}`, { returnObjects: true }) as ProductPlan[]) || [];
+  const oversightKey = product.id === 'school-erp' || product.id === 'iums' ? product.id : 'default';
 
   return (
     <motion.div
@@ -347,7 +183,7 @@ export default function ProductDetailPage({
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono-tag uppercase tracking-wider font-semibold btn-secondary-pill cursor-pointer"
           >
             <i className="pi pi-arrow-left text-[10px]" />
-            <span>Back to All Products</span>
+            <span>{t('detail.backToProducts')}</span>
           </button>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -355,7 +191,7 @@ export default function ProductDetailPage({
               className="font-mono-tag text-[10px] uppercase tracking-wider hidden sm:inline"
               style={{ color: 'var(--ink-muted)' }}
             >
-              Switch Product:
+              {t('detail.switchProduct')}
             </span>
             {otherProducts.map((other) => (
               <button
@@ -380,14 +216,18 @@ export default function ProductDetailPage({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6">
-            <div className="flex flex-wrap items-center gap-2.5 mb-5">
+            <div className="mb-5">
               <span
-                className="font-mono-tag text-[11px] font-semibold uppercase tracking-widest px-3 py-1 rounded-full"
-                style={{ backgroundColor: `${product.color}18`, color: product.color }}
+                className="font-mono-tag text-[11px] font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full inline-flex items-center gap-2 shadow-xs"
+                style={{
+                  backgroundColor: product.color,
+                  color: '#ffffff',
+                  boxShadow: `0 8px 20px -8px ${product.color}`,
+                }}
               >
-                {product.shortName}
+                <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                {t('detail.productOverview')}
               </span>
-              <span className="mono-badge">AI-Ready · Mobile-Compatible</span>
             </div>
 
             <h1
@@ -399,7 +239,7 @@ export default function ProductDetailPage({
 
             <p
               className="text-[15px] sm:text-base font-semibold tracking-wide mb-3"
-              style={{ color: product.color }}
+              style={{ color: `color-mix(in srgb, ${product.color} 78%, #0f172a)` }}
             >
               {product.tagline}
             </p>
@@ -416,7 +256,7 @@ export default function ProductDetailPage({
                   rel="noopener noreferrer"
                   className="px-7 py-3.5 rounded-full text-xs font-mono-tag uppercase tracking-wider font-semibold btn-primary-pill inline-flex items-center gap-2"
                 >
-                  <span>Explore Now</span>
+                  <span>{t('detail.exploreNow')}</span>
                   <i className="pi pi-arrow-up-right text-[11px]" />
                 </a>
               ) : null}
@@ -427,7 +267,7 @@ export default function ProductDetailPage({
                   hasLink ? 'btn-secondary-pill' : 'btn-primary-pill'
                 }`}
               >
-                <span>Schedule Walkthrough</span>
+                <span>{t('detail.scheduleWalkthrough')}</span>
                 <i className="pi pi-calendar text-[11px]" />
               </button>
             </div>
@@ -463,16 +303,16 @@ export default function ProductDetailPage({
         <div className="surface-box rounded-4xl p-6 sm:p-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
             <div>
-              <span className="mono-badge mb-3">Interactive Module Explorer</span>
+              <span className="mono-badge mb-3">{t('detail.interactiveExplorer')}</span>
               <h2
                 className="text-3xl sm:text-4xl font-bold"
                 style={{ color: 'var(--ink)', letterSpacing: '-0.02em' }}
               >
-                Core modules inside {product.shortName}
+                {t('detail.coreModulesTitle', { name: product.shortName })}
               </h2>
             </div>
             <p className="text-sm max-w-sm" style={{ color: 'var(--ink-muted)' }}>
-              Select a module to see what it handles day to day.
+              {t('detail.coreModulesSub')}
             </p>
           </div>
 
@@ -520,17 +360,17 @@ export default function ProductDetailPage({
                         className="font-mono-tag text-[11px] uppercase tracking-widest font-semibold px-3 py-1 rounded-full"
                         style={{ backgroundColor: `${product.color}18`, color: product.color }}
                       >
-                        Module 0{activeModIdx + 1}
+                        {t('detail.moduleLabel')} 0{activeModIdx + 1}
                       </span>
                       <span className="font-mono-tag text-[11px] uppercase" style={{ color: 'var(--green)' }}>
-                        ● Production Ready
+                        {t('detail.productionReady')}
                       </span>
                     </div>
                     <h3 className="text-2xl font-bold mb-2.5" style={{ color: 'var(--ink)' }}>
                       {activeMod.title}
                     </h3>
                     <p className="text-[15px] leading-relaxed mb-4" style={{ color: 'var(--ink-muted)' }}>
-                      {activeMod.desc}
+                      {renderBoldInline(activeMod.desc)}
                     </p>
                   </div>
 
@@ -539,7 +379,9 @@ export default function ProductDetailPage({
                     style={{ borderColor: 'var(--border)' }}
                   >
                     <span className="font-mono-tag text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                      Role-based access · Full audit trail
+                      {t(`detail.moduleFooterNotes.${product.id}`, {
+                        defaultValue: 'Role-based access · Full audit trail',
+                      })}
                     </span>
                     {hasLink ? (
                       <a
@@ -549,7 +391,7 @@ export default function ProductDetailPage({
                         className="group font-mono-tag text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5"
                         style={{ color: product.color }}
                       >
-                        <span>Explore Now</span>
+                        <span>{t('detail.exploreNow')}</span>
                         <i
                           className="pi pi-arrow-up-right text-[13px] font-bold transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                           style={{ WebkitTextStroke: '0.5px currentColor' }}
@@ -562,7 +404,7 @@ export default function ProductDetailPage({
                         className="group font-mono-tag text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer"
                         style={{ color: product.color }}
                       >
-                        <span>Request Walkthrough</span>
+                        <span>{t('detail.requestWalkthrough')}</span>
                         <i
                           className="pi pi-arrow-right text-[13px] font-bold transition-transform duration-200 group-hover:translate-x-1"
                           style={{ WebkitTextStroke: '0.5px currentColor' }}
@@ -581,14 +423,13 @@ export default function ProductDetailPage({
             <div className="lg:col-span-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 font-mono-tag text-[11px] uppercase tracking-widest mb-4">
                 <i className="pi pi-sparkles text-xs" />
-                <span>Smart Monitoring</span>
+                <span>{t('detail.liveOversight')}</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3 leading-tight">
-                Proactive checks, powered by built-in AI.
+                {t(`detail.oversight.${oversightKey}.title`)}
               </h2>
               <p className="text-sm text-slate-300 leading-relaxed">
-                {product.shortName} checks entries as they come in, flagging mismatches and missing
-                approvals early.
+                {t(`detail.oversight.${oversightKey}.desc`, { name: product.shortName })}
               </p>
             </div>
 
@@ -646,13 +487,13 @@ export default function ProductDetailPage({
               </div>
               <div>
                 <span
-                  className="font-mono-tag text-[10px] uppercase tracking-widest font-semibold block"
+                  className="font-sans text-xs uppercase tracking-wider font-bold block mb-0.5"
                   style={{ color: 'var(--green)' }}
                 >
-                  Cross-Device Ready
+                  {t('detail.mobileLabel')}
                 </span>
                 <h3 className="text-xl font-bold" style={{ color: 'var(--ink)' }}>
-                  Mobile Compatibility
+                  {t('detail.mobileTitle')}
                 </h3>
               </div>
             </div>
@@ -680,13 +521,13 @@ export default function ProductDetailPage({
               </div>
               <div>
                 <span
-                  className="font-mono-tag text-[10px] uppercase tracking-widest font-semibold block"
+                  className="font-sans text-xs uppercase tracking-wider font-bold block mb-0.5"
                   style={{ color: 'var(--accent)' }}
                 >
-                  Competitive Advantage
+                  {t('detail.benefitsLabel')}
                 </span>
                 <h3 className="text-xl font-bold" style={{ color: 'var(--ink)' }}>
-                  Why Better Than Competitors
+                  {t('detail.benefitsTitle')}
                 </h3>
               </div>
             </div>
@@ -709,12 +550,12 @@ export default function ProductDetailPage({
         <div className="surface-box rounded-4xl p-6 sm:p-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
-              <span className="mono-badge mb-3">Deployment &amp; Licensing</span>
+              <span className="mono-badge mb-3">{t('detail.plansBadge')}</span>
               <h2
                 className="text-3xl sm:text-4xl font-bold"
                 style={{ color: 'var(--ink)', letterSpacing: '-0.02em' }}
               >
-                Flexible plans for every scale.
+                {t('detail.plansTitle')}
               </h2>
             </div>
 
@@ -734,7 +575,7 @@ export default function ProductDetailPage({
                   color: billingCycle === 'annual' ? 'var(--pill-ink)' : 'var(--ink-muted)',
                 }}
               >
-                Annual Licensing
+                {t('detail.annualBilling')}
               </button>
               <button
                 type="button"
@@ -745,13 +586,13 @@ export default function ProductDetailPage({
                   color: billingCycle === 'multiyear' ? 'var(--pill-ink)' : 'var(--ink-muted)',
                 }}
               >
-                Multi-Year / PO
+                {t('detail.multiYearBilling')}
               </button>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
-            {(PRODUCT_PLANS[product.id] ?? PRODUCT_PLANS['hr-bridge']).map((plan) => {
+            {plans.map((plan) => {
               const isDark = plan.variant === 'dark';
               const billingNote = billingCycle === 'annual' ? plan.annualNote : plan.multiyearNote;
               return (
@@ -790,31 +631,22 @@ export default function ProductDetailPage({
                           className="font-mono-tag text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs"
                           style={{ backgroundColor: '#ffffff', color: product.color }}
                         >
-                          Recommended
+                          {t('detail.recommended')}
                         </span>
                       ) : null}
                     </div>
                     <p
-                      className="text-xs mb-5"
+                      className="text-xs mb-2"
                       style={{ color: isDark ? 'rgba(226, 232, 240, 0.78)' : 'var(--ink-muted)' }}
                     >
                       {plan.audience}
                     </p>
-
-                    <div className="mb-5">
-                      <div
-                        className="text-2xl font-bold"
-                        style={{ color: isDark ? '#ffffff' : 'var(--ink)' }}
-                      >
-                        {plan.priceLabel}
-                      </div>
-                      <div
-                        className="text-[11px] mt-0.5"
-                        style={{ color: isDark ? 'rgba(203, 213, 225, 0.75)' : 'var(--ink-muted)' }}
-                      >
-                        {billingNote}
-                      </div>
-                    </div>
+                    <p
+                      className="text-xs font-medium mb-6"
+                      style={{ color: isDark ? 'rgba(203, 213, 225, 0.85)' : 'var(--ink-secondary)' }}
+                    >
+                      {billingNote}
+                    </p>
 
                     <button
                       type="button"
@@ -823,7 +655,7 @@ export default function ProductDetailPage({
                         isDark ? 'bg-white text-[#111214]' : 'btn-secondary-pill'
                       }`}
                     >
-                      Request Quote
+                      {t('detail.requestQuote')}
                     </button>
 
                     <ul className="space-y-2.5">
@@ -853,7 +685,7 @@ export default function ProductDetailPage({
             className="mt-6 text-center font-mono-tag text-[11px] uppercase tracking-wider"
             style={{ color: 'var(--ink-muted)' }}
           >
-            ✓ GST-Compliant Invoicing · ✓ PO &amp; Tender Ready · ✓ Cloud or On-Premise Deployment
+            {t('detail.plansFooter')}
           </div>
         </div>
       </div>

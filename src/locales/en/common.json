@@ -1,0 +1,465 @@
+{
+  "nav": {
+    "products": "Products",
+    "howItWorks": "How it Works",
+    "whySaral": "Why Saral",
+    "contact": "Contact",
+    "exploreAll": "Explore All Products",
+    "dark": "Dark",
+    "light": "Light",
+    "requestDemo": "Request Demo",
+    "sublinks": {
+      "school-erp": { "label": "School Education ERP", "sub": "School, Staff, Student & 4 Apps" },
+      "iums": { "label": "University IUMS", "sub": "52 Campus Modules & SSO" },
+      "finance": { "label": "Budget & Finance", "sub": "AI Ledgers, Tax & Inventory" },
+      "hr-bridge": { "label": "HR Bridge", "sub": "HR, Service Books & Payroll" }
+    }
+  },
+  "hero": {
+    "badge": "One Platform · Multiple Solutions",
+    "titlePrefix": "The unified ERP built",
+    "titleFor": "for",
+    "titleSuffix": " management.",
+    "words": {
+      "school-erp": "school",
+      "iums": "university",
+      "finance": "budget & finance",
+      "hr-bridge": "HR & payroll"
+    },
+    "subtitle": "We build complete ERP systems for schools, universities, budget & finance, and HR & payroll — bringing role-based access, mobile apps, real-time reporting, and paperless workflows into one place.",
+    "exploreCta": "Explore Products",
+    "bookCta": "Book a Demo"
+  },
+  "trustBar": {
+    "heading": "Trusted Across Industries of Every Size",
+    "rowOne": [
+      "School Education Depts",
+      "State Universities",
+      "National Highway Authorities",
+      "Public Sector Units (PSUs)",
+      "Urban Local Bodies",
+      "Autonomous Institutions"
+    ],
+    "rowTwo": [
+      "Treasury & Finance Teams",
+      "Affiliated Colleges",
+      "Infrastructure Boards",
+      "HR & Payroll Directorates",
+      "Cooperative Federations",
+      "Growing MSMEs & Enterprises"
+    ]
+  },
+  "howItWorks": {
+    "badge": "Flexible Architecture",
+    "titleLine1": "Use them independently,",
+    "titleLine2": "or unified as one.",
+    "subtitle": "Start with one platform for a single department, or connect all of them as your organization grows.",
+    "pillars": [
+      {
+        "num": "01",
+        "tag": "Modular",
+        "title": "Use Standalone Platforms",
+        "description": "Every product works independently. Deploy only School ERP, IUMS, Budget & Finance, or HR Bridge based on your exact need.",
+        "chips": ["Zero Bloat", "Fast Rollout", "Department-Ready"]
+      },
+      {
+        "num": "02",
+        "tag": "Connected",
+        "title": "Integrate Into One System",
+        "description": "Sync HR payroll with Finance ledgers, bank reconciliation, and Tally under one login.",
+        "chips": ["HR + Finance Sync", "Tally & Bank API", "Unified SSO"]
+      },
+      {
+        "num": "03",
+        "tag": "Compliant",
+        "title": "Audit & Governance Ready",
+        "description": "Built for Indian institutional norms with maker-checker approvals, OTP verification, and tamper-evident change logs.",
+        "chips": ["GST, TDS & GFR", "Maker-Checker", "Full Audit Trail"]
+      }
+    ]
+  },
+  "productsSection": {
+    "badge": "Our ERP Suite",
+    "titleLine1": "End-to-end ERP platforms",
+    "titleLine2": "built for real-world scale.",
+    "subtitle": "Pick a platform to explore its modules, dashboards, and mobile workflows.",
+    "filters": {
+      "all": "All",
+      "education": "Education",
+      "finance": "Finance",
+      "hr": "HR & Payroll"
+    }
+  },
+  "productCard": {
+    "exploreDetails": "Explore Details",
+    "exploreNow": "Explore Now",
+    "requestDemo": "Request Demo",
+    "schoolMockup": {
+      "portalName": "School Education Portal",
+      "appsCount": "3 Mobile Apps",
+      "appsHeading": "E-Attendance Apps (Online & Offline)",
+      "chips": ["E-Service Book", "Face + GPS Attendance", "Classes 9 & 11 Exams"]
+    },
+    "iumsMockup": {
+      "layers": [
+        { "label": "OIDC Single Sign-On · University & Colleges", "status": "52 Modules" },
+        { "label": "Counselling, Cutoff Ranks & Exam Analytics", "status": "Live Tracker" },
+        { "label": "College Affiliation, LMS & Procurement", "status": "OTP Verified" },
+        { "label": "Student & Faculty Mobile Apps", "status": "Live Sync" }
+      ]
+    },
+    "financeMockup": {
+      "header": "AI Copilot · 9-Tab Intelligence",
+      "badge": "Tally Import",
+      "rows": [
+        { "label": "Accounting, DDO Payments & PO/GRN", "val": "Multi-Office" },
+        { "label": "GSTR-1/2/3B, TDS-GST & TDS 194Q", "val": "Compliant" },
+        { "label": "Bank Reco, Trial Balance & P&L", "val": "Audit Ready" }
+      ]
+    },
+    "hrMockup": {
+      "header": "HR Bridge · 23 Modules + HR Bridge AI",
+      "badge": "PSU Ready",
+      "tiles": [
+        { "k": "Posts & Staff", "v": "Sanctioned" },
+        { "k": "Payroll & GPF", "v": "Automated" },
+        { "k": "AI Assistant", "v": "HR Bridge AI" }
+      ],
+      "footer": "✓ Increments, RTI, Grievances, Estate, Internal Audit & Asset Returns"
+    }
+  },
+  "differentiators": {
+    "badge": "AI-Ready · Mobile-Compatible",
+    "titlePrefix": "Smarter decisions on desktop",
+    "titleHighlight": " & mobile.",
+    "subtitle": "Every Saral application ships with built-in anomaly checks and a responsive mobile interface, so officers, faculty, HR heads, and admins can review, approve, and audit from anywhere.",
+    "aiBadge": "Core AI",
+    "aiTitle": "Built-in AI Intelligence",
+    "aiDesc": "Auto-flags duplicate invoices, payroll variances, and unusual access logins before issues happen.",
+    "mobileBadge": "Mobile",
+    "mobileTitle": "Mobile-Ready Everywhere",
+    "mobileDesc": "Dedicated mobile apps & responsive portals for field attendance, payslips, and 1-tap approvals.",
+    "tableBadge": "How We Differ",
+    "tableTitle": "Saral vs Legacy ERPs",
+    "tableChip": "Desktop + Mobile",
+    "rows": [
+      { "feature": "AI Anomaly & Forecast Engine", "legacy": "Manual Excel checks", "saral": "Built-in AI Alerts & Forecasting" },
+      { "feature": "Mobile Approvals & Access", "legacy": "Desktop-only portals", "saral": "100% Mobile-Responsive & On-the-Go" },
+      { "feature": "Cross-Department Sync", "legacy": "Siloed vendors & CSVs", "saral": "Unified Education, Finance, HR & SSO" },
+      { "feature": "Indian Statutory Compliance", "legacy": "Heavy custom plugins", "saral": "GST, TDS & GFR Out-of-the-Box" }
+    ]
+  },
+  "about": {
+    "reasonsHeadingLine1": "6 Reasons why Teams",
+    "reasonsHeadingLine2": "Trust Saral",
+    "reasons": [
+      { "title": "Compliance-Ready for India", "description": "Built from day one for GST, TDS, GFR guidelines, NIC standards, and government audit trails." },
+      { "title": "AI-Assisted Anomaly Checks", "description": "Smart alerts catch duplicate bills, payroll variances, and unusual logins before they escalate." },
+      { "title": "Mobile-Compatible Workflows", "description": "Dedicated mobile apps & responsive portals for field attendance, approvals, and live dashboards." },
+      { "title": "Zero-Silo Unified Data", "description": "Education, University, Finance, and HR systems share data directly, without manual CSV exports." },
+      { "title": "Single Sign-On & Role Access", "description": "Centralized authentication with OTP verification, MFA security, and role-level governance." },
+      { "title": "Dedicated Rollout Team", "description": "End-to-end onboarding, data migration, staff training, and 24/7 SLA support included." }
+    ],
+    "testimonialsBadge": "What Clients Say",
+    "testimonialsTitle": "Built for teams that can't afford downtime.",
+    "testimonialsSubtitle": "Schools, universities, finance teams, and HR departments use Saral to get daily work done without chasing multiple vendors.",
+    "testimonialsCta": "Talk to Our Team",
+    "testimonials": [
+      {
+        "quote": "Before Saral, our finance ledgers and payroll lived in separate sheets. Month-end reconciliation that took days now wraps up before evening.",
+        "author": "Finance Leadership",
+        "role": "Infrastructure PSU · Multi-Office Deployment"
+      },
+      {
+        "quote": "Managing 10,000+ employee service books and monthly payroll across regional offices used to mean juggling three vendors. HR Bridge brought it all into one place.",
+        "author": "HR & Payroll Team",
+        "role": "Public Sector Undertaking · 23-Module Rollout"
+      },
+      {
+        "quote": "With IUMS, we rolled out single sign-on and role-based permissions across every university portal and affiliated college in under two weeks.",
+        "author": "Registrar & IT Office",
+        "role": "State University · Campus & Affiliation Suite"
+      }
+    ]
+  },
+  "faq": {
+    "badge": "Common Questions",
+    "title": "Questions teams ask before getting started.",
+    "subtitle": "Clear answers on deployment, data migration, procurement, and support.",
+    "cta": "Still have a question? Talk to us",
+    "items": [
+      {
+        "question": "Can we start with just one product instead of the full suite?",
+        "answer": "Yes. School ERP, University IUMS, Budget & Finance, and HR Bridge each work independently. You can start with one platform today and connect others later without changing your setup."
+      },
+      {
+        "question": "Do you support both cloud and on-premise hosting?",
+        "answer": "Yes. Private schools and growing businesses usually pick managed cloud hosting, while universities, PSUs, and government departments can deploy on their own servers or state data centers."
+      },
+      {
+        "question": "How do we migrate data from Tally, Excel, or an older system?",
+        "answer": "Budget & Finance includes one-click Tally Import and bank statement template mapping. For School ERP, IUMS, and HR Bridge, our onboarding team handles structured Excel and legacy data migration before go-live."
+      },
+      {
+        "question": "How do billing and procurement work for private vs. government buyers?",
+        "answer": "Private schools and companies can choose annual or multi-year licensing with GST invoices. Public bodies, universities, and PSUs can procure through Purchase Orders (PO), Tenders, or GeM."
+      },
+      {
+        "question": "Do teams get mobile access, and how long does rollout take?",
+        "answer": "Every platform works smoothly on mobile browsers, and School ERP and IUMS also ship with dedicated Android apps. Standard cloud setups go live in days, with guided training for your staff."
+      }
+    ]
+  },
+  "contact": {
+    "badge": "Get Started",
+    "titleLine1": "Ready to see it in",
+    "titleLine2": "action?",
+    "subtitle": "Tell us which product you're looking at, and our team will walk you through a live setup.",
+    "namePlaceholder": "Your Name *",
+    "emailPlaceholder": "Work Email *",
+    "orgPlaceholder": "Institution Name *",
+    "selectInterest": "Select Interest",
+    "fullSuite": "Full Enterprise Suite",
+    "submit": "Request Demo",
+    "success": "Demo request received! Our team will reach out shortly."
+  },
+  "footer": {
+    "headingLine1": "Let's explore",
+    "headingLine2": "what's next.",
+    "description": "Saral builds modular, cloud and on-premise ERP software for education, finance, and workforce operations.",
+    "cta": "Let's Collaborate",
+    "productsHeading": "Products",
+    "navigationHeading": "Navigation",
+    "status": "All Enterprise Systems Operational",
+    "copyright": "All rights reserved."
+  },
+  "detail": {
+    "backToProducts": "Back to All Products",
+    "switchProduct": "Switch Product:",
+    "productOverview": "Product Overview",
+    "exploreNow": "Explore Now",
+    "scheduleWalkthrough": "Schedule Walkthrough",
+    "interactiveExplorer": "Interactive Module Explorer",
+    "coreModulesTitle": "Core modules inside {{name}}",
+    "coreModulesSub": "Select a module to see what it handles day to day.",
+    "moduleLabel": "Module",
+    "productionReady": "● Production Ready",
+    "requestWalkthrough": "Request Walkthrough",
+    "liveOversight": "Live Oversight",
+    "oversight": {
+      "school-erp": {
+        "title": "Smart verification & real-time monitoring.",
+        "desc": "From face-verified staff attendance to OTP-locked exams and online approvals, critical school workflows are verified at every step."
+      },
+      "iums": {
+        "title": "Smart checks & automated monitoring.",
+        "desc": "{{name}} checks entries as they come in, flagging mismatches and missing approvals early."
+      },
+      "default": {
+        "title": "Proactive checks, powered by built-in AI.",
+        "desc": "{{name}} checks entries as they come in, flagging mismatches and missing approvals early."
+      }
+    },
+    "mobileLabel": "Mobile Apps",
+    "mobileTitle": "Mobile Compatibility",
+    "benefitsLabel": "Key Benefits",
+    "benefitsTitle": "Why Choose Us",
+    "plansBadge": "Deployment & Licensing",
+    "plansTitle": "Flexible plans for every scale.",
+    "annualBilling": "Annual Licensing",
+    "multiYearBilling": "Multi-Year / PO",
+    "recommended": "Recommended",
+    "requestQuote": "Request Quote",
+    "plansFooter": "✓ GST-Compliant Invoicing · ✓ PO & Tender Ready · ✓ Cloud or On-Premise Deployment",
+    "overviewLabel": "Overview",
+    "statusActive": "Active",
+    "statusReady": "Ready",
+    "mobileAppTitle": "Mobile App",
+    "moduleFooterNotes": {
+      "school-erp": "Multi-Tier School Access · Online & Offline Sync",
+      "iums": "Single Sign-On · Role-Based Approvals",
+      "finance": "Maker-Checker · Timestamped Audit Logs",
+      "hr-bridge": "Establishment Controls · Full Audit Trail"
+    },
+    "mobileCard": {
+      "school-erp": { "title": "3 Mobile Apps", "sub": "Online & Offline E-Attendance", "badge": "Face + GPS Verified" },
+      "iums": { "title": "Student & Faculty App", "sub": "Timetable, Attendance & Results", "badge": "Live Campus Access" },
+      "finance": { "title": "Finance Approvals", "sub": "DDO Bills & Payment Sign-Off", "badge": "Audit-Ready Control" },
+      "hr-bridge": { "title": "Employee Self-Service", "sub": "Leave, Payslips & Attendance", "badge": "Self-Service Ready" }
+    },
+    "plans": {
+      "school-erp": [
+        {
+          "name": "Standard",
+          "audience": "Private & Independent Schools",
+          "annualNote": "Annual subscription · Cloud hosted",
+          "multiyearNote": "Multi-year lock-in · GST invoice",
+          "variant": "light",
+          "features": [
+            "Admissions, Online TC & Child Tracking",
+            "Employee E-Service Book & Payroll",
+            "Managed cloud hosting & daily backups",
+            "Guided onboarding & ticket support"
+          ]
+        },
+        {
+          "name": "Enterprise",
+          "audience": "School Groups & Multi-Campus Chains",
+          "annualNote": "Multi-team licensing · Dedicated setup",
+          "multiyearNote": "Multi-year support · Priority roadmap",
+          "variant": "dark",
+          "features": [
+            "All School ERP & Exam modules included",
+            "Hamare Shikshak & field mobile apps",
+            "Online & offline Face + GPS attendance",
+            "Grant, Hostel, Transport & LMS suite",
+            "Priority support & dedicated success lead"
+          ]
+        },
+        {
+          "name": "Government & PSU",
+          "audience": "State Education Depts & School Boards",
+          "annualNote": "Cloud or On-Premise deployment",
+          "multiyearNote": "GeM, Tender & PO-based procurement",
+          "variant": "light",
+          "features": [
+            "State to school hierarchy & RBAC",
+            "Hindi + English CMS & Circulars",
+            "OTP-locked exams & merit recruitment",
+            "Dedicated Cloud or On-Premise + GeM / PO",
+            "Legacy data migration & staff training"
+          ]
+        }
+      ],
+      "iums": [
+        {
+          "name": "Standard",
+          "audience": "Autonomous Colleges & Institutes",
+          "annualNote": "Annual subscription · Cloud hosted",
+          "multiyearNote": "Multi-year lock-in · GST invoice",
+          "variant": "light",
+          "features": [
+            "Admissions, Timetable & LMS workflows",
+            "Exam management & result processing",
+            "Managed cloud hosting & daily backups",
+            "Guided onboarding & ticket support"
+          ]
+        },
+        {
+          "name": "Enterprise",
+          "audience": "Private Universities & Campus Groups",
+          "annualNote": "Multi-team licensing · Dedicated setup",
+          "multiyearNote": "Multi-year support · Priority roadmap",
+          "variant": "dark",
+          "features": [
+            "All 52 Campus & Affiliation modules",
+            "OIDC Single Sign-On across portals",
+            "Student & Faculty Android mobile apps",
+            "Counselling, Cutoff & Vacancy analytics",
+            "Priority support & dedicated success lead"
+          ]
+        },
+        {
+          "name": "Government & PSU",
+          "audience": "State Universities & Higher Ed Boards",
+          "annualNote": "Cloud or On-Premise deployment",
+          "multiyearNote": "GeM, Tender & PO-based procurement",
+          "variant": "light",
+          "features": [
+            "University + Affiliated College hierarchy",
+            "Inspection, Civil Infra & Hostel modules",
+            "HR, Store & Accounts under one SSO",
+            "Dedicated Cloud or On-Premise + GeM / PO",
+            "Multi-campus rollout & faculty training"
+          ]
+        }
+      ],
+      "finance": [
+        {
+          "name": "Standard",
+          "audience": "Growing SMEs, Trusts & Firms",
+          "annualNote": "Annual subscription · Cloud hosted",
+          "multiyearNote": "Multi-year lock-in · GST invoice",
+          "variant": "light",
+          "features": [
+            "Accounting Heads, Vouchers & Ledgers",
+            "GST, TDS & Tax Return Reports",
+            "One-Click Tally & Bank Statement Import",
+            "Guided onboarding & ticket support"
+          ]
+        },
+        {
+          "name": "Enterprise",
+          "audience": "Multi-Branch Companies & Enterprises",
+          "annualNote": "Multi-team licensing · Dedicated setup",
+          "multiyearNote": "Multi-year support · Priority roadmap",
+          "variant": "dark",
+          "features": [
+            "All 8 Finance, PO & Inventory modules",
+            "BharatKosh AI Copilot & Ops Agents",
+            "Maker-Checker & multi-office cost centers",
+            "GSTR-1/2/3B, TDS 194Q & e-Invoicing",
+            "Priority support & dedicated success lead"
+          ]
+        },
+        {
+          "name": "Government & PSU",
+          "audience": "Public Bodies, Boards & PSUs",
+          "annualNote": "Cloud or On-Premise deployment",
+          "multiyearNote": "GeM, Tender & PO-based procurement",
+          "variant": "light",
+          "features": [
+            "Department & DDO Payment Tracking",
+            "Scheme-wise Budget & Cost Controls",
+            "MFA security & timestamped audit logs",
+            "Dedicated Cloud or On-Premise + GeM / PO",
+            "Legacy ledger migration & staff training"
+          ]
+        }
+      ],
+      "hr-bridge": [
+        {
+          "name": "Standard",
+          "audience": "Growing Companies & Mid-Size Teams",
+          "annualNote": "Annual subscription · Cloud hosted",
+          "multiyearNote": "Multi-year lock-in · GST invoice",
+          "variant": "light",
+          "features": [
+            "Personal Management, Leave & Attendance",
+            "Monthly PayRoll & Salary Slip runs",
+            "Role-based access & full audit trail",
+            "Guided onboarding & ticket support"
+          ]
+        },
+        {
+          "name": "Enterprise",
+          "audience": "Multi-Location Enterprises & Corporates",
+          "annualNote": "Multi-team licensing · Dedicated setup",
+          "multiyearNote": "Multi-year support · Priority roadmap",
+          "variant": "dark",
+          "features": [
+            "All 23 HR, Payroll & Finance modules",
+            "Mobile employee self-service & approvals",
+            "HR Bridge AI assistant & alert queues",
+            "Increments, Travel Claims & Asset tracking",
+            "Priority support & dedicated success lead"
+          ]
+        },
+        {
+          "name": "Government & PSU",
+          "audience": "PSUs, Authorities & Public Undertakings",
+          "annualNote": "Cloud or On-Premise deployment",
+          "multiyearNote": "GeM, Tender & PO-based procurement",
+          "variant": "light",
+          "features": [
+            "Sanctioned vs. Working Post analytics",
+            "GPF & Pension Accounts, RTI & Internal Audit",
+            "Regular, Contract, Deputation & Work-Charge",
+            "Dedicated Cloud or On-Premise + GeM / PO",
+            "Legacy service-book migration & training"
+          ]
+        }
+      ]
+    }
+  }
+}

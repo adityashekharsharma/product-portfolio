@@ -1,14 +1,8 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { Product } from '../types/product';
 import './Hero.css';
-
-const HEADLINE_WORD_MAP: Record<string, string> = {
-  'school-erp': 'school',
-  iums: 'university',
-  finance: 'finance',
-  'hr-bridge': 'HR & payroll',
-};
 
 const VIBRANT_PASTELS: Record<string, { bg: string; border: string }> = {
   'school-erp': { bg: 'rgba(224, 231, 255, 0.55)', border: 'rgba(91, 94, 244, 0.22)' },
@@ -23,8 +17,9 @@ const FALLBACK_PASTELS = [
 ];
 
 function DynamicHeroWord({ product }: { product: Product | undefined }) {
+  const { t } = useTranslation();
   if (!product) return null;
-  const word = HEADLINE_WORD_MAP[product.id] ?? product.shortName.toLowerCase();
+  const word = t(`hero.words.${product.id}`, { defaultValue: product.shortName.toLowerCase() });
 
   return (
     <span className="inline-block relative align-baseline">
@@ -135,6 +130,7 @@ interface HeroProps {
 }
 
 export default function Hero({ products, onOpenProduct }: HeroProps) {
+  const { t } = useTranslation();
   const [headlineIdx, setHeadlineIdx] = useState<number>(0);
   const [cardPageOffset, setCardPageOffset] = useState<number>(0);
 
@@ -293,7 +289,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
         >
           <span className="mono-badge">
             <span className="w-1.5 h-1.5 rounded-full bg-indigo-600" />
-            Public Sector · Institutions · Growing Businesses
+            {t('hero.badge')}
           </span>
         </motion.div>
 
@@ -304,9 +300,11 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
           className="font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[54px] leading-[1.12] mb-6"
           style={{ color: 'var(--ink)', letterSpacing: '-0.02em' }}
         >
-          The unified platform built
+          {t('hero.titlePrefix')}
           <br />
-          for <DynamicHeroWord product={currentProduct} /> operations.
+          {t('hero.titleFor') ? `${t('hero.titleFor')} ` : ''}
+          <DynamicHeroWord product={currentProduct} />
+          {t('hero.titleSuffix')}
         </motion.h1>
 
         <motion.p
@@ -316,8 +314,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
           className="text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-9"
           style={{ color: 'var(--ink-muted)' }}
         >
-          Run schools, universities, finance, and HR on software teams actually enjoy using.
-          Built for public bodies, institutions, and growing businesses.
+          {t('hero.subtitle')}
         </motion.p>
 
         <motion.div
@@ -331,7 +328,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
             onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })}
             className="px-7 py-3.5 rounded-xl text-sm font-semibold btn-primary-pill flex items-center gap-2 cursor-pointer"
           >
-            <span>Explore the Suite</span>
+            <span>{t('hero.exploreCta')}</span>
             <i className="pi pi-arrow-right text-xs" />
           </button>
           <button
@@ -339,7 +336,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
             onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
             className="px-7 py-3.5 rounded-xl text-sm font-semibold btn-secondary-pill flex items-center gap-2 cursor-pointer"
           >
-            <span>Book a Demo</span>
+            <span>{t('hero.bookCta')}</span>
           </button>
         </motion.div>
       </div>

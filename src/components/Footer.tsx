@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { CompanyInfo, Product } from '../types/product';
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -6,9 +7,11 @@ interface FooterProps {
   company: CompanyInfo;
   products: Product[];
   onNavigateHome: (sectionId?: string) => void;
+  onOpenProduct: (id: string) => void;
 }
 
-export default function Footer({ company, products, onNavigateHome }: FooterProps) {
+export default function Footer({ company, products, onNavigateHome, onOpenProduct }: FooterProps) {
+  const { t } = useTranslation();
   const scrollTo = (id: string) => onNavigateHome(id);
 
   return (
@@ -17,42 +20,40 @@ export default function Footer({ company, products, onNavigateHome }: FooterProp
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-16 border-b border-white/10">
           <div className="md:col-span-6">
             <h3
-              className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6 leading-tight"
+              className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 leading-tight"
               style={{ letterSpacing: '-0.025em' }}
             >
-              Let&apos;s explore
+              {t('footer.headingLine1')}
               <br />
-              what&apos;s next.
+              {t('footer.headingLine2')}
             </h3>
+            <p className="text-sm text-neutral-400 max-w-md mb-6 leading-relaxed">
+              {t('footer.description')}
+            </p>
             <button
               onClick={() => scrollTo('contact')}
               className="font-mono-tag inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white text-black text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition-opacity cursor-pointer"
             >
-              <span>Let&apos;s Collaborate</span>
+              <span>{t('footer.cta')}</span>
               <i className="pi pi-play text-[10px]" />
             </button>
           </div>
 
           <div className="md:col-span-3">
             <h4 className="font-mono-tag text-[11px] uppercase tracking-widest text-neutral-500 mb-4">
-              Products
+              {t('footer.productsHeading')}
             </h4>
             <ul className="space-y-2.5">
               {products.map((p) => (
                 <li key={p.id}>
-                  {p.link && p.link !== '#' ? (
-                    <a
-                      href={p.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm text-neutral-300 hover:text-white transition-colors inline-flex items-center gap-1.5"
-                    >
-                      <span>{p.shortName}</span>
-                      <i className="pi pi-arrow-up-right text-[10px] text-neutral-500" />
-                    </a>
-                  ) : (
-                    <span className="text-sm text-neutral-400">{p.shortName}</span>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => onOpenProduct(p.id)}
+                    className="group text-sm text-neutral-300 hover:text-white transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <span>{p.shortName}</span>
+                    <i className="pi pi-arrow-up-right text-[10px] text-neutral-500 group-hover:text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </button>
                 </li>
               ))}
             </ul>
@@ -60,14 +61,14 @@ export default function Footer({ company, products, onNavigateHome }: FooterProp
 
           <div className="md:col-span-3">
             <h4 className="font-mono-tag text-[11px] uppercase tracking-widest text-neutral-500 mb-4">
-              Navigation
+              {t('footer.navigationHeading')}
             </h4>
             <ul className="space-y-2.5">
               {[
-                { label: 'Products', id: 'products' },
-                { label: 'How it Works', id: 'how-it-works' },
-                { label: 'Why Saral', id: 'about' },
-                { label: 'Contact', id: 'contact' },
+                { label: t('nav.products'), id: 'products' },
+                { label: t('nav.howItWorks'), id: 'how-it-works' },
+                { label: t('nav.whySaral'), id: 'about' },
+                { label: t('nav.contact'), id: 'contact' },
               ].map((l) => (
                 <li key={l.id}>
                   <button
@@ -86,10 +87,10 @@ export default function Footer({ company, products, onNavigateHome }: FooterProp
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-xs text-emerald-400 font-mono-tag uppercase tracking-wider">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              All Enterprise Systems Operational
+              {t('footer.status')}
             </div>
             <p className="font-mono-tag text-[11px] uppercase tracking-wider text-neutral-500">
-              © {CURRENT_YEAR} {company.name}. All rights reserved.
+              © {CURRENT_YEAR} {company.name}. {t('footer.copyright')}
             </p>
           </div>
 

@@ -1,6 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400..700&family=Playfair+Display:ital,wght@0,500..700;1,500..600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Eczar:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400..700&family=Playfair+Display:ital,wght@0,500..700;1,500..600&family=Poppins:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "primeicons/primeicons.css";
+
+@theme {
+  --font-sans: 'Outfit', 'Poppins', sans-serif;
+}
 
 /* ── Light Editorial Theme (Default — Warm Stone-White) ────────── */
 :root {
@@ -50,7 +54,7 @@ html {
 }
 
 body {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Poppins', sans-serif;
   background-color: var(--bg);
   color: var(--ink);
   overflow-x: clip;
@@ -61,13 +65,13 @@ body {
 
 @layer base {
   h1, h2, h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', 'Eczar', serif;
     font-weight: 600;
   }
 }
 
 .font-editorial {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display', 'Eczar', serif;
   font-weight: 600;
 }
 

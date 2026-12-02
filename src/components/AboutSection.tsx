@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { FadeUp } from './animations';
 import './AboutSection.css';
 
-interface ReasonItem {
-  icon: string;
+interface ReasonText {
   title: string;
   description: string;
 }
@@ -15,62 +15,25 @@ interface TestimonialItem {
   role: string;
 }
 
-const reasons: ReasonItem[] = [
-  {
-    icon: 'pi-verified',
-    title: 'Compliance-Ready for India',
-    description: 'Built from day one for GST, TDS, GFR guidelines, NIC standards, and government audit trails.',
-  },
-  {
-    icon: 'pi-sparkles',
-    title: 'AI-Assisted Anomaly Checks',
-    description: 'Smart alerts catch duplicate bills, payroll variances, and unusual logins before they escalate.',
-  },
-  {
-    icon: 'pi-mobile',
-    title: 'Mobile-Compatible Workflows',
-    description: 'Dedicated mobile apps & responsive portals for field attendance, approvals, and live dashboards.',
-  },
-  {
-    icon: 'pi-database',
-    title: 'Zero-Silo Unified Data',
-    description: 'Education, University, Finance, and HR systems share data directly, without manual CSV exports.',
-  },
-  {
-    icon: 'pi-shield',
-    title: 'Single Sign-On & Role Access',
-    description: 'Centralized authentication with OTP verification, MFA security, and role-level governance.',
-  },
-  {
-    icon: 'pi-users',
-    title: 'Dedicated Rollout Team',
-    description: 'End-to-end onboarding, data migration, staff training, and 24/7 SLA support included.',
-  },
-];
-
-const testimonials: TestimonialItem[] = [
-  {
-    quote:
-      'Before Saral, our finance ledgers and payroll lived in separate sheets. Month-end reconciliation that took days now wraps up before evening.',
-    author: 'Finance Leadership',
-    role: 'Infrastructure PSU · Multi-Office Deployment',
-  },
-  {
-    quote:
-      'Managing 10,000+ employee service books and monthly payroll across regional offices used to mean juggling three vendors. HR Bridge brought it all into one place.',
-    author: 'HR & Payroll Team',
-    role: 'Public Sector Undertaking · 23-Module Rollout',
-  },
-  {
-    quote:
-      'With IUMS, we rolled out single sign-on and role-based permissions across every university portal and affiliated college in under two weeks.',
-    author: 'Registrar & IT Office',
-    role: 'State University · Campus & Affiliation Suite',
-  },
+const REASON_ICONS = [
+  'pi-verified',
+  'pi-sparkles',
+  'pi-mobile',
+  'pi-database',
+  'pi-shield',
+  'pi-users',
 ];
 
 export default function AboutSection() {
+  const { t } = useTranslation();
   const [quoteIdx, setQuoteIdx] = useState<number>(0);
+
+  const reasonTexts = t('about.reasons', { returnObjects: true }) as ReasonText[];
+  const reasons = REASON_ICONS.map((icon, idx) => ({
+    icon,
+    ...(reasonTexts[idx] ?? { title: '', description: '' }),
+  }));
+  const testimonials = t('about.testimonials', { returnObjects: true }) as TestimonialItem[];
 
   const prevQuote = () => setQuoteIdx((i) => (i - 1 + testimonials.length) % testimonials.length);
   const nextQuote = () => setQuoteIdx((i) => (i + 1) % testimonials.length);
@@ -85,9 +48,9 @@ export default function AboutSection() {
                 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-white"
                 style={{ letterSpacing: '-0.025em' }}
               >
-                6 Reasons why Teams
+                {t('about.reasonsHeadingLine1')}
                 <br />
-                Trust Saral
+                {t('about.reasonsHeadingLine2')}
               </h2>
             </div>
 
@@ -128,24 +91,23 @@ export default function AboutSection() {
                 }}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                <span>What Clients Say</span>
+                <span>{t('about.testimonialsBadge')}</span>
               </span>
               <h3
                 className="text-3xl sm:text-4xl font-bold leading-tight mb-4"
                 style={{ color: 'var(--ink)', letterSpacing: '-0.025em' }}
               >
-                Built for teams that can&apos;t afford downtime.
+                {t('about.testimonialsTitle')}
               </h3>
               <p className="text-sm sm:text-base leading-relaxed mb-7" style={{ color: 'var(--ink-muted)' }}>
-                Schools, universities, finance teams, and HR departments use Saral to get daily work
-                done without chasing multiple vendors.
+                {t('about.testimonialsSubtitle')}
               </p>
               <button
                 type="button"
                 onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
                 className="px-6 py-3 rounded-full text-xs font-semibold btn-primary-pill inline-flex items-center gap-2 cursor-pointer"
               >
-                <span>Talk to Our Team</span>
+                <span>{t('about.testimonialsCta')}</span>
                 <i className="pi pi-arrow-right text-[10px]" />
               </button>
             </div>

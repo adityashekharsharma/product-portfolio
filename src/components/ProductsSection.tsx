@@ -1,10 +1,19 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { FadeUp } from './animations';
 import ProductCard from './ProductCard';
 import type { Product } from '../types/product';
 
-const FILTERS: string[] = ['All', 'Education', 'Finance', 'HR & Payroll'];
+const FILTER_KEYS = ['all', 'education', 'finance', 'hr'] as const;
+type FilterKey = (typeof FILTER_KEYS)[number];
+
+const PRODUCT_FILTER_MAP: Record<string, FilterKey> = {
+  'school-erp': 'education',
+  iums: 'education',
+  finance: 'finance',
+  'hr-bridge': 'hr',
+};
 
 interface ProductsSectionProps {
   products: Product[];
@@ -17,12 +26,13 @@ export default function ProductsSection({
   onOpenProduct,
   onRequestDemo,
 }: ProductsSectionProps) {
-  const [active, setActive] = useState<string>('All');
+  const { t } = useTranslation();
+  const [active, setActive] = useState<FilterKey>('all');
 
   const filtered =
-    active === 'All'
+    active === 'all'
       ? products
-      : products.filter((p) => p.category.toLowerCase() === active.toLowerCase());
+      : products.filter((p) => PRODUCT_FILTER_MAP[p.id] === active);
 
   return (
     <section
@@ -36,15 +46,15 @@ export default function ProductsSection({
             <div className="lg:col-span-6">
               <span className="mono-badge mb-4">
                 <span className="w-1.5 h-1.5 rounded-full bg-indigo-600" />
-                Our Product Suite
+                {t('productsSection.badge')}
               </span>
               <h2
                 className="text-4xl md:text-5xl font-bold leading-[1.06]"
                 style={{ color: 'var(--ink)', letterSpacing: '-0.025em' }}
               >
-                Powerful platforms built
+                {t('productsSection.titleLine1')}
                 <br />
-                for real-world scale.
+                {t('productsSection.titleLine2')}
               </h2>
             </div>
             <div className="lg:col-span-6 flex flex-col lg:items-end gap-5">
@@ -52,7 +62,7 @@ export default function ProductsSection({
                 className="text-sm sm:text-base leading-relaxed lg:text-right max-w-md"
                 style={{ color: 'var(--ink-muted)' }}
               >
-                Pick a platform to explore its modules, dashboards, and mobile workflows.
+                {t('productsSection.subtitle')}
               </p>
 
               <div
@@ -62,12 +72,12 @@ export default function ProductsSection({
                   border: '1px solid var(--border)',
                 }}
               >
-                {FILTERS.map((filter) => {
-                  const isActive = active === filter;
+                {FILTER_KEYS.map((filterKey) => {
+                  const isActive = active === filterKey;
                   return (
                     <button
-                      key={filter}
-                      onClick={() => setActive(filter)}
+                      key={filterKey}
+                      onClick={() => setActive(filterKey)}
                       className="relative px-3 py-1.5 rounded-full text-[11px] font-mono-tag uppercase tracking-wider font-semibold whitespace-nowrap transition-colors duration-200 cursor-pointer"
                       style={{
                         color: isActive ? 'var(--pill-ink)' : 'var(--ink-muted)',
@@ -81,7 +91,7 @@ export default function ProductsSection({
                           style={{ backgroundColor: 'var(--pill-bg)' }}
                         />
                       )}
-                      <span className="relative z-10">{filter}</span>
+                      <span className="relative z-10">{t(`productsSection.filters.${filterKey}`)}</span>
                     </button>
                   );
                 })}

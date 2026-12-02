@@ -1,49 +1,61 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { Product } from '../types/product';
 import './ProductCard.css';
 
 function SchoolMockup() {
+  const { t } = useTranslation();
+  const chips = t('productCard.schoolMockup.chips', { returnObjects: true }) as string[];
+
   return (
     <div className="bento-mockup-light rounded-2xl p-5 sm:p-6 border text-left shadow-lg">
       <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-black/10">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-indigo-600" />
-          <span className="text-xs font-bold tracking-tight">State Education Portal · Sankul Sync</span>
+          <span className="text-xs font-bold tracking-tight">
+            {t('productCard.schoolMockup.portalName')}
+          </span>
         </div>
         <span className="font-mono-tag text-[10px] px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-semibold">
-          4 Mobile Apps
+          {t('productCard.schoolMockup.appsCount')}
         </span>
       </div>
-      <div className="grid grid-cols-2 gap-2.5 mb-4">
-        {['Hamare Shikshak', 'VTP Manpower', 'Outsource App', 'Shramodaya'].map((app) => (
-          <div key={app} className="p-2.5 rounded-xl bg-neutral-100 text-xs font-semibold text-neutral-800 truncate">
+      <div className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider mb-2">
+        {t('productCard.schoolMockup.appsHeading')}
+      </div>
+      <div className="grid grid-cols-3 gap-2.5 mb-4">
+        {['Hamare Shikshak', 'VTP Manpower', 'Outsource App'].map((app) => (
+          <div key={app} className="p-2.5 rounded-xl bg-neutral-100 text-xs font-semibold text-neutral-800 leading-snug">
             📱 {app}
           </div>
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="px-3 py-1.5 rounded-lg bg-neutral-900 text-white text-[11px] font-semibold">
-          E-Service Book
-        </span>
-        <span className="px-3 py-1.5 rounded-lg bg-neutral-100 text-neutral-700 text-[11px] font-semibold">
-          Face + GPS Attendance
-        </span>
-        <span className="px-3 py-1.5 rounded-lg bg-neutral-100 text-neutral-700 text-[11px] font-semibold">
-          Classes 9 &amp; 11 Exams
-        </span>
+        {chips.map((chip, idx) => (
+          <span
+            key={chip}
+            className={
+              idx === 0
+                ? 'px-3 py-1.5 rounded-lg bg-neutral-900 text-white text-[11px] font-semibold'
+                : 'px-3 py-1.5 rounded-lg bg-neutral-100 text-neutral-700 text-[11px] font-semibold'
+            }
+          >
+            {chip}
+          </span>
+        ))}
       </div>
     </div>
   );
 }
 
 function IumsMockup() {
-  const layers = [
-    { label: 'OIDC Single Sign-On · University & Colleges', status: '52 Modules' },
-    { label: 'Counselling, Cutoff Ranks & Exam Analytics', status: 'Live Tracker' },
-    { label: 'College Affiliation, LMS & Procurement', status: 'OTP Verified' },
-    { label: 'Student & Faculty Mobile Apps', status: 'Live Sync' },
-  ];
+  const { t } = useTranslation();
+  const layers = t('productCard.iumsMockup.layers', { returnObjects: true }) as {
+    label: string;
+    status: string;
+  }[];
+
   return (
     <div className="space-y-2.5">
       {layers.map((item) => (
@@ -54,7 +66,7 @@ function IumsMockup() {
         >
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
-            <span className="text-xs sm:text-sm font-semibold truncate" style={{ color: 'var(--ink)' }}>
+            <span className="text-xs sm:text-sm font-semibold leading-snug" style={{ color: 'var(--ink)' }}>
               {item.label}
             </span>
           </div>
@@ -68,24 +80,26 @@ function IumsMockup() {
 }
 
 function FinanceMockup() {
+  const { t } = useTranslation();
+  const rows = t('productCard.financeMockup.rows', { returnObjects: true }) as {
+    label: string;
+    val: string;
+  }[];
+
   return (
     <div
       className="bento-mockup-light rounded-2xl p-5 sm:p-6 border text-left shadow-lg"
     >
       <div className="flex items-center justify-between mb-4 pb-3 border-b border-black/10">
         <span className="font-mono-tag text-[11px] uppercase tracking-wider font-semibold text-emerald-700">
-          AI Copilot · 9-Tab Intelligence
+          {t('productCard.financeMockup.header')}
         </span>
         <span className="font-mono-tag text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold">
-          Tally Import
+          {t('productCard.financeMockup.badge')}
         </span>
       </div>
       <div className="space-y-2.5">
-        {[
-          { label: 'Accounting, DDO Payments & PO/GRN', val: 'Multi-Office' },
-          { label: 'GSTR-1/2/3B, TDS-GST & TDS 194Q', val: 'Compliant' },
-          { label: 'Bank Reco, Trial Balance & P&L', val: 'Audit Ready' },
-        ].map((r) => (
+        {rows.map((r) => (
           <div
             key={r.label}
             className="px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs bg-neutral-100"
@@ -100,6 +114,12 @@ function FinanceMockup() {
 }
 
 function HrBridgeMockup() {
+  const { t } = useTranslation();
+  const tiles = t('productCard.hrMockup.tiles', { returnObjects: true }) as {
+    k: string;
+    v: string;
+  }[];
+
   return (
     <div
       className="rounded-2xl p-5 sm:p-6 border text-left"
@@ -109,19 +129,15 @@ function HrBridgeMockup() {
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-violet-600" />
           <span className="text-xs font-bold tracking-tight" style={{ color: 'var(--ink)' }}>
-            HR Bridge · 23 Modules + HR Bridge AI
+            {t('productCard.hrMockup.header')}
           </span>
         </div>
         <span className="font-mono-tag text-[10px] px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-600 font-semibold">
-          PSU Ready
+          {t('productCard.hrMockup.badge')}
         </span>
       </div>
       <div className="grid grid-cols-3 gap-2.5 mb-3">
-        {[
-          { k: 'Posts & Staff', v: 'Sanctioned' },
-          { k: 'Payroll & GPF', v: 'Automated' },
-          { k: 'AI Assistant', v: 'HR Bridge AI' },
-        ].map((item) => (
+        {tiles.map((item) => (
           <div key={item.k} className="p-3 rounded-xl" style={{ backgroundColor: 'var(--surface)' }}>
             <div className="text-[10px] font-mono-tag uppercase" style={{ color: 'var(--ink-muted)' }}>
               {item.k}
@@ -133,7 +149,7 @@ function HrBridgeMockup() {
         ))}
       </div>
       <div className="text-xs font-medium px-3 py-2 rounded-xl" style={{ backgroundColor: 'var(--surface)', color: 'var(--ink-secondary)' }}>
-        ✓ Increments, RTI, Grievances, Estate, Internal Audit &amp; Asset Returns
+        {t('productCard.hrMockup.footer')}
       </div>
     </div>
   );
@@ -154,6 +170,7 @@ export default function ProductCard({
   onOpenProduct,
   onRequestDemo,
 }: ProductCardProps) {
+  const { t } = useTranslation();
   const cardRef = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: cardRef,
@@ -211,7 +228,7 @@ export default function ProductCard({
               </div>
 
               <h3
-                className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 leading-tight"
+                className="text-xl sm:text-2xl md:text-3xl font-bold mb-3 leading-tight"
                 style={{ color: isDarkCard ? '#ffffff' : 'var(--ink)' }}
               >
                 {product.name}
@@ -229,7 +246,7 @@ export default function ProductCard({
                 {product.features.map((feat) => (
                   <div
                     key={feat}
-                    className="flex items-center gap-2 text-xs font-medium px-3 py-2 rounded-xl"
+                    className="flex items-start gap-2 text-xs font-medium px-3 py-2 rounded-xl"
                     style={
                       isDarkCard
                         ? {
@@ -245,10 +262,10 @@ export default function ProductCard({
                     }
                   >
                     <i
-                      className="pi pi-check-circle text-[11px] shrink-0"
+                      className="pi pi-check-circle text-[11px] shrink-0 mt-0.5"
                       style={{ color: isDarkCard ? '#9fa1ff' : product.color }}
                     />
-                    <span className="truncate">{feat}</span>
+                    <span className="leading-snug">{feat}</span>
                   </div>
                 ))}
               </div>
@@ -273,7 +290,7 @@ export default function ProductCard({
                       }
                 }
               >
-                <span>Explore Details</span>
+                <span>{t('productCard.exploreDetails')}</span>
                 <i className="pi pi-arrow-right text-[10px]" />
               </button>
 
@@ -286,7 +303,7 @@ export default function ProductCard({
                     isDarkCard ? 'bg-white text-black' : 'btn-primary-pill'
                   }`}
                 >
-                  <span>Explore Now</span>
+                  <span>{t('productCard.exploreNow')}</span>
                   <i className="pi pi-arrow-up-right text-[10px]" />
                 </a>
               ) : (
@@ -297,7 +314,7 @@ export default function ProductCard({
                     isDarkCard ? 'bg-white text-black' : 'btn-primary-pill'
                   }`}
                 >
-                  <span>Request Demo</span>
+                  <span>{t('productCard.requestDemo')}</span>
                   <i className="pi pi-calendar text-[10px]" />
                 </button>
               )}

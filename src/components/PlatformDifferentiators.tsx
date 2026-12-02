@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { FadeUp } from './animations';
 
 interface ComparisonRow {
@@ -6,30 +7,10 @@ interface ComparisonRow {
   saral: string;
 }
 
-const comparisonRows: ComparisonRow[] = [
-  {
-    feature: 'AI Anomaly & Forecast Engine',
-    legacy: 'Manual Excel checks',
-    saral: 'Built-in AI Alerts & Forecasting',
-  },
-  {
-    feature: 'Mobile Approvals & Access',
-    legacy: 'Desktop-only portals',
-    saral: '100% Mobile-Responsive & On-the-Go',
-  },
-  {
-    feature: 'Cross-Department Sync',
-    legacy: 'Siloed vendors & CSVs',
-    saral: 'Unified Education, Finance, HR & SSO',
-  },
-  {
-    feature: 'Indian Statutory Compliance',
-    legacy: 'Heavy custom plugins',
-    saral: 'GST, TDS & GFR Out-of-the-Box',
-  },
-];
-
 export default function PlatformDifferentiators() {
+  const { t } = useTranslation();
+  const comparisonRows = t('differentiators.rows', { returnObjects: true }) as ComparisonRow[];
+
   return (
     <section
       className="relative py-20 md:py-24 px-6 border-y section-wash-lavender"
@@ -44,19 +25,17 @@ export default function PlatformDifferentiators() {
             <div className="lg:col-span-6 space-y-6">
               <span className="mono-badge">
                 <span className="w-1.5 h-1.5 rounded-full bg-indigo-600" />
-                AI-Ready · Mobile-Compatible
+                {t('differentiators.badge')}
               </span>
               <h2
                 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.08]"
                 style={{ color: 'var(--ink)', letterSpacing: '-0.025em' }}
               >
-                Smarter decisions on desktop
-                <span style={{ color: 'var(--accent)' }}> &amp; mobile.</span>
+                {t('differentiators.titlePrefix')}
+                <span style={{ color: 'var(--accent)' }}>{t('differentiators.titleHighlight')}</span>
               </h2>
               <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                Every Saral application ships with built-in anomaly checks and a responsive mobile
-                interface, so officers, faculty, HR heads, and admins can review, approve, and
-                audit from anywhere.
+                {t('differentiators.subtitle')}
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -77,15 +56,14 @@ export default function PlatformDifferentiators() {
                       <i className="pi pi-sparkles text-sm" />
                     </div>
                     <span className="font-mono-tag text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200 font-semibold">
-                      Core AI
+                      {t('differentiators.aiBadge')}
                     </span>
                   </div>
                   <h3 className="text-lg font-bold text-white mb-1.5">
-                    Built-in AI Intelligence
+                    {t('differentiators.aiTitle')}
                   </h3>
                   <p className="text-sm leading-relaxed text-slate-200">
-                    Auto-flags duplicate invoices, payroll variances, and unusual access logins
-                    before issues happen.
+                    {t('differentiators.aiDesc')}
                   </p>
                 </div>
 
@@ -102,15 +80,14 @@ export default function PlatformDifferentiators() {
                       className="font-mono-tag text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded-full font-semibold"
                       style={{ backgroundColor: 'rgba(5,150,105,0.12)', color: '#065f46' }}
                     >
-                      Mobile
+                      {t('differentiators.mobileBadge')}
                     </span>
                   </div>
                   <h3 className="text-lg font-bold mb-1.5" style={{ color: 'var(--ink)' }}>
-                    Mobile-Ready Everywhere
+                    {t('differentiators.mobileTitle')}
                   </h3>
                   <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                    Dedicated mobile apps &amp; responsive portals for field attendance, payslips, and
-                    1-tap approvals.
+                    {t('differentiators.mobileDesc')}
                   </p>
                 </div>
               </div>
@@ -132,13 +109,13 @@ export default function PlatformDifferentiators() {
                       }}
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-                      How We Differ
+                      {t('differentiators.tableBadge')}
                     </span>
                     <h3 className="text-xl font-bold mt-1" style={{ color: 'var(--ink)' }}>
-                      Saral vs Legacy ERPs
+                      {t('differentiators.tableTitle')}
                     </h3>
                   </div>
-                  <span className="mono-badge">Desktop + Mobile</span>
+                  <span className="mono-badge">{t('differentiators.tableChip')}</span>
                 </div>
 
                 <div className="space-y-3">

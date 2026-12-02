@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { FadeUp } from './animations';
 import type { CompanyInfo } from '../types/product';
 import './ContactSection.css';
@@ -17,6 +18,7 @@ interface ContactSectionProps {
 }
 
 export default function ContactSection({ selectedProduct }: ContactSectionProps) {
+  const { t } = useTranslation();
   const [form, setForm] = useState<ContactFormState>({
     name: '',
     email: '',
@@ -60,20 +62,20 @@ export default function ContactSection({ selectedProduct }: ContactSectionProps)
               }}
             >
               <span className="w-1.5 h-1.5 rounded-full bg-violet-600" />
-              Get Started
+              {t('contact.badge')}
             </span>
 
             <h2
               className="text-4xl sm:text-5xl font-bold leading-[1.08] mb-5"
               style={{ color: 'var(--ink)', letterSpacing: '-0.025em' }}
             >
-              Ready to see it in
+              {t('contact.titleLine1')}
               <br />
-              action?
+              {t('contact.titleLine2')}
             </h2>
 
             <p className="text-base leading-relaxed max-w-md mb-8" style={{ color: 'var(--ink-muted)' }}>
-              Tell us which product you&apos;re looking at, and our team will walk you through a live setup.
+              {t('contact.subtitle')}
             </p>
 
             {/* Subtle 6x3 dot grid */}
@@ -95,16 +97,16 @@ export default function ContactSection({ selectedProduct }: ContactSectionProps)
                   aria-label="Your Name"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Your Name *"
+                  placeholder={t('contact.namePlaceholder')}
                   className="contact-input w-full px-4 py-3.5 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500/20"
                 />
                 <input
                   type="email"
                   required
-                  aria-label="Work Email"
+                  aria-label={t('contact.emailPlaceholder')}
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="Work Email *"
+                  placeholder={t('contact.emailPlaceholder')}
                   className="contact-input w-full px-4 py-3.5 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500/20"
                 />
               </div>
@@ -113,15 +115,15 @@ export default function ContactSection({ selectedProduct }: ContactSectionProps)
                 <input
                   type="text"
                   required
-                  aria-label="Institution Name"
+                  aria-label={t('contact.orgPlaceholder')}
                   value={form.organization}
                   onChange={(e) => setForm({ ...form, organization: e.target.value })}
-                  placeholder="Institution Name *"
+                  placeholder={t('contact.orgPlaceholder')}
                   className="contact-input w-full px-4 py-3.5 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500/20"
                 />
                 <div className="relative">
                   <select
-                    aria-label="Select Interest"
+                    aria-label={t('contact.selectInterest')}
                     value={form.product}
                     onChange={(e) => setForm({ ...form, product: e.target.value })}
                     className="contact-input appearance-none w-full pl-4 pr-10 py-3.5 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer"
@@ -129,8 +131,8 @@ export default function ContactSection({ selectedProduct }: ContactSectionProps)
                       color: form.product ? 'var(--ink)' : 'var(--ink-muted)',
                     }}
                   >
-                    <option value="">Select Interest</option>
-                    <option value="Full Suite">Full Enterprise Suite</option>
+                    <option value="">{t('contact.selectInterest')}</option>
+                    <option value="Full Suite">{t('contact.fullSuite')}</option>
                     <option value="School Education Management System">
                       School Education Management System
                     </option>
@@ -164,14 +166,14 @@ export default function ContactSection({ selectedProduct }: ContactSectionProps)
                     }}
                   >
                     <i className="pi pi-check-circle text-base" />
-                    <span>Demo request received! Our team will reach out shortly.</span>
+                    <span>{t('contact.success')}</span>
                   </motion.div>
                 ) : (
                   <button
                     type="submit"
                     className="w-full py-4 px-8 rounded-full text-sm font-semibold btn-primary-pill flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <span>Request Demo</span>
+                    <span>{t('contact.submit')}</span>
                     <i className="pi pi-arrow-right text-xs" />
                   </button>
                 )}

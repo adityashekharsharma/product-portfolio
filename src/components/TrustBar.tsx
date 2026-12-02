@@ -1,29 +1,35 @@
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import './TrustBar.css';
+
+interface SectorMeta {
+  icon: string;
+  color: string;
+}
+
+const ROW_ONE_META: SectorMeta[] = [
+  { icon: 'pi-building-columns', color: '#4f46e5' },
+  { icon: 'pi-graduation-cap', color: '#d97706' },
+  { icon: 'pi-directions', color: '#059669' },
+  { icon: 'pi-building', color: '#7c3aed' },
+  { icon: 'pi-map-marker', color: '#0284c7' },
+  { icon: 'pi-verified', color: '#db2777' },
+];
+
+const ROW_TWO_META: SectorMeta[] = [
+  { icon: 'pi-wallet', color: '#059669' },
+  { icon: 'pi-book', color: '#d97706' },
+  { icon: 'pi-sitemap', color: '#4f46e5' },
+  { icon: 'pi-users', color: '#7c3aed' },
+  { icon: 'pi-briefcase', color: '#0ea5e9' },
+  { icon: 'pi-chart-line', color: '#e11d48' },
+];
 
 interface SectorItem {
   name: string;
   icon: string;
   color: string;
 }
-
-const ROW_ONE: SectorItem[] = [
-  { name: 'School Education Depts', icon: 'pi-building-columns', color: '#4f46e5' },
-  { name: 'State Universities', icon: 'pi-graduation-cap', color: '#d97706' },
-  { name: 'National Highway Authorities', icon: 'pi-directions', color: '#059669' },
-  { name: 'Public Sector Units (PSUs)', icon: 'pi-building', color: '#7c3aed' },
-  { name: 'Urban Local Bodies', icon: 'pi-map-marker', color: '#0284c7' },
-  { name: 'Autonomous Institutions', icon: 'pi-verified', color: '#db2777' },
-];
-
-const ROW_TWO: SectorItem[] = [
-  { name: 'Treasury & Finance Teams', icon: 'pi-wallet', color: '#059669' },
-  { name: 'Affiliated Colleges', icon: 'pi-book', color: '#d97706' },
-  { name: 'Infrastructure Boards', icon: 'pi-sitemap', color: '#4f46e5' },
-  { name: 'HR & Payroll Directorates', icon: 'pi-users', color: '#7c3aed' },
-  { name: 'Cooperative Federations', icon: 'pi-briefcase', color: '#0ea5e9' },
-  { name: 'Growing MSMEs & Enterprises', icon: 'pi-chart-line', color: '#e11d48' },
-];
 
 interface MarqueeRowProps {
   items: SectorItem[];
@@ -64,6 +70,19 @@ function MarqueeRow({ items, reverse = false, duration = 34 }: MarqueeRowProps) 
 }
 
 export default function TrustBar() {
+  const { t } = useTranslation();
+  const rowOneLabels = t('trustBar.rowOne', { returnObjects: true }) as string[];
+  const rowTwoLabels = t('trustBar.rowTwo', { returnObjects: true }) as string[];
+
+  const rowOne: SectorItem[] = ROW_ONE_META.map((m, idx) => ({
+    ...m,
+    name: rowOneLabels[idx] ?? '',
+  }));
+  const rowTwo: SectorItem[] = ROW_TWO_META.map((m, idx) => ({
+    ...m,
+    name: rowTwoLabels[idx] ?? '',
+  }));
+
   return (
     <section
       className="relative py-12 border-y overflow-hidden"
@@ -74,7 +93,7 @@ export default function TrustBar() {
           className="font-mono-tag text-[11px] font-semibold uppercase tracking-[0.2em]"
           style={{ color: 'var(--ink-secondary)' }}
         >
-          Built for Government Bodies, Universities, PSUs &amp; Enterprises
+          {t('trustBar.heading')}
         </p>
       </div>
 
@@ -83,8 +102,8 @@ export default function TrustBar() {
         <div className="trustbar-fade-right pointer-events-none absolute inset-y-0 right-0 w-24 sm:w-36 z-10" />
 
         <div className="space-y-2.5">
-          <MarqueeRow items={ROW_ONE} duration={34} />
-          <MarqueeRow items={ROW_TWO} reverse duration={38} />
+          <MarqueeRow items={rowOne} duration={34} />
+          <MarqueeRow items={rowTwo} reverse duration={38} />
         </div>
       </div>
     </section>

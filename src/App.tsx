@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { products, companyInfo } from './data/products';
+import { products, useLocalizedProducts, useLocalizedCompanyInfo } from './data/products';
 import type { ThemeMode } from './types/product';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -14,27 +14,42 @@ import Footer from './components/Footer';
 import ProductDetailPage from './components/ProductDetailPage';
 import ScrollToTop from './components/ScrollToTop';
 
-const getProductFromHash = (): string | null => {
-  const hash = window.location.hash.replace('#', '').toLowerCase();
-  return products.find((p) => p.id === hash)?.id ?? null;
+const getProductFromUrl = (): string | null => {
+  const pathSlug = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  const pathMatch = products.find((p) => p.id === pathSlug)?.id;
+  if (pathMatch) return pathMatch;
+
+  const hashSlug = window.location.hash.replace('#', '').toLowerCase();
+  const hashMatch = products.find((p) => p.id === hashSlug)?.id ?? null;
+  if (hashMatch) {
+    window.history.replaceState({ productId: hashMatch }, '', `/${hashMatch}`);
+  }
+  return hashMatch;
 };
 
 export default function App() {
+  const localizedProducts = useLocalizedProducts();
+  const localizedCompany = useLocalizedCompanyInfo();
   const [theme, setTheme] = useState<ThemeMode>('light');
   const [selectedProduct, setSelectedProduct] = useState<string>('Full Suite');
-  const [activeProductId, setActiveProductId] = useState<string | null>(getProductFromHash);
+  const [activeProductId, setActiveProductId] = useState<string | null>(getProductFromUrl);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
   useEffect(() => {
-    const onHashChange = () => {
-      setActiveProductId(getProductFromHash());
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (activeProductId) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    }
+  }, [activeProductId]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setActiveProductId(getProductFromUrl());
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const toggleTheme = () => {
@@ -42,14 +57,16 @@ export default function App() {
   };
 
   const openProduct = (id: string) => {
-    window.location.hash = id;
+    if (window.location.pathname !== `/${id}`) {
+      window.history.pushState({ productId: id }, '', `/${id}`);
+    }
     setActiveProductId(id);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const navigateHome = (sectionId?: string) => {
-    if (window.location.hash) {
-      window.history.pushState('', document.title, window.location.pathname + window.location.search);
+    if (window.location.pathname !== '/' || window.location.hash) {
+      window.history.pushState({}, '', '/');
     }
     setActiveProductId(null);
     setTimeout(() => {
@@ -66,7 +83,7 @@ export default function App() {
     navigateHome('contact');
   };
 
-  const activeProduct = products.find((p) => p.id === activeProductId);
+  const activeProduct = localizedProducts.find((p) => p.id === activeProductId);
 
   return (
     <div className="bg-black min-h-screen">
@@ -85,18 +102,18 @@ export default function App() {
         {activeProduct ? (
           <ProductDetailPage
             product={activeProduct}
-            allProducts={products}
+            allProducts={localizedProducts}
             onBack={() => navigateHome('products')}
             onSelectProduct={openProduct}
             onRequestDemo={handleRequestDemo}
           />
         ) : (
           <>
-            <Hero products={products} onOpenProduct={openProduct} />
+            <Hero products={localizedProducts} onOpenProduct={openProduct} />
             <TrustBar />
             <HowItWorks />
             <ProductsSection
-              products={products}
+              products={localizedProducts}
               onOpenProduct={openProduct}
               onRequestDemo={handleRequestDemo}
             />
@@ -105,14 +122,19 @@ export default function App() {
             <FaqSection />
             <ContactSection
               key={selectedProduct}
-              company={companyInfo}
+              company={localizedCompany}
               selectedProduct={selectedProduct}
             />
           </>
         )}
       </div>
 
-      <Footer company={companyInfo} products={products} onNavigateHome={navigateHome} />
+      <Footer
+        company={localizedCompany}
+        products={localizedProducts}
+        onNavigateHome={navigateHome}
+        onOpenProduct={openProduct}
+      />
       <ScrollToTop />
     </div>
   );

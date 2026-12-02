@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { CompanyInfo, Product } from '../types/product';
 
 export const products: Product[] = [
@@ -6,62 +7,63 @@ export const products: Product[] = [
     name: 'School Education Management System',
     shortName: 'School ERP',
     category: 'Education',
-    tagline: 'State-level platform for schools, staff, students & 4 mobile apps',
+    tagline: 'A single digital platform connecting students, teachers, schools, and administrative officers.',
     description:
-      'Connects schools, teachers, students, and administrative offices at state, district, block, and cluster levels with unified digital services.',
+      'Automates daily school processes to cut manual paperwork, improve speed and accuracy, and enable real-time monitoring and data-driven decisions.',
     link: '#',
     color: '#5b5ef4',
     colorLight: 'rgba(91, 94, 244, 0.12)',
     colorBorder: 'rgba(91, 94, 244, 0.28)',
     icon: 'pi-building-columns',
     features: [
-      'School, Sankul & Grant Management',
-      'Employee E-Service Book & Payroll',
-      'Student Admissions, TC & Scholarships',
-      '4 Dedicated Field Mobile Apps',
+      'School Setup, Infrastructure & E-Payments',
+      'E-Service Book, ACR (Appraisal) & Payroll',
+      'Student Admissions, Textbooks & Online TC',
+      'Online & Offline E-Attendance Apps',
     ],
     stats: [
-      { label: 'Mobile Apps', value: '4 Apps' },
-      { label: 'Admin Levels', value: '5 Tiers' },
-      { label: 'Coverage', value: 'State-Wide' },
+      { label: 'Core Modules', value: '4 Modules' },
+      { label: 'Admin Levels', value: 'Multi-Tier' },
+      { label: 'Workflows', value: 'Paperless' },
     ],
     modules: [
       {
-        title: 'Core System & Governance',
-        desc: 'CMS Website, multi-level User Management (State to School), Master Data, Circulars & Orders, User Manuals, and IT Ticket Resolution.',
+        title: 'Core System & Role-Based Access',
+        desc: '**CMS Website:** Portal for official content, transparent communication, and stakeholder information. **User Management:** Secure login and Role-Based Access Control (RBAC) across state, district, block, and school levels. **Master Module:** Centralized location, office, and HR master data for system-wide standardization. **Circulars & Orders:** Digital management and distribution of official circulars, notifications, and orders. **User Manual Management:** Step-by-step guidance for all portal modules at every administrative level.',
       },
       {
-        title: 'School & Infrastructure Management',
-        desc: 'School registration, Sankul mapping, NOC & recognition, grant fund tracking, building safety, hostel/mess, transport, and Mission One Click e-Payment.',
+        title: 'School & Infrastructure',
+        desc: '**School Registration & Setup:** Registration, verification, office and institute setup, OIS panel configuration, school mapping, merger, separation, and closure. **Infrastructure, Hostel & Transport:** Campus facilities, hostel and mess operations, transport, and school security management. **Classroom & Special Schools:** Teacher and classroom allocation, special school workflows, and alumni management. **Procurement & E-Payments:** End-to-end procurement tracking and one-click direct e-payment disbursements. **DSC Management:** Digital Signature Certificate (DSC) setup for verified official approvals.',
       },
       {
-        title: 'Employee & Service Book Suite',
-        desc: 'Employee verification, E-Attendance, transfers, leave, guest & vocational staff, ACR, promotions, E-Service Book, and payroll management.',
+        title: 'Employee, E-Attendance & Service Book',
+        desc: '**Staff Onboarding & Appointments:** Employee registration, verification, ID cards, new teacher and compassionate appointments, probation, and transfers. **E-Attendance & Leave:** Online and offline E-Attendance tracking alongside leave management and grievance redressal. **E-Service Book & Appraisals:** Digital service records, Annual Confidential Reports (ACR), Annual Property Returns (APR), gradation, and training & awards. **Promotions, Payroll & Exit:** Automated payroll, medical bill reimbursement, promotions, higher designation counselling, and retirement & separation. **Guest, Vocational & Outsourced Staff:** Dedicated tracking for guest teachers, vocational trainers, residential school staff, and outsourced projects.',
       },
       {
-        title: 'Student, Exams & Schemes',
-        desc: 'Admissions, Online TC, Child Tracking, timetable & LMS, scholarships, textbook/uniform distribution, and Classes 9 & 11 Exam Management.',
+        title: 'Student, Schemes & Examination Hub',
+        desc: '**Admissions, Records & Promotion:** Centralized student records from admission to exit, auto-generated ID cards, automated class promotions, and Online Transfer Certificates (TC). **Academics & Attendance:** Syllabus, academic calendar, CCLE activity planning, real-time student attendance tracking, and career guidance. **Child Tracking & Welfare Schemes:** Out-of-school child tracking, student welfare schemes with analytics, and textbook challan, stock & distribution. **Examinations & Results:** Class 9 & 11 exam workflows with OTP locking, admit cards, marksheets, and re-totalling. **Hostel & Parent Connect:** Hostel allocation and mess operations alongside real-time parent-school communication and progress visibility.',
       },
     ],
     aiCapabilities: [
       {
         title: 'Face Recognition & GPS Attendance',
-        desc: 'Hamare Shikshak and field manpower apps verify teacher & staff attendance using face recognition, GPS geo-tagging, and photo proof.',
+        desc: 'Hamare Shikshak, VTP Manpower, and Outsource Manpower apps verify teacher, vocational trainer, and outsourced staff attendance online or offline using face recognition, GPS location, and daily photo proof.',
       },
       {
-        title: 'Automated Anomaly & Surplus Insights',
-        desc: 'Identifies surplus staff placements, pending IT tickets, and school grant utilization gaps across districts and clusters.',
+        title: 'OTP-Locked Exams & Digital Approvals',
+        desc: 'Secures Class 9 & 11 exam data with OTP locking and multi-level marks checks, plus automated merit lists for recruitment and online medical bill approvals.',
       },
     ],
     mobileFeatures: [
-      'Hamare Shikshak App — Face & GPS attendance, leave, grievances & asset reports',
-      'Field & Outsourced Staff Apps — Geo-tagged duty logs with daily photo proof',
-      'Shramodaya Manpower App — Staff attendance, document uploads & leave approvals',
+      'Hamare Shikshak App: Online & offline face recognition + GPS attendance, leave, grievances & school asset reports',
+      'VTP Manpower App: Geo-tagged duty attendance, trainee verification & daily photo work logs',
+      'Outsource Manpower App: GPS + photo attendance, school/block staff mapping, salary & leave tracking',
     ],
     competitorEdge: [
-      'Built for State Education Departments with State, District, Block & Sankul levels',
-      'Includes Exam Management (Classes 9 & 11), Teacher Recruitment & Medical Claims',
-      'Four specialized Android/mobile apps integrated directly into central dashboards',
+      'Digital & Paperless School Administration',
+      'Centralized School & Student Data',
+      'Stronger Stakeholder Coordination',
+      'Simpler, Faster Administrative Processes',
     ],
   },
   {
@@ -263,3 +265,26 @@ export const companyInfo: CompanyInfo = {
   email: 'info@tserver.co.in',
   website: 'https://tserver.co.in',
 };
+
+export function useLocalizedProducts(): Product[] {
+  const { t } = useTranslation('products');
+
+  return products.map((base) => {
+    const localized = t(`items.${base.id}`, { returnObjects: true }) as Partial<Product> | string;
+    if (!localized || typeof localized === 'string') return base;
+    return {
+      ...base,
+      ...localized,
+    };
+  });
+}
+
+export function useLocalizedCompanyInfo(): CompanyInfo {
+  const { t } = useTranslation('products');
+  const localized = t('company', { returnObjects: true }) as Partial<CompanyInfo> | string;
+  if (!localized || typeof localized === 'string') return companyInfo;
+  return {
+    ...companyInfo,
+    ...localized,
+  };
+}

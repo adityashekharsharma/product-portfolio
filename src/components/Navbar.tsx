@@ -1,21 +1,20 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { ThemeMode } from '../types/product';
 import './Navbar.css';
 
 interface ProductSublink {
   id: string;
-  label: string;
-  sub: string;
   icon: string;
   color: string;
 }
 
 const PRODUCT_SUBLINKS: ProductSublink[] = [
-  { id: 'school-erp', label: 'School Education ERP', sub: 'School, Staff, Student & 4 Apps', icon: 'pi-building-columns', color: '#5b5ef4' },
-  { id: 'iums', label: 'University IUMS', sub: '52 Campus Modules & SSO', icon: 'pi-graduation-cap', color: '#d97706' },
-  { id: 'finance', label: 'Budget & Finance', sub: 'AI Ledgers, Tax & Inventory', icon: 'pi-wallet', color: '#059669' },
-  { id: 'hr-bridge', label: 'HR Bridge', sub: 'HR, Service Books & Payroll', icon: 'pi-users', color: '#7c3aed' },
+  { id: 'school-erp', icon: 'pi-building-columns', color: '#5b5ef4' },
+  { id: 'iums', icon: 'pi-graduation-cap', color: '#d97706' },
+  { id: 'finance', icon: 'pi-wallet', color: '#059669' },
+  { id: 'hr-bridge', icon: 'pi-users', color: '#7c3aed' },
 ];
 
 interface NavbarProps {
@@ -33,10 +32,18 @@ export default function Navbar({
   onNavigateHome,
   onOpenProduct,
 }: NavbarProps) {
+  const { t, i18n } = useTranslation();
   const [scrolled, setScrolled] = useState<boolean>(false);
   const [open, setOpen] = useState<boolean>(false);
   const [productsMenuOpen, setProductsMenuOpen] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+
+  const currentLang = i18n.language?.startsWith('hi') ? 'hi' : 'en';
+  const toggleLanguage = (lang: 'en' | 'hi') => {
+    if (lang !== currentLang) {
+      i18n.changeLanguage(lang);
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -65,9 +72,9 @@ export default function Navbar({
   };
 
   const navItems = [
-    { label: 'How it Works', id: 'how-it-works' },
-    { label: 'Why Saral', id: 'about' },
-    { label: 'Contact', id: 'contact' },
+    { label: t('nav.howItWorks'), id: 'how-it-works' },
+    { label: t('nav.whySaral'), id: 'about' },
+    { label: t('nav.contact'), id: 'contact' },
   ];
 
   return (
@@ -113,7 +120,7 @@ export default function Navbar({
               className="px-4 py-2 text-sm font-semibold rounded-full transition-colors duration-200 hover:bg-black/5 dark:hover:bg-white/5 inline-flex items-center gap-1.5 cursor-pointer"
               style={{ color: 'var(--ink)' }}
             >
-              <span>Products</span>
+              <span>{t('nav.products')}</span>
               <i
                 className={`pi pi-chevron-down text-[10px] transition-transform duration-200 ${
                   productsMenuOpen ? 'rotate-180' : ''
@@ -152,10 +159,10 @@ export default function Navbar({
                           </div>
                           <div className="min-w-0">
                             <div className="text-xs font-bold" style={{ color: 'var(--ink)' }}>
-                              {p.label}
+                              {t(`nav.sublinks.${p.id}.label`)}
                             </div>
                             <div className="text-[11px] truncate" style={{ color: 'var(--ink-muted)' }}>
-                              {p.sub}
+                              {t(`nav.sublinks.${p.id}.sub`)}
                             </div>
                           </div>
                         </button>
@@ -170,7 +177,7 @@ export default function Navbar({
                       className="w-full text-left px-3 py-2 rounded-xl flex items-center justify-between text-[11px] font-mono-tag uppercase tracking-wider font-semibold cursor-pointer hover:bg-black/5 dark:hover:bg-white/5"
                       style={{ color: 'var(--accent)' }}
                     >
-                      <span>Explore All Products</span>
+                      <span>{t('nav.exploreAll')}</span>
                       <i className="pi pi-arrow-right text-[10px]" />
                     </button>
                   </div>
@@ -192,7 +199,32 @@ export default function Navbar({
         </nav>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
+          <div
+            className="flex items-center p-0.5 rounded-full border"
+            style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
+            role="group"
+            aria-label="Language selector"
+          >
+            {(['en', 'hi'] as const).map((lng) => {
+              const isSelected = currentLang === lng;
+              return (
+                <button
+                  key={lng}
+                  type="button"
+                  onClick={() => toggleLanguage(lng)}
+                  className="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all duration-200 cursor-pointer"
+                  style={{
+                    backgroundColor: isSelected ? 'var(--pill-bg)' : 'transparent',
+                    color: isSelected ? 'var(--pill-ink)' : 'var(--ink-muted)',
+                  }}
+                >
+                  {lng === 'en' ? 'EN' : 'हिं'}
+                </button>
+              );
+            })}
+          </div>
+
           <button
             type="button"
             onClick={onToggleTheme}
@@ -202,7 +234,7 @@ export default function Navbar({
           >
             <i className={`pi ${theme === 'light' ? 'pi-moon' : 'pi-sun'} text-xs`} />
             <span className="font-mono-tag hidden sm:inline uppercase tracking-wider text-[11px]">
-              {theme === 'light' ? 'Dark' : 'Light'}
+              {theme === 'light' ? t('nav.dark') : t('nav.light')}
             </span>
           </button>
 
@@ -210,7 +242,7 @@ export default function Navbar({
             onClick={() => goSection('contact')}
             className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold btn-primary-pill cursor-pointer"
           >
-            <span>Request Demo</span>
+            <span>{t('nav.requestDemo')}</span>
             <i className="pi pi-arrow-right text-[10px]" />
           </button>
 
@@ -237,7 +269,7 @@ export default function Navbar({
             <div className="space-y-1">
               <div className="px-4 pt-1 pb-2">
                 <span className="font-mono-tag text-[10px] uppercase tracking-widest" style={{ color: 'var(--ink-muted)' }}>
-                  Products
+                  {t('nav.products')}
                 </span>
                 <div className="mt-2 space-y-1">
                   {PRODUCT_SUBLINKS.map((p) => (
@@ -251,7 +283,7 @@ export default function Navbar({
                       style={{ color: 'var(--ink)' }}
                     >
                       <i className={`pi ${p.icon} text-xs`} style={{ color: p.color }} />
-                      <span>{p.label}</span>
+                      <span>{t(`nav.sublinks.${p.id}.label`)}</span>
                     </button>
                   ))}
                 </div>
@@ -271,7 +303,7 @@ export default function Navbar({
                 onClick={() => goSection('contact')}
                 className="w-full mt-2 py-3 rounded-2xl text-xs font-semibold font-mono-tag uppercase tracking-wider btn-primary-pill"
               >
-                Request Demo →
+                {t('nav.requestDemo')} →
               </button>
             </div>
           </motion.div>
