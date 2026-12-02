@@ -87,8 +87,8 @@ export default function HowItWorks() {
             </div>
             <div className="lg:col-span-5">
               <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
-                Each platform is built to run standalone for a single department — or integrate
-                together into one connected enterprise system.
+                Start with one platform for a single department, or connect all of them as your
+                organization grows.
               </p>
             </div>
           </div>

@@ -54,9 +54,9 @@ export default function PlatformDifferentiators() {
                 <span style={{ color: 'var(--accent)' }}> &amp; mobile.</span>
               </h2>
               <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                Every Saral application ships with built-in AI anomaly detection and a
-                responsive mobile interface — so officers, faculty, HR heads, and admins can
-                review, approve, and audit from anywhere.
+                Every Saral application ships with built-in anomaly checks and a responsive mobile
+                interface, so officers, faculty, HR heads, and admins can review, approve, and
+                audit from anywhere.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">

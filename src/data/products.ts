@@ -158,25 +158,25 @@ export const products: Product[] = [
       },
       {
         title: 'Vouchers, Payment Requests & Procurement',
-        desc: 'Receipt, Payment, Contra, Journal & State Adjustment vouchers alongside Department Payment & Invoice Requests, Party Mapping, Purchase Orders, and PO Receiving.',
+        desc: 'Receipt, Payment, Contra, Journal & State Adjustment vouchers with configurable approval limits and rejection remarks, plus Department Payment Requests, Party Mapping, and Purchase Orders.',
       },
       {
         title: 'Inventory, Stock & Transfers',
-        desc: 'Stock Units, Rate & Discount Masters, Sale/Purchase Vouchers, Credit/Debit Notes, Stock Journals, Physical Stock Verification, Closing Adjustments & Inward/Outward Transfers.',
+        desc: 'Stock Units, Rate & Discount Masters, Sale/Purchase Vouchers, Credit/Debit Notes, Stock Journals, average-rate valuation, Physical Stock Verification & Inward/Outward Transfers.',
       },
       {
         title: 'Financial Statements, Aging & Tax Reports',
-        desc: 'Day Book, Cash Bank Book, Trial Balance, P&L, Balance Sheet, Age-Wise Outstanding, Bank Reconciliation, Deleted Voucher logs, plus GSTR-1/2/3B, TDS-GST & TDS 194Q.',
+        desc: 'Day Book, Cash Bank Book, Trial Balance, P&L, Balance Sheet, Age-Wise Outstanding, Bank Reconciliation, GSTR-1/2/3B, TDS-GST, TDS 194Q, e-Invoice & e-Way Bill with PDF, Excel & CSV exports.',
       },
     ],
     aiCapabilities: [
       {
         title: 'BharatKosh Copilot & Ops Agents',
-        desc: 'Ask questions in plain language for instant financial insights, automate routine checks, and use Ctrl+F global search across ledgers & schemes.',
+        desc: 'Suggests ledgers and accounting heads, extracts invoice data, forecasts budgets, and lets you search ledgers & schemes via Ctrl+F.',
       },
       {
-        title: 'Cash-Flow Alerts & Audit Trails',
-        desc: 'Flags deleted vouchers, unusual login activity, budget overruns, and unreconciled bank entries ahead of month-end close.',
+        title: 'Audit Trails, Security & Cash-Flow Alerts',
+        desc: 'Timestamped create, edit, approval, and deletion logs with MFA security, alongside alerts for budget overruns and unreconciled bank entries.',
       },
     ],
     mobileFeatures: [
@@ -187,7 +187,7 @@ export const products: Product[] = [
     competitorEdge: [
       'Combines full double-entry accounting, inventory, POs, and GST/TDS in one portal',
       'DDO payment tracking, live budget utilization & scheme-wise cost controls',
-      'Custom Bank Statement Template mapping & Tally Import eliminate manual re-entry',
+      'Custom Bank Statement Template mapping & Tally master/transaction import',
     ],
   },
   {
@@ -217,19 +217,19 @@ export const products: Product[] = [
     modules: [
       {
         title: 'Workforce & Establishment',
-        desc: 'Personal Management, Organization Management, Admin & Utility — sanctioned vs. working posts, Regular/Contract/Deputation/Daily-Wage/Work-Charge rosters, relieving, and retired-staff asset returns.',
+        desc: 'Personal Management, Organization Management, Admin, and Utility: track sanctioned vs. working posts, Regular, Contract, Deputation, Daily-Wage, and Work-Charge rosters, relieving, and retired-staff asset returns.',
       },
       {
         title: 'Payroll, GPF & Financial Accounting',
-        desc: 'PayRoll Accounting, GPF & Pension Accounts, Financial Accounting, Balance Sheet, Budget & REFUND (MPONLINE) — monthly salary runs, increments, time-scale promotions, travel claims, and annual ledgers.',
+        desc: 'PayRoll Accounting, GPF & Pension Accounts, Financial Accounting, Balance Sheet, Budget, and REFUND (MPONLINE): handle monthly salary runs, increments, time-scale promotions, travel claims, and annual ledgers.',
       },
       {
         title: 'Governance, RTI & Audit',
-        desc: 'Right To Information Act, Employee Grievances, Internal Audit, Legal, Circular & Review Meeting — structured compliance tracking, case resolution, and executive meeting minutes.',
+        desc: 'Right To Information Act, Employee Grievances, Internal Audit, Legal, Circular, and Review Meeting: manage compliance tracking, case resolution, and meeting minutes.',
       },
       {
         title: 'Operations, Assets & Projects',
-        desc: 'Asset allocation, Materials Management, Estate Management, Project Monitoring (PMIS), Public Relations & Review Meetings — unified operational and inventory oversight across departments.',
+        desc: 'Asset allocation, Materials Management, Estate Management, Project Monitoring (PMIS), Public Relations, and Review Meetings for day-to-day operational and inventory tracking across departments.',
       },
     ],
     aiCapabilities: [

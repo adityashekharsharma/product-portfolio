@@ -34,7 +34,7 @@ const reasons: ReasonItem[] = [
   {
     icon: 'pi-database',
     title: 'Zero-Silo Unified Data',
-    description: 'Education, University, Finance, and HR systems connect cleanly — eliminating manual CSV exports.',
+    description: 'Education, University, Finance, and HR systems share data directly, without manual CSV exports.',
   },
   {
     icon: 'pi-shield',
@@ -52,20 +52,20 @@ const testimonials: TestimonialItem[] = [
   {
     quote:
       'Before Saral, our finance ledgers and payroll lived in separate sheets. Month-end reconciliation that took days now wraps up before evening.',
-    author: 'Rajeshwar Verma',
-    role: 'Chief Finance Officer · State Infrastructure PSU',
+    author: 'Finance Leadership',
+    role: 'Infrastructure PSU · Multi-Office Deployment',
   },
   {
     quote:
       'Managing 10,000+ employee service books and monthly payroll across regional offices used to mean juggling three vendors. HR Bridge brought it all into one place.',
-    author: 'Meenakshi Iyer',
-    role: 'Director of Human Resources · Public Sector Undertaking',
+    author: 'HR & Payroll Team',
+    role: 'Public Sector Undertaking · 23-Module Rollout',
   },
   {
     quote:
-      'With IUMS, we enforced single sign-on and granular role permissions across every university portal and affiliated college in under two weeks.',
-    author: 'Vikramaditya Nair',
-    role: 'Registrar & IT Head · State University',
+      'With IUMS, we rolled out single sign-on and role-based permissions across every university portal and affiliated college in under two weeks.',
+    author: 'Registrar & IT Office',
+    role: 'State University · Campus & Affiliation Suite',
   },
 ];
 
