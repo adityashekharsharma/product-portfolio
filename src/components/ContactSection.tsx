@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FadeUp } from './animations';
 import type { CompanyInfo } from '../types/product';
@@ -18,7 +18,7 @@ interface ContactSectionProps {
 }
 
 export default function ContactSection({ selectedProduct }: ContactSectionProps) {
-  const { t } = useTranslation();
+  const { t } = useTranslation(['common', 'products']);
   const [form, setForm] = useState<ContactFormState>({
     name: '',
     email: '',
@@ -26,6 +26,40 @@ export default function ContactSection({ selectedProduct }: ContactSectionProps)
     product: selectedProduct && selectedProduct !== 'Full Suite' ? selectedProduct : '',
   });
   const [submitted, setSubmitted] = useState<boolean>(false);
+  const [dropdownOpen, setDropdownOpen] = useState<boolean>(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const productOptions = [
+    { value: '', label: t('contact.selectInterest') },
+    { value: 'Full Suite', label: t('contact.fullSuite') },
+    { value: 'School Education Management System', label: t('products:items.school-erp.name') },
+    {
+      value: 'Integrated University Management System (IUMS)',
+      label: t('products:items.iums.name'),
+    },
+    { value: 'Budget & Finance Management System', label: t('products:items.finance.name') },
+    { value: 'HR Bridge (HR & Payroll Management)', label: t('products:items.hr-bridge.name') },
+  ];
+
+  const selectedLabel =
+    productOptions.find((opt) => opt.value === form.product)?.label ?? t('contact.selectInterest');
+
+  useEffect(() => {
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDropdownOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -43,7 +77,7 @@ export default function ContactSection({ selectedProduct }: ContactSectionProps)
   return (
     <section
       id="contact"
-      className="relative py-20 md:py-28 px-6 border-t overflow-hidden contact-section-wash rounded-b-[28px] md:rounded-b-[40px]"
+      className="relative py-20 md:py-28 px-6 border-t overflow-x-clip contact-section-wash rounded-b-[28px] md:rounded-b-[40px]"
       style={{
         backgroundColor: 'var(--surface)',
         borderColor: 'var(--border)',
@@ -121,35 +155,75 @@ export default function ContactSection({ selectedProduct }: ContactSectionProps)
                   placeholder={t('contact.orgPlaceholder')}
                   className="contact-input w-full px-4 py-3.5 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500/20"
                 />
-                <div className="relative">
-                  <select
+                <div ref={dropdownRef} className="relative">
+                  <button
+                    type="button"
                     aria-label={t('contact.selectInterest')}
-                    value={form.product}
-                    onChange={(e) => setForm({ ...form, product: e.target.value })}
-                    className="contact-input appearance-none w-full pl-4 pr-10 py-3.5 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer"
+                    aria-haspopup="listbox"
+                    aria-expanded={dropdownOpen}
+                    onClick={() => setDropdownOpen((v) => !v)}
+                    className="contact-input w-full pl-4 pr-10 py-3.5 rounded-xl text-sm text-left outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer flex items-center"
                     style={{
                       color: form.product ? 'var(--ink)' : 'var(--ink-muted)',
                     }}
                   >
-                    <option value="">{t('contact.selectInterest')}</option>
-                    <option value="Full Suite">{t('contact.fullSuite')}</option>
-                    <option value="School Education Management System">
-                      School Education Management System
-                    </option>
-                    <option value="Integrated University Management System (IUMS)">
-                      Integrated University Management System (IUMS)
-                    </option>
-                    <option value="Budget & Finance Management System">
-                      Budget &amp; Finance Management System
-                    </option>
-                    <option value="HR Bridge (HR & Payroll Management)">
-                      HR Bridge (HR &amp; Payroll Management)
-                    </option>
-                  </select>
-                  <i
-                    className="pi pi-chevron-down text-xs pointer-events-none absolute right-4 top-1/2 -translate-y-1/2"
-                    style={{ color: 'var(--ink-muted)' }}
-                  />
+                    <span className="truncate block w-full">{selectedLabel}</span>
+                    <i
+                      className={`pi pi-chevron-down text-xs pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 transition-transform duration-200 ${
+                        dropdownOpen ? 'rotate-180' : ''
+                      }`}
+                      style={{ color: 'var(--ink-muted)' }}
+                    />
+                  </button>
+
+                  <AnimatePresence>
+                    {dropdownOpen && (
+                      <motion.div
+                        role="listbox"
+                        aria-label={t('contact.selectInterest')}
+                        initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                        transition={{ duration: 0.16 }}
+                        className="navbar-dropdown absolute right-0 top-full mt-2 w-full min-w-[260px] rounded-2xl p-1.5 shadow-2xl z-40"
+                      >
+                        {productOptions.map((opt) => {
+                          const isSelected = form.product === opt.value;
+                          return (
+                            <button
+                              key={opt.value || 'placeholder'}
+                              type="button"
+                              role="option"
+                              aria-selected={isSelected}
+                              onClick={() => {
+                                setForm({ ...form, product: opt.value });
+                                setDropdownOpen(false);
+                              }}
+                              data-selected={isSelected ? 'true' : 'false'}
+                              className="contact-dropdown-option w-full text-left px-3 py-2.5 rounded-xl text-sm flex items-center justify-between gap-2.5 cursor-pointer outline-none"
+                              style={{
+                                color:
+                                  opt.value === ''
+                                    ? 'var(--ink-muted)'
+                                    : isSelected
+                                      ? 'var(--ink)'
+                                      : 'var(--ink-muted)',
+                                fontWeight: isSelected ? 600 : 500,
+                              }}
+                            >
+                              <span className="leading-snug">{opt.label}</span>
+                              {isSelected && opt.value !== '' && (
+                                <i
+                                  className="pi pi-check text-xs shrink-0"
+                                  style={{ color: 'var(--accent)' }}
+                                />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               </div>
 

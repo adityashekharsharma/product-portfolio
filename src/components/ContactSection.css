@@ -23,3 +23,18 @@
 .contact-input:focus {
   border-color: var(--accent);
 }
+
+.contact-dropdown-option {
+  background-color: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.contact-dropdown-option:hover,
+.contact-dropdown-option:focus-visible {
+  background-color: rgba(99, 102, 241, 0.09);
+  color: var(--ink) !important;
+}
+
+.contact-dropdown-option[data-selected='true'] {
+  background-color: rgba(99, 102, 241, 0.14);
+}

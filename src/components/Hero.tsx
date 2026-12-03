@@ -299,7 +299,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[54px] leading-[1.12] mb-6"
-          style={{ color: 'var(--ink)', letterSpacing: '-0.02em' }}
+          style={{ color: 'var(--ink)', letterSpacing: '0em' }}
         >
           {t('hero.titlePrefix')}
           <br />

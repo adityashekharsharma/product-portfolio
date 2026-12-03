@@ -49,7 +49,7 @@ export default function ProductsSection({
                 {t('productsSection.badge')}
               </span>
               <h2
-                className="text-4xl md:text-5xl font-bold leading-[1.06]"
+                className="text-4xl md:text-5xl font-bold leading-[1.15]"
                 style={{ color: 'var(--ink)', letterSpacing: '-0.025em' }}
               >
                 {t('productsSection.titleLine1')}
