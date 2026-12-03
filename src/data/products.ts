@@ -22,7 +22,7 @@ export const products: Product[] = [
       'Online & Offline E-Attendance Apps',
     ],
     stats: [
-      { label: 'Core Modules', value: '4 Modules' },
+      { label: 'Complete System', value: '4 Modules' },
       { label: 'Admin Levels', value: 'Multi-Tier' },
       { label: 'Workflows', value: 'Paperless' },
     ],
@@ -55,7 +55,7 @@ export const products: Product[] = [
       },
     ],
     mobileFeatures: [
-      'Hamare Shikshak App: Online & offline face recognition + GPS attendance, leave, grievances & school asset reports',
+      'E-Attendance: Online & offline face recognition + GPS attendance, leave, grievances & school asset reports',
       'VTP Manpower App: Geo-tagged duty attendance, trainee verification & daily photo work logs',
       'Outsource Manpower App: GPS + photo attendance, school/block staff mapping, salary & leave tracking',
     ],
@@ -86,7 +86,7 @@ export const products: Product[] = [
       'Mobile-Compatible Student & Faculty Portals',
     ],
     stats: [
-      { label: 'Campus Modules', value: '52+' },
+      { label: 'University Campus', value: '52+ Modules' },
       { label: 'Compatibility', value: 'Mobile-Ready' },
       { label: 'Access', value: 'Single Sign-On' },
     ],
@@ -149,7 +149,7 @@ export const products: Product[] = [
       'One-Click Tally & Bank Statement Import',
     ],
     stats: [
-      { label: 'Core Modules', value: '8' },
+      { label: 'Accounting & Tax', value: '8 Modules' },
       { label: 'Reports & Vouchers', value: '60+' },
       { label: 'Tax Filings', value: 'GSTR + TDS' },
     ],
@@ -168,17 +168,17 @@ export const products: Product[] = [
       },
       {
         title: 'Financial Statements, Outstanding Dues & Tax Reports',
-        desc: 'Day Book, Cash Bank Book, Trial Balance, Profit & Loss, Balance Sheet, Age-Wise Outstanding, Bank Reconciliation, GSTR-1/2/3B, TDS-GST, TDS 194Q, e-Invoice & e-Way Bill with PDF, Excel & CSV exports.',
+        desc: 'Day Book, Cash Bank Book, Trial Balance, Profit & Loss, Balance Sheet, Outstanding Dues, Bank Reconciliation, GSTR-1/2/3B, TDS-GST, TDS 194Q, e-Invoice & e-Way Bill with PDF, Excel & CSV exports.',
       },
     ],
     aiCapabilities: [
       {
         title: 'BharatKosh Copilot & Ops Agents',
-        desc: 'Suggests ledgers and accounting heads, extracts invoice data, forecasts budgets, and lets you search ledgers & schemes via Ctrl+F.',
+        desc: 'Suggests ledgers and accounting heads, extracts invoice data, forecasts budgets, and lets you search ledgers & schemes in seconds via Ctrl+F.',
       },
       {
         title: 'Audit Trails, Security & Cash-Flow Alerts',
-        desc: 'Timestamped create, edit, approval, and deletion logs with MFA security, alongside alerts for budget overruns and unreconciled bank entries.',
+        desc: 'Timestamped create, edit, approval, and deletion logs with Multi-Factor Authentication, alongside alerts for budget overruns and unreconciled bank entries.',
       },
     ],
     mobileFeatures: [
@@ -212,8 +212,8 @@ export const products: Product[] = [
       'Built-In HR Bridge AI Chat Assistant',
     ],
     stats: [
-      { label: 'Integrated Modules', value: '23' },
-      { label: 'Employee Classes', value: 'All 4 Classes' },
+      { label: 'HR & Payroll', value: '23 Modules' },
+      { label: 'Payroll & GPF', value: 'Automated' },
       { label: 'AI Quick Actions', value: 'Instant' },
     ],
     modules: [

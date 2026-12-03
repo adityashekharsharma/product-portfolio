@@ -30,7 +30,7 @@ function DynamicHeroWord({ product }: { product: Product | undefined }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-block italic"
+          className="inline-block italic pr-1.5"
           style={{ color: product.color }}
         >
           {word}
@@ -110,12 +110,12 @@ function FloatingProductCard({
           </div>
 
           <div
-            className="text-lg font-bold leading-tight tracking-tight truncate"
+            className="text-lg font-bold leading-snug tracking-tight"
             style={{ color: product.color }}
           >
             {stat?.value ?? product.shortName}
           </div>
-          <div className="text-[11px] font-medium text-[#111214]/70 mt-0.5 leading-snug truncate">
+          <div className="text-[11px] font-medium text-[#111214]/70 mt-0.5 leading-normal py-0.5">
             {stat?.label ?? product.category}
           </div>
         </motion.button>
@@ -130,7 +130,8 @@ interface HeroProps {
 }
 
 export default function Hero({ products, onOpenProduct }: HeroProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isHindi = i18n.language?.startsWith('hi');
   const [headlineIdx, setHeadlineIdx] = useState<number>(0);
   const [cardPageOffset, setCardPageOffset] = useState<number>(0);
 
@@ -302,9 +303,9 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
         >
           {t('hero.titlePrefix')}
           <br />
-          {t('hero.titleFor') ? `${t('hero.titleFor')} ` : ''}
-          <DynamicHeroWord product={currentProduct} />
-          {t('hero.titleSuffix')}
+          {!isHindi && t('hero.titleFor') ? `${t('hero.titleFor')} ` : ''}
+          <DynamicHeroWord product={currentProduct} />{' '}
+          {t('hero.titleSuffix').trimStart()}
         </motion.h1>
 
         <motion.p

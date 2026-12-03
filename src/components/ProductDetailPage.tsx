@@ -271,7 +271,7 @@ export default function ProductDetailPage({
                     <Counter value={s.value} />
                   </div>
                   <div
-                    className="font-mono-tag text-[10px] uppercase tracking-wider mt-0.5"
+                    className="font-mono-tag text-[11px] uppercase tracking-wider mt-0.5"
                     style={{ color: 'var(--ink-muted)' }}
                   >
                     {s.label}

@@ -10,18 +10,20 @@ interface SectorMeta {
 const ROW_ONE_META: SectorMeta[] = [
   { icon: 'pi-building-columns', color: '#4f46e5' },
   { icon: 'pi-graduation-cap', color: '#d97706' },
-  { icon: 'pi-directions', color: '#059669' },
-  { icon: 'pi-building', color: '#7c3aed' },
-  { icon: 'pi-map-marker', color: '#0284c7' },
+  { icon: 'pi-globe', color: '#059669' },
+  { icon: 'pi-wallet', color: '#059669' },
+  { icon: 'pi-users', color: '#7c3aed' },
+  { icon: 'pi-briefcase', color: '#0284c7' },
   { icon: 'pi-verified', color: '#db2777' },
 ];
 
 const ROW_TWO_META: SectorMeta[] = [
-  { icon: 'pi-wallet', color: '#059669' },
-  { icon: 'pi-book', color: '#d97706' },
-  { icon: 'pi-sitemap', color: '#4f46e5' },
-  { icon: 'pi-users', color: '#7c3aed' },
-  { icon: 'pi-briefcase', color: '#0ea5e9' },
+  { icon: 'pi-box', color: '#4f46e5' },
+  { icon: 'pi-shield', color: '#7c3aed' },
+  { icon: 'pi-check-circle', color: '#059669' },
+  { icon: 'pi-map-marker', color: '#0284c7' },
+  { icon: 'pi-star', color: '#d97706' },
+  { icon: 'pi-building', color: '#6366f1' },
   { icon: 'pi-chart-line', color: '#e11d48' },
 ];
 

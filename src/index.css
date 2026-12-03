@@ -65,14 +65,22 @@ body {
 
 @layer base {
   h1, h2, h3 {
-    font-family: 'Playfair Display', 'Eczar', serif;
+    font-family: 'Playfair Display', 'Poppins', serif;
     font-weight: 600;
   }
 }
 
 .font-editorial {
-  font-family: 'Playfair Display', 'Eczar', serif;
+  font-family: 'Playfair Display', 'Poppins', serif;
   font-weight: 600;
+}
+
+html[lang="hi"] h1,
+html[lang="hi"] h2,
+html[lang="hi"] h3,
+html[lang="hi"] .font-editorial {
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 0 !important;
 }
 
 .font-mono-tag {

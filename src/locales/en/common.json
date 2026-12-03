@@ -33,20 +33,22 @@
   "trustBar": {
     "heading": "Trusted Across Industries of Every Size",
     "rowOne": [
-      "School Education Departments",
-      "State Universities",
-      "National Highway Authorities",
-      "Public Sector Units (PSUs)",
-      "Urban Local Bodies",
-      "Autonomous Institutions"
+      "School Education ERP",
+      "University Management System",
+      "Forest ERP & e-Nursery",
+      "Finance Management System",
+      "HRMS & Payroll Solutions",
+      "Cooperative Dairy ERP",
+      "Agriculture ERP & Seedtrace Management System"
     ],
     "rowTwo": [
-      "Treasury & Finance Teams",
-      "Affiliated Colleges",
-      "Construction & Infrastructure",
-      "HR & Payroll Directorates",
-      "Cooperative Federations",
-      "Growing MSMEs & Enterprises"
+      "Asset Management System",
+      "Legal Cases Management",
+      "e-Work Permit System",
+      "Geo Tracking System",
+      "Sports Management System",
+      "Public Sector Units (PSUs)",
+      "Growing Enterprises"
     ]
   },
   "howItWorks": {
@@ -57,8 +59,8 @@
     "pillars": [
       {
         "num": "01",
-        "tag": "Modular",
-        "title": "Use Standalone Platforms",
+        "tag": "Standalone",
+        "title": "Independent Platforms",
         "description": "Every product works independently. Deploy only School ERP, IUMS, Budget & Finance, or HR Bridge based on your exact need.",
         "chips": ["Clean Setup", "Fast Rollout", "Department-Ready"]
       },
@@ -66,13 +68,13 @@
         "num": "02",
         "tag": "Connected",
         "title": "Integrate Into One System",
-        "description": "Sync HR payroll with Finance ledgers, bank reconciliation, and Tally under one login.",
-        "chips": ["HR + Finance Sync", "Tally & Bank API", "Unified SSO"]
+        "description": "Connect HR payroll with Finance ledgers, bank reconciliation, and Tally under one login.",
+        "chips": ["HR + Finance Integration", "Tally & Bank API", "Unified SSO"]
       },
       {
         "num": "03",
-        "tag": "Compliant",
-        "title": "Audit & Governance Ready",
+        "tag": "Audit-Ready",
+        "title": "Governance & Compliance",
         "description": "Built for Indian institutional norms with maker-checker approvals, OTP verification, and tamper-evident change logs.",
         "chips": ["GST, TDS & GFR", "Maker-Checker", "Full Audit Trail"]
       }
@@ -132,7 +134,7 @@
     "badge": "AI-Ready · Mobile-Compatible",
     "titlePrefix": "Smarter decisions on desktop",
     "titleHighlight": " & mobile.",
-    "subtitle": "Every Saral application ships with built-in anomaly checks and a responsive mobile interface, so officers, faculty, HR heads, and admins can review, approve, and audit from anywhere.",
+    "subtitle": "Every Saral application ships with built-in smart error checks and a responsive mobile interface, so officers, faculty, HR heads, and admins can review, approve, and audit from anywhere.",
     "aiBadge": "Core AI",
     "aiTitle": "Built-in AI Intelligence",
     "aiDesc": "Automatically catches duplicate invoices, payroll variances, and unusual access logins before issues happen.",
@@ -143,9 +145,9 @@
     "tableTitle": "Saral vs Legacy ERPs",
     "tableChip": "Desktop + Mobile",
     "rows": [
-      { "feature": "AI Anomaly & Forecast Engine", "legacy": "Manual Excel checks", "saral": "Built-in AI Alerts & Forecasting" },
+      { "feature": "Smart Error Checks & Forecasting", "legacy": "Manual Excel checks", "saral": "Built-in AI Alerts & Forecasting" },
       { "feature": "Mobile Approvals & Access", "legacy": "Desktop-only portals", "saral": "100% Mobile-Responsive & On-the-Go" },
-      { "feature": "Cross-Department Sync", "legacy": "Siloed vendors & CSVs", "saral": "Unified Education, Finance, HR & SSO" },
+      { "feature": "Cross-Department Integration", "legacy": "Siloed vendors & CSVs", "saral": "Unified Education, Finance, HR & SSO" },
       { "feature": "Indian Statutory Compliance", "legacy": "Heavy custom plugins", "saral": "GST, TDS & GFR Out-of-the-Box" }
     ]
   },
@@ -154,10 +156,10 @@
     "reasonsHeadingLine2": "Trust Saral",
     "reasons": [
       { "title": "Compliance-Ready for India", "description": "Built from day one for GST, TDS, GFR guidelines, NIC standards, and government audit trails." },
-      { "title": "AI-Assisted Anomaly Checks", "description": "Smart alerts catch duplicate bills, payroll variances, and unusual logins before they escalate." },
+      { "title": "AI-Assisted Error Detection", "description": "Smart alerts catch duplicate bills, payroll variances, and unusual logins before they escalate." },
       { "title": "Mobile-Compatible Workflows", "description": "Dedicated mobile apps & responsive portals for field attendance, approvals, and live dashboards." },
       { "title": "Zero-Silo Unified Data", "description": "Education, University, Finance, and HR systems share data directly, without manual CSV exports." },
-      { "title": "Single Sign-On & Role Access", "description": "Centralized authentication with OTP verification, MFA security, and role-level governance." },
+      { "title": "Single Sign-On & Role Access", "description": "Centralized authentication with OTP verification, Multi-Factor Authentication, and role-level governance." },
       { "title": "Dedicated Rollout Team", "description": "End-to-end onboarding, data migration, staff training, and 24/7 SLA support included." }
     ],
     "testimonialsBadge": "What Clients Say",
@@ -283,7 +285,7 @@
     "mobileAppTitle": "Mobile App",
     "mobileViewTitle": "Mobile View",
     "moduleFooterNotes": {
-      "school-erp": "Multi-Tier School Access · Online & Offline Sync",
+      "school-erp": "Multi-Tier School Access · Online & Offline Attendance",
       "iums": "Single Sign-On · Role-Based Approvals",
       "finance": "Maker-Checker · Timestamped Audit Logs",
       "hr-bridge": "Establishment Controls · Full Audit Trail"
@@ -418,7 +420,7 @@
           "features": [
             "Department & DDO Payment Tracking",
             "Scheme-wise Budget & Cost Controls",
-            "MFA security & timestamped audit logs",
+            "Multi-Factor Authentication & timestamped audit logs",
             "Dedicated Cloud or On-Premise + GeM / PO",
             "Legacy ledger migration & staff training"
           ]
