@@ -71,9 +71,9 @@ export const products: Product[] = [
     name: 'Integrated University Management System (IUMS)',
     shortName: 'University IUMS',
     category: 'Education',
-    tagline: 'One university workspace for admissions, affiliation, academics, finance, and campus operations',
+    tagline: 'Complete digital system for university admissions, college affiliation, academics, exams, and campus management.',
     description:
-      'Bring admissions, college affiliation, subject structures, faculty HR, procurement, and finance together under a single sign-on portal.',
+      'Automates seat counselling, cutoff tracking, affiliation inspections, and secure campus approvals with smooth access for students and faculty on any device.',
     link: 'https://ums-app.tserver.co.in',
     color: '#d97706',
     colorLight: 'rgba(217, 119, 6, 0.10)',
@@ -81,13 +81,13 @@ export const products: Product[] = [
     icon: 'pi-graduation-cap',
     features: [
       'Single Sign-On Login & Global Search',
-      'Customizable Service Tiles (Core, HR, Finance, Ops)',
+      'Customizable Service Tiles (Academics, HR, Finance, Store, Campus)',
       'University, College & Role Access',
-      'Student & Faculty Android Mobile Apps',
+      'Mobile-Compatible Student & Faculty Portals',
     ],
     stats: [
       { label: 'Campus Modules', value: '52+' },
-      { label: 'Mobile Apps', value: '2 Apps' },
+      { label: 'Compatibility', value: 'Mobile-Ready' },
       { label: 'Access', value: 'Single Sign-On' },
     ],
     modules: [
@@ -131,12 +131,12 @@ export const products: Product[] = [
   },
   {
     id: 'finance',
-    name: 'Budget & Finance Management Platform',
+    name: 'Budget & Finance Management System',
     shortName: 'Budget & Finance',
     category: 'Finance',
-    tagline: 'Unified accounting, budgeting, inventory & statutory compliance for organizations of every scale',
+    tagline: 'Complete accounting, budgeting, inventory, and tax compliance with real-time reporting for organizations of every size.',
     description:
-      'Control vouchers, department payment requests, POs, stock ledgers, bank reconciliation, and statutory tax filings from one role-based finance portal.',
+      'Manage vouchers, department payments, purchase orders, stock ledgers, bank reconciliation, and GST/TDS filings from one secure portal.',
     link: 'https://financeproduct.tserver.co.in/',
     color: '#059669',
     colorLight: 'rgba(5, 150, 105, 0.10)',
@@ -167,8 +167,8 @@ export const products: Product[] = [
         desc: 'Stock Units, Rate & Discount Masters, Sale/Purchase Vouchers, Credit/Debit Notes, Stock Journals, average-rate valuation, Physical Stock Verification & Inward/Outward Transfers.',
       },
       {
-        title: 'Financial Statements, Aging & Tax Reports',
-        desc: 'Day Book, Cash Bank Book, Trial Balance, P&L, Balance Sheet, Age-Wise Outstanding, Bank Reconciliation, GSTR-1/2/3B, TDS-GST, TDS 194Q, e-Invoice & e-Way Bill with PDF, Excel & CSV exports.',
+        title: 'Financial Statements, Outstanding Dues & Tax Reports',
+        desc: 'Day Book, Cash Bank Book, Trial Balance, Profit & Loss, Balance Sheet, Age-Wise Outstanding, Bank Reconciliation, GSTR-1/2/3B, TDS-GST, TDS 194Q, e-Invoice & e-Way Bill with PDF, Excel & CSV exports.',
       },
     ],
     aiCapabilities: [

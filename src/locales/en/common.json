@@ -33,7 +33,7 @@
   "trustBar": {
     "heading": "Trusted Across Industries of Every Size",
     "rowOne": [
-      "School Education Depts",
+      "School Education Departments",
       "State Universities",
       "National Highway Authorities",
       "Public Sector Units (PSUs)",
@@ -43,7 +43,7 @@
     "rowTwo": [
       "Treasury & Finance Teams",
       "Affiliated Colleges",
-      "Infrastructure Boards",
+      "Construction & Infrastructure",
       "HR & Payroll Directorates",
       "Cooperative Federations",
       "Growing MSMEs & Enterprises"
@@ -60,7 +60,7 @@
         "tag": "Modular",
         "title": "Use Standalone Platforms",
         "description": "Every product works independently. Deploy only School ERP, IUMS, Budget & Finance, or HR Bridge based on your exact need.",
-        "chips": ["Zero Bloat", "Fast Rollout", "Department-Ready"]
+        "chips": ["Clean Setup", "Fast Rollout", "Department-Ready"]
       },
       {
         "num": "02",
@@ -82,7 +82,7 @@
     "badge": "Our ERP Suite",
     "titleLine1": "End-to-end ERP platforms",
     "titleLine2": "built for real-world scale.",
-    "subtitle": "Pick a platform to explore its modules, dashboards, and mobile workflows.",
+    "subtitle": "Pick a platform below to explore its modules, dashboards, reports, and mobile workflows.",
     "filters": {
       "all": "All",
       "education": "Education",
@@ -102,19 +102,19 @@
     },
     "iumsMockup": {
       "layers": [
-        { "label": "OIDC Single Sign-On · University & Colleges", "status": "52 Modules" },
+        { "label": "Admissions, Seat Intake & Academic Masters", "status": "52 Modules" },
         { "label": "Counselling, Cutoff Ranks & Exam Analytics", "status": "Live Tracker" },
-        { "label": "College Affiliation, LMS & Procurement", "status": "OTP Verified" },
-        { "label": "Student & Faculty Mobile Apps", "status": "Live Sync" }
+        { "label": "College Affiliation, Hostels & Civil Infrastructure", "status": "OTP Verified" },
+        { "label": "Timetable, Attendance, Results & Payslips", "status": "Mobile Ready" }
       ]
     },
     "financeMockup": {
       "header": "AI Copilot · 9-Tab Intelligence",
       "badge": "Tally Import",
       "rows": [
-        { "label": "Accounting, DDO Payments & PO/GRN", "val": "Multi-Office" },
+        { "label": "Accounting, Department Payments & Purchase Orders", "val": "Multi-Office" },
         { "label": "GSTR-1/2/3B, TDS-GST & TDS 194Q", "val": "Compliant" },
-        { "label": "Bank Reco, Trial Balance & P&L", "val": "Audit Ready" }
+        { "label": "Bank Reconciliation, Trial Balance & Profit & Loss", "val": "Audit Ready" }
       ]
     },
     "hrMockup": {
@@ -135,7 +135,7 @@
     "subtitle": "Every Saral application ships with built-in anomaly checks and a responsive mobile interface, so officers, faculty, HR heads, and admins can review, approve, and audit from anywhere.",
     "aiBadge": "Core AI",
     "aiTitle": "Built-in AI Intelligence",
-    "aiDesc": "Auto-flags duplicate invoices, payroll variances, and unusual access logins before issues happen.",
+    "aiDesc": "Automatically catches duplicate invoices, payroll variances, and unusual access logins before issues happen.",
     "mobileBadge": "Mobile",
     "mobileTitle": "Mobile-Ready Everywhere",
     "mobileDesc": "Dedicated mobile apps & responsive portals for field attendance, payslips, and 1-tap approvals.",
@@ -206,7 +206,7 @@
       },
       {
         "question": "Do teams get mobile access, and how long does rollout take?",
-        "answer": "Every platform works smoothly on mobile browsers, and School ERP and IUMS also ship with dedicated Android apps. Standard cloud setups go live in days, with guided training for your staff."
+        "answer": "Every platform works smoothly on mobile browsers, and School ERP also ships with dedicated Android apps. Standard cloud setups go live in days, with guided training for your staff."
       }
     ]
   },
@@ -253,14 +253,15 @@
       },
       "iums": {
         "title": "Smart checks & automated monitoring.",
-        "desc": "{{name}} checks entries as they come in, flagging mismatches and missing approvals early."
+        "desc": "{{name}} checks entries as they come in, highlighting mismatches and missing approvals early."
       },
       "default": {
-        "title": "Proactive checks, powered by built-in AI.",
-        "desc": "{{name}} checks entries as they come in, flagging mismatches and missing approvals early."
+        "title": "Smart checks and alerts, powered by built-in AI.",
+        "desc": "{{name}} checks entries as they come in, highlighting mismatches and missing approvals early."
       }
     },
-    "mobileLabel": "Mobile Apps",
+    "mobileLabelApps": "Mobile Apps",
+    "mobileLabelWeb": "Mobile Ready",
     "mobileTitle": "Mobile Compatibility",
     "benefitsLabel": "Key Benefits",
     "benefitsTitle": "Why Choose Us",
@@ -270,11 +271,17 @@
     "multiYearBilling": "Multi-Year / PO",
     "recommended": "Recommended",
     "requestQuote": "Request Quote",
-    "plansFooter": "✓ GST-Compliant Invoicing · ✓ PO & Tender Ready · ✓ Cloud or On-Premise Deployment",
+    "plansFooters": {
+      "school-erp": "✓ Multi-Tier School Access · ✓ Online & Offline E-Attendance · ✓ GST, PO & Tender Ready",
+      "iums": "✓ Single Sign-On Login · ✓ University & Affiliated Colleges · ✓ PO, GeM & Tender Ready",
+      "finance": "✓ Tally & Bank Statement Import · ✓ GST, TDS & Audit Logs · ✓ GST, PO & Tender Ready",
+      "hr-bridge": "✓ Service Book & Payroll Ready · ✓ Multi-Office Hierarchy · ✓ GST, PO & GeM Ready"
+    },
     "overviewLabel": "Overview",
     "statusActive": "Active",
     "statusReady": "Ready",
     "mobileAppTitle": "Mobile App",
+    "mobileViewTitle": "Mobile View",
     "moduleFooterNotes": {
       "school-erp": "Multi-Tier School Access · Online & Offline Sync",
       "iums": "Single Sign-On · Role-Based Approvals",
@@ -283,7 +290,7 @@
     },
     "mobileCard": {
       "school-erp": { "title": "3 Mobile Apps", "sub": "Online & Offline E-Attendance", "badge": "Face + GPS Verified" },
-      "iums": { "title": "Student & Faculty App", "sub": "Timetable, Attendance & Results", "badge": "Live Campus Access" },
+      "iums": { "title": "Student & Faculty Portal", "sub": "Timetable, Attendance & Results", "badge": "Mobile Compatible" },
       "finance": { "title": "Finance Approvals", "sub": "DDO Bills & Payment Sign-Off", "badge": "Audit-Ready Control" },
       "hr-bridge": { "title": "Employee Self-Service", "sub": "Leave, Payslips & Attendance", "badge": "Self-Service Ready" }
     },
@@ -318,7 +325,7 @@
         },
         {
           "name": "Government & PSU",
-          "audience": "State Education Depts & School Boards",
+          "audience": "State Education Departments & School Boards",
           "annualNote": "Cloud or On-Premise deployment",
           "multiyearNote": "GeM, Tender & PO-based procurement",
           "variant": "light",
@@ -353,21 +360,21 @@
           "variant": "dark",
           "features": [
             "All 52 Campus & Affiliation modules",
-            "OIDC Single Sign-On across portals",
-            "Student & Faculty Android mobile apps",
+            "Single Sign-On across campus portals",
+            "Mobile-compatible Student & Faculty portals",
             "Counselling, Cutoff & Vacancy analytics",
             "Priority support & dedicated success lead"
           ]
         },
         {
           "name": "Government & PSU",
-          "audience": "State Universities & Higher Ed Boards",
+          "audience": "State Universities & Higher Education",
           "annualNote": "Cloud or On-Premise deployment",
           "multiyearNote": "GeM, Tender & PO-based procurement",
           "variant": "light",
           "features": [
             "University + Affiliated College hierarchy",
-            "Inspection, Civil Infra & Hostel modules",
+            "Inspection, Civil Infrastructure & Hostel modules",
             "HR, Store & Accounts under one SSO",
             "Dedicated Cloud or On-Premise + GeM / PO",
             "Multi-campus rollout & faculty training"

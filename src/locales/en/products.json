@@ -66,17 +66,17 @@
       "name": "Integrated University Management System (IUMS)",
       "shortName": "University IUMS",
       "category": "Education",
-      "tagline": "One university workspace for admissions, affiliation, academics, finance, and campus operations",
-      "description": "Bring admissions, college affiliation, subject structures, faculty HR, procurement, and finance together under a single sign-on portal.",
+      "tagline": "Complete digital system for university admissions, college affiliation, academics, exams, and campus management.",
+      "description": "Automates seat counselling, cutoff tracking, affiliation inspections, and secure campus approvals with smooth access for students and faculty on any device.",
       "features": [
         "Single Sign-On Login & Global Search",
-        "Customizable Service Tiles (Core, HR, Finance, Ops)",
+        "Customizable Service Tiles (Academics, HR, Finance, Store, Campus)",
         "University, College & Role Access",
-        "Student & Faculty Android Mobile Apps"
+        "Mobile-Compatible Student & Faculty Portals"
       ],
       "stats": [
         { "label": "Campus Modules", "value": "52+" },
-        { "label": "Mobile Apps", "value": "2 Apps" },
+        { "label": "Compatibility", "value": "Mobile-Ready" },
         { "label": "Access", "value": "Single Sign-On" }
       ],
       "modules": [
@@ -108,8 +108,8 @@
         }
       ],
       "mobileFeatures": [
-        "Student App — Attendance, timetable, exam forms, admit cards, results, and fee payment",
-        "Employee & Faculty App — Location-verified attendance, approvals inbox, payslips, and lecture logs",
+        "Student Portal — Attendance, timetable, exam forms, admit cards, results, and fee payment on mobile",
+        "Employee & Faculty Portal — Location-verified attendance, approvals inbox, payslips, and lecture logs",
         "Field & Inspection — GPS-tagged campus inspection uploads and instant circular alerts"
       ],
       "competitorEdge": [
@@ -119,11 +119,11 @@
       ]
     },
     "finance": {
-      "name": "Budget & Finance Management Platform",
+      "name": "Budget & Finance Management System",
       "shortName": "Budget & Finance",
       "category": "Finance",
-      "tagline": "Unified accounting, budgeting, inventory & statutory compliance for organizations of every scale",
-      "description": "Control vouchers, department payment requests, POs, stock ledgers, bank reconciliation, and statutory tax filings from one role-based finance portal.",
+      "tagline": "Complete accounting, budgeting, inventory, and tax compliance with real-time reporting for organizations of every size.",
+      "description": "Manage vouchers, department payments, purchase orders, stock ledgers, bank reconciliation, and GST/TDS filings from one secure portal.",
       "features": [
         "Maker & Checker Approval Workflows",
         "Office & Role-Based Login",
@@ -149,8 +149,8 @@
           "desc": "Stock Units, Rate & Discount Masters, Sale/Purchase Vouchers, Credit/Debit Notes, Stock Journals, average-rate valuation, Physical Stock Verification & Inward/Outward Transfers."
         },
         {
-          "title": "Financial Statements, Aging & Tax Reports",
-          "desc": "Day Book, Cash Bank Book, Trial Balance, P&L, Balance Sheet, Age-Wise Outstanding, Bank Reconciliation, GSTR-1/2/3B, TDS-GST, TDS 194Q, e-Invoice & e-Way Bill with PDF, Excel & CSV exports."
+          "title": "Financial Statements, Outstanding Dues & Tax Reports",
+          "desc": "Day Book, Cash Bank Book, Trial Balance, Profit & Loss, Balance Sheet, Age-Wise Outstanding, Bank Reconciliation, GSTR-1/2/3B, TDS-GST, TDS 194Q, e-Invoice & e-Way Bill with PDF, Excel & CSV exports."
         }
       ],
       "aiCapabilities": [
@@ -178,7 +178,7 @@
       "name": "HR Bridge (HR & Payroll Management)",
       "shortName": "HR Bridge",
       "category": "HR & Payroll",
-      "tagline": "Unified workforce governance, payroll & AI operations for modern enterprises",
+      "tagline": "Unified workforce governance, payroll & AI operations for modern enterprises.",
       "description": "Track sanctioned vs. working strength, automate monthly salary runs, and resolve employee requests from one central portal.",
       "features": [
         "Sanctioned vs. Working Post Analytics",

@@ -117,7 +117,7 @@ function DeviceShowcase({ product }: DeviceShowcaseProps) {
         />
         <div className="flex items-center justify-between mb-2.5">
           <span className="font-mono-tag text-[11px] uppercase font-bold" style={{ color: product.color }}>
-            {t('detail.mobileAppTitle')}
+            {product.id === 'school-erp' ? t('detail.mobileAppTitle') : t('detail.mobileViewTitle')}
           </span>
           <i className="pi pi-mobile text-xs" style={{ color: 'var(--ink-muted)' }} />
         </div>
@@ -163,7 +163,6 @@ export default function ProductDetailPage({
   const [billingCycle, setBillingCycle] = useState<'annual' | 'multiyear'>('annual');
   const otherProducts = allProducts.filter((p) => p.id !== product.id);
   const activeMod = product.modules[activeModIdx] ?? product.modules[0];
-  const hasLink = Boolean(product.link && product.link !== '#');
   const plans = (t(`detail.plans.${product.id}`, { returnObjects: true }) as ProductPlan[]) || [];
   const oversightKey = product.id === 'school-erp' || product.id === 'iums' ? product.id : 'default';
 
@@ -249,23 +248,10 @@ export default function ProductDetailPage({
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 mb-10">
-              {hasLink ? (
-                <a
-                  href={product.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-7 py-3.5 rounded-full text-xs font-mono-tag uppercase tracking-wider font-semibold btn-primary-pill inline-flex items-center gap-2"
-                >
-                  <span>{t('detail.exploreNow')}</span>
-                  <i className="pi pi-arrow-up-right text-[11px]" />
-                </a>
-              ) : null}
               <button
                 type="button"
                 onClick={() => onRequestDemo(product.name)}
-                className={`px-7 py-3.5 rounded-full text-xs font-mono-tag uppercase tracking-wider font-semibold inline-flex items-center gap-2 cursor-pointer ${
-                  hasLink ? 'btn-secondary-pill' : 'btn-primary-pill'
-                }`}
+                className="px-7 py-3.5 rounded-full text-xs font-mono-tag uppercase tracking-wider font-semibold inline-flex items-center gap-2 cursor-pointer btn-primary-pill"
               >
                 <span>{t('detail.scheduleWalkthrough')}</span>
                 <i className="pi pi-calendar text-[11px]" />
@@ -383,34 +369,18 @@ export default function ProductDetailPage({
                         defaultValue: 'Role-based access · Full audit trail',
                       })}
                     </span>
-                    {hasLink ? (
-                      <a
-                        href={product.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group font-mono-tag text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5"
-                        style={{ color: product.color }}
-                      >
-                        <span>{t('detail.exploreNow')}</span>
-                        <i
-                          className="pi pi-arrow-up-right text-[13px] font-bold transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          style={{ WebkitTextStroke: '0.5px currentColor' }}
-                        />
-                      </a>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => onRequestDemo(product.name)}
-                        className="group font-mono-tag text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer"
-                        style={{ color: product.color }}
-                      >
-                        <span>{t('detail.requestWalkthrough')}</span>
-                        <i
-                          className="pi pi-arrow-right text-[13px] font-bold transition-transform duration-200 group-hover:translate-x-1"
-                          style={{ WebkitTextStroke: '0.5px currentColor' }}
-                        />
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() => onRequestDemo(product.name)}
+                      className="group font-mono-tag text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer"
+                      style={{ color: product.color }}
+                    >
+                      <span>{t('detail.requestWalkthrough')}</span>
+                      <i
+                        className="pi pi-arrow-right text-[13px] font-bold transition-transform duration-200 group-hover:translate-x-1"
+                        style={{ WebkitTextStroke: '0.5px currentColor' }}
+                      />
+                    </button>
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -490,7 +460,7 @@ export default function ProductDetailPage({
                   className="font-sans text-xs uppercase tracking-wider font-bold block mb-0.5"
                   style={{ color: 'var(--green)' }}
                 >
-                  {t('detail.mobileLabel')}
+                  {product.id === 'school-erp' ? t('detail.mobileLabelApps') : t('detail.mobileLabelWeb')}
                 </span>
                 <h3 className="text-xl font-bold" style={{ color: 'var(--ink)' }}>
                   {t('detail.mobileTitle')}
@@ -685,7 +655,7 @@ export default function ProductDetailPage({
             className="mt-6 text-center font-mono-tag text-[11px] uppercase tracking-wider"
             style={{ color: 'var(--ink-muted)' }}
           >
-            {t('detail.plansFooter')}
+            {t(`detail.plansFooters.${product.id}`)}
           </div>
         </div>
       </div>

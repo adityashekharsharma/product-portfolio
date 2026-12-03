@@ -139,8 +139,8 @@ export default function ContactSection({ selectedProduct }: ContactSectionProps)
                     <option value="Integrated University Management System (IUMS)">
                       Integrated University Management System (IUMS)
                     </option>
-                    <option value="Budget & Finance Management Platform">
-                      Budget &amp; Finance Management Platform
+                    <option value="Budget & Finance Management System">
+                      Budget &amp; Finance Management System
                     </option>
                     <option value="HR Bridge (HR & Payroll Management)">
                       HR Bridge (HR &amp; Payroll Management)

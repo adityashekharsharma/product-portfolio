@@ -32,16 +32,13 @@ function SchoolMockup() {
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        {chips.map((chip, idx) => (
+        {chips.map((chip) => (
           <span
             key={chip}
-            className={
-              idx === 0
-                ? 'px-3 py-1.5 rounded-lg bg-neutral-900 text-white text-[11px] font-semibold'
-                : 'px-3 py-1.5 rounded-lg bg-neutral-100 text-neutral-700 text-[11px] font-semibold'
-            }
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50/80 text-indigo-950 border border-indigo-200/70 text-[11px] font-semibold"
           >
-            {chip}
+            <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 shrink-0" />
+            <span>{chip}</span>
           </span>
         ))}
       </div>
@@ -102,10 +99,13 @@ function FinanceMockup() {
         {rows.map((r) => (
           <div
             key={r.label}
-            className="px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs bg-neutral-100"
+            className="px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-2 text-xs bg-neutral-100"
           >
-            <span className="font-semibold text-neutral-700">{r.label}</span>
-            <span className="font-mono-tag font-bold text-neutral-900">{r.val}</span>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />
+              <span className="font-semibold text-neutral-700 leading-snug">{r.label}</span>
+            </div>
+            <span className="font-mono-tag font-bold text-neutral-900 shrink-0">{r.val}</span>
           </div>
         ))}
       </div>
@@ -181,7 +181,6 @@ export default function ProductCard({
   const targetScale = total > 1 ? Math.max(0.92, 1 - (total - 1 - index) * 0.02) : 1;
   const scale = useTransform(scrollYProgress, [0, 1], [1, targetScale]);
 
-  const hasLink = Boolean(product.link && product.link !== '#');
   const isDarkCard = index % 2 === 0;
 
   const renderMockup = () => {
@@ -294,30 +293,16 @@ export default function ProductCard({
                 <i className="pi pi-arrow-right text-[10px]" />
               </button>
 
-              {hasLink ? (
-                <a
-                  href={product.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-mono-tag uppercase tracking-wider font-semibold transition-transform hover:scale-105 ${
-                    isDarkCard ? 'bg-white text-black' : 'btn-primary-pill'
-                  }`}
-                >
-                  <span>{t('productCard.exploreNow')}</span>
-                  <i className="pi pi-arrow-up-right text-[10px]" />
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => onRequestDemo(product.name)}
-                  className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-mono-tag uppercase tracking-wider font-semibold transition-transform hover:scale-105 cursor-pointer ${
-                    isDarkCard ? 'bg-white text-black' : 'btn-primary-pill'
-                  }`}
-                >
-                  <span>{t('productCard.requestDemo')}</span>
-                  <i className="pi pi-calendar text-[10px]" />
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => onRequestDemo(product.name)}
+                className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-mono-tag uppercase tracking-wider font-semibold transition-transform hover:scale-105 cursor-pointer ${
+                  isDarkCard ? 'bg-white text-black' : 'btn-primary-pill'
+                }`}
+              >
+                <span>{t('productCard.requestDemo')}</span>
+                <i className="pi pi-calendar text-[10px]" />
+              </button>
             </div>
           </div>
 
