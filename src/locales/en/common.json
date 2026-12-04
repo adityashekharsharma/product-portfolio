@@ -16,9 +16,8 @@
     }
   },
   "hero": {
-    "badge": "Enterprise ERP Suite · Built for Real Operations",
-    "titlePrefix": "Unified ERP software for",
-    "titleFor": "",
+    "badge": "Enterprise ERP Suite · 4 Integrated Platforms",
+    "titlePrefix": "Unified ERP built for",
     "titleSuffix": "operations.",
     "words": {
       "school-erp": "school",

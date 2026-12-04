@@ -1,39 +1,37 @@
-.hero-blue-banner {
+.hero-obsidian-stage {
   background:
-    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(147, 197, 253, 0.34), transparent 62%),
-    radial-gradient(ellipse 55% 50% at 12% 85%, rgba(56, 189, 248, 0.25), transparent 60%),
-    radial-gradient(ellipse 55% 50% at 88% 85%, rgba(99, 102, 241, 0.32), transparent 60%),
-    linear-gradient(165deg, #0b4fd6 0%, #1d64f2 48%, #4b8bff 100%);
+    radial-gradient(ellipse 60% 50% at 75% 22%, rgba(99, 102, 241, 0.28), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 20% 80%, rgba(14, 165, 233, 0.20), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 85% 85%, rgba(16, 185, 129, 0.14), transparent 60%),
+    linear-gradient(175deg, #060913 0%, #0b1124 52%, #111936 100%);
+}
+
+.hero-perspective-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 42%, black 25%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 42%, black 25%, transparent 100%);
+}
+
+.hero-simulator-shell {
+  background: linear-gradient(180deg, rgba(17, 24, 49, 0.92) 0%, rgba(11, 16, 34, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
-    0 28px 70px -24px rgba(29, 78, 216, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    0 32px 80px -20px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(99, 102, 241, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
-html.dark .hero-blue-banner {
-  background:
-    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(96, 165, 250, 0.26), transparent 62%),
-    radial-gradient(ellipse 55% 50% at 12% 85%, rgba(56, 189, 248, 0.18), transparent 60%),
-    radial-gradient(ellipse 55% 50% at 88% 85%, rgba(99, 102, 241, 0.28), transparent 60%),
-    linear-gradient(165deg, #0a2e8a 0%, #1447c7 50%, #2563eb 100%);
+.hero-dock-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
-.hero-glass-block {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-.hero-preview-card {
-  background: rgba(255, 255, 255, 0.97);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow:
-    0 22px 45px -16px rgba(15, 23, 42, 0.28),
-    0 2px 8px rgba(15, 23, 42, 0.08);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-}
-
-.hero-preview-card:hover {
-  transform: translateY(-6px);
-  box-shadow:
-    0 28px 55px -14px rgba(15, 23, 42, 0.36),
-    0 4px 12px rgba(15, 23, 42, 0.1);
+.hero-dock-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+  transform: translateY(-3px);
 }
