@@ -6,7 +6,7 @@ import './Hero.css';
 
 const HERO_WORD_COLORS: Record<string, string> = {
   'school-erp': '#a6ffff',
-  iums: '#fff066',
+  iums: '#fff740',
   finance: '#ffd470',
   'hr-bridge': '#b8ff72',
 };
