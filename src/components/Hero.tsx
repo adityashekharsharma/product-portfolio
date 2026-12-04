@@ -109,6 +109,21 @@ function MinimalCardGraphic({ productId, color }: { productId: string; color: st
   );
 }
 
+const HERO_GRID_TILES = [
+  { col: -5, row: 1, duration: 5.5, delay: 0.2 },
+  { col: -3, row: 2, duration: 6.4, delay: 1.4 },
+  { col: -2, row: 0, duration: 7.0, delay: 2.6 },
+  { col: 1, row: 1, duration: 5.8, delay: 0.8 },
+  { col: 3, row: 2, duration: 6.6, delay: 2.0 },
+  { col: 4, row: 0, duration: 6.0, delay: 3.1 },
+  { col: -6, row: 3, duration: 6.8, delay: 1.1 },
+  { col: -1, row: 4, duration: 5.4, delay: 2.8 },
+  { col: 2, row: 4, duration: 6.2, delay: 0.5 },
+  { col: 5, row: 3, duration: 7.2, delay: 1.9 },
+  { col: -4, row: 5, duration: 5.9, delay: 3.4 },
+  { col: 0, row: 2, duration: 6.5, delay: 4.0 },
+];
+
 interface HeroProps {
   products: Product[];
   onOpenProduct: (id: string) => void;
@@ -130,14 +145,25 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
   return (
     <section id="hero" className="relative overflow-hidden">
       <div className="hero-rampay-banner relative w-full pt-32 sm:pt-36 px-4 sm:px-8 pb-0 overflow-hidden">
-        {/* Finovia-style light boxy grid pattern + subtle soft square tiles */}
+        {/* Finovia-style light boxy grid pattern + softly animated grid tiles */}
         <div className="hero-boxy-grid pointer-events-none absolute inset-0" aria-hidden="true">
-          <div className="hero-grid-tile absolute left-[calc(50%-256px)] top-[64px] w-[64px] h-[64px]" />
-          <div className="hero-grid-tile absolute left-[calc(50%-128px)] top-[128px] w-[64px] h-[64px]" />
-          <div className="hero-grid-tile absolute left-[calc(50%+64px)] top-[64px] w-[64px] h-[64px]" />
-          <div className="hero-grid-tile absolute left-[calc(50%+192px)] top-[192px] w-[64px] h-[64px]" />
-          <div className="hero-grid-tile absolute left-[calc(50%-320px)] top-[256px] w-[64px] h-[64px] hidden md:block" />
-          <div className="hero-grid-tile absolute left-[calc(50%+128px)] top-[256px] w-[64px] h-[64px] hidden md:block" />
+          {HERO_GRID_TILES.map((tile) => (
+            <motion.div
+              key={`${tile.col}-${tile.row}`}
+              animate={{ opacity: [0, 0.95, 0] }}
+              transition={{
+                duration: tile.duration,
+                delay: tile.delay,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              className="hero-grid-tile absolute w-[64px] h-[64px]"
+              style={{
+                left: `calc(50% + ${tile.col * 64}px)`,
+                top: `${tile.row * 64}px`,
+              }}
+            />
+          ))}
         </div>
 
         {/* Clean Centered Headline + Subtitle + Single Pill CTA */}
