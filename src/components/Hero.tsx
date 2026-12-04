@@ -4,18 +4,18 @@ import { useTranslation } from 'react-i18next';
 import type { Product } from '../types/product';
 import './Hero.css';
 
-const HERO_WORD_COLORS: Record<string, string> = {
-  'school-erp': '#67e8f9',
-  iums: '#fde047',
-  finance: '#ffbe55',
-  'hr-bridge': '#7dd3fc',
+const HERO_WORD_GRADIENTS: Record<string, string> = {
+  'school-erp': 'linear-gradient(90deg, #1a73e8 0%, #3b82f6 55%, #0ea5e9 100%)',
+  iums: 'linear-gradient(90deg, #ea8600 0%, #f59e0b 55%, #fbbf24 100%)',
+  finance: 'linear-gradient(90deg, #0d9488 0%, #10b981 55%, #34d399 100%)',
+  'hr-bridge': 'linear-gradient(90deg, #4f46e5 0%, #7c3aed 55%, #8b5cf6 100%)',
 };
 
 function DynamicHeroWord({ product }: { product: Product | undefined }) {
   const { t } = useTranslation();
   if (!product) return null;
   const word = t(`hero.words.${product.id}`, { defaultValue: product.shortName.toLowerCase() });
-  const wordColor = HERO_WORD_COLORS[product.id] ?? '#fde047';
+  const gradient = HERO_WORD_GRADIENTS[product.id] ?? HERO_WORD_GRADIENTS['school-erp'];
 
   return (
     <span className="inline-flex items-baseline overflow-hidden align-baseline">
@@ -26,10 +26,9 @@ function DynamicHeroWord({ product }: { product: Product | undefined }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-block italic pr-1.5"
+          className="inline-block italic pr-2 bg-clip-text text-transparent"
           style={{
-            color: wordColor,
-            textShadow: '0 2px 14px rgba(10, 35, 100, 0.25)',
+            backgroundImage: gradient,
           }}
         >
           {word}
@@ -186,8 +185,8 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[52px] leading-[1.2] mb-6 text-white"
-            style={{ letterSpacing: '0.01em' }}
+            className="font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[52px] leading-[1.2] mb-6"
+            style={{ color: 'var(--ink)', letterSpacing: '0.01em' }}
           >
             {t('hero.titlePrefix')}
             <br />
@@ -198,7 +197,8 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="text-sm sm:text-base max-w-3xl mx-auto leading-relaxed mb-8 text-white/90"
+            className="text-sm sm:text-base max-w-3xl mx-auto leading-relaxed mb-8"
+            style={{ color: 'var(--ink-muted)' }}
           >
             {t('hero.subtitle')}
           </motion.p>
@@ -214,7 +214,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
               onClick={() =>
                 document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })
               }
-              className="px-7 py-3 rounded-full text-sm font-semibold bg-white text-slate-900 hover:bg-blue-50 shadow-lg shadow-blue-950/20 inline-flex items-center gap-2 transition-transform hover:-translate-y-0.5 cursor-pointer"
+              className="px-7 py-3 rounded-full text-sm font-semibold bg-[#1a73e8] text-white hover:bg-[#1557b0] shadow-lg shadow-blue-600/25 inline-flex items-center gap-2 transition-transform hover:-translate-y-0.5 cursor-pointer"
             >
               <span>{t('hero.exploreCta')}</span>
               <i className="pi pi-arrow-right text-xs" />
