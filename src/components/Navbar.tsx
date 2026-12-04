@@ -83,13 +83,9 @@ export default function Navbar({
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
       className="navbar-header fixed inset-x-0 top-0 z-50 flex justify-center px-4"
-      style={{ paddingTop: scrolled ? 12 : 20 }}
+      style={{ paddingTop: scrolled ? 10 : 14 }}
     >
-      <div
-        className={`navbar-pill-bar w-full max-w-7xl flex items-center justify-between px-5 py-2.5 rounded-full ${
-          scrolled || activeProductId ? 'nav-pill shadow-lg' : 'bg-transparent'
-        }`}
-      >
+      <div className="navbar-pill-bar w-full max-w-7xl flex items-center justify-between px-5 py-2 rounded-full nav-pill shadow-lg">
         {/* Logo */}
         <button
           onClick={() => goSection('hero')}

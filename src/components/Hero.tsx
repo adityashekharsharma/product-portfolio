@@ -119,14 +119,21 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
   const heroCards = products.slice(0, 4);
 
   return (
-    <section id="hero" className="relative pt-24 pb-8 px-4 sm:px-6 overflow-hidden">
-      <div className="hero-rampay-banner relative max-w-7xl mx-auto rounded-[28px] md:rounded-[34px] pt-14 sm:pt-16 px-5 sm:px-10 pb-0 overflow-hidden">
-        {/* Soft vertical architectural blocks (Rampay background detail) */}
+    <section id="hero" className="relative overflow-hidden">
+      <div className="hero-rampay-banner relative w-full pt-24 sm:pt-28 px-4 sm:px-8 pb-0 rounded-b-[28px] md:rounded-b-[40px] overflow-hidden">
+        {/* Full Stepped Translucent White Card Pattern (Rampay-style skyline behind bottom cards) */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="hero-rampay-block absolute left-6 bottom-6 w-28 h-36 rounded-2xl opacity-55 hidden md:block" />
-          <div className="hero-rampay-block absolute left-28 bottom-24 w-24 h-32 rounded-2xl opacity-40 hidden lg:block" />
-          <div className="hero-rampay-block absolute right-6 bottom-6 w-28 h-36 rounded-2xl opacity-55 hidden md:block" />
-          <div className="hero-rampay-block absolute right-28 bottom-24 w-24 h-32 rounded-2xl opacity-40 hidden lg:block" />
+          {/* Left cascade */}
+          <div className="hero-rampay-block absolute left-[1%] bottom-0 w-36 h-44 rounded-t-3xl opacity-50 hidden sm:block" />
+          <div className="hero-rampay-block absolute left-[8%] bottom-0 w-40 h-60 rounded-t-3xl opacity-70 hidden md:block" />
+          <div className="hero-rampay-block absolute left-[17%] bottom-0 w-44 h-72 rounded-t-3xl opacity-55 hidden lg:block" />
+          <div className="hero-rampay-block absolute left-[28%] bottom-0 w-40 h-52 rounded-t-3xl opacity-35 hidden xl:block" />
+
+          {/* Right cascade */}
+          <div className="hero-rampay-block absolute right-[1%] bottom-0 w-36 h-44 rounded-t-3xl opacity-50 hidden sm:block" />
+          <div className="hero-rampay-block absolute right-[8%] bottom-0 w-40 h-60 rounded-t-3xl opacity-70 hidden md:block" />
+          <div className="hero-rampay-block absolute right-[17%] bottom-0 w-44 h-72 rounded-t-3xl opacity-55 hidden lg:block" />
+          <div className="hero-rampay-block absolute right-[28%] bottom-0 w-40 h-52 rounded-t-3xl opacity-35 hidden xl:block" />
         </div>
 
         {/* Clean Centered Headline + Subtitle + Single Pill CTA */}
@@ -147,7 +154,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-7 text-white/85"
+            className="text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-6 text-white/85"
           >
             {t('hero.subtitle')}
           </motion.p>
@@ -156,7 +163,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.18 }}
-            className="flex justify-center mb-12 sm:mb-14"
+            className="flex justify-center mb-10 sm:mb-12"
           >
             <button
               type="button"
@@ -172,7 +179,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
         </div>
 
         {/* 4 Clean Minimal Visual Cards Peeking Up from the Bottom (Rampay Style) */}
-        <div className="relative z-10 max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end pb-6 lg:pb-0">
+        <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end pb-6 lg:pb-0">
           {heroCards.map((product, idx) => {
             const stat = product.stats[0];
             const archClass = idx === 1 || idx === 2 ? 'lg:translate-y-0' : 'lg:translate-y-4';
