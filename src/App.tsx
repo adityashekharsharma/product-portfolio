@@ -4,6 +4,7 @@ import type { ThemeMode } from './types/product';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import TrustBar from './components/TrustBar';
+import ProductShowcaseStrip from './components/ProductShowcaseStrip';
 import HowItWorks from './components/HowItWorks';
 import ProductsSection from './components/ProductsSection';
 import PlatformDifferentiators from './components/PlatformDifferentiators';
@@ -111,6 +112,7 @@ export default function App() {
           <>
             <Hero products={localizedProducts} onOpenProduct={openProduct} />
             <TrustBar />
+            <ProductShowcaseStrip products={localizedProducts} onOpenProduct={openProduct} />
             <HowItWorks />
             <ProductsSection
               products={localizedProducts}

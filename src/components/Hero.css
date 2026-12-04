@@ -1,15 +1,39 @@
-.hero-ambient-gradient {
+.hero-blue-banner {
   background:
-    radial-gradient(ellipse 65% 50% at 50% 0%, rgba(91, 94, 244, 0.12), transparent 68%),
-    radial-gradient(ellipse 65% 55% at 14% 96%, rgba(14, 165, 233, 0.17), transparent 65%),
-    radial-gradient(ellipse 65% 55% at 86% 96%, rgba(91, 94, 244, 0.18), transparent 65%),
-    radial-gradient(ellipse 50% 45% at 50% 92%, rgba(16, 185, 129, 0.13), transparent 62%);
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(147, 197, 253, 0.34), transparent 62%),
+    radial-gradient(ellipse 55% 50% at 12% 85%, rgba(56, 189, 248, 0.25), transparent 60%),
+    radial-gradient(ellipse 55% 50% at 88% 85%, rgba(99, 102, 241, 0.32), transparent 60%),
+    linear-gradient(165deg, #0b4fd6 0%, #1d64f2 48%, #4b8bff 100%);
+  box-shadow:
+    0 28px 70px -24px rgba(29, 78, 216, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
-.hero-dot-matrix {
-  background-image: radial-gradient(var(--border-strong) 1.25px, transparent 1.25px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 32%, black 100%);
-  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 32%, black 100%);
-  opacity: 0.75;
+html.dark .hero-blue-banner {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(96, 165, 250, 0.26), transparent 62%),
+    radial-gradient(ellipse 55% 50% at 12% 85%, rgba(56, 189, 248, 0.18), transparent 60%),
+    radial-gradient(ellipse 55% 50% at 88% 85%, rgba(99, 102, 241, 0.28), transparent 60%),
+    linear-gradient(165deg, #0a2e8a 0%, #1447c7 50%, #2563eb 100%);
+}
+
+.hero-glass-block {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.hero-preview-card {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 22px 45px -16px rgba(15, 23, 42, 0.28),
+    0 2px 8px rgba(15, 23, 42, 0.08);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.hero-preview-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 28px 55px -14px rgba(15, 23, 42, 0.36),
+    0 4px 12px rgba(15, 23, 42, 0.1);
 }
