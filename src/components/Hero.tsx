@@ -228,15 +228,20 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
                 }}
                 className={`hero-rampay-card group text-left rounded-2xl lg:rounded-t-2xl lg:rounded-b-none p-5 hover:-translate-y-1 cursor-pointer ${archClass}`}
               >
-                <div className="flex items-center gap-2 mb-3">
-                  <span
-                    className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-                    style={{ backgroundColor: `${product.color}18`, color: product.color }}
-                  >
-                    <i className={`pi ${product.icon} text-xs`} />
-                  </span>
-                  <span className="text-xs font-bold text-slate-900 truncate">
-                    {product.shortName}
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span
+                      className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+                      style={{ backgroundColor: `${product.color}18`, color: product.color }}
+                    >
+                      <i className={`pi ${product.icon} text-xs`} />
+                    </span>
+                    <span className="text-xs font-bold text-slate-900 truncate">
+                      {product.shortName}
+                    </span>
+                  </div>
+                  <span className="w-6 h-6 rounded-full bg-slate-100 group-hover:bg-slate-900 text-slate-500 group-hover:text-white flex items-center justify-center transition-all duration-200 shrink-0">
+                    <i className="pi pi-arrow-up-right text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </span>
                 </div>
 
