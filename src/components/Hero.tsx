@@ -110,18 +110,29 @@ function MinimalCardGraphic({ productId, color }: { productId: string; color: st
 }
 
 const HERO_GRID_TILES = [
-  { col: -5, row: 1, duration: 5.5, delay: 0.2 },
-  { col: -3, row: 2, duration: 6.4, delay: 1.4 },
-  { col: -2, row: 0, duration: 7.0, delay: 2.6 },
-  { col: 1, row: 1, duration: 5.8, delay: 0.8 },
-  { col: 3, row: 2, duration: 6.6, delay: 2.0 },
-  { col: 4, row: 0, duration: 6.0, delay: 3.1 },
-  { col: -6, row: 3, duration: 6.8, delay: 1.1 },
-  { col: -1, row: 4, duration: 5.4, delay: 2.8 },
-  { col: 2, row: 4, duration: 6.2, delay: 0.5 },
-  { col: 5, row: 3, duration: 7.2, delay: 1.9 },
-  { col: -4, row: 5, duration: 5.9, delay: 3.4 },
-  { col: 0, row: 2, duration: 6.5, delay: 4.0 },
+  // Far left & mid-left
+  { col: -13, row: 1, duration: 4.8, delay: 0.3 },
+  { col: -11, row: 3, duration: 5.6, delay: 1.5 },
+  { col: -10, row: 2, duration: 5.2, delay: 0.7 },
+  { col: -9, row: 5, duration: 6.1, delay: 2.2 },
+  { col: -8, row: 1, duration: 5.4, delay: 1.0 },
+  { col: -7, row: 4, duration: 6.4, delay: 2.8 },
+  { col: -6, row: 2, duration: 5.0, delay: 0.4 },
+  { col: -5, row: 6, duration: 5.8, delay: 1.9 },
+  // Center-left & center-right
+  { col: -3, row: 1, duration: 5.5, delay: 1.2 },
+  { col: -2, row: 3, duration: 6.2, delay: 2.5 },
+  { col: 1, row: 2, duration: 5.3, delay: 0.6 },
+  { col: 3, row: 1, duration: 5.9, delay: 1.8 },
+  { col: 4, row: 4, duration: 6.5, delay: 3.0 },
+  // Mid-right & far right
+  { col: 6, row: 2, duration: 5.1, delay: 0.9 },
+  { col: 7, row: 5, duration: 6.0, delay: 2.1 },
+  { col: 8, row: 1, duration: 5.7, delay: 1.3 },
+  { col: 9, row: 3, duration: 6.3, delay: 2.7 },
+  { col: 10, row: 6, duration: 5.4, delay: 0.5 },
+  { col: 11, row: 2, duration: 5.8, delay: 1.6 },
+  { col: 13, row: 4, duration: 5.2, delay: 2.4 },
 ];
 
 interface HeroProps {
@@ -159,7 +170,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
               }}
               className="hero-grid-tile absolute w-[64px] h-[64px]"
               style={{
-                left: `calc(50% + ${tile.col * 64}px)`,
+                left: `calc(50% - 32px + ${tile.col * 64}px)`,
                 top: `${tile.row * 64}px`,
               }}
             />
