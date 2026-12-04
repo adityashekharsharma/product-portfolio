@@ -5,10 +5,10 @@ import type { Product } from '../types/product';
 import './Hero.css';
 
 const HERO_WORD_COLORS: Record<string, string> = {
-  'school-erp': '#bae6fd',
-  iums: '#fde68a',
-  finance: '#fed7aa',
-  'hr-bridge': '#e0e7ff',
+  'school-erp': '#67e8f9',
+  iums: '#fde047',
+  finance: '#ffbe55',
+  'hr-bridge': '#7dd3fc',
 };
 
 function DynamicHeroWord({ product }: { product: Product | undefined }) {
@@ -27,7 +27,10 @@ function DynamicHeroWord({ product }: { product: Product | undefined }) {
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
           className="inline-block italic pr-1.5"
-          style={{ color: wordColor }}
+          style={{
+            color: wordColor,
+            textShadow: '0 2px 14px rgba(10, 35, 100, 0.25)',
+          }}
         >
           {word}
         </motion.span>
