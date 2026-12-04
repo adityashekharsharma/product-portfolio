@@ -4,10 +4,18 @@ import { useTranslation } from 'react-i18next';
 import type { Product } from '../types/product';
 import './Hero.css';
 
+const HERO_WORD_COLORS: Record<string, string> = {
+  'school-erp': '#a5f3fc',
+  iums: '#fde047',
+  finance: '#6ee7b7',
+  'hr-bridge': '#fbcfe8',
+};
+
 function DynamicHeroWord({ product }: { product: Product | undefined }) {
   const { t } = useTranslation();
   if (!product) return null;
   const word = t(`hero.words.${product.id}`, { defaultValue: product.shortName.toLowerCase() });
+  const wordColor = HERO_WORD_COLORS[product.id] ?? '#fde047';
 
   return (
     <span className="inline-flex items-baseline overflow-hidden align-baseline">
@@ -18,7 +26,8 @@ function DynamicHeroWord({ product }: { product: Product | undefined }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-block italic pr-1.5 text-sky-100"
+          className="inline-block italic pr-1.5"
+          style={{ color: wordColor }}
         >
           {word}
         </motion.span>
