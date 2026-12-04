@@ -121,19 +121,14 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
   return (
     <section id="hero" className="relative overflow-hidden">
       <div className="hero-rampay-banner relative w-full pt-24 sm:pt-28 px-4 sm:px-8 pb-0 rounded-b-[28px] md:rounded-b-[40px] overflow-hidden">
-        {/* Full Stepped Translucent White Card Pattern (Rampay-style skyline behind bottom cards) */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          {/* Left cascade */}
-          <div className="hero-rampay-block absolute left-[1%] bottom-0 w-36 h-44 rounded-t-3xl opacity-50 hidden sm:block" />
-          <div className="hero-rampay-block absolute left-[8%] bottom-0 w-40 h-60 rounded-t-3xl opacity-70 hidden md:block" />
-          <div className="hero-rampay-block absolute left-[17%] bottom-0 w-44 h-72 rounded-t-3xl opacity-55 hidden lg:block" />
-          <div className="hero-rampay-block absolute left-[28%] bottom-0 w-40 h-52 rounded-t-3xl opacity-35 hidden xl:block" />
-
-          {/* Right cascade */}
-          <div className="hero-rampay-block absolute right-[1%] bottom-0 w-36 h-44 rounded-t-3xl opacity-50 hidden sm:block" />
-          <div className="hero-rampay-block absolute right-[8%] bottom-0 w-40 h-60 rounded-t-3xl opacity-70 hidden md:block" />
-          <div className="hero-rampay-block absolute right-[17%] bottom-0 w-44 h-72 rounded-t-3xl opacity-55 hidden lg:block" />
-          <div className="hero-rampay-block absolute right-[28%] bottom-0 w-40 h-52 rounded-t-3xl opacity-35 hidden xl:block" />
+        {/* Finovia-style light boxy grid pattern + subtle soft square tiles */}
+        <div className="hero-boxy-grid pointer-events-none absolute inset-0" aria-hidden="true">
+          <div className="hero-grid-tile absolute left-[calc(50%-256px)] top-[64px] w-[64px] h-[64px]" />
+          <div className="hero-grid-tile absolute left-[calc(50%-128px)] top-[128px] w-[64px] h-[64px]" />
+          <div className="hero-grid-tile absolute left-[calc(50%+64px)] top-[64px] w-[64px] h-[64px]" />
+          <div className="hero-grid-tile absolute left-[calc(50%+192px)] top-[192px] w-[64px] h-[64px]" />
+          <div className="hero-grid-tile absolute left-[calc(50%-320px)] top-[256px] w-[64px] h-[64px] hidden md:block" />
+          <div className="hero-grid-tile absolute left-[calc(50%+128px)] top-[256px] w-[64px] h-[64px] hidden md:block" />
         </div>
 
         {/* Clean Centered Headline + Subtitle + Single Pill CTA */}
