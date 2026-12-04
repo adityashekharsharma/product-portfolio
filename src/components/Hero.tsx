@@ -5,17 +5,17 @@ import type { Product } from '../types/product';
 import './Hero.css';
 
 const HERO_WORD_COLORS: Record<string, string> = {
-  'school-erp': '#7dd3fc',
-  iums: '#fde047',
-  finance: '#6ee7b7',
-  'hr-bridge': '#fed7aa',
+  'school-erp': '#a6ffff',
+  iums: '#fff740',
+  finance: '#ffd470',
+  'hr-bridge': '#b8ff72',
 };
 
 function DynamicHeroWord({ product }: { product: Product | undefined }) {
   const { t } = useTranslation();
   if (!product) return null;
   const word = t(`hero.words.${product.id}`, { defaultValue: product.shortName.toLowerCase() });
-  const wordColor = HERO_WORD_COLORS[product.id] ?? '#fde047';
+  const wordColor = HERO_WORD_COLORS[product.id] ?? '#fdd663';
 
   return (
     <span className="inline-flex items-baseline overflow-hidden align-baseline">
@@ -26,8 +26,11 @@ function DynamicHeroWord({ product }: { product: Product | undefined }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-block pr-1.5"
-          style={{ color: wordColor }}
+          className="inline-block italic pr-1.5"
+          style={{
+            color: wordColor,
+            textShadow: '0 2px 16px rgba(10, 35, 100, 0.28)',
+          }}
         >
           {word}
         </motion.span>
@@ -39,7 +42,7 @@ function DynamicHeroWord({ product }: { product: Product | undefined }) {
 function MinimalCardGraphic({ productId, color }: { productId: string; color: string }) {
   if (productId === 'iums') {
     return (
-      <svg viewBox="0 0 180 40" className="w-full h-10 mt-3.5 overflow-visible" aria-hidden="true">
+      <svg viewBox="0 0 180 44" className="w-full h-11 mt-4 overflow-visible" aria-hidden="true">
         <defs>
           <linearGradient id="rampayIumsGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor={color} stopOpacity="0.22" />
@@ -47,11 +50,11 @@ function MinimalCardGraphic({ productId, color }: { productId: string; color: st
           </linearGradient>
         </defs>
         <path
-          d="M0 32 C28 30, 46 16, 72 22 C98 28, 118 10, 146 14 C162 16, 172 8, 180 6 L180 40 L0 40 Z"
+          d="M0 36 C28 34, 46 18, 72 24 C98 30, 118 12, 146 16 C162 18, 172 10, 180 8 L180 44 L0 44 Z"
           fill="url(#rampayIumsGrad)"
         />
         <path
-          d="M0 32 C28 30, 46 16, 72 22 C98 28, 118 10, 146 14 C162 16, 172 8, 180 6"
+          d="M0 36 C28 34, 46 18, 72 24 C98 30, 118 12, 146 16 C162 18, 172 10, 180 8"
           fill="none"
           stroke={color}
           strokeWidth="2.2"
@@ -63,7 +66,7 @@ function MinimalCardGraphic({ productId, color }: { productId: string; color: st
 
   if (productId === 'finance') {
     return (
-      <div className="mt-3.5 flex items-end gap-1.5 h-10" aria-hidden="true">
+      <div className="mt-4 flex items-end gap-1.5 h-11" aria-hidden="true">
         {[40, 66, 52, 84, 70, 96].map((h, i) => (
           <span
             key={h}
@@ -80,7 +83,7 @@ function MinimalCardGraphic({ productId, color }: { productId: string; color: st
 
   if (productId === 'hr-bridge') {
     return (
-      <div className="mt-3.5 pt-2 space-y-2" aria-hidden="true">
+      <div className="mt-4 pt-2 space-y-2" aria-hidden="true">
         <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
           <div className="h-full w-4/5 rounded-full" style={{ backgroundColor: color }} />
         </div>
@@ -95,7 +98,7 @@ function MinimalCardGraphic({ productId, color }: { productId: string; color: st
   }
 
   return (
-    <div className="mt-3.5 flex items-center gap-2 pt-2" aria-hidden="true">
+    <div className="mt-4 flex items-center gap-2 pt-2" aria-hidden="true">
       <span
         className="px-2.5 py-1 rounded-lg text-[11px] font-semibold"
         style={{ backgroundColor: `${color}14`, color }}
@@ -108,6 +111,32 @@ function MinimalCardGraphic({ productId, color }: { productId: string; color: st
     </div>
   );
 }
+
+const HERO_GRID_TILES = [
+  // Far left & mid-left
+  { col: -13, row: 1, duration: 4.8, delay: 0.3 },
+  { col: -11, row: 3, duration: 5.6, delay: 1.5 },
+  { col: -10, row: 2, duration: 5.2, delay: 0.7 },
+  { col: -9, row: 5, duration: 6.1, delay: 2.2 },
+  { col: -8, row: 1, duration: 5.4, delay: 1.0 },
+  { col: -7, row: 4, duration: 6.4, delay: 2.8 },
+  { col: -6, row: 2, duration: 5.0, delay: 0.4 },
+  { col: -5, row: 6, duration: 5.8, delay: 1.9 },
+  // Center-left & center-right
+  { col: -3, row: 1, duration: 5.5, delay: 1.2 },
+  { col: -2, row: 3, duration: 6.2, delay: 2.5 },
+  { col: 1, row: 2, duration: 5.3, delay: 0.6 },
+  { col: 3, row: 1, duration: 5.9, delay: 1.8 },
+  { col: 4, row: 4, duration: 6.5, delay: 3.0 },
+  // Mid-right & far right
+  { col: 6, row: 2, duration: 5.1, delay: 0.9 },
+  { col: 7, row: 5, duration: 6.0, delay: 2.1 },
+  { col: 8, row: 1, duration: 5.7, delay: 1.3 },
+  { col: 9, row: 3, duration: 6.3, delay: 2.7 },
+  { col: 10, row: 6, duration: 5.4, delay: 0.5 },
+  { col: 11, row: 2, duration: 5.8, delay: 1.6 },
+  { col: 13, row: 4, duration: 5.2, delay: 2.4 },
+];
 
 interface HeroProps {
   products: Product[];
@@ -129,29 +158,36 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
 
   return (
     <section id="hero" className="relative overflow-hidden">
-      <div className="hero-rampay-banner relative w-full pt-28 sm:pt-32 pb-12 sm:pb-14 px-4 sm:px-6 overflow-hidden">
-        {/* Subtle Architectural Grid */}
-        <div className="hero-subtle-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="hero-rampay-banner relative w-full pt-32 sm:pt-36 px-4 sm:px-8 pb-0 overflow-hidden">
+        {/* Finovia-style light boxy grid pattern + softly animated grid tiles */}
+        <div className="hero-boxy-grid pointer-events-none absolute inset-0" aria-hidden="true">
+          {HERO_GRID_TILES.map((tile) => (
+            <motion.div
+              key={`${tile.col}-${tile.row}`}
+              animate={{ opacity: [0, 0.95, 0] }}
+              transition={{
+                duration: tile.duration,
+                delay: tile.delay,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              className="hero-grid-tile absolute w-[64px] h-[64px]"
+              style={{
+                left: `calc(50% - 32px + ${tile.col * 64}px)`,
+                top: `${tile.row * 64}px`,
+              }}
+            />
+          ))}
+        </div>
 
-        {/* Clean Centered Modern Sans-Serif Headline + Subtitle + Dual CTAs */}
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="mb-5 flex justify-center"
-          >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide bg-white/12 text-blue-100 border border-white/20 backdrop-blur-md">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              {t('hero.badge')}
-            </span>
-          </motion.div>
-
+        {/* Clean Centered Headline + Subtitle + Single Pill CTA */}
+        <div className="relative z-10 max-w-5xl mx-auto text-center">
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-bold leading-[1.14] tracking-tight mb-5 text-white"
+            className="font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[52px] leading-[1.2] mb-6 text-white"
+            style={{ letterSpacing: '0.01em' }}
           >
             {t('hero.titlePrefix')}
             <br />
@@ -162,7 +198,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="text-sm sm:text-base max-w-3xl mx-auto leading-relaxed mb-8 text-blue-100/90"
+            className="text-sm sm:text-base max-w-3xl mx-auto leading-relaxed mb-8 text-white/90"
           >
             {t('hero.subtitle')}
           </motion.p>
@@ -171,55 +207,41 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.18 }}
-            className="flex flex-wrap items-center justify-center gap-3 mb-12"
+            className="flex justify-center mb-14 sm:mb-16"
           >
             <button
               type="button"
               onClick={() =>
                 document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })
               }
-              className="px-7 py-3 rounded-full text-sm font-semibold bg-white text-slate-900 hover:bg-blue-50 shadow-lg shadow-blue-950/25 inline-flex items-center gap-2 transition-transform hover:-translate-y-0.5 cursor-pointer"
+              className="px-7 py-3 rounded-full text-sm font-semibold bg-white text-slate-900 hover:bg-blue-50 shadow-lg shadow-blue-950/20 inline-flex items-center gap-2 transition-transform hover:-translate-y-0.5 cursor-pointer"
             >
               <span>{t('hero.exploreCta')}</span>
               <i className="pi pi-arrow-right text-xs" />
             </button>
-            <button
-              type="button"
-              onClick={() =>
-                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
-              }
-              className="px-7 py-3 rounded-full text-sm font-semibold bg-white/10 text-white border border-white/25 hover:bg-white/20 backdrop-blur-md inline-flex items-center gap-2 transition-colors cursor-pointer"
-            >
-              <span>{t('hero.bookCta')}</span>
-            </button>
           </motion.div>
         </div>
 
-        {/* 4 Floating Full-Width Cards Aligned to max-w-7xl (matching Navbar width) */}
-        <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+        {/* 4 Clean Minimal Visual Cards Peeking Up from the Bottom (Rampay Style) */}
+        <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end pb-6 lg:pb-0">
           {heroCards.map((product, idx) => {
             const stat = product.stats[0];
-            const isHighlighted = currentProduct?.id === product.id;
+            const archClass = idx === 1 || idx === 2 ? 'lg:translate-y-0' : 'lg:translate-y-4';
 
             return (
-              <motion.button
-                key={product.id}
-                type="button"
-                onClick={() => onOpenProduct(product.id)}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                whileHover={{ y: -5 }}
-                transition={{
-                  opacity: { duration: 0.45, delay: 0.18 + idx * 0.06 },
-                  y: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
-                }}
-                className="hero-rampay-card group w-full text-left rounded-2xl p-5 flex flex-col justify-between cursor-pointer"
-                style={{
-                  outline: isHighlighted ? `2px solid ${product.color}` : 'none',
-                  outlineOffset: '-2px',
-                }}
-              >
-                <div>
+              <div key={product.id} className={archClass}>
+                <motion.button
+                  type="button"
+                  onClick={() => onOpenProduct(product.id)}
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  whileHover={{ y: -6 }}
+                  transition={{
+                    opacity: { duration: 0.5, delay: 0.2 + idx * 0.07 },
+                    y: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
+                  }}
+                  className="hero-rampay-card group w-full text-left rounded-2xl lg:rounded-t-2xl lg:rounded-b-none p-5 cursor-pointer"
+                >
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <div className="flex items-center gap-2 min-w-0">
                       <span
@@ -243,10 +265,10 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
                   <div className="text-[11px] font-medium text-slate-500 mt-0.5 truncate">
                     {stat?.label ?? product.category}
                   </div>
-                </div>
 
-                <MinimalCardGraphic productId={product.id} color={product.color} />
-              </motion.button>
+                  <MinimalCardGraphic productId={product.id} color={product.color} />
+                </motion.button>
+              </div>
             );
           })}
         </div>
