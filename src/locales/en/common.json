@@ -16,17 +16,17 @@
     }
   },
   "hero": {
-    "badge": "One Platform · Multiple Solutions",
-    "titlePrefix": "The unified ERP built",
-    "titleFor": "for",
-    "titleSuffix": " management.",
+    "badge": "Enterprise ERP Suite · Built for Real Operations",
+    "titlePrefix": "Unified ERP software for",
+    "titleFor": "",
+    "titleSuffix": "operations.",
     "words": {
       "school-erp": "school",
       "iums": "university",
       "finance": "budget & finance",
       "hr-bridge": "HR & payroll"
     },
-    "subtitle": "We build complete ERP systems for schools, universities, budget & finance, and HR & payroll — bringing role-based access, mobile apps, real-time reporting, and paperless workflows into one place.",
+    "subtitle": "We build end-to-end digital platforms for schools, universities, finance departments, and HR teams — covering admissions, attendance, accounting, tax compliance, and payroll in one connected ecosystem.",
     "exploreCta": "Explore Products",
     "bookCta": "Book a Demo"
   },

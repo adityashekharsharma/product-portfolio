@@ -27,94 +27,6 @@ function DynamicHeroWord({ product }: { product: Product | undefined }) {
   );
 }
 
-function MiniCardVisual({ productId, color }: { productId: string; color: string }) {
-  if (productId === 'iums') {
-    return (
-      <svg viewBox="0 0 180 46" className="w-full h-11 mt-2.5 overflow-visible" aria-hidden="true">
-        <defs>
-          <linearGradient id="iumsSparkGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={color} stopOpacity="0.28" />
-            <stop offset="100%" stopColor={color} stopOpacity="0.02" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M0 36 C28 36, 40 18, 65 24 C90 30, 105 12, 130 16 C152 20, 165 8, 180 10 L180 46 L0 46 Z"
-          fill="url(#iumsSparkGrad)"
-        />
-        <motion.path
-          d="M0 36 C28 36, 40 18, 65 24 C90 30, 105 12, 130 16 C152 20, 165 8, 180 10"
-          fill="none"
-          stroke={color}
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          initial={{ pathLength: 0.3, opacity: 0.6 }}
-          animate={{ pathLength: 1, opacity: 1 }}
-          transition={{ duration: 1.1, ease: 'easeOut' }}
-        />
-      </svg>
-    );
-  }
-
-  if (productId === 'finance') {
-    return (
-      <div className="mt-3 flex items-end gap-1.5 h-10" aria-hidden="true">
-        {[42, 68, 54, 86, 72, 96].map((pct, i) => (
-          <motion.span
-            key={pct}
-            initial={{ scaleY: 0.4 }}
-            animate={{ scaleY: [0.78, 1, 0.85, 1] }}
-            transition={{ duration: 3.2, delay: i * 0.15, repeat: Infinity, ease: 'easeInOut' }}
-            className="flex-1 rounded-t-md origin-bottom"
-            style={{
-              height: `${pct}%`,
-              backgroundColor: i >= 4 ? color : `${color}38`,
-            }}
-          />
-        ))}
-      </div>
-    );
-  }
-
-  if (productId === 'hr-bridge') {
-    return (
-      <div className="mt-3 space-y-1.5" aria-hidden="true">
-        <div className="flex items-center justify-between text-[10px] font-semibold text-slate-500">
-          <span>Payroll &amp; Staff Sync</span>
-          <span style={{ color }}>99.4%</span>
-        </div>
-        <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
-          <motion.div
-            initial={{ width: '40%' }}
-            animate={{ width: '92%' }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-            className="h-full rounded-full"
-            style={{ backgroundColor: color }}
-          />
-        </div>
-        <div className="flex items-center gap-1.5 pt-0.5">
-          <span className="w-2 h-2 rounded-full bg-emerald-500" />
-          <span className="text-[10px] font-medium text-slate-500">GPF, Leave &amp; RTI Ready</span>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="mt-3 space-y-1.5" aria-hidden="true">
-      <div className="grid grid-cols-2 gap-1.5">
-        <div className="rounded-lg bg-indigo-50/90 px-2 py-1.5">
-          <div className="text-[9px] font-semibold text-indigo-500 uppercase">Apps</div>
-          <div className="text-xs font-bold text-slate-900">4 Mobile</div>
-        </div>
-        <div className="rounded-lg bg-emerald-50/90 px-2 py-1.5">
-          <div className="text-[9px] font-semibold text-emerald-600 uppercase">Mode</div>
-          <div className="text-xs font-bold text-slate-900">Paperless</div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 interface HeroProps {
   products: Product[];
   onOpenProduct: (id: string) => void;
@@ -135,18 +47,18 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
   const heroCards = products.slice(0, 4);
 
   return (
-    <section id="hero" className="relative pt-24 pb-8 px-4 sm:px-6 overflow-hidden">
-      <div className="hero-blue-banner relative max-w-7xl mx-auto rounded-[28px] md:rounded-[36px] pt-12 sm:pt-16 px-5 sm:px-10 pb-0 overflow-hidden">
+    <section id="hero" className="relative pt-24 pb-6 overflow-hidden">
+      <div className="hero-blue-banner relative w-full pt-12 sm:pt-16 px-4 sm:px-8 pb-8 lg:pb-0 overflow-hidden">
         {/* Decorative architectural glass blocks (Rampay-inspired) */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="hero-glass-block absolute -left-8 bottom-10 w-36 h-44 rounded-3xl opacity-65" />
-          <div className="hero-glass-block absolute left-20 bottom-28 w-28 h-36 rounded-3xl opacity-45 hidden md:block" />
-          <div className="hero-glass-block absolute -right-8 bottom-10 w-36 h-44 rounded-3xl opacity-65" />
-          <div className="hero-glass-block absolute right-20 bottom-28 w-28 h-36 rounded-3xl opacity-45 hidden md:block" />
+          <div className="hero-glass-block absolute -left-8 bottom-10 w-40 h-48 rounded-3xl opacity-65" />
+          <div className="hero-glass-block absolute left-24 bottom-28 w-32 h-40 rounded-3xl opacity-45 hidden md:block" />
+          <div className="hero-glass-block absolute -right-8 bottom-10 w-40 h-48 rounded-3xl opacity-65" />
+          <div className="hero-glass-block absolute right-24 bottom-28 w-32 h-40 rounded-3xl opacity-45 hidden md:block" />
         </div>
 
         {/* Center Editorial Headline + CTA */}
-        <div className="relative z-10 max-w-3xl mx-auto text-center">
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -163,7 +75,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[52px] leading-[1.12] mb-5 text-white"
+            className="font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[54px] leading-[1.12] mb-5 text-white"
             style={{ letterSpacing: '0em' }}
           >
             {t('hero.titlePrefix')}
@@ -210,12 +122,11 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
           </motion.div>
         </div>
 
-        {/* Bottom 4 Aligned Product Preview Cards (All 4 Saral Platforms visible together) */}
-        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end pb-6 lg:pb-0">
+        {/* Bottom 4 Self-Explanatory Product Preview Cards (Full container width, all 4 visible) */}
+        <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
           {heroCards.map((product, idx) => {
             const stat = product.stats[0];
             const isHighlighted = currentProduct?.id === product.id;
-            const archOffset = idx === 1 || idx === 2 ? 'lg:-translate-y-3' : 'lg:translate-y-2';
 
             return (
               <motion.button
@@ -226,41 +137,57 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
                   duration: 0.55,
-                  delay: 0.25 + idx * 0.08,
+                  delay: 0.22 + idx * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className={`hero-preview-card group text-left rounded-2xl lg:rounded-t-2xl lg:rounded-b-none p-4 sm:p-5 cursor-pointer ${archOffset}`}
+                className="hero-preview-card group text-left rounded-2xl lg:rounded-t-2xl lg:rounded-b-none p-5 flex flex-col justify-between cursor-pointer"
                 style={{
                   outline: isHighlighted ? `2px solid ${product.color}` : 'none',
                   outlineOffset: '-2px',
                 }}
               >
-                <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <div className="flex items-center gap-2 min-w-0">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2.5">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span
+                        className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+                        style={{ backgroundColor: `${product.color}18`, color: product.color }}
+                      >
+                        <i className={`pi ${product.icon} text-xs`} />
+                      </span>
+                      <span className="text-xs font-bold text-slate-900 truncate">
+                        {product.shortName}
+                      </span>
+                    </div>
                     <span
-                      className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-                      style={{ backgroundColor: `${product.color}18`, color: product.color }}
+                      className="text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0"
+                      style={{ backgroundColor: `${product.color}14`, color: product.color }}
                     >
-                      <i className={`pi ${product.icon} text-xs`} />
-                    </span>
-                    <span className="text-xs font-bold text-slate-900 truncate">
-                      {product.shortName}
+                      {stat?.value ?? product.category}
                     </span>
                   </div>
-                  <i className="pi pi-arrow-up-right text-[11px] text-slate-400 group-hover:text-slate-900 transition-colors shrink-0" />
+
+                  {/* Self-explanatory one-line summary of what this product does */}
+                  <p className="text-xs text-slate-600 leading-relaxed line-clamp-2 mb-3">
+                    {product.tagline}
+                  </p>
                 </div>
 
-                <div
-                  className="text-xl font-bold leading-tight tracking-tight"
-                  style={{ color: product.color }}
-                >
-                  {stat?.value ?? product.shortName}
+                {/* Key real capabilities so visitor immediately understands what Saral does */}
+                <div className="space-y-1.5 pt-2.5 border-t border-slate-100">
+                  {product.features.slice(0, 2).map((feat) => (
+                    <div
+                      key={feat}
+                      className="flex items-center gap-1.5 text-[11px] font-medium text-slate-700"
+                    >
+                      <i
+                        className="pi pi-check-circle text-[10px] shrink-0"
+                        style={{ color: product.color }}
+                      />
+                      <span className="truncate">{feat}</span>
+                    </div>
+                  ))}
                 </div>
-                <div className="text-[11px] font-medium text-slate-500 mt-0.5 truncate">
-                  {stat?.label ?? product.category}
-                </div>
-
-                <MiniCardVisual productId={product.id} color={product.color} />
               </motion.button>
             );
           })}
