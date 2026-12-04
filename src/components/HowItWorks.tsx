@@ -46,16 +46,16 @@ function ShowcaseStage({ activeIdx, isHindi }: { activeIdx: number; isHindi: boo
         ]
       : [
           { name: 'School ERP', stat: '4 Functional Areas', color: '#818cf8' },
-          { name: 'University IUMS', stat: '52+ Modules', color: '#fbbf24' },
+          { name: 'University Management', stat: '52+ Modules', color: '#fbbf24' },
           { name: 'Budget & Finance', stat: 'GST + TDS Ready', color: '#34d399' },
           { name: 'HR Bridge', stat: '23 Modules', color: '#c084fc' },
         ];
 
     return (
       <div className="space-y-3 w-full">
-        <div className="flex items-center justify-between text-xs text-white/70 font-mono-tag mb-1">
+        <div className="flex items-center justify-between text-sm text-white/70 font-mono-tag mb-1">
           <span>{isHindi ? 'स्वतंत्र मॉड्यूल डिप्लॉयमेंट' : 'MODULAR DEPLOYMENT'}</span>
-          <span className="px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 text-[10px]">
+          <span className="px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 text-sm">
             ● {isHindi ? 'तैयार' : 'READY'}
           </span>
         </div>
@@ -70,10 +70,10 @@ function ShowcaseStage({ activeIdx, isHindi }: { activeIdx: number; isHindi: boo
             >
               <div className="flex items-center justify-between mb-1.5">
                 <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: m.color }} />
-                <span className="text-[10px] font-semibold text-emerald-600">Active</span>
+                <span className="text-sm font-semibold text-emerald-600">Active</span>
               </div>
-              <div className="text-xs font-bold truncate">{m.name}</div>
-              <div className="text-[11px] font-medium text-slate-500 mt-0.5">{m.stat}</div>
+              <div className="text-sm font-bold truncate">{m.name}</div>
+              <div className="text-sm font-medium text-slate-500 mt-0.5">{m.stat}</div>
             </motion.div>
           ))}
         </div>
@@ -96,9 +96,9 @@ function ShowcaseStage({ activeIdx, isHindi }: { activeIdx: number; isHindi: boo
 
     return (
       <div className="w-full space-y-2.5">
-        <div className="flex items-center justify-between text-xs text-white/70 font-mono-tag mb-1">
+        <div className="flex items-center justify-between text-sm text-white/70 font-mono-tag mb-1">
           <span>{isHindi ? 'एकीकृत डेटा प्रवाह' : 'UNIFIED DATA FLOW'}</span>
-          <span className="px-2 py-0.5 rounded-full bg-sky-400/20 text-sky-200 text-[10px]">
+          <span className="px-2 py-0.5 rounded-full bg-sky-400/20 text-sky-200 text-sm">
             SSO · LIVE SYNC
           </span>
         </div>
@@ -115,8 +115,8 @@ function ShowcaseStage({ activeIdx, isHindi }: { activeIdx: number; isHindi: boo
                 <i className={`pi ${node.icon} text-xs`} />
               </span>
               <div className="min-w-0">
-                <div className="text-xs font-bold truncate">{node.label}</div>
-                <div className="text-[11px] text-slate-500 truncate">{node.sub}</div>
+                <div className="text-sm font-bold truncate">{node.label}</div>
+                <div className="text-sm text-slate-500 truncate">{node.sub}</div>
               </div>
             </div>
             <motion.span
@@ -132,9 +132,9 @@ function ShowcaseStage({ activeIdx, isHindi }: { activeIdx: number; isHindi: boo
 
   return (
     <div className="w-full space-y-3">
-      <div className="flex items-center justify-between text-xs text-white/70 font-mono-tag mb-1">
+      <div className="flex items-center justify-between text-sm text-white/70 font-mono-tag mb-1">
         <span>{isHindi ? 'ऑडिट और कम्प्लायंस' : 'AUDIT & COMPLIANCE'}</span>
-        <span className="px-2 py-0.5 rounded-full bg-indigo-400/25 text-indigo-100 text-[10px]">
+        <span className="px-2 py-0.5 rounded-full bg-indigo-400/25 text-indigo-100 text-sm">
           GFR · GST · TDS
         </span>
       </div>
@@ -145,10 +145,10 @@ function ShowcaseStage({ activeIdx, isHindi }: { activeIdx: number; isHindi: boo
         className="rounded-xl bg-white/95 p-4 shadow-lg text-slate-900 space-y-3"
       >
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold">
+          <span className="text-sm font-bold">
             {isHindi ? 'मेकर-चेकर और OTP लॉग' : 'Maker-Checker & OTP Log'}
           </span>
-          <span className="text-[11px] font-semibold text-indigo-600">100% Verified</span>
+          <span className="text-sm font-semibold text-indigo-600">100% Verified</span>
         </div>
         <div className="space-y-2">
           {[
@@ -157,7 +157,7 @@ function ShowcaseStage({ activeIdx, isHindi }: { activeIdx: number; isHindi: boo
             { label: isHindi ? 'टाइमस्टैम्प ऑडिट ट्रेल' : 'Timestamped Audit Trail', pct: '100%' },
           ].map((row, idx) => (
             <div key={row.label} className="space-y-1">
-              <div className="flex justify-between text-[11px] font-medium text-slate-600">
+              <div className="flex justify-between text-sm font-medium text-slate-600">
                 <span>{row.label}</span>
                 <span className="font-bold text-slate-900">{row.pct}</span>
               </div>
@@ -291,7 +291,7 @@ export default function HowItWorks() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2 mb-1">
                         <span
-                          className="font-mono-tag text-[11px] font-bold uppercase tracking-wider"
+                          className="font-mono-tag text-sm font-bold uppercase tracking-wider"
                           style={{ color: p.color }}
                         >
                           {p.num} · {p.tag}
@@ -320,7 +320,7 @@ export default function HowItWorks() {
                           {p.chips.map((chip) => (
                             <span
                               key={chip}
-                              className="px-2.5 py-0.5 rounded-full text-[11px] font-medium"
+                              className="px-2.5 py-0.5 rounded-full text-sm font-medium"
                               style={{
                                 backgroundColor: `${p.color}14`,
                                 color: 'var(--ink)',

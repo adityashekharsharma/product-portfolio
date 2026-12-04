@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FadeUp } from './animations';
@@ -37,7 +37,7 @@ export default function FaqSection() {
             <button
               type="button"
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="px-5 py-2.5 rounded-full text-xs font-semibold btn-secondary-pill inline-flex items-center gap-2 cursor-pointer"
+              className="px-5 py-2.5 rounded-full text-sm font-semibold btn-secondary-pill inline-flex items-center gap-2 cursor-pointer"
             >
               <span>{t('faq.cta')}</span>
               <i className="pi pi-arrow-right text-[10px]" />
@@ -92,7 +92,7 @@ export default function FaqSection() {
                       className="overflow-hidden"
                     >
                       <div
-                        className="px-5 pb-5 sm:px-6 text-xs sm:text-sm leading-relaxed"
+                        className="px-5 pb-5 sm:px-6 text-sm leading-relaxed"
                         style={{ color: 'var(--ink-muted)' }}
                       >
                         {item.answer}

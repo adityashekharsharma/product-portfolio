@@ -92,8 +92,8 @@ export default function Navbar({
           className="flex items-center gap-2.5 outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-full pr-2 cursor-pointer"
         >
           <div
-            className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm"
-            style={{ backgroundColor: 'var(--pill-bg)', color: 'var(--pill-ink)' }}
+            className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm text-white shadow-sm"
+            style={{ background: 'linear-gradient(160deg, #1d64e6 0%, #458ef7 58%, #96c5ff 100%)' }}
           >
             S
           </div>
@@ -154,10 +154,10 @@ export default function Navbar({
                             <i className={`pi ${p.icon} text-xs`} />
                           </div>
                           <div className="min-w-0">
-                            <div className="text-xs font-bold" style={{ color: 'var(--ink)' }}>
+                            <div className="text-sm font-bold" style={{ color: 'var(--ink)' }}>
                               {t(`nav.sublinks.${p.id}.label`)}
                             </div>
-                            <div className="text-[11px] truncate" style={{ color: 'var(--ink-muted)' }}>
+                            <div className="text-sm truncate" style={{ color: 'var(--ink-muted)' }}>
                               {t(`nav.sublinks.${p.id}.sub`)}
                             </div>
                           </div>
@@ -170,7 +170,7 @@ export default function Navbar({
                     <button
                       type="button"
                       onClick={() => goSection('products')}
-                      className="w-full text-left px-3 py-2 rounded-xl flex items-center justify-between text-[11px] font-mono-tag uppercase tracking-wider font-semibold cursor-pointer hover:bg-black/5 dark:hover:bg-white/5"
+                      className="w-full text-left px-3 py-2 rounded-xl flex items-center justify-between text-sm font-mono-tag uppercase tracking-wider font-semibold cursor-pointer hover:bg-black/5 dark:hover:bg-white/5"
                       style={{ color: 'var(--accent)' }}
                     >
                       <span>{t('nav.exploreAll')}</span>
@@ -209,7 +209,7 @@ export default function Navbar({
                   key={lng}
                   type="button"
                   onClick={() => toggleLanguage(lng)}
-                  className="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all duration-200 cursor-pointer"
+                  className="px-2.5 py-1 rounded-full text-sm font-semibold transition-all duration-200 cursor-pointer"
                   style={{
                     backgroundColor: isSelected ? 'var(--pill-bg)' : 'transparent',
                     color: isSelected ? 'var(--pill-ink)' : 'var(--ink-muted)',
@@ -226,17 +226,17 @@ export default function Navbar({
             onClick={onToggleTheme}
             aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
             title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-            className="navbar-theme-btn flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-medium transition-all duration-200 hover:scale-105 cursor-pointer"
+            className="navbar-theme-btn flex items-center gap-2 px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 hover:scale-105 cursor-pointer"
           >
             <i className={`pi ${theme === 'light' ? 'pi-moon' : 'pi-sun'} text-xs`} />
-            <span className="font-mono-tag hidden sm:inline uppercase tracking-wider text-[11px]">
+            <span className="font-mono-tag hidden sm:inline uppercase tracking-wider text-sm">
               {theme === 'light' ? t('nav.dark') : t('nav.light')}
             </span>
           </button>
 
           <button
             onClick={() => goSection('contact')}
-            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold btn-primary-pill cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold btn-primary-pill cursor-pointer"
           >
             <span>{t('nav.requestDemo')}</span>
             <i className="pi pi-arrow-right text-[10px]" />
@@ -264,7 +264,7 @@ export default function Navbar({
           >
             <div className="space-y-1">
               <div className="px-4 pt-1 pb-2">
-                <span className="font-mono-tag text-[10px] uppercase tracking-widest" style={{ color: 'var(--ink-muted)' }}>
+                <span className="font-mono-tag text-sm uppercase tracking-widest" style={{ color: 'var(--ink-muted)' }}>
                   {t('nav.products')}
                 </span>
                 <div className="mt-2 space-y-1">
@@ -297,7 +297,7 @@ export default function Navbar({
               ))}
               <button
                 onClick={() => goSection('contact')}
-                className="w-full mt-2 py-3 rounded-2xl text-xs font-semibold font-mono-tag uppercase tracking-wider btn-primary-pill"
+                className="w-full mt-2 py-3 rounded-2xl text-sm font-semibold font-mono-tag uppercase tracking-wider btn-primary-pill"
               >
                 {t('nav.requestDemo')} →
               </button>

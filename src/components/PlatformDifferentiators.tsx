@@ -1,4 +1,4 @@
-import { useTranslation } from 'react-i18next';
+﻿import { useTranslation } from 'react-i18next';
 import { FadeUp } from './animations';
 
 interface ComparisonRow {
@@ -128,17 +128,17 @@ export default function PlatformDifferentiators() {
                         border: '1px solid var(--border)',
                       }}
                     >
-                      <div className="sm:col-span-5 text-xs font-bold" style={{ color: 'var(--ink)' }}>
+                      <div className="sm:col-span-5 text-sm font-bold" style={{ color: 'var(--ink)' }}>
                         {row.feature}
                       </div>
                       <div
-                        className="sm:col-span-3 text-[11px] line-through"
+                        className="sm:col-span-3 text-sm line-through"
                         style={{ color: 'var(--ink-muted)' }}
                       >
                         {row.legacy}
                       </div>
                       <div
-                        className="sm:col-span-4 text-[11px] font-semibold flex items-center gap-1.5"
+                        className="sm:col-span-4 text-sm font-semibold flex items-center gap-1.5"
                         style={{ color: '#047857' }}
                       >
                         <i className="pi pi-check-circle text-[10px]" />

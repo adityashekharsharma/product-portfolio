@@ -1,37 +1,134 @@
+/* =========================================================
+   HERO BANNER STYLES (Easy-to-edit colors, sizes & spacing)
+   ========================================================= */
+
+/* 1. Main Blue Banner Background & Height */
 .hero-rampay-banner {
+  padding-top: 9rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-bottom: 0;
   background:
-    radial-gradient(ellipse 62% 48% at 50% 34%, rgba(12, 54, 165, 0.28), transparent 74%),
-    radial-gradient(ellipse 58% 44% at 50% 88%, rgba(255, 255, 255, 0.30), transparent 68%),
-    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(191, 219, 254, 0.22), transparent 62%),
-    linear-gradient(
-      180deg,
-      #2876f2 0%,
-      #458ef7 42%,
-      #7ab4ff 78%,
-      #96c5ff 100%
-    );
+    radial-gradient(
+      ellipse 62% 48% at 50% 34%,
+      rgba(12, 54, 165, 0.28),
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 58% 44% at 50% 88%,
+      rgba(255, 255, 255, 0.3),
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 70% 45% at 50% 0%,
+      rgba(191, 219, 254, 0.22),
+      transparent 62%
+    ),
+    linear-gradient(180deg, #2876f2 0%, #458ef7 42%, #7ab4ff 78%, #96c5ff 100%);
+}
+
+@media (min-width: 640px) {
+  .hero-rampay-banner {
+    padding-top: 11rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
 }
 
 html.dark .hero-rampay-banner {
   background:
-    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(96, 165, 250, 0.24), transparent 65%),
+    radial-gradient(
+      ellipse 80% 55% at 50% 0%,
+      rgba(96, 165, 250, 0.24),
+      transparent 65%
+    ),
     linear-gradient(180deg, #093596 0%, #1550c7 55%, #2f6ee8 100%);
 }
 
-/* Finovia-style boxy square grid across full width */
+/* 2. Rotating Headline Word Colors */
+.hero-word-school {
+  color: #00e5ff;
+}
+
+.hero-word-iums {
+  color: #fff740;
+}
+
+.hero-word-finance {
+  color: #ffd470;
+}
+
+.hero-word-hr {
+  color: #b8ff72;
+}
+
+/* 3. Boxy Grid & Animated Grid Tiles */
 .hero-boxy-grid {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.15) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.15) 1px, transparent 1px);
   background-size: 64px 64px;
   background-position: 50% 0;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.85) 75%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.85) 75%, transparent 100%);
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.85) 75%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.85) 75%,
+    transparent 100%
+  );
 }
 
 .hero-grid-tile {
   background: rgba(255, 255, 255, 0.18);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+/* 4. Hero Heading, Subtitle & CTA Button */
+.hero-heading {
+  color: #ffffff;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.hero-subtitle {
+  color: #ffffff;
+  max-width: 48rem;
+  line-height: 1.65;
+}
+
+.hero-cta-btn {
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 15px;
+  box-shadow: 0 12px 28px -6px rgba(23, 37, 84, 0.25);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.hero-cta-btn:hover {
+  background-color: #eff6ff;
+  transform: translateY(-2px);
+}
+
+/* 5. Floating Side Pills */
+.hero-floating-chip {
+  background-color: rgba(226, 240, 255, 0.85);
+  color: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(10px);
+  font-size: 15px;
+  box-shadow: 0 10px 25px -6px rgba(23, 37, 84, 0.14);
+}
+
+/* 6. Bottom 4 Product Cards & Hover-Scroll Modules */
+.hero-cards-grid {
+  max-width: 90rem; /* 1280px */
 }
 
 .hero-rampay-card {
@@ -41,6 +138,37 @@ html.dark .hero-rampay-banner {
   transition: box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-rampay-card:hover {
-  box-shadow: 0 26px 52px -14px rgba(15, 23, 42, 0.24);
+.hero-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.hero-card-stat {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.hero-card-stat-label {
+  font-size: 16px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.hero-modules-box {
+  height: 116px;
+  background-color: rgba(248, 250, 252, 0.92);
+  border: 1px solid rgba(226, 232, 240, 0.75);
+  mask-image: linear-gradient(180deg, black 75%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, black 75%, transparent 100%);
+}
+
+.hero-module-row {
+  font-size: 15px;
+  font-weight: 500;
+  color: #334155;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  line-height: 1.35;
 }

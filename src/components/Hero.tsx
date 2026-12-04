@@ -1,113 +1,177 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Product } from '../types/product';
 import './Hero.css';
 
-const HERO_WORD_COLORS: Record<string, string> = {
-  'school-erp': '#a6ffff',
-  iums: '#fff740',
-  finance: '#ffd470',
-  'hr-bridge': '#b8ff72',
+const HERO_WORD_CLASS: Record<string, string> = {
+  'school-erp': 'hero-word-school',
+  iums: 'hero-word-iums',
+  finance: 'hero-word-finance',
+  'hr-bridge': 'hero-word-hr',
+};
+
+const HERO_CARD_MODULES: Record<string, { en: string[]; hi: string[] }> = {
+  'school-erp': {
+    en: [
+      'CMS Website & Role-Based Access',
+      'School Registration & OIS Setup',
+      'NOC, Recognition & Fee Regulation',
+      'School Mapping, Merger & Closure',
+      'Infrastructure, Hostel & Transport',
+      'E-Attendance Apps (Online & Offline)',
+      'E-Service Book, ACR & Payroll',
+      'Admissions, Welfare & Online TC',
+      'Class 9 & 11 OTP-Locked Exams',
+      'Procurement, Grants & DSC Approvals',
+    ],
+    hi: [
+      'CMS वेबसाइट और रोल-आधारित एक्सेस',
+      'स्कूल रजिस्ट्रेशन और OIS सेटअप',
+      'NOC, मान्यता और फीस नियमन',
+      'स्कूल मैपिंग, मर्जर और विभाजन',
+      'इंफ्रास्ट्रक्चर, हॉस्टल और ट्रांसपोर्ट',
+      'E-Attendance ऐप्स (ऑनलाइन/ऑफलाइन)',
+      'ई-सर्विस बुक, ACR और पेरोल',
+      'एडमिशन, योजनाएं और Online TC',
+      'कक्षा 9 व 11 OTP-लॉक्ड परीक्षा',
+      'खरीद, ग्रांट फंड और DSC अप्रूवल',
+    ],
+  },
+  iums: {
+    en: [
+      'Single Sign-On & Global Search',
+      'Admissions & Seat Counseling',
+      'Cutoff & Vacant Seat Analytics',
+      'College Affiliation & Inspections',
+      'Academic Masters & Course Setup',
+      'Student & Faculty Mobile Portals',
+      'Hostel & Campus Infrastructure',
+      'HR, Finance, Vouchers & Store',
+    ],
+    hi: [
+      'सिंगल लॉगिन और ग्लोबल सर्च',
+      'एडमिशन और सीट काउंसलिंग',
+      'कटऑफ और खाली सीट एनालिटिक्स',
+      'कॉलेज संबद्धता और इंस्पेक्शन',
+      'एकेडमिक मास्टर्स और कोर्स सेटअप',
+      'छात्र और फैकल्टी मोबाइल पोर्टल',
+      'हॉस्टल और कैंपस इंफ्रास्ट्रक्चर',
+      'HR, फाइनेंस, वाउचर और स्टोर',
+    ],
+  },
+  finance: {
+    en: [
+      'Maker & Checker Approvals',
+      'Office & Cost Center Ledgers',
+      'Receipt, Payment & Journal Vouchers',
+      'Department Payment & PO Tracking',
+      'Inventory, Stock & Transfers',
+      'Bank Reconciliation & Tally Import',
+      'GSTR-1/2/3B, TDS 194Q & e-Invoice',
+      'Audit Trail & Cash-Flow Alerts',
+    ],
+    hi: [
+      'मेकर और चेकर अप्रूवल वर्कफ़्लो',
+      'ऑफिस और कॉस्ट सेंटर लेजर',
+      'रसीद, पेमेंट और जर्नल वाउचर',
+      'विभागीय पेमेंट और PO ट्रैकिंग',
+      'इन्वेंटरी, स्टॉक और ट्रांसफर',
+      'बैंक रिकॉन्सिलिएशन व Tally इम्पोर्ट',
+      'GSTR-1/2/3B, TDS व e-Invoice',
+      'ऑडिट ट्रेल और कैश-फ्लो अलर्ट्स',
+    ],
+  },
+  'hr-bridge': {
+    en: [
+      'Sanctioned vs. Working Posts',
+      'Regular, Contract & Daily Rosters',
+      'Automated Monthly Salary Run',
+      'GPF, NPS & Pension Ledgers',
+      'Increments & Time-Scale Promotion',
+      'RTI, Grievances & Legal Cases',
+      'Asset Return & Estate Tracking',
+      'HR Bridge AI Chat Assistant',
+    ],
+    hi: [
+      'स्वीकृत बनाम कार्यरत पद',
+      'रेगुलर, कॉन्ट्रैक्ट व दैनिक रोस्टर',
+      'ऑटोमेटेड मासिक सैलरी रन',
+      'GPF, NPS और पेंशन लेजर',
+      'इंक्रीमेंट और टाइम-स्केल प्रमोशन',
+      'RTI, शिकायतें और लीगल केस',
+      'एसेट रिटर्न और एस्टेट ट्रैकिंग',
+      'HR ब्रिज AI चैट असिस्टेंट',
+    ],
+  },
 };
 
 function DynamicHeroWord({ product }: { product: Product | undefined }) {
   const { t } = useTranslation();
   if (!product) return null;
   const word = t(`hero.words.${product.id}`, { defaultValue: product.shortName.toLowerCase() });
-  const wordColor = HERO_WORD_COLORS[product.id] ?? '#fdd663';
+  const wordClass = HERO_WORD_CLASS[product.id] ?? 'hero-word-iums';
 
   return (
-    <span className="inline-flex items-baseline overflow-hidden align-baseline">
+    <motion.span
+      layout
+      transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+      className="inline-flex items-baseline align-baseline"
+    >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={product.id}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-block italic pr-1.5"
-          style={{
-            color: wordColor,
-            textShadow: '0 2px 16px rgba(10, 35, 100, 0.28)',
-          }}
+          initial={{ opacity: 0, filter: 'blur(4px)' }}
+          animate={{ opacity: 1, filter: 'blur(0px)' }}
+          exit={{ opacity: 0, filter: 'blur(4px)' }}
+          transition={{ duration: 0.35, ease: 'easeInOut' }}
+          className={`inline-block italic pr-1.5 ${wordClass}`}
         >
           {word}
         </motion.span>
       </AnimatePresence>
-    </span>
+    </motion.span>
   );
 }
 
-function MinimalCardGraphic({ productId, color }: { productId: string; color: string }) {
-  if (productId === 'iums') {
-    return (
-      <svg viewBox="0 0 180 44" className="w-full h-11 mt-4 overflow-visible" aria-hidden="true">
-        <defs>
-          <linearGradient id="rampayIumsGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={color} stopOpacity="0.22" />
-            <stop offset="100%" stopColor={color} stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M0 36 C28 34, 46 18, 72 24 C98 30, 118 12, 146 16 C162 18, 172 10, 180 8 L180 44 L0 44 Z"
-          fill="url(#rampayIumsGrad)"
-        />
-        <path
-          d="M0 36 C28 34, 46 18, 72 24 C98 30, 118 12, 146 16 C162 18, 172 10, 180 8"
-          fill="none"
-          stroke={color}
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-      </svg>
-    );
-  }
-
-  if (productId === 'finance') {
-    return (
-      <div className="mt-4 flex items-end gap-1.5 h-11" aria-hidden="true">
-        {[40, 66, 52, 84, 70, 96].map((h, i) => (
-          <span
-            key={h}
-            className="flex-1 rounded-t-md"
-            style={{
-              height: `${h}%`,
-              backgroundColor: i >= 4 ? color : `${color}30`,
-            }}
-          />
-        ))}
-      </div>
-    );
-  }
-
-  if (productId === 'hr-bridge') {
-    return (
-      <div className="mt-4 pt-2 space-y-2" aria-hidden="true">
-        <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
-          <div className="h-full w-4/5 rounded-full" style={{ backgroundColor: color }} />
-        </div>
-        <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
-          <div
-            className="h-full w-3/5 rounded-full"
-            style={{ backgroundColor: `${color}55` }}
-          />
-        </div>
-      </div>
-    );
-  }
+function HoverScrollModules({
+  productId,
+  color,
+  isHovered,
+  isHindi,
+}: {
+  productId: string;
+  color: string;
+  isHovered: boolean;
+  isHindi: boolean;
+}) {
+  const items = HERO_CARD_MODULES[productId]?.[isHindi ? 'hi' : 'en'] ?? [];
+  const loopItems = [...items, ...items];
 
   return (
-    <div className="mt-4 flex items-center gap-2 pt-2" aria-hidden="true">
-      <span
-        className="px-2.5 py-1 rounded-lg text-[11px] font-semibold"
-        style={{ backgroundColor: `${color}14`, color }}
+    <div
+      className="hero-modules-box mt-3.5 relative overflow-hidden rounded-xl px-3"
+      aria-hidden="true"
+    >
+      <motion.div
+        animate={isHovered ? { y: ['0%', '-50%'] } : { y: '0%' }}
+        transition={
+          isHovered
+            ? { duration: 11, repeat: Infinity, ease: 'linear' }
+            : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }
+        }
+        className="divide-y divide-slate-200/80"
       >
-        4 Mobile Apps
-      </span>
-      <span className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-50 text-emerald-700">
-        Paperless
-      </span>
+        {loopItems.map((mod, idx) => (
+          <div key={`${mod}-${idx}`} className="hero-module-row flex items-center gap-2">
+            <span
+              className="w-1.5 h-1.5 rounded-full shrink-0"
+              style={{ backgroundColor: color }}
+            />
+            <span className="truncate">{mod}</span>
+          </div>
+        ))}
+      </motion.div>
     </div>
   );
 }
@@ -144,21 +208,149 @@ interface HeroProps {
 }
 
 export default function Hero({ products, onOpenProduct }: HeroProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isHindi = i18n.language?.startsWith('hi');
   const [headlineIdx, setHeadlineIdx] = useState<number>(0);
+  const [chipSteps, setChipSteps] = useState<number[]>([0, 0, 0, 0]);
+  const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
+  const [spot, setSpot] = useState<{ x: number; y: number }>({ x: 50, y: 35 });
 
   useEffect(() => {
-    if (products.length <= 1) return;
-    const id = setInterval(() => setHeadlineIdx((i) => (i + 1) % products.length), 2600);
+    if (products.length <= 1 || hoveredCardId) return;
+    const id = setInterval(() => setHeadlineIdx((i) => (i + 1) % products.length), 2800);
     return () => clearInterval(id);
-  }, [products.length]);
+  }, [products.length, hoveredCardId]);
+
+  useEffect(() => {
+    let slotCursor = 0;
+    const id = setInterval(() => {
+      const targetSlot = slotCursor % 4;
+      setChipSteps((prev) =>
+        prev.map((val, idx) => (idx === targetSlot ? (val + 1) % 3 : val))
+      );
+      slotCursor += 1;
+    }, 1800);
+    return () => clearInterval(id);
+  }, []);
 
   const currentProduct = products[headlineIdx % products.length];
   const heroCards = products.slice(0, 4);
 
+  const titleBeforeWord = t('hero.titleBeforeWord', { defaultValue: '' });
+
+  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setSpot({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+    });
+  };
+
+  const floatingChipSlots = isHindi
+    ? [
+        {
+          pos: 'left-[2%] 2xl:left-[6%] top-[19%]',
+          delay: 0,
+          items: [
+            { label: 'पेपरलेस कामकाज', icon: 'pi-check-circle', iconColor: '#059669' },
+            { label: 'बिना Excel झंझट', icon: 'pi-sync', iconColor: '#0284c7' },
+            { label: 'सिंगल साइन-ऑन (SSO)', icon: 'pi-key', iconColor: '#4f46e5' },
+          ],
+        },
+        {
+          pos: 'right-[2%] 2xl:right-[6%] top-[18%]',
+          delay: 0.9,
+          items: [
+            { label: 'AI-आधारित अलर्ट्स', icon: 'pi-sparkles', iconColor: '#4f46e5' },
+            { label: 'डुप्लीकेट बिल जांच', icon: 'pi-shield', iconColor: '#059669' },
+            { label: 'स्मार्ट बजट अनुमान', icon: 'pi-chart-line', iconColor: '#d97706' },
+          ],
+        },
+        {
+          pos: 'left-[3%] 2xl:left-[9%] top-[50%]',
+          delay: 0.5,
+          items: [
+            { label: 'मोबाइल + वेब पोर्टल', icon: 'pi-mobile', iconColor: '#0284c7' },
+            { label: 'GPS + फेस हाज़िरी', icon: 'pi-map-marker', iconColor: '#059669' },
+            { label: 'तुरंत अप्रूवल इनबॉक्स', icon: 'pi-bolt', iconColor: '#d97706' },
+          ],
+        },
+        {
+          pos: 'right-[3%] 2xl:right-[9%] top-[48%]',
+          delay: 1.4,
+          items: [
+            { label: 'भारतीय नियम तैयार', icon: 'pi-verified', iconColor: '#d97706' },
+            { label: 'पूरा ऑडिट ट्रेल', icon: 'pi-lock', iconColor: '#4f46e5' },
+            { label: '24/7 सपोर्ट टीम', icon: 'pi-headphones', iconColor: '#0284c7' },
+          ],
+        },
+      ]
+    : [
+        {
+          pos: 'left-[2%] 2xl:left-[6%] top-[19%]',
+          delay: 0,
+          items: [
+            { label: 'Paperless Workflows', icon: 'pi-check-circle', iconColor: '#059669' },
+            { label: 'Zero Excel Exports', icon: 'pi-sync', iconColor: '#0284c7' },
+            { label: 'Single Sign-On (SSO)', icon: 'pi-key', iconColor: '#4f46e5' },
+          ],
+        },
+        {
+          pos: 'right-[2%] 2xl:right-[6%] top-[18%]',
+          delay: 0.9,
+          items: [
+            { label: 'AI Error Alerts', icon: 'pi-sparkles', iconColor: '#4f46e5' },
+            { label: 'Duplicate Bill Check', icon: 'pi-shield', iconColor: '#059669' },
+            { label: 'Smart Forecasting', icon: 'pi-chart-line', iconColor: '#d97706' },
+          ],
+        },
+        {
+          pos: 'left-[3%] 2xl:left-[9%] top-[50%]',
+          delay: 0.5,
+          items: [
+            { label: 'Mobile + Web Portal', icon: 'pi-mobile', iconColor: '#0284c7' },
+            { label: 'GPS + Face Attendance', icon: 'pi-map-marker', iconColor: '#059669' },
+            { label: '1-Tap Approvals', icon: 'pi-bolt', iconColor: '#d97706' },
+          ],
+        },
+        {
+          pos: 'right-[3%] 2xl:right-[9%] top-[48%]',
+          delay: 1.4,
+          items: [
+            { label: 'GST, TDS & GFR Ready', icon: 'pi-verified', iconColor: '#d97706' },
+            { label: 'Full Audit Trail', icon: 'pi-lock', iconColor: '#4f46e5' },
+            { label: '24/7 Rollout Support', icon: 'pi-headphones', iconColor: '#0284c7' },
+          ],
+        },
+      ];
+
   return (
     <section id="hero" className="relative overflow-hidden">
-      <div className="hero-rampay-banner relative w-full pt-36 sm:pt-44 px-4 sm:px-8 pb-0 overflow-hidden">
+      <div
+        onMouseMove={handleMouseMove}
+        className="hero-rampay-banner relative w-full overflow-hidden"
+      >
+        {/* Soft Breathing Aurora Orbs + Cursor-Following Light */}
+        <motion.div
+          animate={{ x: [-24, 24, -24], y: [-12, 16, -12], scale: [1, 1.08, 1] }}
+          transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute -top-24 left-[12%] w-96 h-96 rounded-full bg-sky-300/20 blur-3xl"
+          aria-hidden="true"
+        />
+        <motion.div
+          animate={{ x: [22, -22, 22], y: [14, -14, 14], scale: [1.05, 0.96, 1.05] }}
+          transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute top-16 right-[10%] w-96 h-96 rounded-full bg-indigo-300/20 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+          aria-hidden="true"
+          style={{
+            background: `radial-gradient(460px circle at ${spot.x}% ${spot.y}%, rgba(255, 255, 255, 0.14), transparent 62%)`,
+          }}
+        />
+
         {/* Finovia-style light boxy grid pattern + softly animated grid tiles */}
         <div className="hero-boxy-grid pointer-events-none absolute inset-0" aria-hidden="true">
           {HERO_GRID_TILES.map((tile) => (
@@ -180,17 +372,47 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
           ))}
         </div>
 
+        {/* Subtle Floating Glass Pills — pill stays steady while inner feature smoothly morphs */}
+        <div className="pointer-events-none absolute inset-0 z-10" aria-hidden="true">
+          {floatingChipSlots.map((slot, slotIdx) => {
+            const activeItem = slot.items[chipSteps[slotIdx] % slot.items.length];
+            return (
+              <motion.div
+                key={slot.pos}
+                layout
+                animate={{ y: [0, -6, 0] }}
+                transition={{
+                  layout: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
+                  y: { duration: 5 + slot.delay, delay: slot.delay, repeat: Infinity, ease: 'easeInOut' },
+                }}
+                className={`hero-floating-chip hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full font-semibold overflow-hidden absolute ${slot.pos}`}
+              >
+                <motion.span
+                  key={activeItem.label}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="inline-flex items-center gap-2 whitespace-nowrap"
+                >
+                  <i className={`pi ${activeItem.icon} text-xs`} style={{ color: activeItem.iconColor }} />
+                  <span>{activeItem.label}</span>
+                </motion.span>
+              </motion.div>
+            );
+          })}
+        </div>
+
         {/* Clean Centered Headline + Subtitle + Single Pill CTA */}
         <div className="relative z-10 max-w-5xl mx-auto text-center">
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[52px] leading-[1.2] mb-6 text-white"
-            style={{ letterSpacing: '0.01em' }}
+            className="hero-heading font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[52px] mb-6"
           >
             {t('hero.titlePrefix')}
             <br />
+            {titleBeforeWord ? `${titleBeforeWord} ` : ''}
             <DynamicHeroWord product={currentProduct} /> {t('hero.titleSuffix')}
           </motion.h1>
 
@@ -198,7 +420,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="text-sm sm:text-base max-w-3xl mx-auto leading-relaxed mb-8 text-white"
+            className="hero-subtitle text-sm sm:text-base mx-auto mb-8"
           >
             {t('hero.subtitle')}
           </motion.p>
@@ -214,7 +436,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
               onClick={() =>
                 document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })
               }
-              className="px-7 py-3 rounded-full text-sm font-semibold bg-white text-slate-900 hover:bg-blue-50 shadow-lg shadow-blue-950/20 inline-flex items-center gap-2 transition-transform hover:-translate-y-0.5 cursor-pointer"
+              className="hero-cta-btn px-7 py-3 rounded-full font-semibold inline-flex items-center gap-2 cursor-pointer"
             >
               <span>{t('hero.exploreCta')}</span>
               <i className="pi pi-arrow-right text-xs" />
@@ -222,35 +444,65 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
           </motion.div>
         </div>
 
-        {/* 4 Clean Minimal Visual Cards Peeking Up from the Bottom (Rampay Style) */}
-        <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end pb-6 lg:pb-0">
+        {/* 4 Clean Visual Cards: 1-by-1 3D Card-Flip Cascade from Left */}
+        <div
+          className="hero-cards-grid relative z-10 mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end pb-6 lg:pb-0"
+          style={{ perspective: '1200px' }}
+        >
           {heroCards.map((product, idx) => {
             const stat = product.stats[0];
-            const archClass = idx === 1 || idx === 2 ? 'lg:translate-y-0' : 'lg:translate-y-4';
+            const isCenter = idx === 1 || idx === 2;
+            const archClass = isCenter ? 'lg:-translate-y-4 z-20' : 'lg:translate-y-6 z-10';
+            const isHovered = hoveredCardId === product.id;
+            const isActiveSync = currentProduct?.id === product.id;
+            const enterDelay = 0.2 + idx * 0.24;
 
             return (
-              <div key={product.id} className={archClass}>
+              <div key={product.id} className={`${archClass} relative lg:-mb-8`}>
                 <motion.button
                   type="button"
                   onClick={() => onOpenProduct(product.id)}
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  whileHover={{ y: -6 }}
-                  transition={{
-                    opacity: { duration: 0.5, delay: 0.2 + idx * 0.07 },
-                    y: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
+                  onMouseEnter={() => {
+                    setHoveredCardId(product.id);
+                    setHeadlineIdx(idx);
                   }}
-                  className="hero-rampay-card group w-full text-left rounded-2xl lg:rounded-t-2xl lg:rounded-b-none p-5 cursor-pointer"
+                  onMouseLeave={() => setHoveredCardId(null)}
+                  initial={{
+                    opacity: 0,
+                    x: -220,
+                    y: 40,
+                    rotateY: -72,
+                    rotateZ: -10,
+                    scale: 0.88,
+                  }}
+                  animate={{
+                    opacity: 1,
+                    x: 0,
+                    rotateY: 0,
+                    rotateZ: 0,
+                    scale: 1,
+                    y: isActiveSync && !isHovered ? -4 : 0,
+                  }}
+                  whileHover={{ y: -8 }}
+                  transition={{
+                    opacity: { duration: 0.45, delay: enterDelay },
+                    x: { duration: 0.95, delay: enterDelay, ease: [0.16, 1, 0.3, 1] },
+                    rotateY: { duration: 1.0, delay: enterDelay, ease: [0.16, 1, 0.3, 1] },
+                    rotateZ: { duration: 0.95, delay: enterDelay, ease: [0.16, 1, 0.3, 1] },
+                    scale: { duration: 0.85, delay: enterDelay, ease: [0.16, 1, 0.3, 1] },
+                    y: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
+                  }}
+                  className="hero-rampay-card group w-full text-left rounded-2xl lg:rounded-t-2xl lg:rounded-b-none p-5 lg:pb-12 cursor-pointer"
                 >
-                  <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="flex items-center justify-between gap-2 mb-2.5">
                     <div className="flex items-center gap-2 min-w-0">
                       <span
-                        className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+                        className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
                         style={{ backgroundColor: `${product.color}18`, color: product.color }}
                       >
-                        <i className={`pi ${product.icon} text-xs`} />
+                        <i className={`pi ${product.icon} text-sm`} />
                       </span>
-                      <span className="text-xs font-bold text-slate-900 truncate">
+                      <span className="hero-card-title truncate">
                         {product.shortName}
                       </span>
                     </div>
@@ -259,14 +511,21 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
                     </span>
                   </div>
 
-                  <div className="text-xl font-bold text-slate-900 leading-tight">
-                    {stat?.value ?? product.shortName}
-                  </div>
-                  <div className="text-[11px] font-medium text-slate-500 mt-0.5 truncate">
-                    {stat?.label ?? product.category}
+                  <div className="flex items-baseline gap-2 flex-wrap">
+                    <span className="hero-card-stat" style={{ color: product.color }}>
+                      {stat?.value ?? product.shortName}
+                    </span>
+                    <span className="hero-card-stat-label truncate">
+                      · {stat?.label ?? product.category}
+                    </span>
                   </div>
 
-                  <MinimalCardGraphic productId={product.id} color={product.color} />
+                  <HoverScrollModules
+                    productId={product.id}
+                    color={product.color}
+                    isHovered={isHovered}
+                    isHindi={Boolean(isHindi)}
+                  />
                 </motion.button>
               </div>
             );

@@ -22,7 +22,7 @@ export const products: Product[] = [
       'Online & Offline E-Attendance Apps',
     ],
     stats: [
-      { label: 'School Management', value: '4 Functional Areas' },
+      { label: 'School Management', value: '25+ Modules' },
       { label: 'Admin Levels', value: 'Multi-Tier' },
       { label: 'Workflows', value: 'Paperless' },
     ],
@@ -69,7 +69,7 @@ export const products: Product[] = [
   {
     id: 'iums',
     name: 'Integrated University Management System (IUMS)',
-    shortName: 'University IUMS',
+    shortName: 'University Management',
     category: 'Education',
     tagline: 'Complete digital system for university admissions, college affiliation, academics, exams, and campus management.',
     description:

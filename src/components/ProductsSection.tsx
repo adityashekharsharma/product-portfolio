@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FadeUp } from './animations';
@@ -78,7 +78,7 @@ export default function ProductsSection({
                     <button
                       key={filterKey}
                       onClick={() => setActive(filterKey)}
-                      className="relative px-3 py-1.5 rounded-full text-[11px] font-mono-tag uppercase tracking-wider font-semibold whitespace-nowrap transition-colors duration-200 cursor-pointer"
+                      className="relative px-3 py-1.5 rounded-full text-sm font-mono-tag uppercase tracking-wider font-semibold whitespace-nowrap transition-colors duration-200 cursor-pointer"
                       style={{
                         color: isActive ? 'var(--pill-ink)' : 'var(--ink-muted)',
                       }}

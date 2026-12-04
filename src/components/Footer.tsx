@@ -1,4 +1,4 @@
-import { useTranslation } from 'react-i18next';
+﻿import { useTranslation } from 'react-i18next';
 import type { CompanyInfo, Product } from '../types/product';
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -32,7 +32,7 @@ export default function Footer({ company, products, onNavigateHome, onOpenProduc
             </p>
             <button
               onClick={() => scrollTo('contact')}
-              className="font-mono-tag inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white text-black text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition-opacity cursor-pointer"
+              className="font-mono-tag inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white text-black text-sm font-semibold uppercase tracking-wider hover:opacity-90 transition-opacity cursor-pointer"
             >
               <span>{t('footer.cta')}</span>
               <i className="pi pi-play text-[10px]" />
@@ -40,7 +40,7 @@ export default function Footer({ company, products, onNavigateHome, onOpenProduc
           </div>
 
           <div className="md:col-span-3">
-            <h4 className="font-mono-tag text-[11px] uppercase tracking-widest text-neutral-500 mb-4">
+            <h4 className="font-mono-tag text-sm uppercase tracking-widest text-neutral-500 mb-4">
               {t('footer.productsHeading')}
             </h4>
             <ul className="space-y-2.5">
@@ -60,7 +60,7 @@ export default function Footer({ company, products, onNavigateHome, onOpenProduc
           </div>
 
           <div className="md:col-span-3">
-            <h4 className="font-mono-tag text-[11px] uppercase tracking-widest text-neutral-500 mb-4">
+            <h4 className="font-mono-tag text-sm uppercase tracking-widest text-neutral-500 mb-4">
               {t('footer.navigationHeading')}
             </h4>
             <ul className="space-y-2.5">
@@ -85,12 +85,12 @@ export default function Footer({ company, products, onNavigateHome, onOpenProduc
 
         <div className="pt-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-xs text-emerald-400 font-mono-tag uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-sm text-emerald-400 font-mono-tag uppercase tracking-wider">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               {t('footer.status')}
             </div>
-            <p className="font-mono-tag text-[11px] uppercase tracking-wider text-neutral-500">
-              © {CURRENT_YEAR} {company.name}. {t('footer.copyright')}
+            <p className="font-mono-tag text-sm uppercase tracking-wider text-neutral-500">
+              Â© {CURRENT_YEAR} {company.name}. {t('footer.copyright')}
             </p>
           </div>
 

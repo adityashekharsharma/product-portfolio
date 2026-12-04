@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Counter } from './animations';
@@ -48,8 +48,8 @@ function DeviceShowcase({ product }: DeviceShowcaseProps) {
             <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
           </div>
-          <span className="font-mono-tag text-[10px] text-slate-400">
-            {product.shortName} · Workspace
+          <span className="font-mono-tag text-sm text-slate-400">
+            {product.shortName} Â· Workspace
           </span>
           <span
             className="font-mono-tag text-[9px] px-2 py-0.5 rounded-full uppercase"
@@ -62,10 +62,10 @@ function DeviceShowcase({ product }: DeviceShowcaseProps) {
         <div className="space-y-3 mb-4">
           <div className="p-3.5 rounded-xl bg-white/5 border border-white/10">
             <div className="flex items-center justify-between mb-2.5">
-              <span className="font-mono-tag text-[11px] uppercase tracking-wider text-slate-300">
-                {product.category} · {t('detail.overviewLabel')}
+              <span className="font-mono-tag text-sm uppercase tracking-wider text-slate-300">
+                {product.category} Â· {t('detail.overviewLabel')}
               </span>
-              <span className="font-mono-tag text-[11px] text-emerald-400 uppercase">
+              <span className="font-mono-tag text-sm text-emerald-400 uppercase">
                 {t('detail.statusActive')}
               </span>
             </div>
@@ -94,9 +94,9 @@ function DeviceShowcase({ product }: DeviceShowcaseProps) {
                     className="w-2 h-2 rounded-full shrink-0"
                     style={{ backgroundColor: product.color }}
                   />
-                  <span className="text-xs font-medium text-slate-200 leading-snug">{feat}</span>
+                  <span className="text-sm font-medium text-slate-200 leading-snug">{feat}</span>
                 </div>
-                <span className="font-mono-tag text-[10px] text-emerald-400 uppercase shrink-0">
+                <span className="font-mono-tag text-sm text-emerald-400 uppercase shrink-0">
                   {idx === 0 ? t('detail.statusActive') : t('detail.statusReady')}
                 </span>
               </div>
@@ -116,7 +116,7 @@ function DeviceShowcase({ product }: DeviceShowcaseProps) {
           style={{ backgroundColor: 'var(--ink)' }}
         />
         <div className="flex items-center justify-between mb-2.5">
-          <span className="font-mono-tag text-[11px] uppercase font-bold" style={{ color: product.color }}>
+          <span className="font-mono-tag text-sm uppercase font-bold" style={{ color: product.color }}>
             {product.id === 'school-erp' ? t('detail.mobileAppTitle') : t('detail.mobileViewTitle')}
           </span>
           <i className="pi pi-mobile text-xs" style={{ color: 'var(--ink-muted)' }} />
@@ -125,15 +125,15 @@ function DeviceShowcase({ product }: DeviceShowcaseProps) {
           className="p-3 rounded-xl mb-2.5"
           style={{ backgroundColor: 'var(--surface)', border: '1px solid var(--border)' }}
         >
-          <div className="text-xs font-bold mb-1" style={{ color: 'var(--ink)' }}>
+          <div className="text-sm font-bold mb-1" style={{ color: 'var(--ink)' }}>
             {mobileCard.title}
           </div>
-          <div className="text-[11px] leading-snug" style={{ color: 'var(--ink-muted)' }}>
+          <div className="text-sm leading-snug" style={{ color: 'var(--ink-muted)' }}>
             {mobileCard.sub}
           </div>
         </div>
         <div
-          className="py-2 px-2.5 rounded-lg text-center font-mono-tag text-[11px] font-semibold uppercase"
+          className="py-2 px-2.5 rounded-lg text-center font-mono-tag text-sm font-semibold uppercase"
           style={{ backgroundColor: product.color, color: '#ffffff' }}
         >
           {mobileCard.badge}
@@ -179,7 +179,7 @@ export default function ProductDetailPage({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono-tag uppercase tracking-wider font-semibold btn-secondary-pill cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-mono-tag uppercase tracking-wider font-semibold btn-secondary-pill cursor-pointer"
           >
             <i className="pi pi-arrow-left text-[10px]" />
             <span>{t('detail.backToProducts')}</span>
@@ -187,7 +187,7 @@ export default function ProductDetailPage({
 
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className="font-mono-tag text-[10px] uppercase tracking-wider hidden sm:inline"
+              className="font-mono-tag text-sm uppercase tracking-wider hidden sm:inline"
               style={{ color: 'var(--ink-muted)' }}
             >
               {t('detail.switchProduct')}
@@ -200,14 +200,14 @@ export default function ProductDetailPage({
                   setActiveModIdx(0);
                   onSelectProduct(other.id);
                 }}
-                className="px-3.5 py-1.5 rounded-full text-xs font-mono-tag uppercase tracking-wider transition-colors cursor-pointer hover:opacity-80"
+                className="px-3.5 py-1.5 rounded-full text-sm font-mono-tag uppercase tracking-wider transition-colors cursor-pointer hover:opacity-80"
                 style={{
                   backgroundColor: 'var(--surface)',
                   color: 'var(--ink)',
                   border: '1px solid var(--border-strong)',
                 }}
               >
-                {other.shortName} →
+                {other.shortName} â†’
               </button>
             ))}
           </div>
@@ -217,7 +217,7 @@ export default function ProductDetailPage({
           <div className="lg:col-span-6">
             <div className="mb-5">
               <span
-                className="font-mono-tag text-[11px] font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full inline-flex items-center gap-2 shadow-xs"
+                className="font-mono-tag text-sm font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full inline-flex items-center gap-2 shadow-xs"
                 style={{
                   backgroundColor: product.color,
                   color: '#ffffff',
@@ -251,7 +251,7 @@ export default function ProductDetailPage({
               <button
                 type="button"
                 onClick={() => onRequestDemo(product.name)}
-                className="px-7 py-3.5 rounded-full text-xs font-mono-tag uppercase tracking-wider font-semibold inline-flex items-center gap-2 cursor-pointer btn-primary-pill"
+                className="px-7 py-3.5 rounded-full text-sm font-mono-tag uppercase tracking-wider font-semibold inline-flex items-center gap-2 cursor-pointer btn-primary-pill"
               >
                 <span>{t('detail.scheduleWalkthrough')}</span>
                 <i className="pi pi-calendar text-[11px]" />
@@ -271,7 +271,7 @@ export default function ProductDetailPage({
                     <Counter value={s.value} />
                   </div>
                   <div
-                    className="font-mono-tag text-[11px] uppercase tracking-wider mt-0.5"
+                    className="font-mono-tag text-sm uppercase tracking-wider mt-0.5"
                     style={{ color: 'var(--ink-muted)' }}
                   >
                     {s.label}
@@ -319,7 +319,7 @@ export default function ProductDetailPage({
                     }}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="font-mono-tag text-xs font-semibold opacity-65 shrink-0">
+                      <span className="font-mono-tag text-sm font-semibold opacity-65 shrink-0">
                         0{idx + 1}
                       </span>
                       <span className="text-sm font-bold truncate">{mod.title}</span>
@@ -343,12 +343,12 @@ export default function ProductDetailPage({
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-3.5">
                       <span
-                        className="font-mono-tag text-[11px] uppercase tracking-widest font-semibold px-3 py-1 rounded-full"
+                        className="font-mono-tag text-sm uppercase tracking-widest font-semibold px-3 py-1 rounded-full"
                         style={{ backgroundColor: `${product.color}18`, color: product.color }}
                       >
                         {t('detail.moduleLabel')} 0{activeModIdx + 1}
                       </span>
-                      <span className="font-mono-tag text-[11px] uppercase" style={{ color: 'var(--green)' }}>
+                      <span className="font-mono-tag text-sm uppercase" style={{ color: 'var(--green)' }}>
                         {t('detail.productionReady')}
                       </span>
                     </div>
@@ -364,15 +364,15 @@ export default function ProductDetailPage({
                     className="pt-4 border-t flex flex-wrap items-center justify-between gap-3"
                     style={{ borderColor: 'var(--border)' }}
                   >
-                    <span className="font-mono-tag text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                    <span className="font-mono-tag text-sm" style={{ color: 'var(--ink-muted)' }}>
                       {t(`detail.moduleFooterNotes.${product.id}`, {
-                        defaultValue: 'Role-based access · Full audit trail',
+                        defaultValue: 'Role-based access Â· Full audit trail',
                       })}
                     </span>
                     <button
                       type="button"
                       onClick={() => onRequestDemo(product.name)}
-                      className="group font-mono-tag text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer"
+                      className="group font-mono-tag text-sm font-bold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer"
                       style={{ color: product.color }}
                     >
                       <span>{t('detail.requestWalkthrough')}</span>
@@ -391,7 +391,7 @@ export default function ProductDetailPage({
         <div className="detail-ai-banner rounded-4xl p-8 sm:p-12 text-white relative overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 font-mono-tag text-[11px] uppercase tracking-widest mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 font-mono-tag text-sm uppercase tracking-widest mb-4">
                 <i className="pi pi-sparkles text-xs" />
                 <span>{t('detail.liveOversight')}</span>
               </div>
@@ -433,7 +433,7 @@ export default function ProductDetailPage({
                       {ai.title}
                     </h4>
                     <p
-                      className={`text-xs sm:text-sm leading-relaxed ${
+                      className={`text-sm leading-relaxed ${
                         isPrimary ? 'text-[#424349]' : 'text-slate-300'
                       }`}
                     >
@@ -457,7 +457,7 @@ export default function ProductDetailPage({
               </div>
               <div>
                 <span
-                  className="font-sans text-xs uppercase tracking-wider font-bold block mb-0.5"
+                  className="font-sans text-sm uppercase tracking-wider font-bold block mb-0.5"
                   style={{ color: 'var(--green)' }}
                 >
                   {product.id === 'school-erp' ? t('detail.mobileLabelApps') : t('detail.mobileLabelWeb')}
@@ -491,7 +491,7 @@ export default function ProductDetailPage({
               </div>
               <div>
                 <span
-                  className="font-sans text-xs uppercase tracking-wider font-bold block mb-0.5"
+                  className="font-sans text-sm uppercase tracking-wider font-bold block mb-0.5"
                   style={{ color: 'var(--accent)' }}
                 >
                   {t('detail.benefitsLabel')}
@@ -539,7 +539,7 @@ export default function ProductDetailPage({
               <button
                 type="button"
                 onClick={() => setBillingCycle('annual')}
-                className="px-4 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer"
+                className="px-4 py-1.5 rounded-full text-sm font-semibold transition-colors cursor-pointer"
                 style={{
                   backgroundColor: billingCycle === 'annual' ? 'var(--pill-bg)' : 'transparent',
                   color: billingCycle === 'annual' ? 'var(--pill-ink)' : 'var(--ink-muted)',
@@ -550,7 +550,7 @@ export default function ProductDetailPage({
               <button
                 type="button"
                 onClick={() => setBillingCycle('multiyear')}
-                className="px-4 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer"
+                className="px-4 py-1.5 rounded-full text-sm font-semibold transition-colors cursor-pointer"
                 style={{
                   backgroundColor: billingCycle === 'multiyear' ? 'var(--pill-bg)' : 'transparent',
                   color: billingCycle === 'multiyear' ? 'var(--pill-ink)' : 'var(--ink-muted)',
@@ -598,7 +598,7 @@ export default function ProductDetailPage({
                       </h3>
                       {isDark ? (
                         <span
-                          className="font-mono-tag text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs"
+                          className="font-mono-tag text-sm font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs"
                           style={{ backgroundColor: '#ffffff', color: product.color }}
                         >
                           {t('detail.recommended')}
@@ -606,13 +606,13 @@ export default function ProductDetailPage({
                       ) : null}
                     </div>
                     <p
-                      className="text-xs mb-2"
+                      className="text-sm mb-2"
                       style={{ color: isDark ? 'rgba(226, 232, 240, 0.78)' : 'var(--ink-muted)' }}
                     >
                       {plan.audience}
                     </p>
                     <p
-                      className="text-xs font-medium mb-6"
+                      className="text-sm font-medium mb-6"
                       style={{ color: isDark ? 'rgba(203, 213, 225, 0.85)' : 'var(--ink-secondary)' }}
                     >
                       {billingNote}
@@ -621,7 +621,7 @@ export default function ProductDetailPage({
                     <button
                       type="button"
                       onClick={() => onRequestDemo(`${product.name} (${plan.name})`)}
-                      className={`w-full py-2.5 px-4 rounded-xl text-xs font-mono-tag uppercase tracking-wider font-semibold cursor-pointer mb-6 transition-opacity hover:opacity-90 ${
+                      className={`w-full py-2.5 px-4 rounded-xl text-sm font-mono-tag uppercase tracking-wider font-semibold cursor-pointer mb-6 transition-opacity hover:opacity-90 ${
                         isDark ? 'bg-white text-[#111214]' : 'btn-secondary-pill'
                       }`}
                     >
@@ -632,7 +632,7 @@ export default function ProductDetailPage({
                       {plan.features.map((feat) => (
                         <li
                           key={feat}
-                          className="flex items-start gap-2.5 text-xs sm:text-[13px]"
+                          className="flex items-start gap-2.5 text-sm"
                           style={{
                             color: isDark ? 'rgba(226, 232, 240, 0.9)' : 'var(--ink-secondary)',
                           }}
@@ -652,7 +652,7 @@ export default function ProductDetailPage({
           </div>
 
           <div
-            className="mt-6 text-center font-mono-tag text-[11px] uppercase tracking-wider"
+            className="mt-6 text-center font-mono-tag text-sm uppercase tracking-wider"
             style={{ color: 'var(--ink-muted)' }}
           >
             {t(`detail.plansFooters.${product.id}`)}

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+﻿import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import './TrustBar.css';
 
@@ -59,7 +59,7 @@ function MarqueeRow({ items, reverse = false, duration = 34 }: MarqueeRowProps) 
               <i className={`pi ${item.icon} text-xs`} />
             </div>
             <span
-              className="text-xs sm:text-sm font-semibold whitespace-nowrap"
+              className="text-sm font-semibold whitespace-nowrap"
               style={{ color: 'var(--ink)' }}
             >
               {item.name}
@@ -92,7 +92,7 @@ export default function TrustBar() {
     >
       <div className="max-w-6xl mx-auto px-6 mb-6 text-center">
         <p
-          className="font-mono-tag text-[11px] font-semibold uppercase tracking-[0.2em]"
+          className="font-mono-tag text-sm font-semibold uppercase tracking-[0.2em]"
           style={{ color: 'var(--ink-secondary)' }}
         >
           {t('trustBar.heading')}

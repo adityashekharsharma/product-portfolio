@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FadeUp } from './animations';
@@ -68,7 +68,7 @@ export default function AboutSection() {
                     <i className={`pi ${r.icon} text-base`} />
                   </div>
                   <h3 className="text-base font-bold text-white mb-2">{r.title}</h3>
-                  <p className="text-xs sm:text-sm leading-relaxed text-slate-300/80 max-w-xs">
+                  <p className="text-sm leading-relaxed text-slate-300/80 max-w-xs">
                     {r.description}
                   </p>
                 </motion.div>
@@ -83,7 +83,7 @@ export default function AboutSection() {
             {/* Left Side (ss-1 style) */}
             <div className="lg:col-span-5">
               <span
-                className="font-mono-tag inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-widest mb-5"
+                className="font-mono-tag inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm font-semibold uppercase tracking-widest mb-5"
                 style={{
                   backgroundColor: 'rgba(16, 185, 129, 0.10)',
                   color: 'var(--green)',
@@ -105,7 +105,7 @@ export default function AboutSection() {
               <button
                 type="button"
                 onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                className="px-6 py-3 rounded-full text-xs font-semibold btn-primary-pill inline-flex items-center gap-2 cursor-pointer"
+                className="px-6 py-3 rounded-full text-sm font-semibold btn-primary-pill inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>{t('about.testimonialsCta')}</span>
                 <i className="pi pi-arrow-right text-[10px]" />
@@ -140,7 +140,7 @@ export default function AboutSection() {
 
                     <div className="flex items-center gap-3.5">
                       <div
-                        className="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
+                        className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold shrink-0"
                         style={{
                           background: 'linear-gradient(135deg, #5b5ef4, #059669)',
                           color: '#ffffff',
@@ -155,7 +155,7 @@ export default function AboutSection() {
                         <div className="text-sm font-bold" style={{ color: 'var(--ink)' }}>
                           {testimonials[quoteIdx].author}
                         </div>
-                        <div className="text-xs" style={{ color: 'var(--ink-muted)' }}>
+                        <div className="text-sm" style={{ color: 'var(--ink-muted)' }}>
                           {testimonials[quoteIdx].role}
                         </div>
                       </div>

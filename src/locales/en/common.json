@@ -10,22 +10,23 @@
     "requestDemo": "Request Demo",
     "sublinks": {
       "school-erp": { "label": "School Education ERP", "sub": "School, Staff, Student & 4 Apps" },
-      "iums": { "label": "University IUMS", "sub": "52 Campus Modules & SSO" },
+      "iums": { "label": "University Management", "sub": "52 Campus Modules & SSO" },
       "finance": { "label": "Budget & Finance", "sub": "AI Ledgers, Tax & Inventory" },
       "hr-bridge": { "label": "HR Bridge", "sub": "HR, Service Books & Payroll" }
     }
   },
   "hero": {
     "badge": "Enterprise ERP Suite · 4 Integrated Platforms",
-    "titlePrefix": "Unified ERP built for",
-    "titleSuffix": "operations.",
+    "titlePrefix": "One connected platform for",
+    "titleBeforeWord": "every",
+    "titleSuffix": "task.",
     "words": {
       "school-erp": "school",
       "iums": "university",
       "finance": "budget & finance",
       "hr-bridge": "HR & payroll"
     },
-    "subtitle": "We build end-to-end digital platforms for schools, universities, finance departments, and HR teams — covering admissions, attendance, accounting, tax compliance, and payroll in one connected ecosystem.",
+    "subtitle": "Replace scattered software and manual spreadsheets with one AI-ready, mobile-compatible ERP suite — built for Indian compliance, real-time tracking, and faster approvals.",
     "exploreCta": "Explore Products",
     "bookCta": "Book a Demo"
   },
@@ -191,7 +192,7 @@
     "items": [
       {
         "question": "Can we start with just one product instead of the full suite?",
-        "answer": "Yes. School ERP, University IUMS, Budget & Finance, and HR Bridge each work independently. You can start with one platform today and connect others later without changing your setup."
+        "answer": "Yes. School ERP, University Management, Budget & Finance, and HR Bridge each work independently. You can start with one platform today and connect others later without changing your setup."
       },
       {
         "question": "Do you support both cloud and on-premise hosting?",

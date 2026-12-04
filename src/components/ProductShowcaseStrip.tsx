@@ -184,7 +184,7 @@ export default function ProductShowcaseStrip({
 
                 {/* Top pill + icon */}
                 <div className="relative z-10 p-5 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-tag font-semibold bg-white/15 text-white border border-white/20 backdrop-blur-md">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-sm font-mono-tag font-semibold bg-white/15 text-white border border-white/20 backdrop-blur-md">
                     <span>{theme.badge}</span>
                     <span>·</span>
                     <span>{product.category}</span>
@@ -201,7 +201,7 @@ export default function ProductShowcaseStrip({
                   <h3 className="text-xl font-bold text-white leading-snug mb-2">
                     {product.name}
                   </h3>
-                  <div className="flex items-center justify-between text-xs font-semibold text-white/75 group-hover:text-white transition-colors">
+                  <div className="flex items-center justify-between text-sm font-semibold text-white/75 group-hover:text-white transition-colors">
                     <span>{product.stats[0]?.value}</span>
                     <span className="inline-flex items-center gap-1">
                       {isHindi ? 'देखें' : 'Explore'}

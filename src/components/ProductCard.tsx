@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+﻿import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Product } from '../types/product';
@@ -13,21 +13,21 @@ function SchoolMockup() {
       <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-black/10">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-indigo-600" />
-          <span className="text-xs font-bold tracking-tight">
+          <span className="text-sm font-bold tracking-tight">
             {t('productCard.schoolMockup.portalName')}
           </span>
         </div>
-        <span className="font-mono-tag text-[10px] px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-semibold">
+        <span className="font-mono-tag text-sm px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-semibold">
           {t('productCard.schoolMockup.appsCount')}
         </span>
       </div>
-      <div className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider mb-2">
+      <div className="text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-2">
         {t('productCard.schoolMockup.appsHeading')}
       </div>
       <div className="grid grid-cols-3 gap-2.5 mb-4">
         {['Hamare Shikshak', 'VTP Manpower', 'Outsource App'].map((app) => (
-          <div key={app} className="p-2.5 rounded-xl bg-neutral-100 text-xs font-semibold text-neutral-800 leading-snug">
-            📱 {app}
+          <div key={app} className="p-2.5 rounded-xl bg-neutral-100 text-sm font-semibold text-neutral-800 leading-snug">
+            ðŸ“± {app}
           </div>
         ))}
       </div>
@@ -35,7 +35,7 @@ function SchoolMockup() {
         {chips.map((chip) => (
           <span
             key={chip}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50/80 text-indigo-950 border border-indigo-200/70 text-[11px] font-semibold"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50/80 text-indigo-950 border border-indigo-200/70 text-sm font-semibold"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 shrink-0" />
             <span>{chip}</span>
@@ -63,11 +63,11 @@ function IumsMockup() {
         >
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
-            <span className="text-xs sm:text-sm font-semibold leading-snug" style={{ color: 'var(--ink)' }}>
+            <span className="text-sm font-semibold leading-snug" style={{ color: 'var(--ink)' }}>
               {item.label}
             </span>
           </div>
-          <span className="font-mono-tag text-[10px] px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 font-semibold shrink-0">
+          <span className="font-mono-tag text-sm px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 font-semibold shrink-0">
             {item.status}
           </span>
         </div>
@@ -88,10 +88,10 @@ function FinanceMockup() {
       className="bento-mockup-light rounded-2xl p-5 sm:p-6 border text-left shadow-lg"
     >
       <div className="flex items-center justify-between mb-4 pb-3 border-b border-black/10">
-        <span className="font-mono-tag text-[11px] uppercase tracking-wider font-semibold text-emerald-700">
+        <span className="font-mono-tag text-sm uppercase tracking-wider font-semibold text-emerald-700">
           {t('productCard.financeMockup.header')}
         </span>
-        <span className="font-mono-tag text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold">
+        <span className="font-mono-tag text-sm px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold">
           {t('productCard.financeMockup.badge')}
         </span>
       </div>
@@ -99,7 +99,7 @@ function FinanceMockup() {
         {rows.map((r) => (
           <div
             key={r.label}
-            className="px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-2 text-xs bg-neutral-100"
+            className="px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-2 text-sm bg-neutral-100"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />
@@ -128,18 +128,18 @@ function HrBridgeMockup() {
       <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b" style={{ borderColor: 'var(--border)' }}>
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-violet-600" />
-          <span className="text-xs font-bold tracking-tight" style={{ color: 'var(--ink)' }}>
+          <span className="text-sm font-bold tracking-tight" style={{ color: 'var(--ink)' }}>
             {t('productCard.hrMockup.header')}
           </span>
         </div>
-        <span className="font-mono-tag text-[10px] px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-600 font-semibold">
+        <span className="font-mono-tag text-sm px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-600 font-semibold">
           {t('productCard.hrMockup.badge')}
         </span>
       </div>
       <div className="grid grid-cols-3 gap-2.5 mb-3">
         {tiles.map((item) => (
           <div key={item.k} className="p-3 rounded-xl" style={{ backgroundColor: 'var(--surface)' }}>
-            <div className="text-[10px] font-mono-tag uppercase" style={{ color: 'var(--ink-muted)' }}>
+            <div className="text-sm font-mono-tag uppercase" style={{ color: 'var(--ink-muted)' }}>
               {item.k}
             </div>
             <div className="text-sm font-bold mt-0.5" style={{ color: 'var(--ink)' }}>
@@ -148,7 +148,7 @@ function HrBridgeMockup() {
           </div>
         ))}
       </div>
-      <div className="text-xs font-medium px-3 py-2 rounded-xl" style={{ backgroundColor: 'var(--surface)', color: 'var(--ink-secondary)' }}>
+      <div className="text-sm font-medium px-3 py-2 rounded-xl" style={{ backgroundColor: 'var(--surface)', color: 'var(--ink-secondary)' }}>
         {t('productCard.hrMockup.footer')}
       </div>
     </div>
@@ -215,14 +215,14 @@ export default function ProductCard({
             <div>
               <div className="flex flex-wrap items-center gap-2.5 mb-4">
                 <span
-                  className="font-mono-tag text-[10px] uppercase tracking-widest font-semibold px-3 py-1 rounded-full"
+                  className="font-mono-tag text-sm uppercase tracking-widest font-semibold px-3 py-1 rounded-full"
                   style={
                     isDarkCard
                       ? { backgroundColor: 'rgba(255,255,255,0.12)', color: '#e2e8f0' }
                       : { backgroundColor: `${product.color}18`, color: product.color }
                   }
                 >
-                  0{index + 1} · {product.shortName}
+                  0{index + 1} Â· {product.shortName}
                 </span>
               </div>
 
@@ -245,7 +245,7 @@ export default function ProductCard({
                 {product.features.map((feat) => (
                   <div
                     key={feat}
-                    className="flex items-start gap-2 text-xs font-medium px-3 py-2 rounded-xl"
+                    className="flex items-start gap-2 text-sm font-medium px-3 py-2 rounded-xl"
                     style={
                       isDarkCard
                         ? {
@@ -274,7 +274,7 @@ export default function ProductCard({
               <button
                 type="button"
                 onClick={() => onOpenProduct(product.id)}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-mono-tag uppercase tracking-wider font-semibold cursor-pointer transition-opacity hover:opacity-85"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-mono-tag uppercase tracking-wider font-semibold cursor-pointer transition-opacity hover:opacity-85"
                 style={
                   isDarkCard
                     ? {
@@ -296,7 +296,7 @@ export default function ProductCard({
               <button
                 type="button"
                 onClick={() => onRequestDemo(product.name)}
-                className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-mono-tag uppercase tracking-wider font-semibold transition-transform hover:scale-105 cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-mono-tag uppercase tracking-wider font-semibold transition-transform hover:scale-105 cursor-pointer ${
                   isDarkCard ? 'bg-white text-black' : 'btn-primary-pill'
                 }`}
               >
