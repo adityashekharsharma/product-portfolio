@@ -226,45 +226,46 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
             const archClass = idx === 1 || idx === 2 ? 'lg:translate-y-0' : 'lg:translate-y-4';
 
             return (
-              <motion.button
-                key={product.id}
-                type="button"
-                onClick={() => onOpenProduct(product.id)}
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.5,
-                  delay: 0.2 + idx * 0.07,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className={`hero-rampay-card group text-left rounded-2xl lg:rounded-t-2xl lg:rounded-b-none p-5 hover:-translate-y-1 cursor-pointer ${archClass}`}
-              >
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span
-                      className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-                      style={{ backgroundColor: `${product.color}18`, color: product.color }}
-                    >
-                      <i className={`pi ${product.icon} text-xs`} />
-                    </span>
-                    <span className="text-xs font-bold text-slate-900 truncate">
-                      {product.shortName}
+              <div key={product.id} className={archClass}>
+                <motion.button
+                  type="button"
+                  onClick={() => onOpenProduct(product.id)}
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  whileHover={{ y: -6 }}
+                  transition={{
+                    opacity: { duration: 0.5, delay: 0.2 + idx * 0.07 },
+                    y: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
+                  }}
+                  className="hero-rampay-card group w-full text-left rounded-2xl lg:rounded-t-2xl lg:rounded-b-none p-5 cursor-pointer"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span
+                        className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+                        style={{ backgroundColor: `${product.color}18`, color: product.color }}
+                      >
+                        <i className={`pi ${product.icon} text-xs`} />
+                      </span>
+                      <span className="text-xs font-bold text-slate-900 truncate">
+                        {product.shortName}
+                      </span>
+                    </div>
+                    <span className="w-6 h-6 rounded-full bg-slate-100 group-hover:bg-slate-900 text-slate-500 group-hover:text-white flex items-center justify-center transition-colors duration-200 shrink-0">
+                      <i className="pi pi-arrow-up-right text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
                     </span>
                   </div>
-                  <span className="w-6 h-6 rounded-full bg-slate-100 group-hover:bg-slate-900 text-slate-500 group-hover:text-white flex items-center justify-center transition-all duration-200 shrink-0">
-                    <i className="pi pi-arrow-up-right text-[10px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </span>
-                </div>
 
-                <div className="text-xl font-bold text-slate-900 leading-tight">
-                  {stat?.value ?? product.shortName}
-                </div>
-                <div className="text-[11px] font-medium text-slate-500 mt-0.5 truncate">
-                  {stat?.label ?? product.category}
-                </div>
+                  <div className="text-xl font-bold text-slate-900 leading-tight">
+                    {stat?.value ?? product.shortName}
+                  </div>
+                  <div className="text-[11px] font-medium text-slate-500 mt-0.5 truncate">
+                    {stat?.label ?? product.category}
+                  </div>
 
-                <MinimalCardGraphic productId={product.id} color={product.color} />
-              </motion.button>
+                  <MinimalCardGraphic productId={product.id} color={product.color} />
+                </motion.button>
+              </div>
             );
           })}
         </div>
