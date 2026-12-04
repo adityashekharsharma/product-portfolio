@@ -120,7 +120,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
 
   return (
     <section id="hero" className="relative overflow-hidden">
-      <div className="hero-rampay-banner relative w-full pt-32 sm:pt-36 px-4 sm:px-8 pb-0 rounded-b-[28px] md:rounded-b-[40px] overflow-hidden">
+      <div className="hero-rampay-banner relative w-full pt-32 sm:pt-36 px-4 sm:px-8 pb-0 overflow-hidden">
         {/* Finovia-style light boxy grid pattern + subtle soft square tiles */}
         <div className="hero-boxy-grid pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="hero-grid-tile absolute left-[calc(50%-256px)] top-[64px] w-[64px] h-[64px]" />
@@ -132,13 +132,13 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
         </div>
 
         {/* Clean Centered Headline + Subtitle + Single Pill CTA */}
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
+        <div className="relative z-10 max-w-5xl mx-auto text-center">
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[54px] leading-[1.15] mb-6 text-white"
-            style={{ letterSpacing: '0em' }}
+            className="font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[52px] leading-[1.2] mb-6 text-white"
+            style={{ letterSpacing: '0.01em' }}
           >
             {t('hero.titlePrefix')}
             <br />
