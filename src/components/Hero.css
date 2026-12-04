@@ -1,13 +1,13 @@
 .hero-rampay-banner {
   background:
-    radial-gradient(ellipse 75% 50% at 50% 0%, rgba(191, 219, 254, 0.35), transparent 65%),
+    radial-gradient(ellipse 58% 44% at 50% 88%, rgba(255, 255, 255, 0.30), transparent 68%),
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(191, 219, 254, 0.25), transparent 62%),
     linear-gradient(
       180deg,
-      #1457d6 0%,
-      #2b74ee 38%,
-      #74adff 72%,
-      #dbeafe 92%,
-      #f8fafc 100%
+      #0c52d9 0%,
+      #1f6ce8 42%,
+      #4c92ff 78%,
+      #68a5ff 100%
     );
 }
 
