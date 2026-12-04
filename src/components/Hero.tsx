@@ -5,9 +5,9 @@ import type { Product } from '../types/product';
 import './Hero.css';
 
 const HERO_WORD_COLORS: Record<string, string> = {
-  'school-erp': '#72f2ff',
-  iums: '#fdd663',
-  finance: '#ffa94d',
+  'school-erp': '#7cf8ff',
+  iums: '#fff066',
+  finance: '#ffc46b',
   'hr-bridge': '#b8ff72',
 };
 
