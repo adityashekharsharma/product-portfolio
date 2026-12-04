@@ -22,7 +22,7 @@ export const products: Product[] = [
       'Online & Offline E-Attendance Apps',
     ],
     stats: [
-      { label: 'Complete System', value: '4 Modules' },
+      { label: 'School Management', value: '4 Functional Areas' },
       { label: 'Admin Levels', value: 'Multi-Tier' },
       { label: 'Workflows', value: 'Paperless' },
     ],
