@@ -158,7 +158,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
 
   return (
     <section id="hero" className="relative overflow-hidden">
-      <div className="hero-rampay-banner relative w-full pt-32 sm:pt-36 px-4 sm:px-8 pb-0 overflow-hidden">
+      <div className="hero-rampay-banner relative w-full pt-36 sm:pt-44 px-4 sm:px-8 pb-0 overflow-hidden">
         {/* Finovia-style light boxy grid pattern + softly animated grid tiles */}
         <div className="hero-boxy-grid pointer-events-none absolute inset-0" aria-hidden="true">
           {HERO_GRID_TILES.map((tile) => (
@@ -207,7 +207,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.18 }}
-            className="flex justify-center mb-14 sm:mb-16"
+            className="flex justify-center mb-16 sm:mb-20"
           >
             <button
               type="button"
