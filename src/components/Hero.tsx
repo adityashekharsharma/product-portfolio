@@ -198,7 +198,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="text-sm sm:text-base max-w-3xl mx-auto leading-relaxed mb-8 text-white/90"
+            className="text-sm sm:text-base max-w-3xl mx-auto leading-relaxed mb-8 text-white"
           >
             {t('hero.subtitle')}
           </motion.p>
