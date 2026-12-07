@@ -1,12 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { products, useLocalizedProducts, useLocalizedCompanyInfo } from './data/products';
 import type { ThemeMode } from './types/product';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import TrustBar from './components/TrustBar';
 import ProductShowcaseStrip from './components/ProductShowcaseStrip';
-import HowItWorks from './components/HowItWorks';
-import ProductsSection from './components/ProductsSection';
+import ProductsSection, { type FilterKey } from './components/ProductsSection';
 import PlatformDifferentiators from './components/PlatformDifferentiators';
 import AboutSection from './components/AboutSection';
 import FaqSection from './components/FaqSection';
@@ -34,6 +33,9 @@ export default function App() {
   const [theme, setTheme] = useState<ThemeMode>('light');
   const [selectedProduct, setSelectedProduct] = useState<string>('Full Suite');
   const [activeProductId, setActiveProductId] = useState<string | null>(getProductFromUrl);
+  const [productFilter, setProductFilter] = useState<FilterKey>('all');
+  const [highlightedProductId, setHighlightedProductId] = useState<string | null>(null);
+  const highlightTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -44,6 +46,12 @@ export default function App() {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     }
   }, [activeProductId]);
+
+  useEffect(() => {
+    return () => {
+      if (highlightTimerRef.current) window.clearTimeout(highlightTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const onPopState = () => {
@@ -63,6 +71,32 @@ export default function App() {
     }
     setActiveProductId(id);
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
+  const scrollToProductCard = (id: string) => {
+    const triggerScroll = () => {
+      document.getElementById(`product-card-${id}`)?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+      setHighlightedProductId(id);
+      if (highlightTimerRef.current) window.clearTimeout(highlightTimerRef.current);
+      highlightTimerRef.current = window.setTimeout(() => {
+        setHighlightedProductId(null);
+      }, 1700);
+    };
+
+    setProductFilter('all');
+
+    if (activeProductId !== null) {
+      if (window.location.pathname !== '/' || window.location.hash) {
+        window.history.pushState({}, '', '/');
+      }
+      setActiveProductId(null);
+      window.setTimeout(triggerScroll, 80);
+    } else {
+      window.setTimeout(triggerScroll, 40);
+    }
   };
 
   const navigateHome = (sectionId?: string) => {
@@ -97,7 +131,7 @@ export default function App() {
           onToggleTheme={toggleTheme}
           activeProductId={activeProductId}
           onNavigateHome={navigateHome}
-          onOpenProduct={openProduct}
+          onOpenProduct={scrollToProductCard}
         />
 
         {activeProduct ? (
@@ -110,12 +144,14 @@ export default function App() {
           />
         ) : (
           <>
-            <Hero products={localizedProducts} onOpenProduct={openProduct} />
+            <Hero products={localizedProducts} onOpenProduct={scrollToProductCard} />
             <TrustBar />
-            <ProductShowcaseStrip products={localizedProducts} onOpenProduct={openProduct} />
-            <HowItWorks />
+            <ProductShowcaseStrip products={localizedProducts} onOpenProduct={scrollToProductCard} />
             <ProductsSection
               products={localizedProducts}
+              activeFilter={productFilter}
+              onFilterChange={setProductFilter}
+              highlightedProductId={highlightedProductId}
               onOpenProduct={openProduct}
               onRequestDemo={handleRequestDemo}
             />
@@ -135,7 +171,7 @@ export default function App() {
         company={localizedCompany}
         products={localizedProducts}
         onNavigateHome={navigateHome}
-        onOpenProduct={openProduct}
+        onOpenProduct={scrollToProductCard}
       />
       <ScrollToTop />
     </div>

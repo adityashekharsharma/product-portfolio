@@ -1,21 +1,590 @@
-.bento-dark-school {
-  background: linear-gradient(155deg, #0b0e1c 0%, #131936 65%, #090b12 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 24px 56px -20px rgba(10, 12, 24, 0.35);
+/* =========================================================
+   SECTION 4 — EDITORIAL PRODUCT CHAPTER CARDS + VIDEO STAGE
+   Clean Google/Microsoft gallery layout — editable tokens below.
+   ========================================================= */
+
+/* 1. Chapter Card Shell (Light-First Elevated Architectural Surface) */
+.pcard-chapter {
+  --pcard-bg: #ffffff;
+  --pcard-border: rgba(15, 23, 42, 0.09);
+  --pcard-shadow: 0 18px 46px -24px rgba(15, 23, 42, 0.14);
+  --pcard-row-bg: #f8fafc;
+  --pcard-row-active-bg: #ffffff;
+  --pcard-bezel-bg: #f1f5fd;
+  --pcard-bezel-border: rgba(37, 99, 235, 0.14);
+
+  border-radius: 1.5rem;
+  background-color: var(--pcard-bg);
+  border: 1px solid var(--pcard-border);
+  box-shadow: var(--pcard-shadow);
+  padding: 1.35rem;
+  transition:
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
 }
 
-.bento-dark-hr {
-  background: linear-gradient(155deg, #120d21 0%, #1e1538 65%, #0a0812 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 24px 56px -20px rgba(10, 12, 24, 0.35);
+@media (min-width: 640px) {
+  .pcard-chapter {
+    padding: 2rem;
+  }
 }
 
-.bento-light-card {
-  background: linear-gradient(160deg, var(--surface) 0%, var(--surface-card) 100%);
+@media (min-width: 1024px) {
+  .pcard-chapter {
+    padding: 2.25rem;
+  }
 }
 
-.bento-mockup-light {
-  background-color: rgba(255, 255, 255, 0.96);
-  border-color: rgba(255, 255, 255, 0.12);
-  color: #0a0a0c;
+.pcard-chapter--highlighted {
+  border-color: var(--suite-accent, #2563eb);
+  box-shadow:
+    0 0 0 4px rgba(37, 99, 235, 0.18),
+    0 24px 56px -20px rgba(37, 99, 235, 0.28);
+}
+
+/* Dark Theme Override */
+[data-theme="dark"] .pcard-chapter {
+  --pcard-bg: #121726;
+  --pcard-border: rgba(255, 255, 255, 0.1);
+  --pcard-shadow: 0 24px 56px -24px rgba(0, 0, 0, 0.65);
+  --pcard-row-bg: #171e32;
+  --pcard-row-active-bg: #1c243d;
+  --pcard-bezel-bg: #0c1220;
+  --pcard-bezel-border: rgba(255, 255, 255, 0.1);
+}
+
+/* 2. Alternating Asymmetric Split Grid (5fr Info + Modules | 7fr Video Stage) */
+.pcard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .pcard-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 2.75rem;
+  }
+
+  .pcard-grid--reversed {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .pcard-grid--reversed .pcard-info-col {
+    order: 2;
+  }
+
+  .pcard-grid--reversed .pcard-media-col {
+    order: 1;
+  }
+}
+
+/* 3. Info Column — Eyebrow, Title & Description */
+.pcard-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.pcard-index-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: 9999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--suite-accent, #2563eb);
+  background-color: var(--suite-soft, rgba(37, 99, 235, 0.1));
+}
+
+.pcard-stat-pill {
+  padding: 0.32rem 0.8rem;
+  border-radius: 9999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.pcard-title {
+  font-family: "Playfair Display", "Poppins", serif;
+  font-size: clamp(1.65rem, 2.35vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 0.65rem;
+}
+
+html[lang="hi"] .pcard-title {
+  font-family: "Poppins", sans-serif;
+  letter-spacing: 0;
+  line-height: 1.32;
+}
+
+.pcard-desc {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  margin-bottom: 1.35rem;
+}
+
+/* 4. Interactive Module Selector Grid + Fixed-Height Detail Box (Zero Layout Jump) */
+.pcard-modules-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+
+.pcard-modules-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.pcard-modules-hint {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.pcard-modules-tabs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .pcard-modules-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pcard-mod-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background-color: var(--pcard-row-bg);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pcard-mod-btn:hover:not(.pcard-mod-btn--active) {
+  border-color: var(--border-strong);
+}
+
+.pcard-mod-btn--active {
+  background-color: var(--pcard-row-active-bg);
+  border-color: var(--suite-border, rgba(37, 99, 235, 0.38));
+  box-shadow: 0 6px 16px -12px rgba(15, 23, 42, 0.2);
+}
+
+.pcard-mod-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.pcard-mod-btn--active .pcard-mod-num {
+  color: var(--suite-accent, #2563eb);
+}
+
+.pcard-mod-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pcard-mod-detail-box {
+  min-height: 6.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border);
+  background-color: var(--pcard-row-bg);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+}
+
+.pcard-mod-summary {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 5. Action Buttons */
+.pcard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pcard-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.45rem;
+  border-radius: 9999px;
+  background-color: var(--pill-bg);
+  color: var(--pill-ink);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.pcard-btn-primary:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.pcard-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.3rem;
+  border-radius: 9999px;
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.pcard-btn-secondary:hover {
+  background-color: var(--bg);
+}
+
+/* 6. Right Media Column — Tinted Studio Bezel + Clean 16:9 Video Player */
+.pcard-studio-bezel {
+  border-radius: 1.25rem;
+  background-color: var(--suite-bezel, var(--pcard-bezel-bg));
+  border: 1px solid var(--suite-border, var(--pcard-bezel-border));
+  padding: 1rem;
+}
+
+@media (min-width: 640px) {
+  .pcard-studio-bezel {
+    padding: 1.25rem;
+  }
+}
+
+.pcard-video-window {
+  border-radius: 0.95rem;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background-color: #0b1120;
+  box-shadow: 0 22px 46px -20px rgba(15, 23, 42, 0.35);
+}
+
+.pcard-video-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #0b1120;
+}
+
+.pcard-video-native {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Crisp Pure-DOM Mockup Stage (Shown Until Real .mp4 Is Added) */
+.pcard-mock-screen {
+  width: 100%;
+  height: 100%;
+  padding: 0.9rem;
+  background-color: #0f172a;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+  display: flex;
+}
+
+.pcard-mock-window {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.45);
+}
+
+.pcard-mock-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.9rem;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.pcard-mock-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.pcard-mock-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.pcard-mock-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+}
+
+.pcard-mock-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pcard-mock-sync {
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--suite-accent, #2563eb);
+  background-color: var(--suite-soft, rgba(37, 99, 235, 0.1));
+}
+
+.pcard-mock-body {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 36% 64%;
+  min-height: 0;
+}
+
+.pcard-mock-sidebar {
+  background-color: #f1f5f9;
+  border-right: 1px solid #e2e8f0;
+  padding: 0.65rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pcard-mock-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.6rem;
+  border-radius: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #475569;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pcard-mock-nav-item--active {
+  background-color: #ffffff;
+  color: #0f172a;
+  font-weight: 600;
+  box-shadow: 0 2px 6px -2px rgba(15, 23, 42, 0.12);
+}
+
+.pcard-mock-nav-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.pcard-mock-nav-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pcard-mock-content {
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background-color: #ffffff;
+}
+
+.pcard-mock-banner {
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--suite-accent, #2563eb);
+  background-color: var(--suite-soft, rgba(37, 99, 235, 0.1));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pcard-mock-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.pcard-mock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.58rem 0.75rem;
+  border-radius: 0.55rem;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+}
+
+.pcard-mock-bar {
+  height: 0.55rem;
+  border-radius: 9999px;
+  background-color: var(--suite-accent, #2563eb);
+}
+
+.pcard-mock-active-pill {
+  padding: 0.16rem 0.55rem;
+  border-radius: 9999px;
+  background-color: #dcfce7;
+  color: #15803d;
+  font-size: 0.72rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* Separate Sleek Control Dock Below Video (Never Covers Content) */
+.pcard-player-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.75rem 1rem;
+  background-color: #0f172a;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pcard-player-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pcard-player-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.pcard-live-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background-color: #34d399;
+  flex-shrink: 0;
+}
+
+.pcard-player-caption {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #e2e8f0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pcard-player-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.pcard-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.8rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.pcard-play-btn:hover {
+  background-color: rgba(255, 255, 255, 0.26);
+}
+
+.pcard-track-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.pcard-chapter-seg {
+  height: 4px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.pcard-chapter-fill {
+  height: 100%;
+  border-radius: 9999px;
 }

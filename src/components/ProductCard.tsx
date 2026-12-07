@@ -1,155 +1,270 @@
-﻿import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
+import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Product } from '../types/product';
 import './ProductCard.css';
 
-function SchoolMockup() {
-  const { t } = useTranslation();
-  const chips = t('productCard.schoolMockup.chips', { returnObjects: true }) as string[];
-
-  return (
-    <div className="bento-mockup-light rounded-2xl p-5 sm:p-6 border text-left shadow-lg">
-      <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-black/10">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-indigo-600" />
-          <span className="text-sm font-bold tracking-tight">
-            {t('productCard.schoolMockup.portalName')}
-          </span>
-        </div>
-        <span className="font-mono-tag text-sm px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-semibold">
-          {t('productCard.schoolMockup.appsCount')}
-        </span>
-      </div>
-      <div className="text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-2">
-        {t('productCard.schoolMockup.appsHeading')}
-      </div>
-      <div className="grid grid-cols-3 gap-2.5 mb-4">
-        {['Hamare Shikshak', 'VTP Manpower', 'Outsource App'].map((app) => (
-          <div key={app} className="p-2.5 rounded-xl bg-neutral-100 text-sm font-semibold text-neutral-800 leading-snug">
-            ðŸ“± {app}
-          </div>
-        ))}
-      </div>
-      <div className="flex flex-wrap items-center gap-2">
-        {chips.map((chip) => (
-          <span
-            key={chip}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50/80 text-indigo-950 border border-indigo-200/70 text-sm font-semibold"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 shrink-0" />
-            <span>{chip}</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  );
+interface ProductVideoMedia {
+  webm?: string;
+  mp4?: string;
+  poster?: string;
 }
 
-function IumsMockup() {
-  const { t } = useTranslation();
-  const layers = t('productCard.iumsMockup.layers', { returnObjects: true }) as {
-    label: string;
-    status: string;
-  }[];
+/**
+ * Drop web-optimized screen recordings into public/videos/ and map them here.
+ * When empty for a product, ProductDemoVideo generates a smooth 24fps UI preview synced with module chapters.
+ */
+const PRODUCT_VIDEO_SOURCES: Record<string, ProductVideoMedia | undefined> = {
+  'school-erp': undefined,
+  iums: undefined,
+  finance: {
+    webm: '/videos/finance-demo.webm',
+    mp4: '/videos/finance-demo.mp4',
+    poster: '/videos/finance-poster.jpg',
+  },
+  'hr-bridge': undefined,
+};
 
-  return (
-    <div className="space-y-2.5">
-      {layers.map((item) => (
-        <div
-          key={item.label}
-          className="rounded-2xl px-4 py-3 flex items-center justify-between gap-2 border"
-          style={{ backgroundColor: 'var(--surface-card)', borderColor: 'var(--border)' }}
-        >
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
-            <span className="text-sm font-semibold leading-snug" style={{ color: 'var(--ink)' }}>
-              {item.label}
-            </span>
-          </div>
-          <span className="font-mono-tag text-sm px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 font-semibold shrink-0">
-            {item.status}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
+const SUITE_BEZELS: Record<string, { bezelBg: string; border: string; accent: string }> = {
+  'school-erp': {
+    bezelBg: 'rgba(79, 70, 229, 0.07)',
+    border: 'rgba(79, 70, 229, 0.22)',
+    accent: '#4f46e5',
+  },
+  iums: {
+    bezelBg: 'rgba(217, 119, 6, 0.08)',
+    border: 'rgba(217, 119, 6, 0.24)',
+    accent: '#d97706',
+  },
+  finance: {
+    bezelBg: 'rgba(5, 150, 105, 0.07)',
+    border: 'rgba(5, 150, 105, 0.22)',
+    accent: '#059669',
+  },
+  'hr-bridge': {
+    bezelBg: 'rgba(124, 58, 237, 0.07)',
+    border: 'rgba(124, 58, 237, 0.22)',
+    accent: '#7c3aed',
+  },
+};
+
+function stripMarkdownBold(text: string): string {
+  return text.replace(/\*\*/g, '');
 }
 
-function FinanceMockup() {
-  const { t } = useTranslation();
-  const rows = t('productCard.financeMockup.rows', { returnObjects: true }) as {
-    label: string;
-    val: string;
-  }[];
-
-  return (
-    <div
-      className="bento-mockup-light rounded-2xl p-5 sm:p-6 border text-left shadow-lg"
-    >
-      <div className="flex items-center justify-between mb-4 pb-3 border-b border-black/10">
-        <span className="font-mono-tag text-sm uppercase tracking-wider font-semibold text-emerald-700">
-          {t('productCard.financeMockup.header')}
-        </span>
-        <span className="font-mono-tag text-sm px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold">
-          {t('productCard.financeMockup.badge')}
-        </span>
-      </div>
-      <div className="space-y-2.5">
-        {rows.map((r) => (
-          <div
-            key={r.label}
-            className="px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-2 text-sm bg-neutral-100"
-          >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />
-              <span className="font-semibold text-neutral-700 leading-snug">{r.label}</span>
-            </div>
-            <span className="font-mono-tag font-bold text-neutral-900 shrink-0">{r.val}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+interface ProductDemoVideoProps {
+  product: Product;
+  moduleTitles: string[];
+  accentColor: string;
+  activeChapterIdx: number;
+  onSelectChapter: (idx: number) => void;
 }
 
-function HrBridgeMockup() {
-  const { t } = useTranslation();
-  const tiles = t('productCard.hrMockup.tiles', { returnObjects: true }) as {
-    k: string;
-    v: string;
-  }[];
+const STATIC_BAR_WIDTHS = ['68%', '82%', '54%'];
+
+function ProductDemoVideo({
+  product,
+  moduleTitles,
+  accentColor,
+  activeChapterIdx,
+  onSelectChapter,
+}: ProductDemoVideoProps) {
+  const { i18n } = useTranslation();
+  const isHindi = Boolean(i18n.language?.startsWith('hi'));
+  const prefersReducedMotion = useReducedMotion();
+
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const inView = useInView(wrapRef, { amount: 0.2 });
+  const [isPlaying, setIsPlaying] = useState(true);
+
+  const customVideo = PRODUCT_VIDEO_SOURCES[product.id];
+  const hasRealVideo = Boolean(customVideo?.webm || customVideo?.mp4);
+  const chapters = moduleTitles.slice(0, 4);
+  const currentTitle = chapters[activeChapterIdx] ?? product.shortName;
+
+  // Auto-advance interactive chapters calmly when visible & playing
+  useEffect(() => {
+    if (hasRealVideo || prefersReducedMotion || !isPlaying || !inView || chapters.length === 0) {
+      return;
+    }
+
+    const id = window.setTimeout(() => {
+      onSelectChapter((activeChapterIdx + 1) % chapters.length);
+    }, 3600);
+
+    return () => window.clearTimeout(id);
+  }, [activeChapterIdx, chapters.length, hasRealVideo, inView, isPlaying, onSelectChapter, prefersReducedMotion]);
 
   return (
-    <div
-      className="rounded-2xl p-5 sm:p-6 border text-left"
-      style={{ backgroundColor: 'var(--surface-card)', borderColor: 'var(--border)' }}
-    >
-      <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b" style={{ borderColor: 'var(--border)' }}>
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-violet-600" />
-          <span className="text-sm font-bold tracking-tight" style={{ color: 'var(--ink)' }}>
-            {t('productCard.hrMockup.header')}
-          </span>
-        </div>
-        <span className="font-mono-tag text-sm px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-600 font-semibold">
-          {t('productCard.hrMockup.badge')}
-        </span>
-      </div>
-      <div className="grid grid-cols-3 gap-2.5 mb-3">
-        {tiles.map((item) => (
-          <div key={item.k} className="p-3 rounded-xl" style={{ backgroundColor: 'var(--surface)' }}>
-            <div className="text-sm font-mono-tag uppercase" style={{ color: 'var(--ink-muted)' }}>
-              {item.k}
-            </div>
-            <div className="text-sm font-bold mt-0.5" style={{ color: 'var(--ink)' }}>
-              {item.v}
-            </div>
+    <div ref={wrapRef} className="pcard-studio-bezel">
+      <div className="pcard-video-window">
+        {hasRealVideo && customVideo ? (
+          <div className="pcard-video-stage">
+            <video
+              key={product.id}
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              preload="metadata"
+              poster={customVideo.poster}
+              aria-label={`${product.shortName} walkthrough video`}
+              className="pcard-video-native"
+            >
+              {customVideo.webm && <source src={customVideo.webm} type="video/webm" />}
+              {customVideo.mp4 && <source src={customVideo.mp4} type="video/mp4" />}
+            </video>
           </div>
-        ))}
-      </div>
-      <div className="text-sm font-medium px-3 py-2 rounded-xl" style={{ backgroundColor: 'var(--surface)', color: 'var(--ink-secondary)' }}>
-        {t('productCard.hrMockup.footer')}
+        ) : (
+          <>
+            <div className="pcard-video-stage">
+              <div className="pcard-mock-screen">
+                <div className="pcard-mock-window">
+                  <div className="pcard-mock-topbar">
+                    <div className="pcard-mock-topbar-left">
+                      <div className="pcard-mock-dots" aria-hidden="true">
+                        <span className="pcard-mock-dot bg-rose-400" />
+                        <span className="pcard-mock-dot bg-amber-400" />
+                        <span className="pcard-mock-dot bg-emerald-400" />
+                      </div>
+                      <span className="pcard-mock-title">{product.shortName}</span>
+                    </div>
+                    <span className="pcard-mock-sync">
+                      {isHindi ? 'लाइव सिंक' : 'Live Sync'}
+                    </span>
+                  </div>
+
+                  <div className="pcard-mock-body">
+                    <div className="pcard-mock-sidebar">
+                      {chapters.map((chapterTitle, cIdx) => {
+                        const isActive = cIdx === activeChapterIdx;
+                        return (
+                          <button
+                            key={chapterTitle}
+                            type="button"
+                            onClick={() => onSelectChapter(cIdx)}
+                            className={`pcard-mock-nav-item ${
+                              isActive ? 'pcard-mock-nav-item--active' : ''
+                            }`}
+                          >
+                            <span
+                              className="pcard-mock-nav-dot"
+                              style={{ backgroundColor: isActive ? accentColor : '#94a3b8' }}
+                            />
+                            <span className="pcard-mock-nav-label">{chapterTitle}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="pcard-mock-content">
+                      <AnimatePresence mode="wait" initial={false}>
+                        <motion.div
+                          key={`${product.id}-pane-${activeChapterIdx}`}
+                          initial={prefersReducedMotion ? false : { opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+                          transition={{ duration: 0.22 }}
+                          className="flex flex-col gap-2.5"
+                        >
+                          <div className="pcard-mock-banner">{currentTitle}</div>
+                          <div className="pcard-mock-rows">
+                            {STATIC_BAR_WIDTHS.map((widthVal, rIdx) => {
+                              const rotatedWidth =
+                                STATIC_BAR_WIDTHS[(rIdx + activeChapterIdx) % STATIC_BAR_WIDTHS.length];
+                              return (
+                                <div key={`${rIdx}-${widthVal}`} className="pcard-mock-row">
+                                  <div
+                                    className="pcard-mock-bar"
+                                    style={{
+                                      width: rotatedWidth,
+                                      opacity: rIdx === 0 ? 0.85 : 0.38,
+                                    }}
+                                  />
+                                  <span className="pcard-mock-active-pill">
+                                    {isHindi ? 'सक्रिय' : 'Active'}
+                                  </span>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </motion.div>
+                      </AnimatePresence>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Clean Player Dock Directly Beneath Screen (Zero Overlay Clutter) */}
+            <div className="pcard-player-dock">
+              <div className="pcard-player-row">
+                <div className="pcard-player-left">
+                  <span className="pcard-live-dot" aria-hidden="true" />
+                  <span className="pcard-player-caption">
+                    0{activeChapterIdx + 1} · {currentTitle}
+                  </span>
+                </div>
+
+                <div className="pcard-player-controls">
+                  <button
+                    type="button"
+                    onClick={() => setIsPlaying((v) => !v)}
+                    className="pcard-play-btn"
+                  >
+                    <i className={`pi ${isPlaying ? 'pi-pause' : 'pi-play'} text-xs`} />
+                    <span>
+                      {isPlaying
+                        ? isHindi
+                          ? 'रोकें'
+                          : 'Pause'
+                        : isHindi
+                          ? 'चलाएं'
+                          : 'Play'}
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="pcard-track-row" aria-label="Video chapters">
+                {chapters.map((title, cIdx) => {
+                  const isPast = cIdx < activeChapterIdx;
+                  const isCurrent = cIdx === activeChapterIdx;
+
+                  return (
+                    <button
+                      key={title}
+                      type="button"
+                      title={title}
+                      onClick={() => onSelectChapter(cIdx)}
+                      className="pcard-chapter-seg"
+                    >
+                      {isCurrent && isPlaying && inView && !prefersReducedMotion ? (
+                        <motion.div
+                          key={`fill-${product.id}-${cIdx}`}
+                          initial={{ width: '0%' }}
+                          animate={{ width: '100%' }}
+                          transition={{ duration: 3.6, ease: 'linear' }}
+                          className="pcard-chapter-fill"
+                          style={{ backgroundColor: accentColor }}
+                        />
+                      ) : (
+                        <div
+                          className="pcard-chapter-fill"
+                          style={{
+                            width: isPast || isCurrent ? '100%' : '0%',
+                            backgroundColor: accentColor,
+                          }}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
@@ -158,7 +273,7 @@ function HrBridgeMockup() {
 interface ProductCardProps {
   product: Product;
   index: number;
-  total: number;
+  isHighlighted?: boolean;
   onOpenProduct: (id: string) => void;
   onRequestDemo: (name: string) => void;
 }
@@ -166,150 +281,137 @@ interface ProductCardProps {
 export default function ProductCard({
   product,
   index,
-  total,
+  isHighlighted = false,
   onOpenProduct,
   onRequestDemo,
 }: ProductCardProps) {
-  const { t } = useTranslation();
-  const cardRef = useRef<HTMLDivElement | null>(null);
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ['start start', 'end start'],
-  });
+  const { t, i18n } = useTranslation();
+  const isHindi = Boolean(i18n.language?.startsWith('hi'));
+  const prefersReducedMotion = useReducedMotion();
+  const [activeModIdx, setActiveModIdx] = useState(0);
+  const [videoChapterIdx, setVideoChapterIdx] = useState(0);
 
-  // Subtle scale down as the next card climbs over this card
-  const targetScale = total > 1 ? Math.max(0.92, 1 - (total - 1 - index) * 0.02) : 1;
-  const scale = useTransform(scrollYProgress, [0, 1], [1, targetScale]);
-
-  const isDarkCard = index % 2 === 0;
-
-  const renderMockup = () => {
-    if (product.id === 'school-erp') return <SchoolMockup />;
-    if (product.id === 'iums') return <IumsMockup />;
-    if (product.id === 'finance') return <FinanceMockup />;
-    return <HrBridgeMockup />;
+  const bezelTheme = SUITE_BEZELS[product.id] ?? {
+    bezelBg: 'rgba(37, 99, 235, 0.07)',
+    border: 'rgba(37, 99, 235, 0.22)',
+    accent: product.color,
   };
 
+  const modulesList = product.modules.slice(0, 4);
+  const moduleTitles = modulesList.map((m) => m.title);
+  const activeModule = modulesList[activeModIdx] ?? modulesList[0];
+  const isReversed = index % 2 === 1;
+
+  const chapterVars = {
+    '--suite-accent': bezelTheme.accent,
+    '--suite-soft': `${bezelTheme.accent}14`,
+    '--suite-border': bezelTheme.border,
+    '--suite-bezel': bezelTheme.bezelBg,
+  } as CSSProperties;
+
   return (
-    <div
-      ref={cardRef}
-      className="sticky"
-      style={{
-        top: `calc(88px + ${index * 22}px)`,
-        zIndex: index + 1,
-      }}
+    <motion.article
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      style={chapterVars}
+      className={`pcard-chapter ${isHighlighted ? 'pcard-chapter--highlighted' : ''}`}
     >
-      <motion.div
-        style={{ scale }}
-        className={`rounded-[28px] p-6 sm:p-8 md:p-9 transition-shadow duration-300 ${
-          isDarkCard
-            ? index === 0
-              ? 'text-white bento-dark-school'
-              : 'text-white bento-dark-hr'
-            : 'card-box bento-light-card'
-        }`}
-      >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left: Full Product Story & CTAs */}
-          <div className="lg:col-span-6 flex flex-col justify-between">
-            <div>
-              <div className="flex flex-wrap items-center gap-2.5 mb-4">
-                <span
-                  className="font-mono-tag text-sm uppercase tracking-widest font-semibold px-3 py-1 rounded-full"
-                  style={
-                    isDarkCard
-                      ? { backgroundColor: 'rgba(255,255,255,0.12)', color: '#e2e8f0' }
-                      : { backgroundColor: `${product.color}18`, color: product.color }
-                  }
-                >
-                  0{index + 1} Â· {product.shortName}
-                </span>
-              </div>
-
-              <h3
-                className="text-xl sm:text-2xl md:text-3xl font-bold mb-3 leading-tight"
-                style={{ color: isDarkCard ? '#ffffff' : 'var(--ink)' }}
-              >
-                {product.name}
-              </h3>
-
-              <p
-                className="text-sm sm:text-base leading-relaxed mb-6"
-                style={{ color: isDarkCard ? '#b8bdd6' : 'var(--ink-muted)' }}
-              >
-                {product.description}
-              </p>
-
-              {/* 4 Scannable Capabilities */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-7">
-                {product.features.map((feat) => (
-                  <div
-                    key={feat}
-                    className="flex items-start gap-2 text-sm font-medium px-3 py-2 rounded-xl"
-                    style={
-                      isDarkCard
-                        ? {
-                            backgroundColor: 'rgba(255,255,255,0.06)',
-                            color: '#e2e8f0',
-                            border: '1px solid rgba(255,255,255,0.08)',
-                          }
-                        : {
-                            backgroundColor: 'var(--surface)',
-                            color: 'var(--ink-secondary)',
-                            border: '1px solid var(--border)',
-                          }
-                    }
-                  >
-                    <i
-                      className="pi pi-check-circle text-[11px] shrink-0 mt-0.5"
-                      style={{ color: isDarkCard ? '#9fa1ff' : product.color }}
-                    />
-                    <span className="leading-snug">{feat}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => onOpenProduct(product.id)}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-mono-tag uppercase tracking-wider font-semibold cursor-pointer transition-opacity hover:opacity-85"
-                style={
-                  isDarkCard
-                    ? {
-                        backgroundColor: 'rgba(255,255,255,0.12)',
-                        color: '#ffffff',
-                        border: '1px solid rgba(255,255,255,0.2)',
-                      }
-                    : {
-                        backgroundColor: 'var(--surface)',
-                        color: 'var(--ink)',
-                        border: '1px solid var(--border-strong)',
-                      }
-                }
-              >
-                <span>{t('productCard.exploreDetails')}</span>
-                <i className="pi pi-arrow-right text-[10px]" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onRequestDemo(product.name)}
-                className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-mono-tag uppercase tracking-wider font-semibold transition-transform hover:scale-105 cursor-pointer ${
-                  isDarkCard ? 'bg-white text-black' : 'btn-primary-pill'
-                }`}
-              >
-                <span>{t('productCard.requestDemo')}</span>
-                <i className="pi pi-calendar text-[10px]" />
-              </button>
-            </div>
+      <div className={`pcard-grid ${isReversed ? 'pcard-grid--reversed' : ''}`}>
+        {/* Column A: Editorial Info + Non-Shifting 2×2 Module Selector */}
+        <div className="pcard-info-col">
+          <div className="pcard-badges">
+            <span className="pcard-index-pill">
+              0{index + 1} · {product.shortName}
+            </span>
+            {product.stats[0] && (
+              <span className="pcard-stat-pill">{product.stats[0].value}</span>
+            )}
           </div>
 
-          {/* Right: Crisp Product UI Mockup */}
-          <div className="lg:col-span-6">{renderMockup()}</div>
+          <h3 className="pcard-title">{product.name}</h3>
+          <p className="pcard-desc">{product.tagline}</p>
+
+          {/* Interactive 2×2 Module Tabs + Fixed-Height Detail Box (Zero Page Jump) */}
+          <div className="pcard-modules-header">
+            <span className="pcard-modules-label">
+              {isHindi ? 'प्रमुख मॉड्यूल्स' : 'Modules Included'}
+            </span>
+            <span className="pcard-modules-hint">
+              {isHindi ? 'देखने के लिए क्लिक करें' : 'Select to preview'}
+            </span>
+          </div>
+
+          <div className="pcard-modules-tabs">
+            {modulesList.map((mod, mIdx) => {
+              const isSelected = mIdx === activeModIdx;
+              return (
+                <button
+                  key={mod.title}
+                  type="button"
+                  onClick={() => {
+                    setActiveModIdx(mIdx);
+                    setVideoChapterIdx(mIdx);
+                  }}
+                  className={`pcard-mod-btn ${isSelected ? 'pcard-mod-btn--active' : ''}`}
+                >
+                  <span className="pcard-mod-num">0{mIdx + 1}</span>
+                  <span className="pcard-mod-title">{mod.title}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {activeModule && (
+            <div className="pcard-mod-detail-box">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.p
+                  key={activeModule.title}
+                  initial={prefersReducedMotion ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="pcard-mod-summary"
+                >
+                  {stripMarkdownBold(activeModule.desc)}
+                </motion.p>
+              </AnimatePresence>
+            </div>
+          )}
+
+          <div className="pcard-actions">
+            <button
+              type="button"
+              onClick={() => onRequestDemo(product.name)}
+              className="pcard-btn-primary"
+            >
+              <span>{t('productCard.requestDemo')}</span>
+              <i className="pi pi-calendar text-xs" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onOpenProduct(product.id)}
+              className="pcard-btn-secondary"
+            >
+              <span>{t('productCard.exploreDetails')}</span>
+              <i className="pi pi-arrow-right text-xs" />
+            </button>
+          </div>
         </div>
-      </motion.div>
-    </div>
+
+        {/* Column B: Widescreen Video Preview */}
+        <div className="pcard-media-col">
+          <ProductDemoVideo
+            product={product}
+            moduleTitles={moduleTitles}
+            accentColor={bezelTheme.accent}
+            activeChapterIdx={videoChapterIdx}
+            onSelectChapter={setVideoChapterIdx}
+          />
+        </div>
+      </div>
+    </motion.article>
   );
 }

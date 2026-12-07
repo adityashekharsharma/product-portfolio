@@ -1,0 +1,177 @@
+/* =========================================================
+   SECTION 4 — PRODUCTS CHAPTERS SHOWCASE SECTION
+   Matches Hero, Trust & Section 3 90rem width alignment.
+   ========================================================= */
+
+/* 1. Section Surface, Breathing Space & 90rem Container */
+.psection {
+  position: relative;
+  background-color: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 4.5rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .psection {
+    padding: 5.5rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .psection {
+    padding: 6rem 2rem;
+  }
+}
+
+.psection-container {
+  max-width: 90rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 2. Top Header Row & Filter Pills */
+.psection-header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: end;
+  margin-bottom: 3rem;
+}
+
+@media (min-width: 1024px) {
+  .psection-header {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 2.5rem;
+    margin-bottom: 3.5rem;
+  }
+}
+
+.psection-badge {
+  margin-bottom: 1rem;
+}
+
+.psection-badge-dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 9999px;
+  background-color: #2563eb;
+}
+
+.psection-heading {
+  font-family: "Playfair Display", "Poppins", serif;
+  font-size: clamp(2.1rem, 3.4vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+html[lang="hi"] .psection-heading {
+  font-family: "Poppins", sans-serif;
+  letter-spacing: 0;
+  line-height: 1.3;
+  font-size: clamp(1.85rem, 3vw, 2.65rem);
+}
+
+.psection-controls-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+@media (min-width: 1024px) {
+  .psection-controls-col {
+    align-items: flex-end;
+  }
+}
+
+.psection-subtitle {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  max-width: 28rem;
+}
+
+@media (min-width: 1024px) {
+  .psection-subtitle {
+    text-align: right;
+  }
+}
+
+.psection-filter-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem;
+  border-radius: 9999px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  align-self: flex-start;
+}
+
+@media (min-width: 1024px) {
+  .psection-filter-bar {
+    align-self: flex-end;
+  }
+}
+
+.psection-filter-btn {
+  position: relative;
+  padding: 0.45rem 0.9rem;
+  border-radius: 9999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  cursor: pointer;
+  color: var(--ink-muted);
+  transition: color 0.2s ease;
+}
+
+.psection-filter-btn--active,
+.psection-filter-btn--active:hover {
+  color: var(--pill-ink);
+}
+
+.psection-filter-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: var(--pill-bg);
+  z-index: 0;
+}
+
+.psection-filter-label {
+  position: relative;
+  z-index: 2;
+}
+
+/* 3. Chapters List Stack */
+.psection-chapters-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+@media (min-width: 1024px) {
+  .psection-chapters-list {
+    gap: 2.75rem;
+  }
+}
+
+.psection-anchor {
+  display: block;
+  height: 0;
+  margin-bottom: -2.25rem;
+  scroll-margin-top: 6rem;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .psection-anchor {
+    margin-bottom: -2.75rem;
+  }
+}

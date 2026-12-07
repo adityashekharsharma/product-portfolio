@@ -1,6 +1,7 @@
 {
   "nav": {
     "products": "Products",
+    "sectors": "Sectors",
     "howItWorks": "How it Works",
     "whySaral": "Why Saral",
     "contact": "Contact",
@@ -9,7 +10,7 @@
     "light": "Light",
     "requestDemo": "Request Demo",
     "sublinks": {
-      "school-erp": { "label": "School Education ERP", "sub": "School, Staff, Student & 4 Apps" },
+      "school-erp": { "label": "School Management System", "sub": "School, Staff, Student & 4 Apps" },
       "iums": { "label": "University Management", "sub": "52 Campus Modules & SSO" },
       "finance": { "label": "Budget & Finance", "sub": "AI Ledgers, Tax & Inventory" },
       "hr-bridge": { "label": "HR Bridge", "sub": "HR, Service Books & Payroll" }
@@ -31,23 +32,62 @@
     "bookCta": "Book a Demo"
   },
   "trustBar": {
-    "heading": "Trusted Across Industries of Every Size",
-    "rowOne": [
-      "School Education ERP",
-      "University Management System",
-      "Forest ERP & e-Nursery",
-      "Finance Management System",
-      "HRMS & Payroll Solutions",
-      "Cooperative Dairy ERP",
-      "Agriculture ERP & Seedtrace Management System"
+    "eyebrow": "Proven At Institutional Scale",
+    "headingLine1": "Trusted Across Sectors,",
+    "headingLine2": "Built For Scale.",
+    "metrics": [
+      { "value": "14+", "label": "Industry Sectors" },
+      { "value": "108+", "label": "Live Modules" },
+      { "value": "4", "label": "Unified Suites" }
     ],
-    "rowTwo": [
-      "Asset Management System",
-      "Legal Cases Management",
+    "clusters": [
+      {
+        "id": "education",
+        "tabLabel": "Education & Sports",
+        "title": "From classrooms to state universities.",
+        "description": "Powering multi-campus examinations, online seat counseling, school recognition workflows, and state sports councils in real time.",
+        "accent": "#4f46e5",
+        "icon": "pi-graduation-cap"
+      },
+      {
+        "id": "agri",
+        "tabLabel": "Forest, Agriculture & Dairy",
+        "title": "Field-ready traceability across rural supply chains.",
+        "description": "Digitizing seed lineage, nursery inventories, geo-tagged forest operations, and high-volume cooperative dairy procurement.",
+        "accent": "#059669",
+        "icon": "pi-globe"
+      },
+      {
+        "id": "finance",
+        "tabLabel": "Finance & Human Resources",
+        "title": "Audit-ready treasuries & automated payroll.",
+        "description": "Built-in maker-checker controls, duplicate bill prevention, sanctioned post rosters, and Indian statutory & TDS compliance.",
+        "accent": "#0284c7",
+        "icon": "pi-wallet"
+      },
+      {
+        "id": "governance",
+        "tabLabel": "Governance & Operations",
+        "title": "Complete operational oversight for public bodies.",
+        "description": "Managing court case monitoring, digital work permits, GPS field verification, and asset lifecycles across Public Sector Units.",
+        "accent": "#e11d48",
+        "icon": "pi-shield"
+      }
+    ],
+    "sectors": [
+      "School Education",
+      "University Management",
+      "Forest & e-Nursery",
+      "Public Finance",
+      "Human Resources & Payroll",
+      "Cooperative Dairy",
+      "Agriculture & Seedtrace",
+      "Asset Management",
+      "Legal Case Management",
       "e-Work Permit System",
       "Geo Tracking System",
-      "Sports Management System",
-      "Public Sector Units (PSUs)",
+      "Sports Councils",
+      "Public Sector Units",
       "Growing Enterprises"
     ]
   },
@@ -79,6 +119,194 @@
         "chips": ["GST, TDS & GFR", "Maker-Checker", "Full Audit Trail"]
       }
     ]
+  },
+  "msShowcase": {
+    "heading": "For every institution & department",
+    "subtitle": "Select any suite to jump directly to its modules, live workflows, and product demo below.",
+    "learnMore": "Explore Modules"
+  },
+  "showcase": {
+    "badge": "Product Experience",
+    "title": "See every platform in action.",
+    "subtitle": "Explore guided screens across school campuses, universities, treasury controls, and HR payroll — or plug in your own screen recording.",
+    "playTour": "Auto Tour",
+    "pauseTour": "Pause Tour",
+    "walkthroughLabel": "Guided Walkthrough",
+    "viewModulesCta": "View Full Modules Below",
+    "suites": {
+      "school-erp": {
+        "steps": [
+          {
+            "title": "School Setup & NOC",
+            "description": "Register schools, track recognition approvals, and manage fee structures.",
+            "screenHeading": "School Registration & Fee Compliance Desk",
+            "badge": "Education Board Flow",
+            "actionSummary": "NOC renewal and fee compliance record ready for officer sign-off.",
+            "actionStatus": "Verified",
+            "cards": [
+              { "label": "School Mapping", "meta": "District & Block Registry", "icon": "pi-building" },
+              { "label": "Fee Structure", "meta": "Regulation Compliant", "icon": "pi-receipt" },
+              { "label": "NOC Approvals", "meta": "Multi-Tier Review", "icon": "pi-verified" }
+            ]
+          },
+          {
+            "title": "Mobile Attendance",
+            "description": "Daily student and staff attendance even in offline mobile apps.",
+            "screenHeading": "Real-Time & Offline Attendance Sync",
+            "badge": "Mobile App Linked",
+            "actionSummary": "Morning teacher and student attendance synced across campus and HQ.",
+            "actionStatus": "Synced Live",
+            "cards": [
+              { "label": "Hamare Shikshak", "meta": "Teacher Geo-Attendance", "icon": "pi-mobile" },
+              { "label": "Offline Cache", "meta": "Syncs on Reconnect", "icon": "pi-cloud-upload" },
+              { "label": "Parent Alerts", "meta": "Instant Attendance Log", "icon": "pi-bell" }
+            ]
+          },
+          {
+            "title": "Fee Receipts & TC",
+            "description": "Collect online fees and issue digital Transfer Certificates with one click.",
+            "screenHeading": "Digital Fee Collection & Online TC",
+            "badge": "Paperless Output",
+            "actionSummary": "Fee ledger reconciled and digital Transfer Certificate issued cleanly.",
+            "actionStatus": "Completed",
+            "cards": [
+              { "label": "Online Payments", "meta": "Automated Receipt", "icon": "pi-credit-card" },
+              { "label": "Scholarship Aid", "meta": "Direct Disbursal Track", "icon": "pi-wallet" },
+              { "label": "Online TC", "meta": "QR-Signed PDF", "icon": "pi-file-check" }
+            ]
+          }
+        ]
+      },
+      "iums": {
+        "steps": [
+          {
+            "title": "Admissions & Seats",
+            "description": "Manage merit lists, seat counseling rounds, and cutoff analytics.",
+            "screenHeading": "Centralized Seat Counseling & Merit Desk",
+            "badge": "University Flow",
+            "actionSummary": "Merit allocation and seat lock completed across affiliated campuses.",
+            "actionStatus": "Allocated",
+            "cards": [
+              { "label": "Choice Filling", "meta": "Multi-Campus Portal", "icon": "pi-list-check" },
+              { "label": "Merit Cutoffs", "meta": "Category Rules Engine", "icon": "pi-sliders-h" },
+              { "label": "Document Verify", "meta": "Online Desk Queue", "icon": "pi-verified" }
+            ]
+          },
+          {
+            "title": "Affiliation & Campus",
+            "description": "Handle college inspections, faculty approval, and single sign-on access.",
+            "screenHeading": "College Affiliation & Unified Single Sign-On",
+            "badge": "Multi-Campus SSO",
+            "actionSummary": "All connected colleges operating under unified university credentials.",
+            "actionStatus": "Connected",
+            "cards": [
+              { "label": "Global Search", "meta": "Cross-Module Lookup", "icon": "pi-search" },
+              { "label": "Inspections", "meta": "Digital Committee Log", "icon": "pi-clipboard" },
+              { "label": "Course Mapping", "meta": "Credit & NEP Ready", "icon": "pi-sitemap" }
+            ]
+          },
+          {
+            "title": "Exams & Digital Degrees",
+            "description": "Schedule examinations, process results, and publish verified mark sheets.",
+            "screenHeading": "Confidential Exam Processing & Convocation",
+            "badge": "Audit Protected",
+            "actionSummary": "Marksheet scrutiny cleared and digital degree archive updated.",
+            "actionStatus": "Published",
+            "cards": [
+              { "label": "Admit Cards", "meta": "QR-Verified Access", "icon": "pi-id-card" },
+              { "label": "Result Engine", "meta": "CGPA & Moderation", "icon": "pi-calculator" },
+              { "label": "Degree Dispatch", "meta": "DigiLocker Ready", "icon": "pi-graduation-cap" }
+            ]
+          }
+        ]
+      },
+      "finance": {
+        "steps": [
+          {
+            "title": "Bill & Duplicate Check",
+            "description": "Catch duplicate vendor invoices automatically before any payment release.",
+            "screenHeading": "Duplicate Bill & Invoice Protection",
+            "badge": "Smart Guard",
+            "actionSummary": "Incoming contractor bill matched cleanly — zero duplicate invoice overlap.",
+            "actionStatus": "Zero Duplicates",
+            "cards": [
+              { "label": "Voucher Entry", "meta": "Cost-Center Tagged", "icon": "pi-file-edit" },
+              { "label": "Duplicate Scan", "meta": "Invoice & PAN Match", "icon": "pi-shield" },
+              { "label": "Budget Check", "meta": "Sanction Limit Guard", "icon": "pi-wallet" }
+            ]
+          },
+          {
+            "title": "Maker → Checker Flow",
+            "description": "Enforce strict role-based verification with complete audit logs.",
+            "screenHeading": "Multi-Level Maker & Checker Approval",
+            "badge": "GFR Compliant",
+            "actionSummary": "Payment voucher verified by checker with full timestamped audit trail.",
+            "actionStatus": "Approved",
+            "cards": [
+              { "label": "Maker Draft", "meta": "Attached Supporting Bill", "icon": "pi-user-edit" },
+              { "label": "Checker Review", "meta": "Digital Signature Ready", "icon": "pi-check-square" },
+              { "label": "Audit Trail", "meta": "Immutable History", "icon": "pi-lock" }
+            ]
+          },
+          {
+            "title": "Ledgers & Tally Sync",
+            "description": "Reconcile bank statements, TDS compliance, and one-click Tally sync.",
+            "screenHeading": "Office Ledgers, Tax & Bank Reconciliation",
+            "badge": "Tax Ready",
+            "actionSummary": "Monthly ledger balances synced with statutory TDS & GST returns.",
+            "actionStatus": "Reconciled",
+            "cards": [
+              { "label": "Receipt & Journal", "meta": "Automated Posting", "icon": "pi-book" },
+              { "label": "Bank Match", "meta": "Statement Import", "icon": "pi-sync" },
+              { "label": "Tax & TDS", "meta": "Indian Compliance", "icon": "pi-percentage" }
+            ]
+          }
+        ]
+      },
+      "hr-bridge": {
+        "steps": [
+          {
+            "title": "Sanctioned Post Roster",
+            "description": "Track sanctioned versus working strength across regular and contract staff.",
+            "screenHeading": "Sanctioned vs. Working Staff Roster",
+            "badge": "HR Core",
+            "actionSummary": "Department post vacancies and transfer orders updated in real time.",
+            "actionStatus": "Updated",
+            "cards": [
+              { "label": "Post Matrix", "meta": "Regular & Contractual", "icon": "pi-sitemap" },
+              { "label": "E-Service Book", "meta": "Complete Job History", "icon": "pi-id-card" },
+              { "label": "Leave Portal", "meta": "CL, EL & Duty Track", "icon": "pi-calendar" }
+            ]
+          },
+          {
+            "title": "Attendance-Linked Pay",
+            "description": "Pull monthly biometric & field attendance straight into salary calculation.",
+            "screenHeading": "Monthly Salary Calculation & Deductions",
+            "badge": "Zero Manual Excel",
+            "actionSummary": "Leave, arrear adjustments, and GPF/NPS deductions calculated cleanly.",
+            "actionStatus": "Calculated",
+            "cards": [
+              { "label": "Attendance Pull", "meta": "Zero Re-Entry", "icon": "pi-clock" },
+              { "label": "GPF & NPS", "meta": "Statutory Deductions", "icon": "pi-shield" },
+              { "label": "Salary Lock", "meta": "Approval Verified", "icon": "pi-lock" }
+            ]
+          },
+          {
+            "title": "Bank Advice & Payslips",
+            "description": "Generate salary bank files and publish employee pay slips instantly.",
+            "screenHeading": "Salary Disbursal & Employee Self-Service",
+            "badge": "1-Click Run",
+            "actionSummary": "Bank disbursement sheet exported and digital pay slips released to staff.",
+            "actionStatus": "Disbursed",
+            "cards": [
+              { "label": "Bank Advice", "meta": "NEFT / RTGS Format", "icon": "pi-building-columns" },
+              { "label": "Digital Payslip", "meta": "Employee Portal Access", "icon": "pi-file-pdf" },
+              { "label": "Finance Post", "meta": "Ledger Auto-Entry", "icon": "pi-arrows-h" }
+            ]
+          }
+        ]
+      }
+    }
   },
   "productsSection": {
     "badge": "Our ERP Suite",

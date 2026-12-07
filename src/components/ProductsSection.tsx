@@ -1,12 +1,13 @@
-﻿import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FadeUp } from './animations';
 import ProductCard from './ProductCard';
 import type { Product } from '../types/product';
+import './ProductsSection.css';
 
 const FILTER_KEYS = ['all', 'education', 'finance', 'hr'] as const;
-type FilterKey = (typeof FILTER_KEYS)[number];
+export type FilterKey = (typeof FILTER_KEYS)[number];
 
 const PRODUCT_FILTER_MAP: Record<string, FilterKey> = {
   'school-erp': 'education',
@@ -17,17 +18,26 @@ const PRODUCT_FILTER_MAP: Record<string, FilterKey> = {
 
 interface ProductsSectionProps {
   products: Product[];
+  activeFilter?: FilterKey;
+  onFilterChange?: (filter: FilterKey) => void;
+  highlightedProductId?: string | null;
   onOpenProduct: (id: string) => void;
   onRequestDemo: (name: string) => void;
 }
 
 export default function ProductsSection({
   products,
+  activeFilter,
+  onFilterChange,
+  highlightedProductId = null,
   onOpenProduct,
   onRequestDemo,
 }: ProductsSectionProps) {
   const { t } = useTranslation();
-  const [active, setActive] = useState<FilterKey>('all');
+  const [internalFilter, setInternalFilter] = useState<FilterKey>('all');
+
+  const active = activeFilter ?? internalFilter;
+  const setActive = onFilterChange ?? setInternalFilter;
 
   const filtered =
     active === 'all'
@@ -35,63 +45,47 @@ export default function ProductsSection({
       : products.filter((p) => PRODUCT_FILTER_MAP[p.id] === active);
 
   return (
-    <section
-      id="products"
-      className="relative py-20 md:py-28 px-6 border-t"
-      style={{ borderColor: 'var(--border)' }}
-    >
-      <div className="max-w-7xl mx-auto">
+    <section id="products" className="psection">
+      <div className="psection-container">
         <FadeUp>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14">
-            <div className="lg:col-span-6">
-              <span className="mono-badge mb-4">
-                <span className="w-1.5 h-1.5 rounded-full bg-indigo-600" />
+          <div className="psection-header">
+            <div>
+              <span className="mono-badge psection-badge">
+                <span className="psection-badge-dot" />
                 {t('productsSection.badge')}
               </span>
-              <h2
-                className="text-4xl md:text-5xl font-bold leading-[1.15]"
-                style={{ color: 'var(--ink)', letterSpacing: '-0.025em' }}
-              >
+              <h2 className="psection-heading">
                 {t('productsSection.titleLine1')}
                 <br />
                 {t('productsSection.titleLine2')}
               </h2>
             </div>
-            <div className="lg:col-span-6 flex flex-col lg:items-end gap-5">
-              <p
-                className="text-sm sm:text-base leading-relaxed lg:text-right max-w-md"
-                style={{ color: 'var(--ink-muted)' }}
-              >
-                {t('productsSection.subtitle')}
-              </p>
 
-              <div
-                className="p-1.5 rounded-full inline-flex flex-wrap sm:flex-nowrap items-center gap-1 self-start lg:self-end"
-                style={{
-                  backgroundColor: 'var(--surface)',
-                  border: '1px solid var(--border)',
-                }}
-              >
+            <div className="psection-controls-col">
+              <p className="psection-subtitle">{t('productsSection.subtitle')}</p>
+
+              <div className="psection-filter-bar">
                 {FILTER_KEYS.map((filterKey) => {
                   const isActive = active === filterKey;
                   return (
                     <button
                       key={filterKey}
+                      type="button"
                       onClick={() => setActive(filterKey)}
-                      className="relative px-3 py-1.5 rounded-full text-sm font-mono-tag uppercase tracking-wider font-semibold whitespace-nowrap transition-colors duration-200 cursor-pointer"
-                      style={{
-                        color: isActive ? 'var(--pill-ink)' : 'var(--ink-muted)',
-                      }}
+                      className={`psection-filter-btn ${
+                        isActive ? 'psection-filter-btn--active' : ''
+                      }`}
                     >
                       {isActive && (
                         <motion.span
                           layoutId="productFilterPill"
-                          transition={{ type: 'spring', stiffness: 340, damping: 30 }}
-                          className="absolute inset-0 rounded-full"
-                          style={{ backgroundColor: 'var(--pill-bg)' }}
+                          transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                          className="psection-filter-pill"
                         />
                       )}
-                      <span className="relative z-10">{t(`productsSection.filters.${filterKey}`)}</span>
+                      <span className="psection-filter-label">
+                        {t(`productsSection.filters.${filterKey}`)}
+                      </span>
                     </button>
                   );
                 })}
@@ -100,17 +94,23 @@ export default function ProductsSection({
           </div>
         </FadeUp>
 
-        {/* Full-Width Sticky Stacking Cards (scales to any number of products) */}
-        <div className="space-y-8 pb-8">
+        {/* Full-Width Showcase Chapters */}
+        <div className="psection-chapters-list">
           {filtered.map((product, i) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              index={i}
-              total={filtered.length}
-              onOpenProduct={onOpenProduct}
-              onRequestDemo={onRequestDemo}
-            />
+            <Fragment key={product.id}>
+              <span
+                id={`product-card-${product.id}`}
+                className="psection-anchor"
+                aria-hidden="true"
+              />
+              <ProductCard
+                product={product}
+                index={i}
+                isHighlighted={highlightedProductId === product.id}
+                onOpenProduct={onOpenProduct}
+                onRequestDemo={onRequestDemo}
+              />
+            </Fragment>
           ))}
         </div>
       </div>

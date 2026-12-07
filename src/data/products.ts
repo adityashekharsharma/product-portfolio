@@ -5,7 +5,7 @@ export const products: Product[] = [
   {
     id: 'school-erp',
     name: 'School Education Management System',
-    shortName: 'School ERP',
+    shortName: 'School Management System',
     category: 'Education',
     tagline: 'A single digital platform connecting students, teachers, schools, and administrative officers.',
     description:

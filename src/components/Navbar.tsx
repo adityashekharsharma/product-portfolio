@@ -72,7 +72,7 @@ export default function Navbar({
   };
 
   const navItems = [
-    { label: t('nav.howItWorks'), id: 'how-it-works' },
+    { label: t('nav.sectors'), id: 'sectors' },
     { label: t('nav.whySaral'), id: 'about' },
     { label: t('nav.contact'), id: 'contact' },
   ];

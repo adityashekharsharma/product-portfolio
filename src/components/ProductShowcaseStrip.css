@@ -1,0 +1,216 @@
+/* =========================================================
+   SECTION 3 — MICROSOFT-STYLE "FOR BUSINESS" 4-CARD SHOWCASE
+   Clean, flat, light-ice surface with crisp visual-top cards.
+   ========================================================= */
+
+/* 1. Section Container & Theme Tokens */
+.ms-section {
+  --ms-bg: #dfeefc;
+  --ms-card-bg: #ffffff;
+  --ms-card-border: rgba(15, 23, 42, 0.08);
+  --ms-card-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.1);
+  --ms-card-shadow-hover: 0 14px 32px -10px rgba(15, 23, 42, 0.16);
+  --ms-btn-bg: #0067b8;
+  --ms-btn-bg-hover: #005299;
+  --ms-btn-ink: #ffffff;
+
+  position: relative;
+  overflow: hidden;
+  background-color: var(--ms-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 4.5rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .ms-section {
+    padding: 5rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ms-section {
+    padding: 5.5rem 2rem;
+  }
+}
+
+/* Matches Hero & TrustBar 90rem container width */
+.ms-container {
+  max-width: 90rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Dark Theme Overrides */
+[data-theme="dark"] .ms-section {
+  --ms-bg: #0c1424;
+  --ms-card-bg: #141c2f;
+  --ms-card-border: rgba(255, 255, 255, 0.1);
+  --ms-card-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.5);
+  --ms-card-shadow-hover: 0 18px 36px -12px rgba(0, 0, 0, 0.72);
+  --ms-btn-bg: #2b88d8;
+  --ms-btn-bg-hover: #106ebe;
+}
+
+/* 2. Section Heading */
+.ms-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .ms-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.ms-heading {
+  font-family: "Playfair Display", "Poppins", serif;
+  font-weight: 600;
+  font-size: clamp(1.95rem, 3vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+html[lang="hi"] .ms-heading {
+  font-family: "Poppins", sans-serif;
+  letter-spacing: 0;
+  line-height: 1.3;
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+}
+
+.ms-subtitle {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  max-width: 28rem;
+}
+
+/* 3. Responsive 4-Card Microsoft Grid */
+.ms-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .ms-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ms-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+}
+
+/* Individual White Card */
+.ms-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 0.75rem;
+  background-color: var(--ms-card-bg);
+  border: 1px solid var(--ms-card-border);
+  box-shadow: var(--ms-card-shadow);
+  padding: 0.625rem;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
+}
+
+.ms-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ms-card-shadow-hover);
+}
+
+/* Top Visual Preview Thumbnail Inside Card */
+.ms-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background-color: var(--thumb-bg, #eef4ff);
+}
+
+.ms-thumb-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ms-card:hover .ms-thumb-svg {
+  transform: scale(1.03);
+}
+
+/* Middle Content & Title */
+.ms-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  justify-content: space-between;
+  padding: 1.25rem 0.75rem 0.75rem;
+}
+
+.ms-card-title {
+  font-family: "Outfit", "Poppins", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+}
+
+.ms-card-desc {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  margin-bottom: 1.35rem;
+}
+
+/* Microsoft Blue Solid Rectangular-Rounded CTA Button */
+.ms-cta-wrap {
+  padding-top: 0.25rem;
+}
+
+.ms-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.58rem 1rem;
+  border-radius: 0.25rem;
+  background-color: var(--ms-btn-bg);
+  color: var(--ms-btn-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ms-cta-btn:hover {
+  background-color: var(--ms-btn-bg-hover);
+}
+
+.ms-cta-btn:active {
+  transform: scale(0.98);
+}
+
+.ms-cta-icon {
+  font-size: 0.75rem;
+  transition: transform 0.2s ease;
+}
+
+.ms-card:hover .ms-cta-icon {
+  transform: translateY(2px);
+}

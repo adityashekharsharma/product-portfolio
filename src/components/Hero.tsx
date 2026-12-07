@@ -492,7 +492,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
                     scale: { duration: 0.85, delay: enterDelay, ease: [0.16, 1, 0.3, 1] },
                     y: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
                   }}
-                  className="hero-rampay-card group w-full text-left rounded-2xl lg:rounded-t-2xl lg:rounded-b-none p-5 lg:pb-12 cursor-pointer"
+                  className="hero-rampay-card group w-full text-left rounded-2xl lg:rounded-t-2xl lg:rounded-b-none p-5 lg:pb-9 cursor-pointer"
                 >
                   <div className="flex items-center justify-between gap-2 mb-2.5">
                     <div className="flex items-center gap-2 min-w-0">
@@ -502,7 +502,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
                       >
                         <i className={`pi ${product.icon} text-sm`} />
                       </span>
-                      <span className="hero-card-title truncate">
+                      <span className="hero-card-title">
                         {product.shortName}
                       </span>
                     </div>

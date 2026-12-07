@@ -1,4 +1,4 @@
-﻿import { useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import type { CompanyInfo, Product } from '../types/product';
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -66,7 +66,7 @@ export default function Footer({ company, products, onNavigateHome, onOpenProduc
             <ul className="space-y-2.5">
               {[
                 { label: t('nav.products'), id: 'products' },
-                { label: t('nav.howItWorks'), id: 'how-it-works' },
+                { label: t('nav.sectors'), id: 'sectors' },
                 { label: t('nav.whySaral'), id: 'about' },
                 { label: t('nav.contact'), id: 'contact' },
               ].map((l) => (
