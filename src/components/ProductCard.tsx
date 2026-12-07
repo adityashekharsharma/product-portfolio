@@ -18,9 +18,8 @@ const PRODUCT_VIDEO_SOURCES: Record<string, ProductVideoMedia | undefined> = {
   'school-erp': undefined,
   iums: undefined,
   finance: {
-    webm: '/videos/finance-demo.webm',
-    mp4: '/videos/finance-demo.mp4',
-    poster: '/videos/finance-poster.jpg',
+    mp4: '/videos/BharatKosh_web_v4_720p.mp4',
+    poster: '/videos/BharatKosh_poster_v4.jpg',
   },
   'hr-bridge': undefined,
 };
@@ -95,30 +94,32 @@ function ProductDemoVideo({
     return () => window.clearTimeout(id);
   }, [activeChapterIdx, chapters.length, hasRealVideo, inView, isPlaying, onSelectChapter, prefersReducedMotion]);
 
+  if (hasRealVideo && customVideo) {
+    return (
+      <div ref={wrapRef} className="pcard-native-wrap">
+        <video
+          key={product.id}
+          autoPlay
+          muted
+          loop
+          playsInline
+          controls
+          preload="metadata"
+          poster={customVideo.poster}
+          aria-label={`${product.shortName} walkthrough video`}
+          className="pcard-video-native"
+        >
+          {customVideo.webm && <source src={customVideo.webm} type="video/webm" />}
+          {customVideo.mp4 && <source src={customVideo.mp4} type="video/mp4" />}
+        </video>
+      </div>
+    );
+  }
+
   return (
     <div ref={wrapRef} className="pcard-studio-bezel">
       <div className="pcard-video-window">
-        {hasRealVideo && customVideo ? (
-          <div className="pcard-video-stage">
-            <video
-              key={product.id}
-              autoPlay
-              muted
-              loop
-              playsInline
-              controls
-              preload="metadata"
-              poster={customVideo.poster}
-              aria-label={`${product.shortName} walkthrough video`}
-              className="pcard-video-native"
-            >
-              {customVideo.webm && <source src={customVideo.webm} type="video/webm" />}
-              {customVideo.mp4 && <source src={customVideo.mp4} type="video/mp4" />}
-            </video>
-          </div>
-        ) : (
-          <>
-            <div className="pcard-video-stage">
+        <div className="pcard-video-stage">
               <div className="pcard-mock-screen">
                 <div className="pcard-mock-window">
                   <div className="pcard-mock-topbar">
@@ -263,12 +264,10 @@ function ProductDemoVideo({
                 })}
               </div>
             </div>
-          </>
-        )}
-      </div>
-    </div>
-  );
-}
+          </div>
+        </div>
+      );
+    }
 
 interface ProductCardProps {
   product: Product;

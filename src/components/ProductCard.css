@@ -324,10 +324,16 @@ html[lang="hi"] .pcard-title {
   background-color: #0b1120;
 }
 
+/* Borderless Frame for Pre-Framed Real Screen Recordings */
+.pcard-native-wrap {
+  border-radius: 1rem;
+  overflow: hidden;
+  width: 100%;
+}
+
 .pcard-video-native {
   width: 100%;
-  height: 100%;
-  object-fit: contain;
+  height: auto;
   display: block;
 }
 
