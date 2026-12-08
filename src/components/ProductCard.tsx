@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
-import { type CSSProperties, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Product } from '../types/product';
 import './ProductCard.css';
@@ -12,16 +13,24 @@ interface ProductVideoMedia {
 
 /**
  * Drop web-optimized screen recordings into public/videos/ and map them here.
- * When empty for a product, ProductDemoVideo generates a smooth 24fps UI preview synced with module chapters.
+ * When empty for a product, ProductDemoVideo renders an interactive DOM workflow preview synced with module chapters.
  */
 const PRODUCT_VIDEO_SOURCES: Record<string, ProductVideoMedia | undefined> = {
-  'school-erp': undefined,
-  iums: undefined,
-  finance: {
-    mp4: '/videos/BharatKosh_web_v4_720p.mp4',
-    poster: '/videos/BharatKosh_poster_v4.jpg',
+  'school-erp': {
+    mp4: '/videos/school-demo.mp4',
+    poster: '/videos/school-poster.jpg',
   },
-  'hr-bridge': undefined,
+  iums: {
+    mp4: '/videos/iums-demo.mp4',
+    poster: '/videos/iums-poster.jpg',
+  },
+  finance: {
+    mp4: '/videos/finance-demo.mp4',
+    poster: '/videos/finance-poster.jpg',
+  },
+  'hr-bridge': {
+    mp4: '/videos/hr-demo.mp4',
+  },
 };
 
 const SUITE_BEZELS: Record<string, { bezelBg: string; border: string; accent: string }> = {
