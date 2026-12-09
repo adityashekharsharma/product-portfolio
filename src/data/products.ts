@@ -22,7 +22,7 @@ export const products: Product[] = [
       'Online & Offline E-Attendance Apps',
     ],
     stats: [
-      { label: 'School Management', value: '25+ Modules' },
+      { label: 'School Management', value: '98+ Modules' },
       { label: 'Admin Levels', value: 'Multi-Tier' },
       { label: 'Workflows', value: 'Paperless' },
     ],
@@ -149,7 +149,7 @@ export const products: Product[] = [
       'One-Click Tally & Bank Statement Import',
     ],
     stats: [
-      { label: 'Accounting & Tax', value: '8 Modules' },
+      { label: 'Accounting & Tax', value: '64+ Modules' },
       { label: 'Reports & Vouchers', value: '60+' },
       { label: 'Tax Filings', value: 'GSTR + TDS' },
     ],
@@ -212,7 +212,7 @@ export const products: Product[] = [
       'Built-In HR Bridge AI Chat Assistant',
     ],
     stats: [
-      { label: 'HR & Payroll', value: '23 Modules' },
+      { label: 'HR & Payroll', value: '23+ Modules' },
       { label: 'Payroll & GPF', value: 'Automated' },
       { label: 'AI Quick Actions', value: 'Instant' },
     ],

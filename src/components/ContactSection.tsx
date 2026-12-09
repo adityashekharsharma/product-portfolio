@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { FadeUp } from './animations';
+import { FadeUp, SplitTextHeading } from './animations';
 import type { CompanyInfo } from '../types/product';
 import './ContactSection.css';
 
@@ -77,13 +77,13 @@ export default function ContactSection({ selectedProduct }: ContactSectionProps)
   return (
     <section
       id="contact"
-      className="relative py-20 md:py-28 px-6 border-t overflow-x-clip contact-section-wash rounded-b-[28px] md:rounded-b-[40px]"
+      className="relative py-20 md:py-28 px-4 sm:px-8 border-t overflow-x-clip contact-section-wash rounded-b-[28px] md:rounded-b-[40px]"
       style={{
         backgroundColor: 'var(--surface)',
         borderColor: 'var(--border)',
       }}
     >
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div className="max-w-[90rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         {/* Left: Clean Editorial Copy + Dot Grid (ss-2 style) */}
         <div className="lg:col-span-5">
           <FadeUp>
@@ -103,9 +103,12 @@ export default function ContactSection({ selectedProduct }: ContactSectionProps)
               className="text-4xl sm:text-5xl font-bold leading-[1.08] mb-5"
               style={{ color: 'var(--ink)', letterSpacing: '-0.025em' }}
             >
-              {t('contact.titleLine1')}
-              <br />
-              {t('contact.titleLine2')}
+              <SplitTextHeading
+                lines={[
+                  { text: t('contact.titleLine1') },
+                  { text: t('contact.titleLine2') },
+                ]}
+              />
             </h2>
 
             <p className="text-base leading-relaxed max-w-md mb-8" style={{ color: 'var(--ink-muted)' }}>

@@ -385,7 +385,7 @@
     "reasonsHeadingLine2": "Trust Saral",
     "reasons": [
       { "title": "Compliance-Ready for India", "description": "Built from day one for GST, TDS, GFR guidelines, NIC standards, and government audit trails." },
-      { "title": "AI-Assisted Error Detection", "description": "Smart alerts catch duplicate bills, payroll variances, and unusual logins before they escalate." },
+      { "title": "AI-Assisted Finance & HR", "description": "In Budget & Finance and HR Bridge, smart alerts catch duplicate bills, payroll variances, and unusual access." },
       { "title": "Mobile-Compatible Workflows", "description": "Dedicated mobile apps & responsive portals for field attendance, approvals, and live dashboards." },
       { "title": "Zero-Silo Unified Data", "description": "Education, University, Finance, and HR systems share data directly, without manual CSV exports." },
       { "title": "Single Sign-On & Role Access", "description": "Centralized authentication with OTP verification, Multi-Factor Authentication, and role-level governance." },

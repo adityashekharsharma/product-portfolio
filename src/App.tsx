@@ -6,7 +6,6 @@ import Hero from './components/Hero';
 import TrustBar from './components/TrustBar';
 import ProductShowcaseStrip from './components/ProductShowcaseStrip';
 import ProductsSection, { type FilterKey } from './components/ProductsSection';
-import PlatformDifferentiators from './components/PlatformDifferentiators';
 import AboutSection from './components/AboutSection';
 import FaqSection from './components/FaqSection';
 import ContactSection from './components/ContactSection';
@@ -155,7 +154,6 @@ export default function App() {
               onOpenProduct={openProduct}
               onRequestDemo={handleRequestDemo}
             />
-            <PlatformDifferentiators />
             <AboutSection />
             <FaqSection />
             <ContactSection

@@ -64,7 +64,6 @@
 @media (min-width: 1024px) {
   .pcard-grid {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 2.75rem;
   }
 
   .pcard-grid--reversed {
@@ -86,7 +85,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.55rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.7rem;
 }
 
 .pcard-index-pill {
@@ -117,12 +116,12 @@
 
 .pcard-title {
   font-family: "Playfair Display", "Poppins", serif;
-  font-size: clamp(1.65rem, 2.35vw, 2.2rem);
+  font-size: clamp(1.5rem, 2.05vw, 1.9rem);
   font-weight: 600;
   line-height: 1.18;
   letter-spacing: -0.02em;
   color: var(--ink);
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.45rem;
 }
 
 html[lang="hi"] .pcard-title {
@@ -132,115 +131,415 @@ html[lang="hi"] .pcard-title {
 }
 
 .pcard-desc {
-  font-size: 0.9375rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.55;
   color: var(--ink-secondary);
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.05rem;
 }
 
-/* 4. Interactive Module Selector Grid + Fixed-Height Detail Box (Zero Layout Jump) */
-.pcard-modules-header {
+/* 4. Key Highlights List (Circular Icons + Hairline Dividers — Zero Duplication) */
+.pcard-highlights-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
   margin-bottom: 0.65rem;
 }
 
 .pcard-modules-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 9999px;
+  background-color: rgba(59, 130, 246, 0.11);
+  border: 1px solid rgba(59, 130, 246, 0.26);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #2563eb;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .pcard-modules-label {
+  color: #60a5fa;
+  background-color: rgba(96, 165, 250, 0.14);
+  border-color: rgba(96, 165, 250, 0.28);
+}
+
+.pcard-highlights-list {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.35rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.pcard-highlight-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.72rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.2s ease;
+}
+
+.pcard-highlight-row:last-child {
+  border-bottom: 0;
+}
+
+.pcard-highlight-icon {
+  flex-shrink: 0;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  background-color: #131d35;
+  color: #ffffff;
+  border: 1px solid rgba(19, 29, 53, 0.9);
+  margin-top: 0.08rem;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+
+[data-theme="dark"] .pcard-highlight-icon {
+  background-color: #131d35;
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+.pcard-highlight-row:hover .pcard-highlight-icon {
+  transform: scale(1.07);
+  box-shadow: 0 6px 14px -4px rgba(19, 29, 53, 0.45);
+}
+
+.pcard-highlight-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.pcard-highlight-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 0.12rem;
+}
+
+.pcard-highlight-detail {
+  font-size: 0.835rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.pcard-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.15rem;
+  border-radius: 9999px;
+  border: 1px solid var(--suite-border, rgba(37, 99, 235, 0.28));
+  background-color: var(--suite-soft, rgba(37, 99, 235, 0.09));
+  color: var(--suite-accent, #2563eb);
   font-family: "JetBrains Mono", monospace;
   font-size: 0.8125rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-muted);
-}
-
-.pcard-modules-hint {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--ink-muted);
-}
-
-.pcard-modules-tabs {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
-}
-
-@media (min-width: 640px) {
-  .pcard-modules-tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.pcard-mod-btn {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  width: 100%;
-  text-align: left;
-  padding: 0.65rem 0.85rem;
-  border-radius: 0.75rem;
-  border: 1px solid var(--border);
-  background-color: var(--pcard-row-bg);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 0.2s ease;
 }
 
-.pcard-mod-btn:hover:not(.pcard-mod-btn--active) {
-  border-color: var(--border-strong);
+.pcard-expand-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--suite-accent, #2563eb);
 }
 
-.pcard-mod-btn--active {
-  background-color: var(--pcard-row-active-bg);
-  border-color: var(--suite-border, rgba(37, 99, 235, 0.38));
-  box-shadow: 0 6px 16px -12px rgba(15, 23, 42, 0.2);
+/* Full-Width Smooth Accordion Directory Drawer Inside Card */
+.pcard-all-drawer {
+  overflow: hidden;
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-strong);
 }
 
-.pcard-mod-num {
+.pcard-drawer-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.15rem;
+}
+
+@media (min-width: 768px) {
+  .pcard-drawer-topbar {
+    flex-wrap: nowrap;
+  }
+}
+
+.pcard-drawer-heading {
   font-family: "JetBrains Mono", monospace;
   font-size: 0.8125rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   color: var(--ink-muted);
+  white-space: nowrap;
   flex-shrink: 0;
 }
 
-.pcard-mod-btn--active .pcard-mod-num {
+.pcard-filter-shell {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  min-width: 0;
+  justify-content: flex-end;
+}
+
+@media (min-width: 768px) {
+  .pcard-filter-shell {
+    flex: 1 1 0%;
+    width: auto;
+  }
+}
+
+.pcard-filter-nav {
+  flex-shrink: 0;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--pcard-row-bg);
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.pcard-filter-nav:hover:not(:disabled) {
+  border-color: var(--suite-accent, #2563eb);
   color: var(--suite-accent, #2563eb);
+  background-color: var(--suite-soft, rgba(37, 99, 235, 0.1));
 }
 
-.pcard-mod-title {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--ink);
-  overflow: hidden;
-  text-overflow: ellipsis;
+.pcard-filter-nav:disabled {
+  opacity: 0.34;
+  cursor: default;
+}
+
+.pcard-filter-bar {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.38rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+
+.pcard-filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.pcard-filter-chip {
+  position: relative;
+  flex-shrink: 0;
   white-space: nowrap;
-}
-
-.pcard-mod-detail-box {
-  min-height: 6.5rem;
-  padding: 0.85rem 1rem;
-  border-radius: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: 0.55rem;
   border: 1px solid var(--border);
   background-color: var(--pcard-row-bg);
-  margin-bottom: 1.5rem;
-  display: flex;
-  align-items: flex-start;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.pcard-mod-summary {
-  font-size: 0.875rem;
-  line-height: 1.55;
-  color: var(--ink-secondary);
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
+.pcard-filter-chip:hover:not(.pcard-filter-chip--active) {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.pcard-filter-chip--active {
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.pcard-filter-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.5rem;
+  background-color: var(--suite-accent, #2563eb);
+  z-index: 0;
+}
+
+.pcard-filter-label {
+  position: relative;
+  z-index: 1;
+}
+
+.pcard-drawer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  padding: 0.9rem;
+  border-radius: 1.15rem;
+  background-color: var(--pcard-row-bg);
+  border: 1px solid var(--border);
+}
+
+@media (min-width: 640px) {
+  .pcard-drawer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .pcard-drawer-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.pcard-drawer-single-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  padding: 0.9rem;
+  border-radius: 1.15rem;
+  background-color: var(--pcard-row-bg);
+  border: 1px solid var(--border);
+}
+
+@media (min-width: 640px) {
+  .pcard-drawer-single-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .pcard-drawer-single-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pcard-drawer-single-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.95rem 1.15rem;
+  border-radius: 0.85rem;
+  background-color: var(--pcard-row-active-bg);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 10px -5px rgba(15, 23, 42, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pcard-drawer-single-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.12);
+}
+
+.pcard-drawer-col {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.9rem;
+  background-color: var(--pcard-row-active-bg);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 12px -6px rgba(15, 23, 42, 0.07);
+  max-height: 25rem;
   overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pcard-drawer-col:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.12);
+}
+
+.pcard-drawer-col-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--suite-accent, #2563eb);
+  padding: 0.95rem 1.2rem 0.72rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--pcard-row-active-bg);
+}
+
+.pcard-drawer-items {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.2rem 1.2rem 0.6rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.pcard-drawer-items > div {
+  padding: 0.68rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.pcard-drawer-items > div:last-child {
+  border-bottom: none;
+}
+
+.pcard-drawer-items::-webkit-scrollbar {
+  width: 5px;
+}
+
+.pcard-drawer-items::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 9999px;
+}
+
+.pcard-drawer-item-name {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--ink);
+}
+
+.pcard-drawer-item-brief {
+  font-size: 0.79rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  margin-top: 0.18rem;
 }
 
 /* 5. Action Buttons */
@@ -248,24 +547,27 @@ html[lang="hi"] .pcard-title {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .pcard-btn-primary {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.45rem;
+  gap: 0.45rem;
+  padding: 0.72rem 1.25rem;
   border-radius: 9999px;
   background-color: var(--pill-bg);
   color: var(--pill-ink);
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
   cursor: pointer;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .pcard-btn-primary:hover {
@@ -288,7 +590,9 @@ html[lang="hi"] .pcard-title {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .pcard-btn-secondary:hover {
@@ -326,9 +630,26 @@ html[lang="hi"] .pcard-title {
 
 /* Borderless Frame for Pre-Framed Real Screen Recordings */
 .pcard-native-wrap {
-  border-radius: 1rem;
+  position: relative;
+  border-radius: 1.05rem;
   overflow: hidden;
   width: 100%;
+  border: 1px solid var(--suite-border, rgba(37, 99, 235, 0.2));
+  box-shadow:
+    0 24px 48px -22px rgba(15, 23, 42, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.pcard-chapter:hover .pcard-native-wrap {
+  transform: translateY(-3px);
+  border-color: var(--suite-accent, #2563eb);
+  box-shadow:
+    0 28px 54px -20px rgba(15, 23, 42, 0.34),
+    0 0 0 4px var(--suite-soft, rgba(37, 99, 235, 0.12));
 }
 
 .pcard-video-native {
@@ -434,7 +755,9 @@ html[lang="hi"] .pcard-title {
   color: #475569;
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .pcard-mock-nav-item--active {

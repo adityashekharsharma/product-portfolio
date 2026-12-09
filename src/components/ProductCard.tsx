@@ -2,7 +2,9 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-mot
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
+import { PRODUCT_KEY_HIGHLIGHTS, PRODUCT_MODULE_CATALOG } from '../data/productModulesCatalog';
 import type { Product } from '../types/product';
+import { SplitTextHeading } from './animations';
 import './ProductCard.css';
 
 interface ProductVideoMedia {
@@ -55,10 +57,6 @@ const SUITE_BEZELS: Record<string, { bezelBg: string; border: string; accent: st
     accent: '#7c3aed',
   },
 };
-
-function stripMarkdownBold(text: string): string {
-  return text.replace(/\*\*/g, '');
-}
 
 interface ProductDemoVideoProps {
   product: Product;
@@ -282,7 +280,7 @@ interface ProductCardProps {
   product: Product;
   index: number;
   isHighlighted?: boolean;
-  onOpenProduct: (id: string) => void;
+  onOpenProduct?: (id: string) => void;
   onRequestDemo: (name: string) => void;
 }
 
@@ -290,14 +288,67 @@ export default function ProductCard({
   product,
   index,
   isHighlighted = false,
-  onOpenProduct,
   onRequestDemo,
 }: ProductCardProps) {
   const { t, i18n } = useTranslation();
   const isHindi = Boolean(i18n.language?.startsWith('hi'));
   const prefersReducedMotion = useReducedMotion();
-  const [activeModIdx, setActiveModIdx] = useState(0);
+  const [activeModIdx, setActiveModIdx] = useState<'all' | number>('all');
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [videoChapterIdx, setVideoChapterIdx] = useState(0);
+  const drawerRef = useRef<HTMLDivElement | null>(null);
+  const filterRowRef = useRef<HTMLDivElement | null>(null);
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(false);
+
+  const hasFilterOverflow = canScrollPrev || canScrollNext;
+
+  const syncFilterScrollState = () => {
+    const el = filterRowRef.current;
+    if (!el) return;
+    const prev = el.scrollLeft > 4;
+    const next = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
+    setCanScrollPrev(prev);
+    setCanScrollNext(next);
+  };
+
+  useEffect(() => {
+    if (!isDrawerOpen) return;
+    syncFilterScrollState();
+    const rafId = window.requestAnimationFrame(syncFilterScrollState);
+    const el = filterRowRef.current;
+    if (!el) {
+      return () => window.cancelAnimationFrame(rafId);
+    }
+
+    const observer = new ResizeObserver(() => syncFilterScrollState());
+    observer.observe(el);
+    if (el.parentElement) observer.observe(el.parentElement);
+    window.addEventListener('resize', syncFilterScrollState);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+      window.removeEventListener('resize', syncFilterScrollState);
+    };
+  }, [i18n.language, product.id, isDrawerOpen]);
+
+  const scrollFilterRow = (dir: -1 | 1) => {
+    const el = filterRowRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * 200, behavior: 'smooth' });
+  };
+
+  const toggleModulesDrawer = () => {
+    setIsDrawerOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        window.setTimeout(() => {
+          drawerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 200);
+      }
+      return next;
+    });
+  };
 
   const bezelTheme = SUITE_BEZELS[product.id] ?? {
     bezelBg: 'rgba(37, 99, 235, 0.07)',
@@ -307,7 +358,22 @@ export default function ProductCard({
 
   const modulesList = product.modules.slice(0, 4);
   const moduleTitles = modulesList.map((m) => m.title);
-  const activeModule = modulesList[activeModIdx] ?? modulesList[0];
+  const catalogGroups =
+    PRODUCT_MODULE_CATALOG[product.id]?.[isHindi ? 'hi' : 'en'] ??
+    modulesList.map((m) => ({
+      shortLabel: m.title,
+      items: [{ name: m.title, brief: m.desc.replace(/\*\*/g, '') }],
+    }));
+
+  const allSubModules = catalogGroups.flatMap((group) => group.items);
+  const highlightsList =
+    PRODUCT_KEY_HIGHLIGHTS[product.id]?.[isHindi ? 'hi' : 'en'] ??
+    product.features.slice(0, 4).map((feat) => ({
+      icon: 'pi-check',
+      title: feat,
+      detail: '',
+    }));
+
   const isReversed = index % 2 === 1;
 
   const chapterVars = {
@@ -327,66 +393,48 @@ export default function ProductCard({
       className={`pcard-chapter ${isHighlighted ? 'pcard-chapter--highlighted' : ''}`}
     >
       <div className={`pcard-grid ${isReversed ? 'pcard-grid--reversed' : ''}`}>
-        {/* Column A: Editorial Info + Non-Shifting 2×2 Module Selector */}
+        {/* Column A: Editorial Info + Unique Key Highlights (Zero Module Duplication) */}
         <div className="pcard-info-col">
           <div className="pcard-badges">
             <span className="pcard-index-pill">
-              0{index + 1} · {product.shortName}
+              0{index + 1} · {product.category}
             </span>
             {product.stats[0] && (
               <span className="pcard-stat-pill">{product.stats[0].value}</span>
             )}
           </div>
 
-          <h3 className="pcard-title">{product.name}</h3>
+          <h3 className="pcard-title">
+            <SplitTextHeading lines={[{ text: product.name }]} />
+          </h3>
           <p className="pcard-desc">{product.tagline}</p>
 
-          {/* Interactive 2×2 Module Tabs + Fixed-Height Detail Box (Zero Page Jump) */}
-          <div className="pcard-modules-header">
+          <div className="pcard-highlights-header">
             <span className="pcard-modules-label">
-              {isHindi ? 'प्रमुख मॉड्यूल्स' : 'Modules Included'}
-            </span>
-            <span className="pcard-modules-hint">
-              {isHindi ? 'देखने के लिए क्लिक करें' : 'Select to preview'}
+              {isHindi ? 'मुख्य विशेषताएं' : 'Key Highlights'}
             </span>
           </div>
 
-          <div className="pcard-modules-tabs">
-            {modulesList.map((mod, mIdx) => {
-              const isSelected = mIdx === activeModIdx;
-              return (
-                <button
-                  key={mod.title}
-                  type="button"
-                  onClick={() => {
-                    setActiveModIdx(mIdx);
-                    setVideoChapterIdx(mIdx);
-                  }}
-                  className={`pcard-mod-btn ${isSelected ? 'pcard-mod-btn--active' : ''}`}
-                >
-                  <span className="pcard-mod-num">0{mIdx + 1}</span>
-                  <span className="pcard-mod-title">{mod.title}</span>
-                </button>
-              );
-            })}
+          <div className="pcard-highlights-list">
+            {highlightsList.map((item, hIdx) => (
+              <motion.div
+                key={item.title}
+                initial={prefersReducedMotion ? false : { opacity: 0, x: -16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.38, delay: hIdx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="pcard-highlight-row"
+              >
+                <span className="pcard-highlight-icon" aria-hidden="true">
+                  <i className={`pi ${item.icon}`} />
+                </span>
+                <div className="pcard-highlight-body">
+                  <div className="pcard-highlight-title">{item.title}</div>
+                  {item.detail && <div className="pcard-highlight-detail">{item.detail}</div>}
+                </div>
+              </motion.div>
+            ))}
           </div>
-
-          {activeModule && (
-            <div className="pcard-mod-detail-box">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.p
-                  key={activeModule.title}
-                  initial={prefersReducedMotion ? false : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={prefersReducedMotion ? undefined : { opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="pcard-mod-summary"
-                >
-                  {stripMarkdownBold(activeModule.desc)}
-                </motion.p>
-              </AnimatePresence>
-            </div>
-          )}
 
           <div className="pcard-actions">
             <button
@@ -400,17 +448,35 @@ export default function ProductCard({
 
             <button
               type="button"
-              onClick={() => onOpenProduct(product.id)}
-              className="pcard-btn-secondary"
+              onClick={toggleModulesDrawer}
+              aria-expanded={isDrawerOpen}
+              className="pcard-expand-btn"
             >
-              <span>{t('productCard.exploreDetails')}</span>
-              <i className="pi pi-arrow-right text-xs" />
+              <span>
+                {isDrawerOpen
+                  ? isHindi
+                    ? 'मॉड्यूल छुपाएं'
+                    : 'Hide all modules'
+                  : isHindi
+                    ? `सभी ${allSubModules.length} मॉड्यूल देखें`
+                    : `Click to see all ${allSubModules.length} modules`}
+              </span>
+              <i
+                className={`pi ${isDrawerOpen ? 'pi-chevron-up' : 'pi-chevron-down'} text-[10px]`}
+                aria-hidden="true"
+              />
             </button>
           </div>
         </div>
 
-        {/* Column B: Widescreen Video Preview */}
-        <div className="pcard-media-col">
+        {/* Column B: Widescreen Video Preview with Smooth Motion Entrance */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.975 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="pcard-media-col"
+        >
           <ProductDemoVideo
             product={product}
             moduleTitles={moduleTitles}
@@ -418,8 +484,166 @@ export default function ProductCard({
             activeChapterIdx={videoChapterIdx}
             onSelectChapter={setVideoChapterIdx}
           />
-        </div>
+        </motion.div>
       </div>
+
+      {/* Expandable Full-Width Modules Directory (Single Source of Truth — Zero Duplication) */}
+      <AnimatePresence initial={false}>
+        {isDrawerOpen && (
+          <motion.div
+            ref={drawerRef}
+            initial={prefersReducedMotion ? false : { opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, height: 0 }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            className="pcard-all-drawer"
+          >
+            <div className="pcard-drawer-topbar">
+              <span className="pcard-drawer-heading">
+                {isHindi
+                  ? `संपूर्ण मॉड्यूल डायरेक्टरी (${allSubModules.length})`
+                  : `Complete Module Directory (${allSubModules.length})`}
+              </span>
+
+              <div className="pcard-filter-shell">
+                {hasFilterOverflow && (
+                  <button
+                    type="button"
+                    onClick={() => scrollFilterRow(-1)}
+                    disabled={!canScrollPrev}
+                    aria-label={isHindi ? 'पिछली श्रेणी देखें' : 'Scroll categories left'}
+                    className="pcard-filter-nav"
+                  >
+                    <i className="pi pi-chevron-left text-[11px]" aria-hidden="true" />
+                  </button>
+                )}
+
+                <div
+                  ref={filterRowRef}
+                  onScroll={syncFilterScrollState}
+                  className="pcard-filter-bar"
+                  role="tablist"
+                  aria-label={product.shortName}
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeModIdx === 'all'}
+                    onClick={(e) => {
+                      setActiveModIdx('all');
+                      e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+                    }}
+                    className={`pcard-filter-chip ${
+                      activeModIdx === 'all' ? 'pcard-filter-chip--active' : ''
+                    }`}
+                  >
+                    {activeModIdx === 'all' && (
+                      <motion.span
+                        layoutId={`pcard-filter-bg-${product.id}`}
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="pcard-filter-bg"
+                      />
+                    )}
+                    <span className="pcard-filter-label">
+                      {isHindi ? `सभी (${allSubModules.length})` : `All (${allSubModules.length})`}
+                    </span>
+                  </button>
+
+                  {catalogGroups.map((group, gIdx) => {
+                    const isSelected = activeModIdx === gIdx;
+                    return (
+                      <button
+                        key={group.shortLabel}
+                        type="button"
+                        role="tab"
+                        aria-selected={isSelected}
+                        onClick={(e) => {
+                          setActiveModIdx(gIdx);
+                          setVideoChapterIdx(gIdx);
+                          e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+                        }}
+                        className={`pcard-filter-chip ${isSelected ? 'pcard-filter-chip--active' : ''}`}
+                      >
+                        {isSelected && (
+                          <motion.span
+                            layoutId={`pcard-filter-bg-${product.id}`}
+                            transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                            className="pcard-filter-bg"
+                          />
+                        )}
+                        <span className="pcard-filter-label">
+                          {group.shortLabel} ({group.items.length})
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {hasFilterOverflow && (
+                  <button
+                    type="button"
+                    onClick={() => scrollFilterRow(1)}
+                    disabled={!canScrollNext}
+                    aria-label={isHindi ? 'अगली श्रेणी देखें' : 'Scroll categories right'}
+                    className="pcard-filter-nav"
+                  >
+                    <i className="pi pi-chevron-right text-[11px]" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <AnimatePresence mode="wait" initial={false}>
+              {activeModIdx === 'all' ? (
+                <motion.div
+                  key={`${product.id}-drawer-all`}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+                  transition={{ duration: 0.22 }}
+                  className="pcard-drawer-grid"
+                >
+                  {catalogGroups.map((group, gIdx) => (
+                    <div key={group.shortLabel} className="pcard-drawer-col">
+                      <div className="pcard-drawer-col-head">
+                        <span>0{gIdx + 1}</span>
+                        <span>·</span>
+                        <span>{group.shortLabel}</span>
+                      </div>
+                      <div className="pcard-drawer-items">
+                        {group.items.map((item) => (
+                          <div key={item.name}>
+                            <div className="pcard-drawer-item-name">{item.name}</div>
+                            <div className="pcard-drawer-item-brief">{item.brief}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </motion.div>
+              ) : (
+                <motion.div
+                  key={`${product.id}-drawer-cat-${activeModIdx}`}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+                  transition={{ duration: 0.22 }}
+                  className="pcard-drawer-single-grid"
+                >
+                  {(catalogGroups[activeModIdx]?.items ?? []).map((item) => (
+                    <div key={item.name} className="pcard-drawer-single-card">
+                      <div>
+                        <div className="pcard-drawer-item-name">{item.name}</div>
+                        <div className="pcard-drawer-item-brief">{item.brief}</div>
+                      </div>
+                    </div>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.article>
   );
 }

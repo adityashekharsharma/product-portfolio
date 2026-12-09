@@ -1,7 +1,7 @@
 import { type CSSProperties } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { FadeUp } from './animations';
+import { FadeUp, SplitTextHeading } from './animations';
 import type { Product } from '../types/product';
 import './ProductShowcaseStrip.css';
 
@@ -53,7 +53,9 @@ export default function ProductShowcaseStrip({
                   defaultValue: isHindi ? '4 मुख्य प्लेटफॉर्म्स' : '4 Core Platforms',
                 })}
               </span>
-              <h2 className="ms-heading">{t('msShowcase.heading')}</h2>
+              <h2 className="ms-heading">
+                <SplitTextHeading lines={[{ text: t('msShowcase.heading') }]} />
+              </h2>
             </div>
             <p className="ms-subtitle">{t('msShowcase.subtitle')}</p>
           </div>
@@ -67,9 +69,17 @@ export default function ProductShowcaseStrip({
               dot: product.color,
             };
 
+            const cardVars = {
+              '--suite-accent': visual.dot,
+              '--suite-soft': `${visual.dot}16`,
+              '--suite-glow': `${visual.dot}2b`,
+            } as CSSProperties;
+
             const thumbVars = {
               '--thumb-bg': visual.bg,
             } as CSSProperties;
+
+            const suiteCode = `0${idx + 1}`;
 
             return (
               <motion.article
@@ -82,6 +92,7 @@ export default function ProductShowcaseStrip({
                   delay: idx * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
+                style={cardVars}
                 className="ms-card"
               >
                 <div className="ms-thumb" style={thumbVars}>
@@ -92,6 +103,7 @@ export default function ProductShowcaseStrip({
                     decoding="async"
                     className="ms-thumb-img"
                   />
+                  <span className="ms-thumb-index">{suiteCode}</span>
                   {product.stats[0] && (
                     <span className="ms-thumb-stat">
                       <span

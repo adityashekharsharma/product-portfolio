@@ -1,7 +1,7 @@
 import { Fragment, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { FadeUp } from './animations';
+import { FadeUp, SplitTextHeading } from './animations';
 import ProductCard from './ProductCard';
 import type { Product } from '../types/product';
 import './ProductsSection.css';
@@ -55,9 +55,12 @@ export default function ProductsSection({
                 {t('productsSection.badge')}
               </span>
               <h2 className="psection-heading">
-                {t('productsSection.titleLine1')}
-                <br />
-                {t('productsSection.titleLine2')}
+                <SplitTextHeading
+                  lines={[
+                    { text: t('productsSection.titleLine1') },
+                    { text: t('productsSection.titleLine2') },
+                  ]}
+                />
               </h2>
             </div>
 

@@ -1,6 +1,7 @@
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, animate, motion, useInView, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { SplitTextHeading } from './animations';
 import './TrustBar.css';
 
 interface SectorTokenMeta {
@@ -99,9 +100,9 @@ function AnimatedMetricValue({ value }: { value: string }) {
   );
 }
 
-function WorkflowRowList({ items, listClass = 'trust-row-list' }: { items: WorkflowRowItem[]; listClass?: string }) {
+function WorkflowRowList({ items }: { items: WorkflowRowItem[] }) {
   return (
-    <div className={listClass}>
+    <div className="trust-row-list">
       {items.map((item, idx) => {
         const rowVars = {
           '--item-color': item.color,
@@ -154,12 +155,12 @@ function DomainWorkflowScene({
       : ['Student Entry', 'Fee & Exam', 'Result Ready'];
     const suites: WorkflowRowItem[] = isHindi
       ? [
-          { title: 'स्कूल मैनेजमेंट सिस्टम', detail: 'हाज़िरी, टाइमटेबल व फीस', badge: '25+ मॉड्यूल', color: '#4f46e5', icon: 'pi-graduation-cap' },
+          { title: 'स्कूल मैनेजमेंट सिस्टम', detail: 'हाज़िरी, टाइमटेबल व फीस', badge: '98+ मॉड्यूल', color: '#4f46e5', icon: 'pi-graduation-cap' },
           { title: 'University Management', detail: 'एडमिशन, परीक्षा व डिग्री', badge: '52+ मॉड्यूल', color: '#d97706', icon: 'pi-building-columns' },
           { title: 'खेल परिषद', detail: 'खिलाड़ी पंजीकरण व चयन', badge: 'ऑनलाइन', color: '#059669', icon: 'pi-star' },
         ]
       : [
-          { title: 'School Management System', detail: 'Attendance, Timetable & Fees', badge: '25+ Modules', color: '#4f46e5', icon: 'pi-graduation-cap' },
+          { title: 'School Management System', detail: 'Attendance, Timetable & Fees', badge: '98+ Modules', color: '#4f46e5', icon: 'pi-graduation-cap' },
           { title: 'University Management', detail: 'Admissions, Exams & Degrees', badge: '52+ Modules', color: '#d97706', icon: 'pi-building-columns' },
           { title: 'Sports Councils', detail: 'Player Trials & Selection', badge: 'Unified', color: '#059669', icon: 'pi-star' },
         ];
@@ -201,77 +202,30 @@ function DomainWorkflowScene({
   if (clusterId === 'agri') {
     const stages: WorkflowRowItem[] = isHindi
       ? [
-          { title: 'सीड ट्रैकिंग', badge: 'बीज से खेत तक', color: '#059669', icon: 'pi-verified' },
-          { title: 'वन और ई-नर्सरी', badge: 'GPS लोकेशन', color: '#0d9488', icon: 'pi-map-marker' },
-          { title: 'सहकारी डेयरी', badge: 'दैनिक संग्रहण', color: '#0284c7', icon: 'pi-sync' },
+          { title: 'सीड ट्रैकिंग', detail: 'लॉट प्रमाणन, लैब जांच व खेत तक वितरण', badge: 'बीज से खेत तक', color: '#059669', icon: 'pi-verified' },
+          { title: 'वन और ई-नर्सरी', detail: 'पौध स्टॉक, जियो-टैग रोपण व नर्सरी रिकॉर्ड', badge: 'GPS लोकेशन', color: '#0d9488', icon: 'pi-map-marker' },
+          { title: 'सहकारी डेयरी', detail: 'दुग्ध संग्रहण, फैट जांच व किसान भुगतान', badge: 'दैनिक संग्रहण', color: '#0284c7', icon: 'pi-sync' },
         ]
       : [
-          { title: 'Seed Traceability', badge: 'Batch Tracked', color: '#059669', icon: 'pi-verified' },
-          { title: 'Forest & e-Nursery', badge: 'GPS Mapped', color: '#0d9488', icon: 'pi-map-marker' },
-          { title: 'Cooperative Dairy', badge: 'Daily Collection', color: '#0284c7', icon: 'pi-sync' },
+          { title: 'Seed Traceability', detail: 'Lot certification, lab checks & farm distribution', badge: 'Batch Tracked', color: '#059669', icon: 'pi-verified' },
+          { title: 'Forest & e-Nursery', detail: 'Sapling stock, geo-tagged plantation & beat logs', badge: 'GPS Mapped', color: '#0d9488', icon: 'pi-map-marker' },
+          { title: 'Cooperative Dairy', detail: 'Milk society intake, fat testing & farmer payouts', badge: 'Daily Collection', color: '#0284c7', icon: 'pi-sync' },
         ];
 
-    return (
-      <div className="trust-agri-grid">
-        <div className="trust-map-box">
-          <svg viewBox="0 0 240 150" className="trust-map-svg" aria-hidden="true">
-            <path
-              d="M-10,120 Q55,75 110,98 T250,45"
-              fill="none"
-              stroke="#059669"
-              strokeOpacity="0.22"
-              strokeWidth="1.5"
-            />
-            <path
-              d="M-10,88 Q65,42 130,68 T250,20"
-              fill="none"
-              stroke="#059669"
-              strokeOpacity="0.16"
-              strokeWidth="1.5"
-            />
-            <path
-              d="M42,115 C75,65 130,85 190,38"
-              fill="none"
-              stroke="#059669"
-              strokeWidth="2.5"
-              strokeDasharray="5 5"
-            />
-            <circle r="4.5" fill="#10b981">
-              <animateMotion
-                dur="3.6s"
-                repeatCount="indefinite"
-                path="M42,115 C75,65 130,85 190,38"
-              />
-            </circle>
-            {[
-              { x: 42, y: 115, c: '#059669' },
-              { x: 118, y: 78, c: '#0d9488' },
-              { x: 190, y: 38, c: '#0284c7' },
-            ].map((pin) => (
-              <g key={`${pin.x}-${pin.y}`}>
-                <circle cx={pin.x} cy={pin.y} r="11" fill={pin.c} fillOpacity="0.18" />
-                <circle cx={pin.x} cy={pin.y} r="5" fill={pin.c} />
-              </g>
-            ))}
-          </svg>
-        </div>
-
-        <WorkflowRowList items={stages} listClass="trust-agri-list" />
-      </div>
-    );
+    return <WorkflowRowList items={stages} />;
   }
 
   if (clusterId === 'finance') {
     const flowNodes: WorkflowRowItem[] = isHindi
       ? [
-          { title: 'Budget & Finance', detail: 'बिल व डुप्लीकेट जांच', badge: '8 मॉड्यूल', color: '#0284c7', icon: 'pi-wallet' },
+          { title: 'Budget & Finance', detail: 'बिल व डुप्लीकेट जांच', badge: '64+ मॉड्यूल', color: '#0284c7', icon: 'pi-wallet' },
           { title: 'मेकर → चेकर अप्रूवल', detail: 'हर एंट्री का पूरा ऑडिट ट्रेल', badge: 'ऑडिट रेडी', color: '#10b981', icon: 'pi-check-circle' },
-          { title: 'HR Bridge', detail: 'हाज़िरी से सीधा मासिक वेतन', badge: '23 मॉड्यूल', color: '#7c3aed', icon: 'pi-users' },
+          { title: 'HR Bridge', detail: 'हाज़िरी से सीधा मासिक वेतन', badge: '23+ मॉड्यूल', color: '#7c3aed', icon: 'pi-users' },
         ]
       : [
-          { title: 'Budget & Finance', detail: 'Vouchers & Duplicate Bill Check', badge: '8 Modules', color: '#0284c7', icon: 'pi-wallet' },
+          { title: 'Budget & Finance', detail: 'Vouchers & Duplicate Bill Check', badge: '64+ Modules', color: '#0284c7', icon: 'pi-wallet' },
           { title: 'Maker → Checker Flow', detail: 'Step-by-step approval trail', badge: 'Audit Ready', color: '#10b981', icon: 'pi-check-circle' },
-          { title: 'HR Bridge', detail: 'Attendance-linked monthly salary', badge: '23 Modules', color: '#7c3aed', icon: 'pi-users' },
+          { title: 'HR Bridge', detail: 'Attendance-linked monthly salary', badge: '23+ Modules', color: '#7c3aed', icon: 'pi-users' },
         ];
 
     return <WorkflowRowList items={flowNodes} />;
@@ -351,25 +305,14 @@ export default function TrustBar() {
               <span>{t('trustBar.eyebrow')}</span>
             </motion.div>
 
-            <motion.h2
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="trust-heading"
-            >
-              {t('trustBar.headingLine1')}
-              <br />
-              <motion.span
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                className="trust-heading-accent"
-              >
-                {t('trustBar.headingLine2')}
-              </motion.span>
-            </motion.h2>
+            <h2 className="trust-heading">
+              <SplitTextHeading
+                lines={[
+                  { text: t('trustBar.headingLine1') },
+                  { text: t('trustBar.headingLine2'), className: 'trust-heading-accent' },
+                ]}
+              />
+            </h2>
           </div>
 
           <div className="trust-metrics-band">

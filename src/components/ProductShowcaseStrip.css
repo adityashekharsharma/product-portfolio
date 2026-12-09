@@ -1,24 +1,59 @@
 /* =========================================================
-   SECTION 3 — MICROSOFT-STYLE "FOR BUSINESS" 4-CARD SHOWCASE
-   All spacing, colors, imagery frames & CTAs live here cleanly.
+   SECTION 3 — 4 CORE PLATFORMS STUDIO SHOWCASE
+   Soft luminous Saral backdrop blended subtly with organic /images/team-bg.png waves.
    ========================================================= */
 
-/* 1. Section Container & Luminous Sky Surface */
+/* 1. Section Container & Soft Luminous Backdrop */
 .ms-section {
-  --ms-bg: linear-gradient(180deg, #ebf3fe 0%, #dbeafe 100%);
+  --ms-bg:
+    radial-gradient(
+      ellipse 65% 55% at 14% 14%,
+      rgba(59, 130, 246, 0.1),
+      transparent 64%
+    ),
+    radial-gradient(
+      ellipse 58% 50% at 88% 82%,
+      rgba(99, 102, 241, 0.09),
+      transparent 62%
+    ),
+    linear-gradient(160deg, #f3f7ff 0%, #eaf1fe 52%, #e4ecfc 100%);
+  --ms-heading-ink: var(--ink);
+  --ms-sub-ink: var(--ink-secondary);
+  --ms-badge-bg: rgba(255, 255, 255, 0.85);
+  --ms-badge-border: rgba(37, 99, 235, 0.16);
+  --ms-badge-ink: #1e40af;
   --ms-card-bg: #ffffff;
   --ms-card-border: rgba(15, 23, 42, 0.08);
-  --ms-card-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.1);
-  --ms-card-shadow-hover: 0 20px 38px -12px rgba(37, 99, 235, 0.18);
-  --ms-btn-bg: #0067b8;
-  --ms-btn-bg-hover: #005299;
+  --ms-card-shadow:
+    0 12px 30px -14px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --ms-card-title-ink: #0f172a;
+  --ms-card-desc-ink: #475569;
+  --ms-btn-bg: #0f172a;
+  --ms-btn-border: #0f172a;
   --ms-btn-ink: #ffffff;
 
   position: relative;
   overflow: hidden;
   background: var(--ms-bg);
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
   border-bottom: 1px solid var(--border);
   padding: 4.5rem 1rem;
+}
+
+/* Softly blended team-bg.png organic curves shifted into pale Saral sapphire/indigo hues */
+.ms-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/team-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.28;
+  filter: hue-rotate(175deg) saturate(1.25) brightness(0.76);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 0;
 }
 
 @media (min-width: 640px) {
@@ -29,12 +64,14 @@
 
 @media (min-width: 1024px) {
   .ms-section {
-    padding: 5.5rem 2rem;
+    padding: 5.75rem 2rem;
   }
 }
 
 /* Matches Hero & TrustBar 90rem container width */
 .ms-container {
+  position: relative;
+  z-index: 1;
   max-width: 90rem;
   margin-left: auto;
   margin-right: auto;
@@ -42,13 +79,39 @@
 
 /* Dark Theme Overrides */
 [data-theme="dark"] .ms-section {
-  --ms-bg: linear-gradient(180deg, #0d1526 0%, #09101f 100%);
-  --ms-card-bg: #141c2f;
-  --ms-card-border: rgba(255, 255, 255, 0.1);
-  --ms-card-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.52);
-  --ms-card-shadow-hover: 0 22px 42px -12px rgba(0, 0, 0, 0.78);
-  --ms-btn-bg: #2b88d8;
-  --ms-btn-bg-hover: #106ebe;
+  --ms-bg:
+    radial-gradient(
+      ellipse 60% 50% at 12% 18%,
+      rgba(59, 130, 246, 0.16),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 55% 48% at 88% 80%,
+      rgba(99, 102, 241, 0.16),
+      transparent 65%
+    ),
+    linear-gradient(155deg, #090f1f 0%, #0d1528 55%, #091022 100%);
+  --ms-heading-ink: #ffffff;
+  --ms-sub-ink: #cbd5e1;
+  --ms-badge-bg: rgba(255, 255, 255, 0.09);
+  --ms-badge-border: rgba(147, 197, 253, 0.25);
+  --ms-badge-ink: #bfdbfe;
+  --ms-card-bg: rgba(20, 28, 48, 0.94);
+  --ms-card-border: rgba(255, 255, 255, 0.12);
+  --ms-card-shadow: 0 22px 46px -18px rgba(0, 0, 0, 0.75);
+  --ms-card-title-ink: #f8fafc;
+  --ms-card-desc-ink: #b6b8cc;
+  --ms-btn-bg: #0b1120;
+  --ms-btn-border: rgba(255, 255, 255, 0.18);
+  --ms-btn-ink: #ffffff;
+  border-top-color: rgba(255, 255, 255, 0.08);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .ms-section::before {
+  opacity: 0.72;
+  filter: hue-rotate(168deg) saturate(1.1);
+  mix-blend-mode: normal;
 }
 
 /* 2. Section Header */
@@ -56,7 +119,7 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  margin-bottom: 2.25rem;
+  margin-bottom: 2.5rem;
 }
 
 @media (min-width: 1024px) {
@@ -69,6 +132,10 @@
 
 .ms-badge {
   margin-bottom: 0.9rem;
+  background-color: var(--ms-badge-bg);
+  border-color: var(--ms-badge-border);
+  color: var(--ms-badge-ink);
+  backdrop-filter: blur(8px);
 }
 
 .ms-badge-dot {
@@ -78,13 +145,17 @@
   background-color: #2563eb;
 }
 
+[data-theme="dark"] .ms-badge-dot {
+  background-color: #60a5fa;
+}
+
 .ms-heading {
   font-family: "Playfair Display", "Poppins", serif;
   font-weight: 600;
   font-size: clamp(1.95rem, 3vw, 2.75rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--ms-heading-ink);
 }
 
 html[lang="hi"] .ms-heading {
@@ -97,11 +168,11 @@ html[lang="hi"] .ms-heading {
 .ms-subtitle {
   font-size: 0.9375rem;
   line-height: 1.6;
-  color: var(--ink-secondary);
+  color: var(--ms-sub-ink);
   max-width: 28rem;
 }
 
-/* 3. Responsive 4-Card Microsoft Grid */
+/* 3. Responsive 4-Card Studio Grid */
 .ms-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -121,24 +192,53 @@ html[lang="hi"] .ms-heading {
   }
 }
 
-/* Individual Card Shell */
+/* Individual Card Shell (Crisp Studio Surface + Suite-Colored Rim) */
 .ms-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border-radius: 0.875rem;
+  border-radius: 1.05rem;
   background-color: var(--ms-card-bg);
   border: 1px solid var(--ms-card-border);
   box-shadow: var(--ms-card-shadow);
-  padding: 0.625rem;
+  padding: 0.65rem;
   transition:
-    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.28s ease;
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Top accent hairline that illuminates on card hover */
+.ms-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--suite-accent, #2563eb);
+  opacity: 0;
+  transform: scaleX(0.45);
+  transition:
+    opacity 0.28s ease,
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
 }
 
 .ms-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--ms-card-shadow-hover);
+  transform: translateY(-6px);
+  border-color: var(--suite-glow, rgba(59, 130, 246, 0.35));
+  box-shadow:
+    0 20px 40px -16px var(--suite-glow, rgba(37, 99, 235, 0.2)),
+    0 8px 18px -10px rgba(15, 23, 42, 0.08);
+}
+
+.ms-card:hover::before {
+  opacity: 1;
+  transform: scaleX(1);
 }
 
 /* Top Studio 3D Fluent Thumbnail (Exact 16:9 Native Ratio of 1376x768 Renders) */
@@ -146,7 +246,7 @@ html[lang="hi"] .ms-heading {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 0.625rem;
+  border-radius: 0.72rem;
   overflow: hidden;
   border: 1px solid rgba(15, 23, 42, 0.06);
   background-color: var(--thumb-bg, #eef4ff);
@@ -162,7 +262,23 @@ html[lang="hi"] .ms-heading {
 }
 
 .ms-card:hover .ms-thumb-img {
-  transform: scale(1.05);
+  transform: scale(1.06);
+}
+
+.ms-thumb-index {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #0f172a;
 }
 
 .ms-thumb-stat {
@@ -174,7 +290,7 @@ html[lang="hi"] .ms-heading {
   gap: 0.38rem;
   padding: 0.25rem 0.65rem;
   border-radius: 9999px;
-  background-color: rgba(255, 255, 255, 0.9);
+  background-color: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(15, 23, 42, 0.08);
   box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.22);
@@ -197,27 +313,27 @@ html[lang="hi"] .ms-heading {
   flex-direction: column;
   flex: 1 1 auto;
   justify-content: space-between;
-  padding: 1.25rem 0.75rem 0.75rem;
+  padding: 1.2rem 0.75rem 0.7rem;
 }
 
 .ms-card-title {
   font-family: "Outfit", "Poppins", sans-serif;
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   font-weight: 600;
   line-height: 1.28;
   letter-spacing: -0.015em;
-  color: var(--ink);
-  margin-bottom: 0.55rem;
+  color: var(--ms-card-title-ink);
+  margin-bottom: 0.5rem;
 }
 
 .ms-card-desc {
   font-size: 0.9375rem;
   line-height: 1.55;
-  color: var(--ink-secondary);
+  color: var(--ms-card-desc-ink);
   margin-bottom: 1.35rem;
 }
 
-/* Microsoft Cobalt Solid Button */
+/* Pill Action Button (Consistent with Navbar & ProductCard) */
 .ms-cta-wrap {
   padding-top: 0.25rem;
 }
@@ -225,29 +341,38 @@ html[lang="hi"] .ms-heading {
 .ms-cta-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
-  padding: 0.58rem 1.05rem;
-  border-radius: 0.375rem;
+  padding: 0.52rem 1.05rem;
+  border-radius: 9999px;
   background-color: var(--ms-btn-bg);
+  border: 1px solid var(--ms-btn-border);
   color: var(--ms-btn-ink);
-  font-size: 0.875rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
   transition:
-    background-color 0.2s ease,
-    transform 0.2s ease;
+    background-color 0.24s ease,
+    border-color 0.24s ease,
+    color 0.24s ease,
+    transform 0.2s ease,
+    box-shadow 0.24s ease;
 }
 
+.ms-card:hover .ms-cta-btn,
 .ms-cta-btn:hover {
-  background-color: var(--ms-btn-bg-hover);
+  background-color: var(--suite-accent, #2563eb);
+  border-color: var(--suite-accent, #2563eb);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -6px var(--suite-glow, rgba(37, 99, 235, 0.35));
 }
 
 .ms-cta-btn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .ms-cta-icon {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   transition: transform 0.22s ease;
 }
 
