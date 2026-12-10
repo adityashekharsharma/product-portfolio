@@ -11,7 +11,7 @@
     "requestDemo": "Request Demo",
     "sublinks": {
       "school-erp": { "label": "School Management System", "sub": "School, Staff, Student & 4 Apps" },
-      "iums": { "label": "University Management", "sub": "52 Campus Modules & SSO" },
+      "iums": { "label": "University Management", "sub": "55+ Campus Modules & SSO" },
       "finance": { "label": "Budget & Finance", "sub": "AI Ledgers, Tax & Inventory" },
       "hr-bridge": { "label": "HR Bridge", "sub": "HR, Service Books & Payroll" }
     }
@@ -37,7 +37,7 @@
     "headingLine2": "Built For Scale.",
     "metrics": [
       { "value": "14+", "label": "Industry Sectors" },
-      { "value": "108+", "label": "Live Modules" },
+      { "value": "240+", "label": "Live Modules" },
       { "value": "4", "label": "Unified Suites" }
     ],
     "clusters": [
@@ -310,7 +310,7 @@
     }
   },
   "productsSection": {
-    "badge": "Our ERP Suite",
+    "badge": "Our Products",
     "titleLine1": "End-to-end ERP platforms",
     "titleLine2": "built for real-world scale.",
     "subtitle": "Pick a platform below to explore its modules, dashboards, reports, and mobile workflows.",
@@ -381,7 +381,7 @@
     ]
   },
   "about": {
-    "reasonsHeadingLine1": "6 Reasons why Teams",
+    "reasonsHeadingLine1": "6 Reasons Why Teams",
     "reasonsHeadingLine2": "Trust Saral",
     "reasons": [
       { "title": "Compliance-Ready for India", "description": "Built from day one for GST, TDS, GFR guidelines, NIC standards, and government audit trails." },
@@ -404,7 +404,7 @@
       {
         "quote": "Managing 10,000+ employee service books and monthly payroll across regional offices used to mean juggling three vendors. HR Bridge brought it all into one place.",
         "author": "HR & Payroll Team",
-        "role": "Public Sector Undertaking · 23-Module Rollout"
+        "role": "Public Sector Undertaking · 25-Module Rollout"
       },
       {
         "quote": "With IUMS, we rolled out single sign-on and role-based permissions across every university portal and affiliated college in under two weeks.",

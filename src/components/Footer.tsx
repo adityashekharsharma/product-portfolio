@@ -87,7 +87,7 @@ export default function Footer({ company, products, onNavigateHome, onOpenProduc
           </div>
         </div>
 
-        <div className="pt-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="pt-10 md:pr-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-sm text-emerald-400 font-mono-tag uppercase tracking-wider">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />

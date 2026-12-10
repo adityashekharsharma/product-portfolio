@@ -115,17 +115,17 @@ function DynamicHeroWord({ product }: { product: Product | undefined }) {
   return (
     <motion.span
       layout
-      transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-      className="inline-flex items-baseline align-baseline"
+      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+      className="relative inline-flex items-baseline justify-center align-baseline"
     >
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={product.id}
-          initial={{ opacity: 0, filter: 'blur(4px)' }}
-          animate={{ opacity: 1, filter: 'blur(0px)' }}
-          exit={{ opacity: 0, filter: 'blur(4px)' }}
-          transition={{ duration: 0.35, ease: 'easeInOut' }}
-          className={`inline-block italic pr-1.5 ${wordClass}`}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+          className={`inline-block italic pr-1 ${wordClass}`}
         >
           {word}
         </motion.span>
@@ -411,9 +411,11 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
             className="hero-heading font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[52px] mb-6"
           >
             {t('hero.titlePrefix')}
-            <br />
-            {titleBeforeWord ? `${titleBeforeWord} ` : ''}
-            <DynamicHeroWord product={currentProduct} /> {t('hero.titleSuffix')}
+            <span className="mt-1 flex flex-wrap items-baseline justify-center gap-x-2 min-h-[2.45em] sm:min-h-[1.28em]">
+              {titleBeforeWord && <span>{titleBeforeWord}</span>}
+              <DynamicHeroWord product={currentProduct} />
+              <span>{t('hero.titleSuffix')}</span>
+            </span>
           </motion.h1>
 
           <motion.p

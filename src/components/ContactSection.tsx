@@ -129,7 +129,10 @@ export default function ContactSection({ selectedProduct }: ContactSectionProps)
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <input
+                  id="contact-name"
+                  name="name"
                   type="text"
+                  autoComplete="name"
                   required
                   aria-label="Your Name"
                   value={form.name}
@@ -138,7 +141,10 @@ export default function ContactSection({ selectedProduct }: ContactSectionProps)
                   className="contact-input w-full px-4 py-3.5 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500/20"
                 />
                 <input
+                  id="contact-email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
                   required
                   aria-label={t('contact.emailPlaceholder')}
                   value={form.email}
@@ -150,7 +156,10 @@ export default function ContactSection({ selectedProduct }: ContactSectionProps)
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <input
+                  id="contact-organization"
+                  name="organization"
                   type="text"
+                  autoComplete="organization"
                   required
                   aria-label={t('contact.orgPlaceholder')}
                   value={form.organization}

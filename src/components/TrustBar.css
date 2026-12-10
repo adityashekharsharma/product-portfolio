@@ -535,6 +535,10 @@ html[lang="hi"] .trust-heading {
   overflow-wrap: break-word;
 }
 
+[data-theme="dark"] .trust-row-subtitle {
+  color: var(--ink-secondary);
+}
+
 .trust-row-badge {
   font-size: 0.8125rem;
   font-weight: 600;
@@ -544,6 +548,22 @@ html[lang="hi"] .trust-heading {
   white-space: nowrap;
   color: var(--item-color, #2563eb);
   background-color: var(--item-badge-bg, rgba(37, 99, 235, 0.08));
+}
+
+@media (max-width: 540px) {
+  .trust-row-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .trust-row-main {
+    width: 100%;
+  }
+
+  .trust-row-badge {
+    margin-left: 2.75rem;
+  }
 }
 
 /* 6. Stage Footer Sector Chips */

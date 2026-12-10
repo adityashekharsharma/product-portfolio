@@ -156,12 +156,12 @@ function DomainWorkflowScene({
     const suites: WorkflowRowItem[] = isHindi
       ? [
           { title: 'स्कूल मैनेजमेंट सिस्टम', detail: 'हाज़िरी, टाइमटेबल व फीस', badge: '98+ मॉड्यूल', color: '#4f46e5', icon: 'pi-graduation-cap' },
-          { title: 'University Management', detail: 'एडमिशन, परीक्षा व डिग्री', badge: '52+ मॉड्यूल', color: '#d97706', icon: 'pi-building-columns' },
+          { title: 'University Management', detail: 'एडमिशन, परीक्षा व डिग्री', badge: '55+ मॉड्यूल', color: '#d97706', icon: 'pi-building-columns' },
           { title: 'खेल परिषद', detail: 'खिलाड़ी पंजीकरण व चयन', badge: 'ऑनलाइन', color: '#059669', icon: 'pi-star' },
         ]
       : [
           { title: 'School Management System', detail: 'Attendance, Timetable & Fees', badge: '98+ Modules', color: '#4f46e5', icon: 'pi-graduation-cap' },
-          { title: 'University Management', detail: 'Admissions, Exams & Degrees', badge: '52+ Modules', color: '#d97706', icon: 'pi-building-columns' },
+          { title: 'University Management', detail: 'Admissions, Exams & Degrees', badge: '55+ Modules', color: '#d97706', icon: 'pi-building-columns' },
           { title: 'Sports Councils', detail: 'Player Trials & Selection', badge: 'Unified', color: '#059669', icon: 'pi-star' },
         ];
 
@@ -220,12 +220,12 @@ function DomainWorkflowScene({
       ? [
           { title: 'Budget & Finance', detail: 'बिल व डुप्लीकेट जांच', badge: '64+ मॉड्यूल', color: '#0284c7', icon: 'pi-wallet' },
           { title: 'मेकर → चेकर अप्रूवल', detail: 'हर एंट्री का पूरा ऑडिट ट्रेल', badge: 'ऑडिट रेडी', color: '#10b981', icon: 'pi-check-circle' },
-          { title: 'HR Bridge', detail: 'हाज़िरी से सीधा मासिक वेतन', badge: '23+ मॉड्यूल', color: '#7c3aed', icon: 'pi-users' },
+          { title: 'HR Bridge', detail: 'हाज़िरी से सीधा मासिक वेतन', badge: '25+ मॉड्यूल', color: '#7c3aed', icon: 'pi-users' },
         ]
       : [
           { title: 'Budget & Finance', detail: 'Vouchers & Duplicate Bill Check', badge: '64+ Modules', color: '#0284c7', icon: 'pi-wallet' },
           { title: 'Maker → Checker Flow', detail: 'Step-by-step approval trail', badge: 'Audit Ready', color: '#10b981', icon: 'pi-check-circle' },
-          { title: 'HR Bridge', detail: 'Attendance-linked monthly salary', badge: '23+ Modules', color: '#7c3aed', icon: 'pi-users' },
+          { title: 'HR Bridge', detail: 'Attendance-linked monthly salary', badge: '25+ Modules', color: '#7c3aed', icon: 'pi-users' },
         ];
 
     return <WorkflowRowList items={flowNodes} />;

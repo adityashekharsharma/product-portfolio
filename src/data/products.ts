@@ -86,7 +86,7 @@ export const products: Product[] = [
       'Mobile-Compatible Student & Faculty Portals',
     ],
     stats: [
-      { label: 'University Campus', value: '52+ Modules' },
+      { label: 'University Campus', value: '55+ Modules' },
       { label: 'Compatibility', value: 'Mobile-Ready' },
       { label: 'Access', value: 'Single Sign-On' },
     ],
@@ -134,7 +134,7 @@ export const products: Product[] = [
     name: 'Budget & Finance Management System',
     shortName: 'Budget & Finance',
     category: 'Finance',
-    tagline: 'Complete accounting, budgeting, inventory, and tax compliance with real-time reporting for organizations of every size.',
+    tagline: 'Complete accounting, budgeting, inventory, and GST/TDS compliance with real-time financial reporting.',
     description:
       'Manage vouchers, department payments, purchase orders, stock ledgers, bank reconciliation, and GST/TDS filings from one secure portal.',
     link: 'https://financeproduct.tserver.co.in/',
@@ -212,7 +212,7 @@ export const products: Product[] = [
       'Built-In HR Bridge AI Chat Assistant',
     ],
     stats: [
-      { label: 'HR & Payroll', value: '23+ Modules' },
+      { label: 'HR & Payroll', value: '25+ Modules' },
       { label: 'Payroll & GPF', value: 'Automated' },
       { label: 'AI Quick Actions', value: 'Instant' },
     ],

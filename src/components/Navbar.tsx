@@ -212,7 +212,7 @@ export default function Navbar({
                   className="px-2.5 py-1 rounded-full text-sm font-semibold transition-all duration-200 cursor-pointer"
                   style={{
                     backgroundColor: isSelected ? 'var(--pill-bg)' : 'transparent',
-                    color: isSelected ? 'var(--pill-ink)' : 'var(--ink-muted)',
+                    color: isSelected ? 'var(--pill-ink)' : 'var(--ink-secondary)',
                   }}
                 >
                   {lng === 'en' ? 'EN' : 'हिं'}
