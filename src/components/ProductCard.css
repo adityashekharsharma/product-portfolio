@@ -17,7 +17,7 @@
   background-color: var(--pcard-bg);
   border: 1px solid var(--pcard-border);
   box-shadow: var(--pcard-shadow);
-  padding: 1.35rem;
+  padding: 1.1rem;
   transition:
     box-shadow 0.35s ease,
     border-color 0.35s ease;
@@ -669,6 +669,120 @@ html[lang="hi"] .pcard-title {
   width: 100%;
   height: auto;
   display: block;
+  object-fit: contain;
+}
+
+@media (max-width: 639px) {
+  .pcard-native-wrap {
+    width: calc(100% + 1.5rem);
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+    border-radius: 0.85rem;
+  }
+}
+
+.pcard-video-expand-btn {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.65rem;
+  border-radius: 9999px;
+  background-color: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.pcard-video-expand-btn:hover {
+  background-color: rgba(15, 23, 42, 0.92);
+  transform: scale(1.04);
+}
+
+.pcard-video-expand-btn i {
+  font-size: 0.7rem;
+}
+
+/* Full-Viewport Video Lightbox Modal */
+.pcard-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(7, 10, 20, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.pcard-lightbox-card {
+  width: 100%;
+  max-width: min(94vw, 1120px);
+  border-radius: 1.1rem;
+  background-color: #0b1120;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+
+.pcard-lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pcard-lightbox-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pcard-lightbox-close {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.pcard-lightbox-close:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+.pcard-lightbox-video {
+  width: 100%;
+  max-height: 80vh;
+  display: block;
+  background-color: #000000;
   object-fit: contain;
 }
 

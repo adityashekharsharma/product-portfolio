@@ -29,7 +29,6 @@
 
 @media (min-width: 640px) {
   .hero-rampay-banner {
-    padding-top: 11rem;
     padding-left: 2rem;
     padding-right: 2rem;
   }
@@ -90,10 +89,21 @@
 
 /* 4. Hero Heading, Subtitle & CTA Button */
 .hero-heading {
-  font-size: clamp(2rem, 3.8vw, 3.35rem);
+  font-size: clamp(1.6rem, 3.8vw, 3.35rem);
   color: #ffffff;
   letter-spacing: 0.01em;
   line-height: 1.2;
+  margin-bottom: var(--space-0);
+}
+
+.hero-rotating-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: var(--space-2);
+  margin-top: var(--space-1);
+  min-height: 2.45em;
 }
 
 .hero-subtitle {
@@ -101,12 +111,28 @@
   color: #ffffff;
   max-width: 55rem;
   line-height: 1.65;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: var(--space-8);
+}
+
+.hero-cta-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-16);
 }
 
 .hero-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-7);
+  border-radius: 9999px;
   background-color: #ffffff;
   color: #0f172a;
   font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
   box-shadow: 0 12px 28px -6px rgba(23, 37, 84, 0.25);
   transition:
     transform 0.2s ease,
@@ -120,6 +146,8 @@
 
 /* 5. Floating Side Pills */
 .hero-floating-chip {
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
   background-color: rgba(226, 240, 255, 0.85);
   color: #1e293b;
   border: 1px solid rgba(255, 255, 255, 0.72);
@@ -128,16 +156,63 @@
   box-shadow: 0 10px 25px -6px rgba(23, 37, 84, 0.14);
 }
 
+.hero-floating-chip-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
 /* 6. Bottom 4 Product Cards & Hover-Scroll Modules */
 .hero-cards-grid {
   max-width: 90rem; /* 1280px */
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--space-4);
+  padding-bottom: var(--space-6);
+}
+
+.hero-card-slot {
+  position: relative;
+}
+
+.hero-card-slot--center {
+  z-index: 20;
+}
+
+.hero-card-slot--edge {
+  z-index: 10;
 }
 
 .hero-rampay-card {
+  padding: var(--space-5);
   background: #ffffff;
   border: 1px solid rgba(226, 232, 240, 0.9);
   box-shadow: 0 20px 44px -16px rgba(15, 23, 42, 0.16);
   transition: box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2-5);
+}
+
+.hero-card-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.hero-card-stat-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
 }
 
 .hero-card-title {
@@ -160,18 +235,45 @@
 
 .hero-modules-box {
   height: 150px;
+  margin-top: var(--space-3-5);
+  padding-left: var(--space-3);
+  padding-right: var(--space-3);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
   background-color: rgba(248, 250, 252, 0.92);
   border: 1px solid rgba(226, 232, 240, 0.75);
-  mask-image: linear-gradient(180deg, black 88%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, black 88%, transparent 100%);
+}
+
+.hero-modules-box::-webkit-scrollbar {
+  width: 4px;
+}
+
+.hero-modules-box::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hero-modules-box::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.4);
+  border-radius: 9999px;
+}
+
+.hero-module-row--dup {
+  display: none;
 }
 
 .hero-module-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   font-size: 15px;
   font-weight: 500;
   color: #334155;
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
   line-height: 1.35;
 }
 
@@ -197,11 +299,105 @@
 }
 
 [data-theme="dark"] .hero-modules-box {
+  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
   background-color: rgba(15, 23, 42, 0.85);
   border-color: rgba(255, 255, 255, 0.09);
+}
+
+[data-theme="dark"] .hero-modules-box::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.4);
 }
 
 [data-theme="dark"] .hero-module-row {
   color: #cbd5e1;
   border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Tablet (640px+) */
+@media (min-width: 640px) {
+  .hero-heading {
+    margin-bottom: var(--space-6);
+  }
+
+  .hero-rotating-line {
+    min-height: 1.28em;
+  }
+
+  .hero-cta-wrap {
+    margin-bottom: var(--space-16);
+  }
+
+  .hero-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-card-title {
+    font-size: 17px;
+  }
+
+  .hero-card-stat {
+    font-size: 17px;
+  }
+  /* 
+  .hero-card-stat,
+  .hero-card-stat-label,
+  .hero-module-row {
+    font-size: 14px;
+  } */
+}
+
+/* Laptop (1024px–1520px, 4 cards per row) */
+@media (min-width: 1024px) {
+  .hero-cards-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-bottom: var(--space-0);
+  }
+
+  .hero-card-slot {
+    margin-bottom: calc(var(--space-8) * -1);
+  }
+
+  .hero-card-slot--center {
+    transform: translateY(calc(var(--space-4) * -1));
+  }
+
+  .hero-card-slot--edge {
+    transform: translateY(var(--space-6));
+  }
+
+  .hero-rampay-card {
+    padding-bottom: var(--space-9);
+  }
+
+  .hero-modules-box {
+    overflow: hidden;
+    mask-image: linear-gradient(180deg, black 88%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, black 88%, transparent 100%);
+  }
+
+  .hero-module-row--dup {
+    display: flex;
+  }
+
+  .hero-card-stat,
+  .hero-card-stat-label,
+  .hero-module-row {
+    font-size: 13.5px;
+  }
+}
+
+/* Large Desktop (1521px+, including 1600px+) */
+@media (min-width: 1521px) {
+  .hero-card-title {
+    font-size: 18px;
+  }
+
+  .hero-card-stat,
+  .hero-card-stat-label {
+    font-size: 16px;
+  }
+
+  .hero-module-row {
+    font-size: 15px;
+  }
 }

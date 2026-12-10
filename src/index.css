@@ -1,51 +1,71 @@
-@import url('https://fonts.googleapis.com/css2?family=Eczar:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400..700&family=Playfair+Display:ital,wght@0,500..700;1,500..600&family=Poppins:wght@400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Eczar:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400..700&family=Playfair+Display:ital,wght@0,500..700;1,500..600&family=Poppins:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "primeicons/primeicons.css";
 
 @theme {
-  --font-sans: 'Outfit', 'Poppins', sans-serif;
+  --font-sans: "Outfit", "Poppins", sans-serif;
 }
 
 /* ── Light Editorial Theme (Default — Warm Stone-White) ────────── */
 :root {
-  --bg:           #fbfaf8;
-  --surface:      #f2f1ec;
+  --bg: #fbfaf8;
+  --surface: #f2f1ec;
   --surface-card: #ffffff;
-  --surface-nav:  rgba(242, 241, 236, 0.88);
-  --ink:          #111214;
-  --ink-secondary:#424349;
-  --ink-muted:    #686a73;
-  --border:       rgba(17, 18, 20, 0.08);
-  --border-strong:rgba(17, 18, 20, 0.15);
-  --pill-bg:      #111214;
-  --pill-ink:     #fbfaf8;
-  --accent:       #5b5ef4;
-  --accent-soft:  rgba(91, 94, 244, 0.10);
-  --green:        #059669;
-  --amber:        #d97706;
-  --shadow-card:  0 10px 35px -15px rgba(10, 10, 12, 0.08);
-  --shadow-lg:    0 28px 65px -24px rgba(10, 10, 12, 0.14);
+  --surface-nav: rgba(242, 241, 236, 0.88);
+  --ink: #111214;
+  --ink-secondary: #424349;
+  --ink-muted: #686a73;
+  --border: rgba(17, 18, 20, 0.08);
+  --border-strong: rgba(17, 18, 20, 0.15);
+  --pill-bg: #111214;
+  --pill-ink: #fbfaf8;
+  --accent: #5b5ef4;
+  --accent-soft: rgba(91, 94, 244, 0.1);
+  --green: #059669;
+  --amber: #d97706;
+  --shadow-card: 0 10px 35px -15px rgba(10, 10, 12, 0.08);
+  --shadow-lg: 0 28px 65px -24px rgba(10, 10, 12, 0.14);
+
+  /* ── Spacing Tokens ───────────────────────────────────────────── */
+  --space-0: 0; /* 0px */
+  --space-1: 0.25rem; /* 4px */
+  --space-1-25: 0.3125rem; /* 5px */
+  --space-1-5: 0.375rem; /* 6px */
+  --space-2: 0.5rem; /* 8px */
+  --space-2-5: 0.625rem; /* 10px */
+  --space-3: 0.75rem; /* 12px */
+  --space-3-5: 0.875rem; /* 14px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.25rem; /* 20px */
+  --space-6: 1.5rem; /* 24px */
+  --space-7: 1.75rem; /* 28px */
+  --space-8: 2rem; /* 32px */
+  --space-9: 2.25rem; /* 36px */
+  --space-10: 2.5rem; /* 40px */
+  --space-12: 3rem; /* 48px */
+  --space-16: 4rem; /* 64px */
+  --space-20: 5rem; /* 80px */
 }
 
 /* ── Dark Mode Override ────────────────────────────────────────── */
 [data-theme="dark"] {
-  --bg:           #07070c;
-  --surface:      #111119;
+  --bg: #07070c;
+  --surface: #111119;
   --surface-card: #151520;
-  --surface-nav:  rgba(20, 20, 30, 0.82);
-  --ink:          #f2f3f9;
-  --ink-secondary:#b6b8cc;
-  --ink-muted:    #7c7f99;
-  --border:       rgba(255, 255, 255, 0.08);
-  --border-strong:rgba(255, 255, 255, 0.16);
-  --pill-bg:      #ffffff;
-  --pill-ink:     #07070c;
-  --accent:       #8183f4;
-  --accent-soft:  rgba(129, 131, 244, 0.14);
-  --green:        #10b981;
-  --amber:        #f59e0b;
-  --shadow-card:  0 16px 40px -18px rgba(0, 0, 0, 0.55);
-  --shadow-lg:    0 32px 72px -24px rgba(0, 0, 0, 0.75);
+  --surface-nav: rgba(20, 20, 30, 0.82);
+  --ink: #f2f3f9;
+  --ink-secondary: #b6b8cc;
+  --ink-muted: #7c7f99;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --pill-bg: #ffffff;
+  --pill-ink: #07070c;
+  --accent: #8183f4;
+  --accent-soft: rgba(129, 131, 244, 0.14);
+  --green: #10b981;
+  --amber: #f59e0b;
+  --shadow-card: 0 16px 40px -18px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 32px 72px -24px rgba(0, 0, 0, 0.75);
 }
 
 /* ── Base ──────────────────────────────────────────────────────── */
@@ -54,64 +74,82 @@ html {
 }
 
 body {
-  font-family: 'Outfit', 'Poppins', sans-serif;
+  font-family: "Outfit", "Poppins", sans-serif;
   background-color: var(--bg);
   color: var(--ink);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.35s ease, color 0.35s ease;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
 }
 
 @layer base {
-  h1, h2, h3 {
-    font-family: 'Playfair Display', 'Poppins', serif;
+  h1,
+  h2,
+  h3 {
+    font-family: "Playfair Display", "Poppins", serif;
     font-weight: 600;
     font-variant-ligatures: none;
-    font-feature-settings: "liga" 0, "clig" 0;
+    font-feature-settings:
+      "liga" 0,
+      "clig" 0;
   }
 }
 
 .font-editorial {
-  font-family: 'Playfair Display', 'Poppins', serif;
+  font-family: "Playfair Display", "Poppins", serif;
   font-weight: 600;
   font-variant-ligatures: none;
-  font-feature-settings: "liga" 0, "clig" 0;
+  font-feature-settings:
+    "liga" 0,
+    "clig" 0;
 }
 
 html[lang="hi"] h1,
 html[lang="hi"] h2,
 html[lang="hi"] h3,
 html[lang="hi"] .font-editorial {
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
   letter-spacing: 0 !important;
   line-height: 1.34 !important;
 }
 
 .font-mono-tag {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: "JetBrains Mono", monospace;
 }
 
 /* ── Scrollbar ─────────────────────────────────────────────────── */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--ink-muted); border-radius: 99px; }
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink-muted);
+  border-radius: 99px;
+}
 
 /* ── Editorial Surface Helpers ─────────────────────────────────── */
 .surface-box {
   background-color: var(--surface);
   border: 1px solid var(--border);
-  transition: background-color 0.35s ease, border-color 0.35s ease;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease;
 }
 
 .card-box {
   background-color: var(--surface-card);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-card);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.35s ease,
-              background-color 0.35s ease,
-              border-color 0.35s ease;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    background-color 0.35s ease,
+    border-color 0.35s ease;
 }
 
 .card-box:hover {
@@ -127,7 +165,7 @@ html[lang="hi"] .font-editorial {
 }
 
 .mono-badge {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: "JetBrains Mono", monospace;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -151,7 +189,9 @@ html[lang="hi"] .font-editorial {
 .btn-primary-pill {
   background-color: var(--pill-bg);
   color: var(--pill-ink);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
 }
 .btn-primary-pill:hover {
   transform: translateY(-1px) scale(1.02);
@@ -162,7 +202,9 @@ html[lang="hi"] .font-editorial {
   background-color: var(--surface);
   color: var(--ink);
   border: 1px solid var(--border-strong);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease;
 }
 .btn-secondary-pill:hover {
   transform: translateY(-1px);
@@ -178,24 +220,51 @@ html[lang="hi"] .font-editorial {
 
 .section-wash-lavender {
   background-image:
-    radial-gradient(ellipse 48% 55% at 88% 20%, rgba(129, 140, 248, 0.13), transparent 70%),
-    radial-gradient(ellipse 42% 50% at 12% 85%, rgba(56, 189, 248, 0.10), transparent 70%);
+    radial-gradient(
+      ellipse 48% 55% at 88% 20%,
+      rgba(129, 140, 248, 0.13),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 42% 50% at 12% 85%,
+      rgba(56, 189, 248, 0.1),
+      transparent 70%
+    );
 }
 
 .section-wash-mint {
   background-image:
-    radial-gradient(ellipse 50% 55% at 14% 25%, rgba(16, 185, 129, 0.10), transparent 70%),
-    radial-gradient(ellipse 45% 55% at 86% 80%, rgba(99, 102, 241, 0.12), transparent 70%);
+    radial-gradient(
+      ellipse 50% 55% at 14% 25%,
+      rgba(16, 185, 129, 0.1),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 55% at 86% 80%,
+      rgba(99, 102, 241, 0.12),
+      transparent 70%
+    );
 }
 
 .section-wash-warm {
   background-image:
-    radial-gradient(ellipse 48% 55% at 85% 25%, rgba(245, 158, 11, 0.09), transparent 70%),
-    radial-gradient(ellipse 45% 50% at 15% 80%, rgba(139, 92, 246, 0.10), transparent 70%);
+    radial-gradient(
+      ellipse 48% 55% at 85% 25%,
+      rgba(245, 158, 11, 0.09),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 50% at 15% 80%,
+      rgba(139, 92, 246, 0.1),
+      transparent 70%
+    );
 }
 
 .dot-accent {
-  background-image: radial-gradient(var(--border-strong) 1.5px, transparent 1.5px);
+  background-image: radial-gradient(
+    var(--border-strong) 1.5px,
+    transparent 1.5px
+  );
   background-size: 12px 12px;
 }
 
@@ -203,8 +272,16 @@ html[lang="hi"] .font-editorial {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 48% 55% at 86% 78%, rgba(91, 94, 244, 0.14), transparent 72%),
-    radial-gradient(ellipse 42% 48% at 14% 90%, rgba(16, 185, 129, 0.08), transparent 70%),
+    radial-gradient(
+      ellipse 48% 55% at 86% 78%,
+      rgba(91, 94, 244, 0.14),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 42% 48% at 14% 90%,
+      rgba(16, 185, 129, 0.08),
+      transparent 70%
+    ),
     #030408;
 }
 
@@ -212,13 +289,102 @@ html[lang="hi"] .font-editorial {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url('/images/dotted-world-map.svg');
+  background-image: url("/images/dotted-world-map.svg");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: contain;
   opacity: 0.095;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, #000 18%, #000 84%, rgba(0, 0, 0, 0.45) 100%);
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, #000 18%, #000 84%, rgba(0, 0, 0, 0.45) 100%);
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.72) 0%,
+    #000 18%,
+    #000 84%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.72) 0%,
+    #000 18%,
+    #000 84%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
   pointer-events: none;
   z-index: 0;
+}
+
+/* SplitTextHeading structure (semantic CSS instead of inline Tailwind classes) */
+.split-heading {
+  display: inline;
+}
+
+.split-heading-line {
+  display: block;
+}
+
+.split-heading-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.split-heading-char {
+  display: inline-block;
+}
+
+/* ── Shared Section Headings, Blue Accent & Subheadings ──────── */
+.heading {
+  font-family: "Playfair Display", "Poppins", serif;
+  font-weight: 600;
+  font-size: clamp(1.8rem, 3.2vw, 3rem);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.heading--light {
+  color: #ffffff;
+}
+
+.blue-text {
+  color: #1d4ed8;
+}
+
+[data-theme="dark"] .blue-text {
+  color: #60a5fa;
+}
+
+html[lang="hi"] .heading {
+  font-family: "Poppins", sans-serif;
+  letter-spacing: 0;
+  line-height: 1.3;
+  font-size: clamp(1.8rem, 3vw, 2.55rem);
+}
+
+.subheading {
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-width: 28rem;
+}
+
+.subheading--light {
+  color: #a3a3a3;
+}
+
+/* Tablet (640px–1023px): keep multi-line headings single-line & let subheadings expand cleanly */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .heading {
+    font-size: clamp(1.75rem, 5.1vw, 2.2rem);
+  }
+
+  .heading .split-heading-line {
+    display: inline;
+  }
+
+  html[lang="hi"] .heading {
+    font-size: clamp(1.45rem, 3.3vw, 1.9rem);
+  }
+
+  .subheading {
+    max-width: 100%;
+  }
 }

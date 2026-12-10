@@ -82,14 +82,14 @@ export default function Navbar({
       initial={{ y: -60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-      className="navbar-header fixed inset-x-0 top-0 z-50 flex justify-center px-4"
+      className="navbar-header fixed inset-x-0 top-0 z-50 flex justify-center"
       style={{ paddingTop: scrolled ? 10 : 14 }}
     >
-      <div className="navbar-pill-bar w-full max-w-7xl flex items-center justify-between px-5 py-2 rounded-full nav-pill shadow-lg">
+      <div className="navbar-pill-bar w-full max-w-7xl flex items-center justify-between rounded-full nav-pill shadow-lg">
         {/* Logo */}
         <button
           onClick={() => goSection('hero')}
-          className="flex items-center gap-2.5 outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-full pr-2 cursor-pointer"
+          className="navbar-logo-btn outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-full"
         >
           <div
             className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm text-white shadow-sm"
@@ -103,7 +103,7 @@ export default function Navbar({
         </button>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="navbar-desktop-nav">
           <div
             ref={dropdownRef}
             className="relative"
@@ -113,8 +113,7 @@ export default function Navbar({
             <button
               type="button"
               onClick={() => setProductsMenuOpen((v) => !v)}
-              className="px-4 py-2 text-sm font-semibold rounded-full transition-colors duration-200 hover:bg-black/5 dark:hover:bg-white/5 inline-flex items-center gap-1.5 cursor-pointer"
-              style={{ color: 'var(--ink)' }}
+              className="navbar-link"
             >
               <span>{t('nav.products')}</span>
               <i
@@ -131,9 +130,9 @@ export default function Navbar({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.98 }}
                   transition={{ duration: 0.18 }}
-                  className="absolute left-0 top-full pt-2 w-72 z-50"
+                  className="navbar-dropdown-wrap absolute left-0 top-full w-80 z-50"
                 >
-                  <div className="navbar-dropdown rounded-2xl p-2 shadow-2xl">
+                  <div className="navbar-dropdown rounded-2xl shadow-2xl">
                     {PRODUCT_SUBLINKS.map((p) => {
                       const isCurrent = activeProductId === p.id;
                       return (
@@ -144,20 +143,23 @@ export default function Navbar({
                             onOpenProduct(p.id);
                             setProductsMenuOpen(false);
                           }}
-                          className="w-full text-left p-2.5 rounded-xl flex items-center gap-3 transition-colors cursor-pointer hover:bg-black/5 dark:hover:bg-white/5"
-                          style={{ backgroundColor: isCurrent ? 'var(--surface)' : 'transparent' }}
+                          className="navbar-dropdown-item"
+                          style={{ backgroundColor: isCurrent ? 'var(--surface)' : undefined }}
                         >
                           <div
-                            className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-                            style={{ backgroundColor: `${p.color}18`, color: p.color }}
+                            className="navbar-product-badge"
+                            style={{
+                              backgroundColor: p.color,
+                              boxShadow: `0 6px 14px -4px ${p.color}66`,
+                            }}
                           >
-                            <i className={`pi ${p.icon} text-xs`} />
+                            <i className={`pi ${p.icon}`} aria-hidden="true" />
                           </div>
                           <div className="min-w-0">
-                            <div className="text-sm font-bold" style={{ color: 'var(--ink)' }}>
+                            <div className="text-[15px] font-bold leading-snug" style={{ color: 'var(--ink)' }}>
                               {t(`nav.sublinks.${p.id}.label`)}
                             </div>
-                            <div className="text-sm truncate" style={{ color: 'var(--ink-muted)' }}>
+                            <div className="text-xs sm:text-[13px] truncate" style={{ color: 'var(--ink-muted)' }}>
                               {t(`nav.sublinks.${p.id}.sub`)}
                             </div>
                           </div>
@@ -165,12 +167,12 @@ export default function Navbar({
                       );
                     })}
 
-                    <div className="my-1.5 border-t" style={{ borderColor: 'var(--border)' }} />
+                    <div className="navbar-dropdown-divider" />
 
                     <button
                       type="button"
                       onClick={() => goSection('products')}
-                      className="w-full text-left px-3 py-2 rounded-xl flex items-center justify-between text-sm font-mono-tag uppercase tracking-wider font-semibold cursor-pointer hover:bg-black/5 dark:hover:bg-white/5"
+                      className="navbar-dropdown-item navbar-dropdown-explore text-sm font-mono-tag uppercase tracking-wider font-semibold"
                       style={{ color: 'var(--accent)' }}
                     >
                       <span>{t('nav.exploreAll')}</span>
@@ -186,8 +188,7 @@ export default function Navbar({
             <button
               key={item.id}
               onClick={() => goSection(item.id)}
-              className="px-4 py-2 text-sm font-semibold rounded-full transition-colors duration-200 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer"
-              style={{ color: 'var(--ink)' }}
+              className="navbar-link"
             >
               {item.label}
             </button>
@@ -195,10 +196,9 @@ export default function Navbar({
         </nav>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2">
+        <div className="navbar-actions">
           <div
-            className="flex items-center p-0.5 rounded-full border"
-            style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
+            className="navbar-lang-group"
             role="group"
             aria-label="Language selector"
           >
@@ -209,7 +209,7 @@ export default function Navbar({
                   key={lng}
                   type="button"
                   onClick={() => toggleLanguage(lng)}
-                  className="px-2.5 py-1 rounded-full text-sm font-semibold transition-all duration-200 cursor-pointer"
+                  className="navbar-lang-btn"
                   style={{
                     backgroundColor: isSelected ? 'var(--pill-bg)' : 'transparent',
                     color: isSelected ? 'var(--pill-ink)' : 'var(--ink-secondary)',
@@ -226,78 +226,93 @@ export default function Navbar({
             onClick={onToggleTheme}
             aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
             title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-            className="navbar-theme-btn flex items-center gap-2 px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 hover:scale-105 cursor-pointer"
+            className="navbar-theme-btn"
           >
             <i className={`pi ${theme === 'light' ? 'pi-moon' : 'pi-sun'} text-xs`} />
-            <span className="font-mono-tag hidden sm:inline uppercase tracking-wider text-sm">
+            <span className="font-mono-tag hidden sm:inline uppercase tracking-wider">
               {theme === 'light' ? t('nav.dark') : t('nav.light')}
             </span>
           </button>
 
           <button
             onClick={() => goSection('contact')}
-            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold btn-primary-pill cursor-pointer"
+            className="navbar-cta-btn btn-primary-pill"
           >
             <span>{t('nav.requestDemo')}</span>
-            <i className="pi pi-arrow-right text-[10px]" />
+            <i className="pi pi-arrow-right navbar-cta-arrow" aria-hidden="true" />
           </button>
 
           <button
-            className="md:hidden p-2 rounded-full cursor-pointer"
-            style={{ color: 'var(--ink)' }}
+            type="button"
+            className={`navbar-menu-btn ${open ? 'navbar-menu-btn--open' : ''}`}
             onClick={() => setOpen(!open)}
             aria-label="Toggle navigation menu"
+            aria-expanded={open}
           >
-            <i className={`pi ${open ? 'pi-times' : 'pi-bars'} text-base`} />
+            <i className={`pi ${open ? 'pi-times' : 'pi-bars'}`} aria-hidden="true" />
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile & Tablet Drawer */}
       <AnimatePresence>
         {open && (
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="md:hidden absolute top-full left-4 right-4 mt-2 nav-pill rounded-3xl p-4 shadow-xl"
+            className="navbar-drawer nav-pill rounded-3xl shadow-xl"
           >
-            <div className="space-y-1">
-              <div className="px-4 pt-1 pb-2">
-                <span className="font-mono-tag text-sm uppercase tracking-widest" style={{ color: 'var(--ink-muted)' }}>
+            <div className="navbar-drawer-body">
+              <div className="navbar-drawer-products-section">
+                <span className="navbar-drawer-label font-mono-tag text-sm uppercase tracking-widest" style={{ color: 'var(--ink-muted)' }}>
                   {t('nav.products')}
                 </span>
-                <div className="mt-2 space-y-1">
+                <div className="navbar-drawer-products-grid">
                   {PRODUCT_SUBLINKS.map((p) => (
                     <button
                       key={p.id}
+                      type="button"
                       onClick={() => {
                         onOpenProduct(p.id);
                         setOpen(false);
                       }}
-                      className="w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-3 text-sm font-semibold"
-                      style={{ color: 'var(--ink)' }}
+                      className="navbar-drawer-product"
                     >
-                      <i className={`pi ${p.icon} text-xs`} style={{ color: p.color }} />
-                      <span>{t(`nav.sublinks.${p.id}.label`)}</span>
+                      <span className="navbar-drawer-product-content">
+                        <span
+                          className="navbar-product-badge"
+                          style={{
+                            backgroundColor: p.color,
+                            boxShadow: `0 6px 14px -4px ${p.color}66`,
+                          }}
+                        >
+                          <i className={`pi ${p.icon}`} aria-hidden="true" />
+                        </span>
+                        <span className="truncate">{t(`nav.sublinks.${p.id}.label`)}</span>
+                      </span>
+                      <i className="pi pi-arrow-up-right navbar-drawer-product-arrow" aria-hidden="true" />
                     </button>
                   ))}
                 </div>
               </div>
-              <div className="border-t my-1" style={{ borderColor: 'var(--border)' }} />
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => goSection(item.id)}
-                  className="w-full text-left px-4 py-3 text-sm font-medium rounded-2xl transition-colors"
-                  style={{ color: 'var(--ink)' }}
-                >
-                  {item.label}
-                </button>
-              ))}
+              <div className="navbar-drawer-divider" />
+              <div className="navbar-drawer-links-grid">
+                {navItems.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => goSection(item.id)}
+                    className="navbar-mobile-link"
+                  >
+                    <span>{item.label}</span>
+                    <i className="pi pi-arrow-right navbar-mobile-link-arrow" aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
               <button
                 onClick={() => goSection('contact')}
-                className="w-full mt-2 py-3 rounded-2xl text-sm font-semibold font-mono-tag uppercase tracking-wider btn-primary-pill"
+                className="navbar-drawer-cta rounded-2xl text-sm font-semibold font-mono-tag uppercase tracking-wider btn-primary-pill"
               >
                 {t('nav.requestDemo')} →
               </button>

@@ -62,15 +62,12 @@ export default function AboutSection() {
 
   return (
     <>
-      <section id="about" className="about-section section-wash-lavender relative py-20 md:py-24 px-4 sm:px-8">
+      <section id="about" className="about-section section-wash-lavender relative">
         <div className="max-w-[90rem] mx-auto">
           <FadeUp>
-            <div className="about-dark-block rounded-4xl px-7 py-14 sm:px-12 sm:py-16 md:px-16 md:py-20 text-white relative overflow-hidden">
-              <div className="relative z-10 text-center max-w-2xl mx-auto mb-16">
-                <h2
-                  className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-white"
-                  style={{ letterSpacing: '-0.025em' }}
-                >
+            <div className="about-dark-block rounded-4xl text-white relative overflow-hidden">
+              <div className="about-reasons-header relative z-10 text-center">
+                <h2 className="heading heading--light">
                   <SplitTextHeading
                     lines={[
                       { text: t('about.reasonsHeadingLine1') },
@@ -82,7 +79,7 @@ export default function AboutSection() {
 
               <div
                 ref={reasonsGridRef}
-                className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12"
+                className="about-reasons-grid relative z-10"
               >
                 {reasons.map((r, idx) => {
                   const origin = SHUFFLE_ORIGINS[idx % SHUFFLE_ORIGINS.length];
@@ -123,12 +120,12 @@ export default function AboutSection() {
                             }
                       }
                       whileHover={prefersReducedMotion ? undefined : { y: -4 }}
-                      className="text-center flex flex-col items-center rounded-2xl px-4 py-5 transition-colors duration-200 hover:bg-white/[0.04]"
+                      className="about-reason-card text-center flex flex-col items-center rounded-2xl transition-colors duration-200 hover:bg-white/[0.04]"
                     >
-                      <div className="about-reason-icon w-12 h-12 rounded-2xl flex items-center justify-center mb-4">
+                      <div className="about-reason-icon w-12 h-12 rounded-2xl flex items-center justify-center">
                         <i className={`pi ${r.icon} text-base`} />
                       </div>
-                      <h3 className="text-base font-bold text-white mb-2">{r.title}</h3>
+                      <h3 className="about-reason-title text-base font-bold text-white">{r.title}</h3>
                       <p className="text-sm leading-relaxed text-slate-300/80 max-w-xs">
                         {r.description}
                       </p>
@@ -159,13 +156,10 @@ export default function AboutSection() {
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                 <span>{t('about.testimonialsBadge')}</span>
               </span>
-              <h3
-                className="text-3xl sm:text-4xl font-bold leading-tight mb-4"
-                style={{ color: 'var(--ink)', letterSpacing: '-0.025em' }}
-              >
+              <h3 className="heading about-testimonials-heading">
                 <SplitTextHeading lines={[{ text: t('about.testimonialsTitle') }]} />
               </h3>
-              <p className="text-sm sm:text-base leading-relaxed mb-7" style={{ color: 'var(--ink-muted)' }}>
+              <p className="subheading about-testimonials-subtitle">
                 {t('about.testimonialsSubtitle')}
               </p>
               <button

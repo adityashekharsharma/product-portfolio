@@ -20,10 +20,7 @@ export default function Footer({ company, products, onNavigateHome, onOpenProduc
       <div className="relative z-10 max-w-[90rem] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-16 border-b border-white/10">
           <div className="md:col-span-6">
-            <h3
-              className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 leading-tight"
-              style={{ letterSpacing: '-0.025em' }}
-            >
+            <h3 className="heading heading--light mb-4">
               <SplitTextHeading
                 lines={[
                   { text: t('footer.headingLine1') },
@@ -31,7 +28,7 @@ export default function Footer({ company, products, onNavigateHome, onOpenProduc
                 ]}
               />
             </h3>
-            <p className="text-sm text-neutral-400 max-w-md mb-6 leading-relaxed">
+            <p className="subheading subheading--light mb-6">
               {t('footer.description')}
             </p>
             <button

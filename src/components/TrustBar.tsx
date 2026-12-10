@@ -1,8 +1,37 @@
-import { type CSSProperties, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, animate, motion, useInView, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { SplitTextHeading } from './animations';
 import './TrustBar.css';
+
+/** Tracks horizontal overflow for mobile tab controls. */
+function useHorizontalScrollRow(depsKey: string) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [hasOverflow, setHasOverflow] = useState(false);
+
+  const sync = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    setHasOverflow(el.scrollWidth - el.clientWidth > 4);
+  }, []);
+
+  useEffect(() => {
+    const rafId = window.requestAnimationFrame(sync);
+    const el = ref.current;
+    if (!el) return () => window.cancelAnimationFrame(rafId);
+
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(sync) : null;
+    ro?.observe(el);
+    window.addEventListener('resize', sync);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      window.removeEventListener('resize', sync);
+    };
+  }, [sync, depsKey]);
+
+  return { ref, hasOverflow, sync };
+}
 
 interface SectorTokenMeta {
   icon: string;
@@ -275,6 +304,27 @@ export default function TrustBar() {
     .map((name, idx) => ({ name, meta: SECTOR_META[idx % SECTOR_META.length] }))
     .filter((entry) => entry.meta.clusterIdx === activeCluster);
 
+  const tabsRow = useHorizontalScrollRow(`${isHindi}-${safeClusters.length}`);
+
+  // Keep active cluster pill horizontally visible & centered on mobile without clipping its edges
+  useEffect(() => {
+    const container = tabsRow.ref.current;
+    if (!container || container.scrollWidth <= container.clientWidth + 4) return;
+    const activeBtn = container.children[activeCluster] as HTMLElement | undefined;
+    if (!activeBtn) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    const leftPadding = Math.max(0, (container.clientWidth - btnRect.width) / 2);
+    const targetLeft = container.scrollLeft + (btnRect.left - containerRect.left) - leftPadding;
+    const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
+
+    container.scrollTo({
+      left: Math.min(maxScroll, Math.max(0, targetLeft)),
+      behavior: 'smooth',
+    });
+  }, [activeCluster, tabsRow.ref]);
+
   const liveBadgeStyle = currentCluster
     ? ({
         '--badge-accent': currentCluster.accent,
@@ -305,11 +355,11 @@ export default function TrustBar() {
               <span>{t('trustBar.eyebrow')}</span>
             </motion.div>
 
-            <h2 className="trust-heading">
+            <h2 className="heading">
               <SplitTextHeading
                 lines={[
                   { text: t('trustBar.headingLine1') },
-                  { text: t('trustBar.headingLine2'), className: 'trust-heading-accent' },
+                  { text: t('trustBar.headingLine2'), className: 'blue-text' },
                 ]}
               />
             </h2>
@@ -355,29 +405,63 @@ export default function TrustBar() {
         >
           {/* Left: Domain Selector Tabs & Spotlight Copy */}
           <div>
-            <div className="trust-tabs" role="tablist" aria-label={t('trustBar.eyebrow')}>
-              {safeClusters.map((cluster, idx) => {
-                const isActive = idx === activeCluster;
-                return (
-                  <button
-                    key={cluster.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveCluster(idx)}
-                    className={`trust-tab-btn ${isActive ? 'trust-tab-btn--active' : ''}`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="trustClusterPill"
-                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                        className="trust-tab-pill"
-                      />
-                    )}
-                    <span className="trust-tab-text">{cluster.tabLabel}</span>
-                  </button>
-                );
-              })}
+            <div className="trust-tabs-shell">
+              {tabsRow.hasOverflow && (
+                <button
+                  type="button"
+                  onClick={() => setActiveCluster((prev) => Math.max(0, prev - 1))}
+                  disabled={activeCluster <= 0}
+                  aria-label={isHindi ? 'पिछला डोमेन चुनें' : 'Previous domain'}
+                  className="trust-scroll-nav trust-scroll-nav--light"
+                >
+                  <i className="pi pi-chevron-left" aria-hidden="true" />
+                </button>
+              )}
+
+              <div
+                ref={tabsRow.ref}
+                onScroll={tabsRow.sync}
+                className="trust-tabs"
+                role="tablist"
+                aria-label={t('trustBar.eyebrow')}
+              >
+                {safeClusters.map((cluster, idx) => {
+                  const isActive = idx === activeCluster;
+                  return (
+                    <button
+                      key={cluster.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveCluster(idx)}
+                      className={`trust-tab-btn ${isActive ? 'trust-tab-btn--active' : ''}`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="trustClusterPill"
+                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                          className="trust-tab-pill"
+                        />
+                      )}
+                      <span className="trust-tab-text">{cluster.tabLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {tabsRow.hasOverflow && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveCluster((prev) => Math.min(safeClusters.length - 1, prev + 1))
+                  }
+                  disabled={activeCluster >= safeClusters.length - 1}
+                  aria-label={isHindi ? 'अगला डोमेन चुनें' : 'Next domain'}
+                  className="trust-scroll-nav trust-scroll-nav--light"
+                >
+                  <i className="pi pi-chevron-right" aria-hidden="true" />
+                </button>
+              )}
             </div>
 
             {currentCluster && (
@@ -474,17 +558,40 @@ export default function TrustBar() {
                 </div>
               </div>
 
-              {/* Clean active sector pills beneath visual frame */}
+              {/* Clean active sector pills beneath visual frame (Mobile: continuous auto-marquee; Tablet+: wrap) */}
               <div className="trust-stage-footer">
-                {activeClusterSectors.map((sector) => (
-                  <span key={sector.name} className="trust-stage-chip">
-                    <i
-                      className={`pi ${sector.meta.icon} trust-chip-icon`}
-                      style={{ color: sector.meta.color }}
-                    />
-                    <span>{sector.name}</span>
-                  </span>
-                ))}
+                <div
+                  key={currentCluster.id}
+                  className="trust-footer-track"
+                  style={
+                    {
+                      '--footer-marquee-duration': `${Math.max(14, activeClusterSectors.length * 4)}s`,
+                    } as CSSProperties
+                  }
+                >
+                  <div className="trust-footer-group">
+                    {activeClusterSectors.map((sector) => (
+                      <span key={sector.name} className="trust-stage-chip">
+                        <i
+                          className={`pi ${sector.meta.icon} trust-chip-icon`}
+                          style={{ color: sector.meta.color }}
+                        />
+                        <span>{sector.name}</span>
+                      </span>
+                    ))}
+                  </div>
+                  <div className="trust-footer-group trust-footer-group--dup" aria-hidden="true">
+                    {activeClusterSectors.map((sector) => (
+                      <span key={`${sector.name}-dup`} className="trust-stage-chip">
+                        <i
+                          className={`pi ${sector.meta.icon} trust-chip-icon`}
+                          style={{ color: sector.meta.color }}
+                        />
+                        <span>{sector.name}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           )}

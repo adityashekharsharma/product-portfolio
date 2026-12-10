@@ -25,8 +25,8 @@ export default function FaqSection() {
               <span className="w-1.5 h-1.5 rounded-full bg-indigo-600" />
               {t('faq.badge')}
             </span>
-            <h2 className="faq-heading">{t('faq.title')}</h2>
-            <p className="faq-subtitle">{t('faq.subtitle')}</p>
+            <h2 className="heading faq-heading">{t('faq.title')}</h2>
+            <p className="subheading faq-subtitle">{t('faq.subtitle')}</p>
             <button
               type="button"
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}

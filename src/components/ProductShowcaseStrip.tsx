@@ -53,11 +53,11 @@ export default function ProductShowcaseStrip({
                   defaultValue: isHindi ? '4 मुख्य प्लेटफॉर्म्स' : '4 Core Platforms',
                 })}
               </span>
-              <h2 className="ms-heading">
+              <h2 className="heading">
                 <SplitTextHeading lines={[{ text: t('msShowcase.heading') }]} />
               </h2>
             </div>
-            <p className="ms-subtitle">{t('msShowcase.subtitle')}</p>
+            <p className="subheading">{t('msShowcase.subtitle')}</p>
           </div>
         </FadeUp>
 

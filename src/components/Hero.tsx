@@ -149,10 +149,7 @@ function HoverScrollModules({
   const loopItems = [...items, ...items];
 
   return (
-    <div
-      className="hero-modules-box mt-3.5 relative overflow-hidden rounded-xl px-3"
-      aria-hidden="true"
-    >
+    <div className="hero-modules-box relative rounded-xl" aria-hidden="true">
       <motion.div
         animate={isHovered ? { y: ['0%', '-50%'] } : { y: '0%' }}
         transition={
@@ -163,7 +160,10 @@ function HoverScrollModules({
         className="divide-y divide-slate-200/80"
       >
         {loopItems.map((mod, idx) => (
-          <div key={`${mod}-${idx}`} className="hero-module-row flex items-center gap-2">
+          <div
+            key={`${mod}-${idx}`}
+            className={`hero-module-row ${idx >= items.length ? 'hero-module-row--dup' : ''}`}
+          >
             <span
               className="w-1.5 h-1.5 rounded-full shrink-0"
               style={{ backgroundColor: color }}
@@ -213,7 +213,17 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
   const [headlineIdx, setHeadlineIdx] = useState<number>(0);
   const [chipSteps, setChipSteps] = useState<number[]>([0, 0, 0, 0]);
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
+  );
   const [spot, setSpot] = useState<{ x: number; y: number }>({ x: 50, y: 35 });
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
     if (products.length <= 1 || hoveredCardId) return;
@@ -385,14 +395,14 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
                   layout: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
                   y: { duration: 5 + slot.delay, delay: slot.delay, repeat: Infinity, ease: 'easeInOut' },
                 }}
-                className={`hero-floating-chip hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full font-semibold overflow-hidden absolute ${slot.pos}`}
+                className={`hero-floating-chip hidden lg:inline-flex items-center rounded-full font-semibold overflow-hidden absolute ${slot.pos}`}
               >
                 <motion.span
                   key={activeItem.label}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="inline-flex items-center gap-2 whitespace-nowrap"
+                  className="hero-floating-chip-inner"
                 >
                   <i className={`pi ${activeItem.icon} text-xs`} style={{ color: activeItem.iconColor }} />
                   <span>{activeItem.label}</span>
@@ -408,10 +418,10 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="hero-heading font-editorial mb-6"
+            className="hero-heading font-editorial"
           >
             {t('hero.titlePrefix')}
-            <span className="mt-1 flex flex-wrap items-baseline justify-center gap-x-2 min-h-[2.45em] sm:min-h-[1.28em]">
+            <span className="hero-rotating-line">
               {titleBeforeWord && <span>{titleBeforeWord}</span>}
               <DynamicHeroWord product={currentProduct} />
               <span>{t('hero.titleSuffix')}</span>
@@ -422,7 +432,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="hero-subtitle mx-auto mb-8"
+            className="hero-subtitle"
           >
             {t('hero.subtitle')}
           </motion.p>
@@ -431,14 +441,14 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.18 }}
-            className="flex justify-center mb-16 sm:mb-20"
+            className="hero-cta-wrap"
           >
             <button
               type="button"
               onClick={() =>
                 document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })
               }
-              className="hero-cta-btn px-7 py-3 rounded-full font-semibold inline-flex items-center gap-2 cursor-pointer"
+              className="hero-cta-btn"
             >
               <span>{t('hero.exploreCta')}</span>
               <i className="pi pi-arrow-right text-xs" />
@@ -448,19 +458,19 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
 
         {/* 4 Clean Visual Cards: 1-by-1 3D Card-Flip Cascade from Left */}
         <div
-          className="hero-cards-grid relative z-10 mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end pb-6 lg:pb-0"
+          className="hero-cards-grid relative z-10 mx-auto"
           style={{ perspective: '1200px' }}
         >
           {heroCards.map((product, idx) => {
             const stat = product.stats[0];
             const isCenter = idx === 1 || idx === 2;
-            const archClass = isCenter ? 'lg:-translate-y-4 z-20' : 'lg:translate-y-6 z-10';
+            const slotClass = isCenter ? 'hero-card-slot--center' : 'hero-card-slot--edge';
             const isHovered = hoveredCardId === product.id;
             const isActiveSync = currentProduct?.id === product.id;
             const enterDelay = 0.2 + idx * 0.24;
 
             return (
-              <div key={product.id} className={`${archClass} relative lg:-mb-8`}>
+              <div key={product.id} className={`hero-card-slot ${slotClass}`}>
                 <motion.button
                   type="button"
                   onClick={() => onOpenProduct(product.id)}
@@ -494,15 +504,18 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
                     scale: { duration: 0.85, delay: enterDelay, ease: [0.16, 1, 0.3, 1] },
                     y: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
                   }}
-                  className="hero-rampay-card group w-full text-left rounded-2xl lg:rounded-t-2xl lg:rounded-b-none p-5 lg:pb-9 cursor-pointer"
+                  className="hero-rampay-card group w-full text-left rounded-2xl lg:rounded-t-2xl lg:rounded-b-none cursor-pointer"
                 >
-                  <div className="flex items-center justify-between gap-2 mb-2.5">
-                    <div className="flex items-center gap-2 min-w-0">
+                  <div className="hero-card-header">
+                    <div className="hero-card-identity">
                       <span
-                        className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-                        style={{ backgroundColor: `${product.color}18`, color: product.color }}
+                        className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 text-white"
+                        style={{
+                          backgroundColor: product.color,
+                          boxShadow: `0 6px 14px -4px ${product.color}55`,
+                        }}
                       >
-                        <i className={`pi ${product.icon} text-sm`} />
+                        <i className={`pi ${product.icon} text-[15px]`} />
                       </span>
                       <span className="hero-card-title">
                         {product.shortName}
@@ -513,7 +526,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
                     </span>
                   </div>
 
-                  <div className="flex items-baseline gap-2 flex-wrap">
+                  <div className="hero-card-stat-row">
                     <span className="hero-card-stat" style={{ color: product.color }}>
                       {stat?.value ?? product.shortName}
                     </span>
@@ -525,7 +538,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
                   <HoverScrollModules
                     productId={product.id}
                     color={product.color}
-                    isHovered={isHovered}
+                    isHovered={isDesktop && isHovered}
                     isHindi={Boolean(isHindi)}
                   />
                 </motion.button>

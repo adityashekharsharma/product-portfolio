@@ -166,21 +166,25 @@ export function SplitTextHeading({ lines, staggerSec }: SplitTextHeadingProps) {
     staggerSec ?? Math.max(0.012, Math.min(0.024, 0.58 / Math.max(totalChars, 1)));
 
   return (
-    <span ref={containerRef} className="inline">
+    <span ref={containerRef} className="split-heading">
       <span className="sr-only">{lines.map((l) => l.text).join(' ')}</span>
       <span aria-hidden="true">
         {structuredLines.map((line, lIdx) => (
           <Fragment key={`${lIdx}-${line.className ?? 'plain'}`}>
-            {lIdx > 0 && <br />}
-            <span className={line.className}>
+            {lIdx > 0 && ' '}
+            <span
+              className={
+                line.className ? `split-heading-line ${line.className}` : 'split-heading-line'
+              }
+            >
               {line.words.map((wordObj, wIdx) => (
                 <Fragment key={`${lIdx}-${wIdx}-${wordObj.word}`}>
                   {wIdx > 0 && ' '}
-                  <span className="inline-block whitespace-nowrap">
+                  <span className="split-heading-word">
                     {wordObj.chars.map(({ ch, idx }) => (
                       <motion.span
                         key={`${lIdx}-${wIdx}-${idx}`}
-                        className="inline-block"
+                        className="split-heading-char"
                         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
                         animate={
                           prefersReducedMotion || inView

@@ -2,10 +2,12 @@
   background-color: var(--surface);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
+  padding: var(--space-12) var(--space-4);
   transition: background-color 0.35s ease, border-color 0.35s ease;
 }
 
 .about-dark-block {
+  padding: var(--space-10) var(--space-5);
   background:
     radial-gradient(ellipse 80% 60% at 50% 0%, rgba(91, 94, 244, 0.22) 0%, transparent 65%),
     linear-gradient(160deg, #090b14 0%, #0e1326 55%, #070910 100%);
@@ -13,10 +15,83 @@
   box-shadow: 0 32px 72px -24px rgba(10, 12, 24, 0.4);
 }
 
+.about-reasons-header {
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: var(--space-8);
+}
+
+.about-reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  column-gap: var(--space-6);
+  row-gap: var(--space-5);
+}
+
+.about-reason-card {
+  padding: var(--space-3) var(--space-3);
+}
+
 .about-reason-icon {
+  margin-bottom: var(--space-3);
   background-color: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #ffffff;
+}
+
+.about-reason-title {
+  margin-bottom: var(--space-1-5);
+}
+
+@media (min-width: 640px) {
+  .about-section {
+    padding-left: var(--space-8);
+    padding-right: var(--space-8);
+  }
+
+  .about-dark-block {
+    padding: var(--space-16) var(--space-12);
+  }
+}
+
+@media (min-width: 768px) {
+  .about-section {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+
+  .about-dark-block {
+    padding: var(--space-20) var(--space-16);
+  }
+
+  .about-reasons-header {
+    margin-bottom: var(--space-16);
+  }
+
+  .about-reasons-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-10);
+    row-gap: var(--space-12);
+  }
+
+  .about-reason-card {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .about-reason-icon {
+    margin-bottom: var(--space-4);
+  }
+
+  .about-reason-title {
+    margin-bottom: var(--space-2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-reasons-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .testimonial-orb {
@@ -28,4 +103,12 @@
   color: #5b5ef4;
   border: 1px solid rgba(91, 94, 244, 0.18);
   box-shadow: 0 8px 20px -6px rgba(91, 94, 244, 0.25);
+}
+
+.about-testimonials-heading {
+  margin-bottom: var(--space-4);
+}
+
+.about-testimonials-subtitle {
+  margin-bottom: var(--space-7);
 }

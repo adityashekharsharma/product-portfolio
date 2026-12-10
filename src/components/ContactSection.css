@@ -38,3 +38,11 @@
 .contact-dropdown-option[data-selected='true'] {
   background-color: rgba(99, 102, 241, 0.14);
 }
+
+.contact-heading {
+  margin-bottom: var(--space-5);
+}
+
+.contact-subtitle {
+  margin-bottom: var(--space-8);
+}

@@ -99,10 +99,7 @@ export default function ContactSection({ selectedProduct }: ContactSectionProps)
               {t('contact.badge')}
             </span>
 
-            <h2
-              className="text-4xl sm:text-5xl font-bold leading-[1.08] mb-5"
-              style={{ color: 'var(--ink)', letterSpacing: '-0.025em' }}
-            >
+            <h2 className="heading contact-heading">
               <SplitTextHeading
                 lines={[
                   { text: t('contact.titleLine1') },
@@ -111,7 +108,7 @@ export default function ContactSection({ selectedProduct }: ContactSectionProps)
               />
             </h2>
 
-            <p className="text-base leading-relaxed max-w-md mb-8" style={{ color: 'var(--ink-muted)' }}>
+            <p className="subheading contact-subtitle">
               {t('contact.subtitle')}
             </p>
 

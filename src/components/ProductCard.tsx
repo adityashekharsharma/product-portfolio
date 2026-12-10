@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PRODUCT_KEY_HIGHLIGHTS, PRODUCT_MODULE_CATALOG } from '../data/productModulesCatalog';
@@ -80,13 +81,36 @@ function ProductDemoVideo({
   const prefersReducedMotion = useReducedMotion();
 
   const wrapRef = useRef<HTMLDivElement | null>(null);
+  const inlineVideoRef = useRef<HTMLVideoElement | null>(null);
+  const modalVideoRef = useRef<HTMLVideoElement | null>(null);
   const inView = useInView(wrapRef, { amount: 0.2 });
   const [isPlaying, setIsPlaying] = useState(true);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [resumeTime, setResumeTime] = useState(0);
 
   const customVideo = PRODUCT_VIDEO_SOURCES[product.id];
   const hasRealVideo = Boolean(customVideo?.webm || customVideo?.mp4);
   const chapters = moduleTitles.slice(0, 4);
   const currentTitle = chapters[activeChapterIdx] ?? product.shortName;
+
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsLightboxOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isLightboxOpen]);
+
+  const openLightbox = () => {
+    setResumeTime(inlineVideoRef.current?.currentTime ?? 0);
+    setIsLightboxOpen(true);
+  };
 
   // Auto-advance interactive chapters calmly when visible & playing
   useEffect(() => {
@@ -103,23 +127,96 @@ function ProductDemoVideo({
 
   if (hasRealVideo && customVideo) {
     return (
-      <div ref={wrapRef} className="pcard-native-wrap">
-        <video
-          key={product.id}
-          autoPlay
-          muted
-          loop
-          playsInline
-          controls
-          preload="metadata"
-          poster={customVideo.poster}
-          aria-label={`${product.shortName} walkthrough video`}
-          className="pcard-video-native"
-        >
-          {customVideo.webm && <source src={customVideo.webm} type="video/webm" />}
-          {customVideo.mp4 && <source src={customVideo.mp4} type="video/mp4" />}
-        </video>
-      </div>
+      <>
+        <div ref={wrapRef} className="pcard-native-wrap">
+          <video
+            ref={inlineVideoRef}
+            key={product.id}
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            preload="metadata"
+            poster={customVideo.poster}
+            aria-label={`${product.shortName} walkthrough video`}
+            className="pcard-video-native"
+          >
+            {customVideo.webm && <source src={customVideo.webm} type="video/webm" />}
+            {customVideo.mp4 && <source src={customVideo.mp4} type="video/mp4" />}
+          </video>
+
+          <button
+            type="button"
+            onClick={openLightbox}
+            aria-label={isHindi ? 'वीडियो बड़ी स्क्रीन में देखें' : 'Watch video in larger view'}
+            className="pcard-video-expand-btn"
+          >
+            <i className="pi pi-expand" aria-hidden="true" />
+            <span>{isHindi ? 'बड़ा करें' : 'Full View'}</span>
+          </button>
+        </div>
+
+        {typeof document !== 'undefined' &&
+          createPortal(
+            <AnimatePresence>
+              {isLightboxOpen && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="pcard-lightbox-backdrop"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={`${product.shortName} demo video`}
+                  onClick={() => setIsLightboxOpen(false)}
+                >
+                  <motion.div
+                    initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 10 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.96, y: 10 }}
+                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                    className="pcard-lightbox-card"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div className="pcard-lightbox-header">
+                      <span className="pcard-lightbox-title">{product.name}</span>
+                      <button
+                        type="button"
+                        onClick={() => setIsLightboxOpen(false)}
+                        aria-label={isHindi ? 'बंद करें' : 'Close video preview'}
+                        className="pcard-lightbox-close"
+                      >
+                        <i className="pi pi-times" aria-hidden="true" />
+                      </button>
+                    </div>
+                    <video
+                      ref={modalVideoRef}
+                      key={`${product.id}-modal`}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      controls
+                      poster={customVideo.poster}
+                      onLoadedMetadata={() => {
+                        if (modalVideoRef.current && resumeTime > 0) {
+                          modalVideoRef.current.currentTime = resumeTime;
+                        }
+                      }}
+                      className="pcard-lightbox-video"
+                    >
+                      {customVideo.webm && <source src={customVideo.webm} type="video/webm" />}
+                      {customVideo.mp4 && <source src={customVideo.mp4} type="video/mp4" />}
+                    </video>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>,
+            document.body
+          )}
+      </>
     );
   }
 

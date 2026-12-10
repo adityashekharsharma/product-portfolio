@@ -54,7 +54,7 @@ export default function ProductsSection({
                 <span className="psection-badge-dot" />
                 {t('productsSection.badge')}
               </span>
-              <h2 className="psection-heading">
+              <h2 className="heading">
                 <SplitTextHeading
                   lines={[
                     { text: t('productsSection.titleLine1') },
@@ -65,7 +65,7 @@ export default function ProductsSection({
             </div>
 
             <div className="psection-controls-col">
-              <p className="psection-subtitle">{t('productsSection.subtitle')}</p>
+              <p className="subheading psection-subtitle">{t('productsSection.subtitle')}</p>
 
               <div className="psection-filter-bar">
                 {FILTER_KEYS.map((filterKey) => {
