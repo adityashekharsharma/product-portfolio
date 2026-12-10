@@ -408,7 +408,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="hero-heading font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[52px] mb-6"
+            className="hero-heading font-editorial mb-6"
           >
             {t('hero.titlePrefix')}
             <span className="mt-1 flex flex-wrap items-baseline justify-center gap-x-2 min-h-[2.45em] sm:min-h-[1.28em]">
@@ -422,7 +422,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="hero-subtitle text-sm sm:text-base mx-auto mb-8"
+            className="hero-subtitle mx-auto mb-8"
           >
             {t('hero.subtitle')}
           </motion.p>
