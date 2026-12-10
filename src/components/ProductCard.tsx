@@ -19,8 +19,8 @@ interface ProductVideoMedia {
  */
 const PRODUCT_VIDEO_SOURCES: Record<string, ProductVideoMedia | undefined> = {
   'school-erp': {
-    mp4: '/videos/school-demo.mp4',
-    poster: '/videos/school-poster.jpg',
+    mp4: '/videos/school-demo.mp4?v=3',
+    poster: '/videos/school-poster.jpg?v=3',
   },
   iums: {
     mp4: '/videos/iums-demo.mp4',
