@@ -63,7 +63,7 @@ export default function AboutSection() {
   return (
     <>
       <section id="about" className="about-section section-wash-lavender relative">
-        <div className="max-w-[90rem] mx-auto">
+        <div className="max-w-360 mx-auto">
           <FadeUp>
             <div className="about-dark-block rounded-4xl text-white relative overflow-hidden">
               <div className="about-reasons-header relative z-10 text-center">
@@ -120,7 +120,7 @@ export default function AboutSection() {
                             }
                       }
                       whileHover={prefersReducedMotion ? undefined : { y: -4 }}
-                      className="about-reason-card text-center flex flex-col items-center rounded-2xl transition-colors duration-200 hover:bg-white/[0.04]"
+                      className="about-reason-card text-center flex flex-col items-center rounded-2xl transition-colors duration-200 hover:bg-white/4"
                     >
                       <div className="about-reason-icon w-12 h-12 rounded-2xl flex items-center justify-center">
                         <i className={`pi ${r.icon} text-base`} />
@@ -139,7 +139,7 @@ export default function AboutSection() {
       </section>
 
       <section className="relative pt-20 pb-8 md:pt-24 md:pb-12 px-4 sm:px-8">
-        <div className="max-w-[90rem] mx-auto">
+        <div className="max-w-360 mx-auto">
           <FadeUp delay={0.1}>
             <div className="surface-box rounded-4xl p-7 sm:p-10 md:p-12 overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">

@@ -165,6 +165,38 @@ function WorkflowRowList({ items }: { items: WorkflowRowItem[] }) {
   );
 }
 
+const SCENE_ROW_META: Record<
+  'education' | 'agri' | 'finance' | 'governance',
+  Array<{ color: string; icon: string }>
+> = {
+  education: [
+    { color: '#4f46e5', icon: 'pi-graduation-cap' },
+    { color: '#d97706', icon: 'pi-building-columns' },
+    { color: '#059669', icon: 'pi-star' },
+  ],
+  agri: [
+    { color: '#059669', icon: 'pi-verified' },
+    { color: '#0d9488', icon: 'pi-map-marker' },
+    { color: '#0284c7', icon: 'pi-sync' },
+  ],
+  finance: [
+    { color: '#0284c7', icon: 'pi-wallet' },
+    { color: '#10b981', icon: 'pi-check-circle' },
+    { color: '#7c3aed', icon: 'pi-users' },
+  ],
+  governance: [
+    { color: '#ea580c', icon: 'pi-check-circle' },
+    { color: '#e11d48', icon: 'pi-shield' },
+    { color: '#2563eb', icon: 'pi-box' },
+  ],
+};
+
+interface SceneRowCopy {
+  title: string;
+  detail?: string;
+  badge: string;
+}
+
 /**
  * Interactive workflow scene matching the active sector cluster.
  * Uses pure semantic classes from TrustBar.css for easy visual customization.
@@ -172,27 +204,30 @@ function WorkflowRowList({ items }: { items: WorkflowRowItem[] }) {
 function DomainWorkflowScene({
   clusterId,
   accent,
-  isHindi,
 }: {
   clusterId: string;
   accent: string;
-  isHindi: boolean;
 }) {
+  const { t } = useTranslation();
+
+  const pairRows = (
+    rows: SceneRowCopy[],
+    meta: Array<{ color: string; icon: string }>
+  ): WorkflowRowItem[] =>
+    rows.map((row, idx) => ({
+      ...row,
+      color: meta[idx % meta.length].color,
+      icon: meta[idx % meta.length].icon,
+    }));
+
   if (clusterId === 'education') {
-    const steps = isHindi
-      ? ['छात्र आवेदन', 'शुल्क व परीक्षा', 'डिजिटल परिणाम']
-      : ['Student Entry', 'Fee & Exam', 'Result Ready'];
-    const suites: WorkflowRowItem[] = isHindi
-      ? [
-          { title: 'स्कूल मैनेजमेंट सिस्टम', detail: 'हाज़िरी, टाइमटेबल व फीस', badge: '98+ मॉड्यूल', color: '#4f46e5', icon: 'pi-graduation-cap' },
-          { title: 'University Management', detail: 'एडमिशन, परीक्षा व डिग्री', badge: '55+ मॉड्यूल', color: '#d97706', icon: 'pi-building-columns' },
-          { title: 'खेल परिषद', detail: 'खिलाड़ी पंजीकरण व चयन', badge: 'ऑनलाइन', color: '#059669', icon: 'pi-star' },
-        ]
-      : [
-          { title: 'School Management System', detail: 'Attendance, Timetable & Fees', badge: '98+ Modules', color: '#4f46e5', icon: 'pi-graduation-cap' },
-          { title: 'University Management', detail: 'Admissions, Exams & Degrees', badge: '55+ Modules', color: '#d97706', icon: 'pi-building-columns' },
-          { title: 'Sports Councils', detail: 'Player Trials & Selection', badge: 'Unified', color: '#059669', icon: 'pi-star' },
-        ];
+    const rawSteps = t('trustBar.workflowScenes.education.steps', { returnObjects: true });
+    const rawSuites = t('trustBar.workflowScenes.education.suites', { returnObjects: true });
+    const steps = Array.isArray(rawSteps) ? (rawSteps as string[]) : [];
+    const suites = pairRows(
+      Array.isArray(rawSuites) ? (rawSuites as SceneRowCopy[]) : [],
+      SCENE_ROW_META.education
+    );
 
     return (
       <div className="trust-scene-stack">
@@ -228,56 +263,19 @@ function DomainWorkflowScene({
     );
   }
 
-  if (clusterId === 'agri') {
-    const stages: WorkflowRowItem[] = isHindi
-      ? [
-          { title: 'सीड ट्रैकिंग', detail: 'लॉट प्रमाणन, लैब जांच व खेत तक वितरण', badge: 'बीज से खेत तक', color: '#059669', icon: 'pi-verified' },
-          { title: 'वन और ई-नर्सरी', detail: 'पौध स्टॉक, जियो-टैग रोपण व नर्सरी रिकॉर्ड', badge: 'GPS लोकेशन', color: '#0d9488', icon: 'pi-map-marker' },
-          { title: 'सहकारी डेयरी', detail: 'दुग्ध संग्रहण, फैट जांच व किसान भुगतान', badge: 'दैनिक संग्रहण', color: '#0284c7', icon: 'pi-sync' },
-        ]
-      : [
-          { title: 'Seed Traceability', detail: 'Lot certification, lab checks & farm distribution', badge: 'Batch Tracked', color: '#059669', icon: 'pi-verified' },
-          { title: 'Forest & e-Nursery', detail: 'Sapling stock, geo-tagged plantation & beat logs', badge: 'GPS Mapped', color: '#0d9488', icon: 'pi-map-marker' },
-          { title: 'Cooperative Dairy', detail: 'Milk society intake, fat testing & farmer payouts', badge: 'Daily Collection', color: '#0284c7', icon: 'pi-sync' },
-        ];
+  const sceneKey: 'agri' | 'finance' | 'governance' =
+    clusterId === 'agri' || clusterId === 'finance' ? clusterId : 'governance';
+  const rawRows = t(`trustBar.workflowScenes.${sceneKey}`, { returnObjects: true });
+  const rows = pairRows(
+    Array.isArray(rawRows) ? (rawRows as SceneRowCopy[]) : [],
+    SCENE_ROW_META[sceneKey]
+  );
 
-    return <WorkflowRowList items={stages} />;
-  }
-
-  if (clusterId === 'finance') {
-    const flowNodes: WorkflowRowItem[] = isHindi
-      ? [
-          { title: 'Budget & Finance', detail: 'बिल व डुप्लीकेट जांच', badge: '64+ मॉड्यूल', color: '#0284c7', icon: 'pi-wallet' },
-          { title: 'मेकर → चेकर अप्रूवल', detail: 'हर एंट्री का पूरा ऑडिट ट्रेल', badge: 'ऑडिट रेडी', color: '#10b981', icon: 'pi-check-circle' },
-          { title: 'HR Bridge', detail: 'हाज़िरी से सीधा मासिक वेतन', badge: '25+ मॉड्यूल', color: '#7c3aed', icon: 'pi-users' },
-        ]
-      : [
-          { title: 'Budget & Finance', detail: 'Vouchers & Duplicate Bill Check', badge: '64+ Modules', color: '#0284c7', icon: 'pi-wallet' },
-          { title: 'Maker → Checker Flow', detail: 'Step-by-step approval trail', badge: 'Audit Ready', color: '#10b981', icon: 'pi-check-circle' },
-          { title: 'HR Bridge', detail: 'Attendance-linked monthly salary', badge: '25+ Modules', color: '#7c3aed', icon: 'pi-users' },
-        ];
-
-    return <WorkflowRowList items={flowNodes} />;
-  }
-
-  const governanceChecks: WorkflowRowItem[] = isHindi
-    ? [
-        { title: 'ई-वर्क परमिट सिस्टम', badge: 'सुरक्षा स्वीकृति', color: '#ea580c', icon: 'pi-check-circle' },
-        { title: 'विधिक केस प्रबंधन', badge: 'सुनवाई अलर्ट', color: '#e11d48', icon: 'pi-shield' },
-        { title: 'संपत्ति व जियो ट्रैकिंग', badge: 'लाइव लोकेशन', color: '#2563eb', icon: 'pi-box' },
-      ]
-    : [
-        { title: 'e-Work Permit System', badge: 'Safety Verified', color: '#ea580c', icon: 'pi-check-circle' },
-        { title: 'Legal Case Management', badge: 'Hearing Alerts', color: '#e11d48', icon: 'pi-shield' },
-        { title: 'Asset & Geo Tracking', badge: 'Live Location', color: '#2563eb', icon: 'pi-box' },
-      ];
-
-  return <WorkflowRowList items={governanceChecks} />;
+  return <WorkflowRowList items={rows} />;
 }
 
 export default function TrustBar() {
   const { t, i18n } = useTranslation();
-  const isHindi = Boolean(i18n.language?.startsWith('hi'));
   const prefersReducedMotion = useReducedMotion();
   const [activeCluster, setActiveCluster] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -304,7 +302,7 @@ export default function TrustBar() {
     .map((name, idx) => ({ name, meta: SECTOR_META[idx % SECTOR_META.length] }))
     .filter((entry) => entry.meta.clusterIdx === activeCluster);
 
-  const tabsRow = useHorizontalScrollRow(`${isHindi}-${safeClusters.length}`);
+  const tabsRow = useHorizontalScrollRow(`${i18n.language}-${safeClusters.length}`);
 
   // Keep active cluster pill horizontally visible & centered on mobile without clipping its edges
   useEffect(() => {
@@ -411,7 +409,7 @@ export default function TrustBar() {
                   type="button"
                   onClick={() => setActiveCluster((prev) => Math.max(0, prev - 1))}
                   disabled={activeCluster <= 0}
-                  aria-label={isHindi ? 'पिछला डोमेन चुनें' : 'Previous domain'}
+                  aria-label={t('trustBar.prevDomain')}
                   className="trust-scroll-nav trust-scroll-nav--light"
                 >
                   <i className="pi pi-chevron-left" aria-hidden="true" />
@@ -456,7 +454,7 @@ export default function TrustBar() {
                     setActiveCluster((prev) => Math.min(safeClusters.length - 1, prev + 1))
                   }
                   disabled={activeCluster >= safeClusters.length - 1}
-                  aria-label={isHindi ? 'अगला डोमेन चुनें' : 'Next domain'}
+                  aria-label={t('trustBar.nextDomain')}
                   className="trust-scroll-nav trust-scroll-nav--light"
                 >
                   <i className="pi pi-chevron-right" aria-hidden="true" />
@@ -535,7 +533,7 @@ export default function TrustBar() {
                   </div>
                   <span className="trust-live-badge" style={liveBadgeStyle}>
                     <span className="trust-live-dot" aria-hidden="true" />
-                    {isHindi ? 'लाइव वर्कफ़्लो' : 'Live Workflow'}
+                    {t('trustBar.liveWorkflow')}
                   </span>
                 </div>
 
@@ -551,7 +549,6 @@ export default function TrustBar() {
                       <DomainWorkflowScene
                         clusterId={currentCluster.id}
                         accent={currentCluster.accent}
-                        isHindi={isHindi}
                       />
                     </motion.div>
                   </AnimatePresence>

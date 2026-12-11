@@ -1,0 +1,458 @@
+{
+  "heroFloatingChips": [
+    ["Papierlose Abläufe", "Ohne Excel-Exporte", "Single Sign-On (SSO)"],
+    ["KI-Fehlerwarnungen", "Doppel-Beleg-Check", "Smarte Budget-Prognose"],
+    ["Mobil + Web-Portal", "GPS + Gesichts-Check-in", "1-Klick-Freigaben"],
+    ["Prüf- & Steuerfit", "Lückenloser Audit-Log", "24/7 Rollout-Support"]
+  ],
+  "heroCardModules": {
+    "school-erp": [
+      "CMS-Website & Rollenrechte",
+      "Schul-Setup & Registrierung",
+      "Zulassung, Anerkennung & Gebühren",
+      "Schul-Mapping & Zusammenlegung",
+      "Gebäude, Wohnheim & Transport",
+      "E-Präsenz-Apps (Online & Offline)",
+      "Digitale Personalakte & Gehalt",
+      "Aufnahme, Förderung & Online-Zeugnis",
+      "OTP-gesicherte Prüfungen (Kl. 9 & 11)",
+      "Einkauf, Fördermittel & Signatur"
+    ],
+    "iums": [
+      "Einzel-Login (SSO) & Suche",
+      "Zulassung & Platzvergabe",
+      "Auswahlgrenzen & freie Plätze",
+      "Fakultäts-Zulassung & Prüfung",
+      "Studienpläne & Kurs-Stammdaten",
+      "Mobile Portale (Studis & Lehre)",
+      "Wohnheim & Campus-Anlagen",
+      "HR, Finanzen, Belege & Lager"
+    ],
+    "finance": [
+      "Vier-Augen-Freigabe bei Belegen",
+      "Standort- & Kostenstellen-Konten",
+      "Einnahme-, Zahlungs- & Journalbelege",
+      "Abteilungszahlung & Bestellungen",
+      "Lager, Bestände & Transfers",
+      "Bankabgleich & Tally-Import",
+      "GSTR-1/2/3B, TDS & E-Rechnung",
+      "Audit-Log & Budget-Warnungen"
+    ],
+    "hr-bridge": [
+      "Plan- vs. Ist-Stellenübersicht",
+      "Feste, befristete & Tages-Teams",
+      "Automatischer Monats-Gehaltslauf",
+      "Vorsorge-, Renten- & GPF-Konten",
+      "Stufen & Beförderungspläne",
+      "Auskunft, Beschwerden & Recht",
+      "Anlagen-Rückgabe & Liegenschaften",
+      "HR Bridge KI-Chat-Assistent"
+    ]
+  },
+  "keyHighlights": {
+    "school-erp": [
+      {
+        "title": "Klare Steuerung bis zur Schule",
+        "detail": "Rollenbasierter Zugriff über Landes-, Bezirks-, Verbund- und Schulportale."
+      },
+      {
+        "title": "4 eigene Mobile Apps",
+        "detail": "Apps für Lehrkräfte, Trainer und Teams mit Gesichts-ID und GPS-Erfassung."
+      },
+      {
+        "title": "Digitale Akte, Bewertung & Wechsel",
+        "detail": "Papierlose Beurteilungen, Probezeit, Versetzungen und Beförderungen."
+      },
+      {
+        "title": "OTP-Prüfungen & Direktzahlung",
+        "detail": "OTP-gesicherte Noten, Stipendien-Auszahlung und digitale Überweisungen."
+      }
+    ],
+    "iums": [
+      {
+        "title": "Zentrale Single Sign-On Brücke",
+        "detail": "Ein einziges Login für Universität, Fakultäten, Studierende und Finanzen."
+      },
+      {
+        "title": "Vergaberunden & freie Plätze",
+        "detail": "Live-Abgleich von Plan- und Ist-Plätzen inklusive Warnungen und Wechsel."
+      },
+      {
+        "title": "Digitale Zulassung & GPS-Check",
+        "detail": "Online-Registrierung von Fakultäten mit geprüften Begehungsberichten."
+      },
+      {
+        "title": "Bauprojekte, LMS & Prüfungen",
+        "detail": "Bauabrechnung, Wohnheime, Open-Book-Prüfungen und Abschlussarbeiten."
+      }
+    ],
+    "finance": [
+      {
+        "title": "Starke Vier-Augen-Kontrolle",
+        "detail": "Feste Freigabelimits mit Pflichtkommentaren und komplettem Änderungslog."
+      },
+      {
+        "title": "Konten, Einkauf & Lagerwert",
+        "detail": "Alle Buchungsarten direkt verknüpft mit automatischer Bestandsbewertung."
+      },
+      {
+        "title": "1-Klick Tally- & Bank-Import",
+        "detail": "Schneller Bankabgleich mit flexibler Zuordnung je Büro und Kostenstelle."
+      },
+      {
+        "title": "Steuerberichte & KI-Suche",
+        "detail": "Fertige Meldungen, Copilot-Kontensuche und frühe Budget-Warnungen."
+      }
+    ],
+    "hr-bridge": [
+      {
+        "title": "Plan- vs. Ist-Besetzung live",
+        "detail": "Klarer Überblick über feste, befristete, abgeordnete und externe Stellen."
+      },
+      {
+        "title": "Gehalt, Vorsorge & Erstattung",
+        "detail": "Automatischer Monatslauf, Stufenaufstiege, Beförderungen und Reisekosten."
+      },
+      {
+        "title": "Auskunft, Recht & Revision",
+        "detail": "Strukturierte Bearbeitung von Beschwerden, Meetings und Austritts-Checks."
+      },
+      {
+        "title": "Integrierter HR Bridge KI-Chat",
+        "detail": "Sofortige Auskunft zu Urlaubstagen, Gehaltszetteln und Beiträgen."
+      }
+    ]
+  },
+  "moduleCatalog": {
+    "school-erp": [
+      {
+        "shortLabel": "Kern & Admin",
+        "items": [
+          { "name": "Dashboard", "brief": "Echtzeit-Übersicht und Planungszahlen" },
+          { "name": "CMS-Verwaltung", "brief": "Öffentliche Website & offizielle Hinweise" },
+          { "name": "Benutzerrechte", "brief": "Rollenbasierter Zugriff auf allen Ebenen" },
+          { "name": "Panel & Einrichtung", "brief": "Konfiguration für Schulen und Büros" },
+          { "name": "Stammdaten", "brief": "Zentrale Orts-, Büro- und Personaldaten" },
+          { "name": "Verwaltungsmodul", "brief": "Abteilungsabläufe und Basis-Setup" },
+          { "name": "Rundschreiben & Erlasse", "brief": "Digitale Mitteilungen und Bescheide" },
+          { "name": "Benutzerhandbuch", "brief": "Klare Schritt-für-Schritt-Anleitungen" },
+          { "name": "IT-Ticket-Support", "brief": "Support-Anfragen erfassen und lösen" }
+        ]
+      },
+      {
+        "shortLabel": "Schule & Anlagen",
+        "items": [
+          { "name": "Schulverzeichnis", "brief": "Geprüftes Register aller Schulen" },
+          { "name": "Zentrales Verzeichnis", "brief": "Schnellsuche im gesamten Portal" },
+          { "name": "Registrierung & Prüfung", "brief": "Neuanlage und Datenprüfung" },
+          { "name": "Verbund-Zuordnung", "brief": "Schulverbünde anlegen und verknüpfen" },
+          { "name": "Schul-Zusammenlegung", "brief": "Fusionen sauber dokumentieren" },
+          { "name": "Teilung & Schließung", "brief": "Trennungs- und Archiv-Protokolle" },
+          { "name": "Standort-Registrierung", "brief": "Einrichtung von Büros und Instituten" },
+          { "name": "Unbedenklichkeit (NOC)", "brief": "Anträge und Freigaben verwalten" },
+          { "name": "Schul-Anerkennung", "brief": "Anträge prüfen und genehmigen" },
+          { "name": "Gebühren-Kontrolle", "brief": "Gebührenmodelle transparent prüfen" },
+          { "name": "Überhang-Personal", "brief": "Einsatz freier Kapazitäten steuern" },
+          { "name": "Inspektion & Monitoring", "brief": "Begehungen, Befunde und Maßnahmen" },
+          { "name": "Video-Konferenzen (VC)", "brief": "Direkte Meetings mit Dienststellen" },
+          { "name": "Datenerhebung", "brief": "Strukturierte digitale Umfragen" },
+          { "name": "Fördermittel-Steuerung", "brief": "Auszahlungen und Mittelverwendung" },
+          { "name": "Budgetplanung", "brief": "Etats aufstellen und auswerten" },
+          { "name": "Schul-Infrastruktur", "brief": "Gebäude, Räume, Labore und Inventar" },
+          { "name": "Neubauprojekte", "brief": "Planung neuer Gebäude und Fachräume" },
+          { "name": "Gebäudesicherheit", "brief": "Sicherheits- und Prüfprotokolle" },
+          { "name": "Wartungsanträge", "brief": "Reparaturen bis zum Abschluss verfolgen" },
+          { "name": "Gebäude- & Geräteinventar", "brief": "Bestandslisten aller Anlagen" },
+          { "name": "Raumbelegung", "brief": "Klassenräume optimal auslasten" },
+          { "name": "Versorgung & Energie", "brief": "Strom- und Wasserverbrauch im Blick" },
+          { "name": "Einkaufsmanagement", "brief": "Beschaffung für den Schulbetrieb" },
+          { "name": "Bedarfsanträge (RFP)", "brief": "Ausschreibungen sauber erfassen" },
+          { "name": "Direktzahlung (1-Klick)", "brief": "Schnelle elektronische Auszahlung" },
+          { "name": "Digitale Signaturen", "brief": "Zertifikate für geprüfte Freigaben" },
+          { "name": "Schulprozesse", "brief": "Laufende Abläufe im Schulalltag" },
+          { "name": "Schultransport", "brief": "Busrouten, Fahrzeuge und Sicherheit" },
+          { "name": "Förderschulen", "brief": "Eigene Abläufe für besondere Schulen" },
+          { "name": "Klassen- & Fachzuordnung", "brief": "Lehrkräfte, Klassen und Fächer" },
+          { "name": "Campus-Sicherheit", "brief": "Wachpersonal und Zutrittskontrolle" },
+          { "name": "Alumni-Netzwerk", "brief": "Kontakt zu ehemaligen Schülerinnen" }
+        ]
+      },
+      {
+        "shortLabel": "Personal & HR",
+        "items": [
+          { "name": "Mitarbeiterverzeichnis", "brief": "Personalsuche und Standortlisten" },
+          { "name": "Personal-Onboarding", "brief": "Registrierung und Stammdaten-Check" },
+          { "name": "E-Präsenz", "brief": "Digitale Anwesenheitskontrolle" },
+          { "name": "Versetzungen", "brief": "Anträge, Freigaben und Bescheide" },
+          { "name": "Urlaubsverwaltung", "brief": "Urlaubsanträge und Genehmigungen" },
+          { "name": "Gastlehrkräfte", "brief": "Einsatzzeiten und Belege verwalten" },
+          { "name": "Berufsbildung", "brief": "Ausbilder und Praxis-Nachweise" },
+          { "name": "Laufbahn-Einstellung", "brief": "Neue Einstellungen sauber anlegen" },
+          { "name": "Externes Personal", "brief": "Verwaltung externer Mitarbeiter" },
+          { "name": "Projektpersonal", "brief": "Projektbezogene Einsatzplanung" },
+          { "name": "Probezeit-Tracking", "brief": "Fristen, Abschluss und Verlängerung" },
+          { "name": "Härtefall-Einstellung", "brief": "Besondere Einstellungsverfahren" },
+          { "name": "Beschwerdemanagement", "brief": "Anliegen erfassen und klären" },
+          { "name": "Gehaltsabrechnung", "brief": "Lohn, Zulagen und Abzüge" },
+          { "name": "Digitale Personalakte", "brief": "Kompletter Verlauf und Dokumente" },
+          { "name": "Jahresbeurteilung (ACR)", "brief": "Regelmäßige Leistungsbewertung" },
+          { "name": "Vermögensmeldung (APR)", "brief": "Jährliche Pflichtangaben erfassen" },
+          { "name": "Schul-Sonderprogramme", "brief": "Teamverwaltung für Modellschulen" },
+          { "name": "Beförderungen", "brief": "Aufstiege und Akten-Updates" },
+          { "name": "Dienstausweise", "brief": "Digitale Ausweise automatisch erstellen" },
+          { "name": "Ruhestand & Austritt", "brief": "Saubere Abmeldung beim Ausscheiden" },
+          { "name": "Funktionswahl-Beratung", "brief": "Verfahren für höhere Stellen" },
+          { "name": "Rang- & Dienstalterslisten", "brief": "Aktuelle Stufen-Übersichten" },
+          { "name": "Training & Auszeichnungen", "brief": "Fortbildungen und Ehrungen" },
+          { "name": "Lehrkräfte-Auswahl", "brief": "Bewerbungen und Ranglisten-Desk" },
+          { "name": "Krankheitskosten", "brief": "Digitale Erstattungsprüfung" }
+        ]
+      },
+      {
+        "shortLabel": "Schüler, Prüfungen & Apps",
+        "items": [
+          { "name": "Schülerverzeichnis", "brief": "Landesweites Schülerregister" },
+          { "name": "Schulaufnahme", "brief": "Neue Anmeldungen direkt erfassen" },
+          { "name": "Schülerausweis", "brief": "Geprüfte Ausweise ausstellen" },
+          { "name": "Versetzung (Klassen)", "brief": "Automatischer Klassenwechsel" },
+          { "name": "Schüler-Anwesenheit", "brief": "Tägliche Klassenliste digital" },
+          { "name": "Online-Abgangszeugnis", "brief": "Antrag und digitaler Versand" },
+          { "name": "Bildungsverlauf-Tracking", "brief": "Lückenlose Begleitung der Kinder" },
+          { "name": "Lernfortschritt", "brief": "Meilensteine und Leistungen" },
+          { "name": "Elternverwaltung", "brief": "Verknüpfte Kontaktdaten" },
+          { "name": "Lernorganisation", "brief": "Lehrpläne und Schulkalender" },
+          { "name": "Stundenplan", "brief": "Klassen- und Raumplanung" },
+          { "name": "Unterrichtsplanung", "brief": "Lehrplan-Guides für Lehrkräfte" },
+          { "name": "Bewertung & Zeugnisse", "brief": "Leistungsnachweise erstellen" },
+          { "name": "Gezielte Lernförderung", "brief": "Zusatzhilfe sauber verfolgen" },
+          { "name": "Lernmaterial-Bibliothek", "brief": "Geordnete digitale Unterlagen" },
+          { "name": "Berufsberatung & Tests", "brief": "Übungstests und Orientierung" },
+          { "name": "Schulsport", "brief": "Turniere und Teilnahmen planen" },
+          { "name": "Schul-Foren", "brief": "Austausch für Schulen und Klassen" },
+          { "name": "Förderprogramme", "brief": "Anspruch und Regeln verwalten" },
+          { "name": "Stipendien", "brief": "Anträge prüfen und auszahlen" },
+          { "name": "Schulbücher", "brief": "Bedarf und Ausgabe verwalten" },
+          { "name": "Schulkleidung", "brief": "Bestellung und Ausgabe verfolgen" },
+          { "name": "Tablet-Erstattung", "brief": "Zuschüsse direkt abrechnen" },
+          { "name": "Sachleistungen", "brief": "Ausgabe von Laptops und Fahrrädern" },
+          { "name": "Wohnheim & Mensa", "brief": "Unterkunft und Verpflegung steuern" },
+          { "name": "Prüfungen (Kl. 9 & 11)", "brief": "OTP-Noten, Zulassungen & Ergebnisse" },
+          { "name": "Lehrkräfte-App", "brief": "Gesichts-ID + GPS & Meldungen" },
+          { "name": "Trainer-App", "brief": "Standort-Präsenz mit Fotonachweis" },
+          { "name": "Externes-Team-App", "brief": "GPS-Check-in, Gehalt & Urlaub" },
+          { "name": "Campus-Team-App", "brief": "Anwesenheit, Nachweise & Anträge" }
+        ]
+      }
+    ],
+    "iums": [
+      {
+        "shortLabel": "Steuerung & Admin",
+        "items": [
+          { "name": "Zulassungs-Dashboard", "brief": "Live-Zahlen und Auswahlgrenzen" },
+          { "name": "Alle Stammdaten", "brief": "Orte, Abschlüsse, HR & Fördermittel" },
+          { "name": "Benutzer & SSO", "brief": "Einzel-Login für alle Rollen" },
+          { "name": "Fakultätsverzeichnis", "brief": "Universität & Partner-Hochschulen" },
+          { "name": "Hochschul-Zulassung", "brief": "Anträge, Begehung & Freigabe" },
+          { "name": "Digitale Aktenführung", "brief": "Aktenlauf und Genehmigungen" },
+          { "name": "Auskunftsanträge", "brief": "Fristen und Antworten verfolgen" },
+          { "name": "Beschwerde-Portal", "brief": "Meldungen prüfen und lösen" },
+          { "name": "Rechtsfälle", "brief": "Verfahren und Fristen-Warnungen" },
+          { "name": "Richtlinien & Audit", "brief": "Vorgaben und Prüfberichte" },
+          { "name": "Service-Desk", "brief": "Interne Tickets und SLA-Zeiten" },
+          { "name": "CMS & Web-Verbund", "brief": "Seiten für Uni und Fakultäten" },
+          { "name": "Kommunikation", "brief": "Mitteilungen über alle Kanäle" },
+          { "name": "Basisdienste", "brief": "Wichtige Dienste im Campusbetrieb" }
+        ]
+      },
+      {
+        "shortLabel": "Lehre & Prüfungen",
+        "items": [
+          { "name": "Studiengänge", "brief": "Abschlüsse, Fachrichtungen & Profile" },
+          { "name": "Lehrbetrieb", "brief": "Fächer, Module & Semesterkalender" },
+          { "name": "Stundenpläne", "brief": "Vorlesungen und Räume zuteilen" },
+          { "name": "Lernportal (LMS)", "brief": "Digitale Kurse und Materialien" },
+          { "name": "Prüfungsamt", "brief": "Anmeldungen, Termine & Zulassung" },
+          { "name": "Open-Book-Prüfungen", "brief": "Online-Aufgaben & Abgabefluss" },
+          { "name": "Bewertung & Noten", "brief": "Digitale Korrektur und Freigabe" },
+          { "name": "Abschlussfeiern", "brief": "Jahrgänge und Urkunden planen" },
+          { "name": "Abschlussarbeiten", "brief": "Abgabe und Begutachtung digital" },
+          { "name": "Zertifikate", "brief": "Automatische PDF-Nachweise" },
+          { "name": "Forschung & Fördermittel", "brief": "Drittmittel und Projekte verfolgen" }
+        ]
+      },
+      {
+        "shortLabel": "Studierende & Kasse",
+        "items": [
+          { "name": "Studierenden-Verzeichnis", "brief": "Zentrale Profile über alle Semester" },
+          { "name": "Studienplatz-Vergabe", "brief": "Runden, Ranglisten & Dokumentcheck" },
+          { "name": "Studierenden-Lifecycle", "brief": "Von Immatrikulation bis Abschluss" },
+          { "name": "Kurs-Feedback", "brief": "Bewertungen zu Lehre und Campus" },
+          { "name": "Campus-Gruppen & Clubs", "brief": "Fachschaften, Kultur & Aktionen" },
+          { "name": "Stipendien & Förderung", "brief": "Anspruch prüfen und auszahlen" },
+          { "name": "Karriere & Vermittlung", "brief": "Jobmessen und Praxispartner" },
+          { "name": "Hochschulsport", "brief": "Turniere und Auswahlen planen" },
+          { "name": "Campus-Gesundheit", "brief": "Medizinische Versorgung & Akten" },
+          { "name": "Alumni-Netzwerk", "brief": "Kontakt zu Absolventen halten" },
+          { "name": "Events & Tickets", "brief": "Veranstaltungen und digitale Pässe" },
+          { "name": "Budget & Finanzen", "brief": "Mittelverteilung und Sperrvermerke" },
+          { "name": "Gebührenverwaltung", "brief": "Beiträge, Rabatte & Online-Quittung" },
+          { "name": "Rechnungsprüfung", "brief": "Abschläge, Abzüge & Meilensteine" },
+          { "name": "Stiftungsfonds", "brief": "Spenden und Fonds sauber verbuchen" }
+        ]
+      },
+      {
+        "shortLabel": "HR, Campus & Apps",
+        "items": [
+          { "name": "Personalverzeichnis", "brief": "Einstellung, Prüfung & Akte" },
+          { "name": "Recruiting", "brief": "Bewerbungen, Auswahl & Verträge" },
+          { "name": "Urlaubsmanagement", "brief": "Konten, Anträge & Freigaben" },
+          { "name": "Gehaltsabrechnung", "brief": "Lohnläufe, Spesen & Zulagen" },
+          { "name": "Laufbahn-Entwicklung", "brief": "Selbstbewertung und Beurteilung" },
+          { "name": "Gastdozenten", "brief": "Kurse, Einsatzplan & Honorar" },
+          { "name": "Weiterbildung", "brief": "Seminare, Teilnahme & Feedback" },
+          { "name": "Bau & Infrastruktur", "brief": "Ausschreibung, Aufmaß & Bau-Rechnung" },
+          { "name": "Einkauf & Lager", "brief": "Bedarfsmeldungen und Lagerbestände" },
+          { "name": "Wohnheime", "brief": "Zimmervergabe, Mensa & Besucherbuch" },
+          { "name": "Liegenschaften", "brief": "Grundstücke, Gebäude & Eigentum" },
+          { "name": "Dienstwohnungen", "brief": "Vergabe von Campus-Unterkünften" },
+          { "name": "Fuhrpark", "brief": "Campus-Busse, Linien & Fahrpläne" },
+          { "name": "Campus-Sicherheit", "brief": "Tor-Protokolle und Gebäudeschutz" },
+          { "name": "Campus-Apps", "brief": "GPS-Präsenz, Pläne, Noten & Gebühren" }
+        ]
+      }
+    ],
+    "finance": [
+      {
+        "shortLabel": "Konten & Einrichtung",
+        "items": [
+          { "name": "Kontenplan & Programme", "brief": "Sachkonten und Mittelstruktur" },
+          { "name": "Steuerschlüssel", "brief": "HSN/SAC-Codes und Steuersätze" },
+          { "name": "Konten & Saldenvortrag", "brief": "Konten anlegen und Startsalden buchen" },
+          { "name": "Standort-Konten", "brief": "Konten je Büro und Zweigstelle" },
+          { "name": "Kostenstellen", "brief": "Ausgaben sauber nach Bereichen trennen" },
+          { "name": "Belegarten & Rechte", "brief": "Konten-Zuordnung und Rollenlimits" },
+          { "name": "Daten- & Tally-Import", "brief": "Stammdaten und Buchungen übernehmen" },
+          { "name": "Standort- & Gruppenlisten", "brief": "Übersichtliche Kontenverzeichnisse" },
+          { "name": "Bücher & Nummernkreise", "brief": "Regeln und automatische Belegnummern" },
+          { "name": "Prüfung & Warnregeln", "brief": "Vier-Augen-Prinzip und Budget-Alarme" },
+          { "name": "Druckvorlagen", "brief": "Eigene Layouts für Belege & Rechnungen" },
+          { "name": "Firma, Büros & Banken", "brief": "Strukturen und Bankkonten einrichten" },
+          { "name": "Benutzer & MFA-Rechte", "brief": "Rollenrechte mit Mehrfaktor-Schutz" },
+          { "name": "Audit-Log & Logins", "brief": "Jede Änderung mit Zeitstempel sichern" },
+          { "name": "Geschäftsjahr & Währung", "brief": "Perioden, Währung und Sicherheit" },
+          { "name": "Reise- & Orts-Stammdaten", "brief": "Standortbaum und Spesenregeln" },
+          { "name": "Benachrichtigungen", "brief": "Systemwarnungen und Freigabe-Hinweise" },
+          { "name": "KI-Assistent (Copilot)", "brief": "Kontenvorschläge, Scan & Prognosen" }
+        ]
+      },
+      {
+        "shortLabel": "Belege & Einkauf",
+        "items": [
+          { "name": "Einnahmebeleg", "brief": "Zahlungseingänge sauber verbuchen" },
+          { "name": "Zahlungsbeleg", "brief": "Geprüfte Auszahlungen nach Limits" },
+          { "name": "Umbuchungsbeleg", "brief": "Geldfluss zwischen Kasse und Bank" },
+          { "name": "Journalbuchung", "brief": "Abgrenzungen und Abschlussbuchungen" },
+          { "name": "Bereichs-Korrektur", "brief": "Interne Verrechnungen ausgleichen" },
+          { "name": "Zahlungsanforderung", "brief": "Anträge mit Prüfnotiz einreichen" },
+          { "name": "Rechnungseingang", "brief": "Lieferantenbelege vorab prüfen" },
+          { "name": "Zahlungsarten & Partner", "brief": "Kreditoren mit Konten verknüpfen" },
+          { "name": "Zahlungs-Tracking", "brief": "Offene Freigaben live verfolgen" },
+          { "name": "Bestellung (PO)", "brief": "Bestellungen gegen Budget prüfen" },
+          { "name": "Wareneingang", "brief": "Gelieferte Mengen direkt erfassen" },
+          { "name": "Liefer-Statusbericht", "brief": "Erfüllte und offene Bestellungen" },
+          { "name": "Verkauf & Gutschrift", "brief": "Ausgangsrechnungen und Korrekturen" },
+          { "name": "Einkauf & Belastung", "brief": "Eingangsrechnungen und Rückbuchungen" }
+        ]
+      },
+      {
+        "shortLabel": "Lager & Bank",
+        "items": [
+          { "name": "Einheiten & Gruppen", "brief": "Maßeinheiten und Artikelkategorien" },
+          { "name": "Artikel & Standardpreise", "brief": "Katalog, Einstandspreis & Tarife" },
+          { "name": "Lager-Standorte", "brief": "Artikel auf Büros und Lager verteilen" },
+          { "name": "Anfangsbestand", "brief": "Startmengen und Werte erfassen" },
+          { "name": "Lagerjournal", "brief": "Interne Entnahmen und Umbuchungen" },
+          { "name": "Inventur & Prüfung", "brief": "Zählungen und Differenzen verbuchen" },
+          { "name": "Endbestand-Korrektur", "brief": "Bewertung zum Periodenabschluss" },
+          { "name": "Waren-Transfer", "brief": "Umlagerung zwischen Standorten" },
+          { "name": "Bank-Vorlagen & Import", "brief": "Kontoauszüge flexibel einlesen" },
+          { "name": "Bankabgleich", "brief": "Offene Posten automatisch zuordnen" },
+          { "name": "Durchschnittsbewertung", "brief": "Lagerwert nach Gleitpreis-Schnitt" },
+          { "name": "Lager-Umsatzanalyse", "brief": "Zu- und Abgänge im Überblick" },
+          { "name": "Lagerbuch & Artikelbelege", "brief": "Alle Bewegungen je Artikel prüfen" }
+        ]
+      },
+      {
+        "shortLabel": "Berichte & Steuern",
+        "items": [
+          { "name": "Finanz-Analytics", "brief": "Live-KPIs zu Budget, Kosten & Cashflow" },
+          { "name": "Tagesjournal (Day Book)", "brief": "Alle Tagesbuchungen kompakt" },
+          { "name": "Ein- & Auszahlungsbericht", "brief": "Liquidität auf einen Blick" },
+          { "name": "Kassen- & Bankbuch", "brief": "Bestände je Büro sauber getrennt" },
+          { "name": "Belegregister", "brief": "Sammelansicht, Seriendruck & Statistik" },
+          { "name": "Kontenblätter & Summen", "brief": "Spaltenberichte und Gruppensummen" },
+          { "name": "Alphabetische Salden", "brief": "Schnelle A–Z-Kontensuche" },
+          { "name": "Summen- & Saldenliste", "brief": "Geprüfte Soll- und Haben-Übersicht" },
+          { "name": "Gewinn & Verlust", "brief": "Erträge, Aufwendungen & Ergebnis" },
+          { "name": "Bilanz", "brief": "Aktiva und Passiva gesetzeskonform" },
+          { "name": "Fälligkeiten & Alter", "brief": "Offene Posten nach Altersstruktur" },
+          { "name": "Umsatzsteuer (GSTR-1/2/3B)", "brief": "Automatische Steuermeldungen" },
+          { "name": "Quellensteuer (TDS-GST)", "brief": "Monatliche Abzüge sauber melden" },
+          { "name": "Einkaufssteuer (TDS 194Q)", "brief": "Schwellenwerte automatisch überwachen" },
+          { "name": "E-Rechnung & Frachtbrief", "brief": "Export als PDF, Excel und CSV" },
+          { "name": "Programm-Auswertung", "brief": "Mittelabfluss je Förderprojekt" },
+          { "name": "Kostenstellenbericht", "brief": "Plan-Ist-Abweichungen je Bereich" },
+          { "name": "Gelöschte Belege", "brief": "Revisionssicheres Löschprotokoll" },
+          { "name": "Letzte Aktivität", "brief": "Inaktive Konten schnell erkennen" }
+        ]
+      }
+    ],
+    "hr-bridge": [
+      {
+        "shortLabel": "Team & Verwaltung",
+        "items": [
+          { "name": "Organisationsstruktur", "brief": "Bereiche, Vorgänge und Organigramme" },
+          { "name": "Personalverwaltung", "brief": "Stellenlisten, Akten und Berichte" },
+          { "name": "Basis-Administration", "brief": "Stammdaten, Abläufe & Auswertungen" },
+          { "name": "Portal-Werkzeuge", "brief": "Hilfsfunktionen für den Tagesbetrieb" },
+          { "name": "Rundschreiben", "brief": "Interne Mitteilungen und Infos" },
+          { "name": "Öffentlichkeitsarbeit", "brief": "PR-Vorgänge und Pressearchiv" }
+        ]
+      },
+      {
+        "shortLabel": "Gehalt & Konten",
+        "items": [
+          { "name": "Gehaltsbuchhaltung", "brief": "Monatsläufe, Stammdaten & Berichte" },
+          { "name": "Finanzbuchhaltung", "brief": "Kontenrahmen, Buchungen & Abschlüsse" },
+          { "name": "Vorsorge & Pension", "brief": "Rentenkonten, Anträge & Belege" },
+          { "name": "Bilanzführung", "brief": "Abschlüsse der Personalverwaltung" },
+          { "name": "Personalbudget", "brief": "Planung, Mittelverteilung & Berichte" },
+          { "name": "Online-Erstattungen", "brief": "Digitale Rückzahlungen nachverfolgen" },
+          { "name": "Finanz-Helpdesk", "brief": "Direkte Hilfe für Mitarbeitende" }
+        ]
+      },
+      {
+        "shortLabel": "Regeln & Revision",
+        "items": [
+          { "name": "Auskunftspflicht (RTI)", "brief": "Fristen, Antworten & Pflichtberichte" },
+          { "name": "Mitarbeiter-Anliegen", "brief": "Beschwerden erfassen und lösen" },
+          { "name": "Interne Revision", "brief": "Prüfpunkte, Berichte & Maßnahmen" },
+          { "name": "Rechtsabteilung", "brief": "Rechtsfälle, Termine & Nachweise" },
+          { "name": "Review-Meetings", "brief": "Jahresplan- und Finanzbesprechungen" },
+          { "name": "Leitungs-Meetings", "brief": "Management-Dashboard für Reviews" }
+        ]
+      },
+      {
+        "shortLabel": "Projekte, Anlagen & KI",
+        "items": [
+          { "name": "Liegenschaften", "brief": "Dienstwohnungen, Vergabe & Berichte" },
+          { "name": "Materialwirtschaft", "brief": "Bestände, Ausgaben & Inventar" },
+          { "name": "Bauprojekte", "brief": "Baufortschritt, Daten & Berichte" },
+          { "name": "Architektur & Pläne", "brief": "Zeichnungen, Unterlagen & Status" },
+          { "name": "Projektsteuerung (PMIS)", "brief": "Meilensteine und Projektberichte" },
+          { "name": "HR Bridge KI-Assistent", "brief": "Soforthilfe zu Urlaub, Rente & Lohn" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "company": {
+    "name": "Saral",
+    "tagline": "Enterprise Software. Neu gedacht.",
+    "description": "Wir entwickeln modulare, KI-fähige und mobile ERP-Plattformen für Schulen, Hochschulen, Behörden und große Organisationen."
+  },
+  "items": {
+    "school-erp": {
+      "name": "Schul- & Bildungsmanagement-System",
+      "shortName": "Schulverwaltung",
+      "category": "Bildung",
+      "tagline": "Eine digitale Plattform, die Lernende, Lehrkräfte, Schulen und Verwaltung sauber verbindet.",
+      "description": "Automatisiert tägliche Schulabläufe, spart Papierarbeit ein, beschleunigt Prozesse und liefert verlässliche Daten in Echtzeit.",
+      "features": [
+        "Schul-Setup, Gebäude & E-Zahlungen",
+        "Digitale Akte, Beurteilung & Gehalt",
+        "Anmeldung, Bücher & Online-Zeugnisse",
+        "Online- & Offline-Anwesenheits-Apps"
+      ],
+      "stats": [
+        { "label": "Schulbetrieb", "value": "98+ Module" },
+        { "label": "Ebenen", "value": "Mehrstufig" },
+        { "label": "Abläufe", "value": "Papierlos" }
+      ],
+      "modules": [
+        {
+          "title": "Kernsystem & Rollenrechte",
+          "desc": "**CMS-Website:** Portal für offizielle Hinweise und klare Infos. **Benutzer & Rollen:** Sicherer Zugriff von der Landesebene bis zur einzelnen Schule. **Stammdaten:** Einheitliche Standort-, Büro- und Personaldaten. **Rundschreiben:** Digitale Verwaltung und Verteilung von Mitteilungen. **Handbücher:** Schritt-für-Schritt-Hilfen direkt im System."
+        },
+        {
+          "title": "Schule & Infrastruktur",
+          "desc": "**Schul-Setup & Zulassung:** Registrierung, Verbund-Zuordnung, Zusammenlegung und Schließung. **Gebäude, Wohnheim & Bus:** Verwaltung von Räumen, Mensa, Fahrplänen und Sicherheit. **Unterricht & Förderbereiche:** Klassenverteilung und Ehemaligen-Netzwerk. **Einkauf & Zahlung:** Beschaffung und direkte E-Auszahlungen. **Digitale Signatur:** Sichere Freigaben per Zertifikat."
+        },
+        {
+          "title": "Personal, Präsenz & Laufbahn",
+          "desc": "**Onboarding & Einstellung:** Mitarbeiterakte, Dienstausweise, Probezeit und Versetzung. **E-Präsenz & Urlaub:** Online- und Offline-Erfassung mit Urlaubs- und Beschwerdeportal. **Digitale Akte & Bewertung:** Jahresberichte, Beurteilungen, Trainings und Auszeichnungen. **Gehalt & Ruhestand:** Automatische Abrechnung, Beförderungen und Austritts-Workflows. **Externe Kräfte:** Eigene Verwaltung für Gastlehrkräfte und Projektteams."
+        },
+        {
+          "title": "Schüler, Förderung & Prüfungen",
+          "desc": "**Aufnahme & Zeugnisse:** Zentrale Akten von der Anmeldung bis zum digitalen Abgangszeugnis. **Lernbetrieb:** Lehrpläne, Stundenpläne, Anwesenheit und Berufsberatung. **Förderung & Lernmittel:** Stipendien, Lehrmittelausgabe und Bestandskontrolle. **Prüfungen Klasse 9 & 11:** OTP-gesicherte Noten, Zulassungen und Zeugnisse. **Eltern-Kontakt:** Direkte Rückmeldung zu Anwesenheit und Lernfortschritt."
+        }
+      ],
+      "aiCapabilities": [
+        {
+          "title": "Gesichts- & GPS-Anwesenheit",
+          "desc": "Spezielle Mobile Apps erfassen die Anwesenheit von Lehrkräften und Außendienst-Teams online oder offline per Gesichtserkennung, GPS und Tagesfoto."
+        },
+        {
+          "title": "OTP-gesicherte Prüfungen & Freigaben",
+          "desc": "Schützt Prüfungsnoten durch Einmalcodes und mehrstufige Kontrollen – inklusive automatischer Auswahllisten und digitaler Kostenerstattung."
+        }
+      ],
+      "mobileFeatures": [
+        "E-Präsenz-App: Online & offline Gesicht + GPS Check-in, Urlaub und Schulberichte",
+        "Trainer-App: Standortbezogene Anwesenheit mit Fotoprotokoll",
+        "Team-App: GPS-Präsenz, Gehalts- und Urlaubsübersicht für externes Personal"
+      ],
+      "competitorEdge": [
+        "Komplett digitale und papierlose Schulverwaltung",
+        "Alle Schul- und Schülerdaten an einem zentralen Ort",
+        "Klare Zusammenarbeit zwischen Schulen und Behörden",
+        "Schnellere und einfachere Abläufe im Alltag"
+      ]
+    },
+    "iums": {
+      "name": "Integriertes Hochschul-System (IUMS)",
+      "shortName": "Hochschul-Portal",
+      "category": "Bildung",
+      "tagline": "Alles für Zulassung, Fakultäten, Lehre, Prüfungen und Campus in einem System.",
+      "description": "Automatisiert Studienplatz-Vergabe, Auswahlgrenzen, Fakultätsprüfungen und Freigaben – mit flüssigem Zugriff für Studierende und Lehrende.",
+      "features": [
+        "Einzel-Login (SSO) & globale Suche",
+        "Flexible Kacheln (Lehre, HR, Finanzen, Lager, Campus)",
+        "Universität, Fakultät & klare Rollenrechte",
+        "Mobile Portale für Studierende & Lehrende"
+      ],
+      "stats": [
+        { "label": "Campus-Betrieb", "value": "55+ Module" },
+        { "label": "Nutzung", "value": "Mobilbereit" },
+        { "label": "Zugang", "value": "Single Sign-On" }
+      ],
+      "modules": [
+        {
+          "title": "Admin, Rollen & Stammdaten",
+          "desc": "Rollenrechte, Hochschul- und Fakultätseinheiten, Standortstruktur, Studienformen, Fächer, Spezialisierungen sowie Forschungsförderung."
+        },
+        {
+          "title": "Zulassung, Vergabe & Analysen",
+          "desc": "Soll/Ist-Vergleich von Studienplätzen, Quotenauswertung, tägliche Aufnahme-Trends, Auswahlgrenzen, Warnungen zu freien Plätzen und Excel/PDF-Exporte."
+        },
+        {
+          "title": "Fakultäten, Governance & Campus",
+          "desc": "Registrierung und Zulassung von Fakultäten, Begehungsberichte, Wohnheime, Gastdozenten sowie Bau- und Infrastrukturprojekte."
+        },
+        {
+          "title": "Personal, Finanzen & Einkauf",
+          "desc": "Mitarbeiter-Onboarding, Laufbahnförderung, Buchhaltung, Belege, Bestellanforderungen, Lager und Eröffnungsbestände."
+        }
+      ],
+      "aiCapabilities": [
+        {
+          "title": "Auslastungs- & Platz-Analysen",
+          "desc": "Überwacht freie Studienplätze nach Ampellogik und zeigt Veränderungen der Auswahlgrenzen über alle Vergaberunden."
+        },
+        {
+          "title": "Klare Freigabe- & Audit-Regeln",
+          "desc": "Sichert rollenbasierte Genehmigungen mit Pflichtkommentaren, OTP-Prüfung und lückenlosem Protokoll."
+        }
+      ],
+      "mobileFeatures": [
+        "Studierenden-Portal: Anwesenheit, Stundenplan, Prüfungsanmeldung, Ergebnisse & Gebühren mobil",
+        "Mitarbeiter- & Dozenten-Portal: Standort-Präsenz, Freigabe-Postfach & Gehaltsbelege",
+        "Vor-Ort-Begehung: GPS-geprüfte Campus-Inspektionen und sofortige Mitteilungen"
+      ],
+      "competitorEdge": [
+        "Ersetzt getrennte Tools für Zulassung, Fakultäten, HR, Lager und Kasse durch ein Login",
+        "Eingebaute Vergabe-Analysen und Rank-Heatmaps statt manueller Tabellen",
+        "Anpassbare Funktionskacheln zeigen jedem Team genau die eigenen Aufgaben"
+      ]
+    },
+    "finance": {
+      "name": "Finanz- & Budget-Plattform",
+      "shortName": "Finanzen & Budget",
+      "category": "Finanzen",
+      "tagline": "Buchhaltung, Budgetplanung, Lager und Steuern sauber in einem Live-Portal.",
+      "description": "Verwalten Sie Belege, Auszahlungen, Bestellungen, Lagerbestände, Bankabgleiche und Steuerberichte zentral und sicher.",
+      "features": [
+        "Vier-Augen-Freigabe bei jedem Beleg",
+        "Standort- & rollenbasierter Zugriff",
+        "Steuerberichte (GSTR, TDS & E-Rechnung)",
+        "1-Klick Tally- & Bankauszug-Import"
+      ],
+      "stats": [
+        { "label": "Buchhaltung & Steuer", "value": "64+ Module" },
+        { "label": "Berichte & Belege", "value": "60+" },
+        { "label": "Meldungen", "value": "GSTR + TDS" }
+      ],
+      "modules": [
+        {
+          "title": "Konten, Stammdaten & Standorte",
+          "desc": "Kontenrahmen, Förderprogramme, Steuerschlüssel (HSN/SAC), Standort-Zuordnung, Kostenstellen, Druckvorlagen und direkter Tally-Import."
+        },
+        {
+          "title": "Belege, Zahlungen & Einkauf",
+          "desc": "Einnahmen, Ausgaben, Umbuchungen und Journale mit Freigabelimits und Prüfnotizen – plus Bestellanforderungen, Lieferanten und Wareneingang."
+        },
+        {
+          "title": "Lager, Bestände & Transfers",
+          "desc": "Einheiten, Preis- und Rabattregeln, Ein-/Verkaufsbelege, Korrekturbuchungen, Durchschnittsbewertung, Inventur und Standort-Transfers."
+        },
+        {
+          "title": "Abschlüsse, Offene Posten & Steuern",
+          "desc": "Kassenbuch, Summen- und Saldenliste, GuV, Bilanz, Fälligkeiten, Bankabgleich sowie GSTR-1/2/3B, TDS 194Q und E-Rechnung als PDF/Excel/CSV."
+        }
+      ],
+      "aiCapabilities": [
+        {
+          "title": "Finanz-Copilot & Smart Search",
+          "desc": "Schlägt passende Konten vor, liest Rechnungsdaten ein, erstellt Budgetprognosen und findet Konten per Ctrl+F in Sekunden."
+        },
+        {
+          "title": "Audit-Log, Sicherheit & Budget-Warnung",
+          "desc": "Protokolliert jede Erstellung, Änderung, Freigabe und Löschung mit Zeitstempel, MFA-Schutz und Warnung bei Budgetüberschreitung."
+        }
+      ],
+      "mobileFeatures": [
+        "Unterwegs flexibel zwischen Standorten und Rollen wechseln",
+        "Zahlungsanforderungen und Vier-Augen-Belege direkt mobil freigeben",
+        "Kassenbestand, Tagesbuch und offene Rechnungen jederzeit prüfen"
+      ],
+      "competitorEdge": [
+        "Vereint doppelte Buchführung, Lager, Einkauf und Steuern in einem einzigen Portal",
+        "Abteilungs-Zahlungstracking und Live-Budgetkontrolle je Projekt",
+        "Flexible Bankauszug-Vorlagen plus kompletter Tally-Datenimport"
+      ]
+    },
+    "hr-bridge": {
+      "name": "HR Bridge (Personal & Gehalt)",
+      "shortName": "HR Bridge",
+      "category": "HR & Gehalt",
+      "tagline": "Einheitliche Personalsteuerung, Gehaltsabrechnung und KI-Hilfe für moderne Teams.",
+      "description": "Überblicken Sie Plan- und Ist-Stellen, automatisieren Sie den monatlichen Gehaltslauf und bearbeiten Sie Anträge zentral.",
+      "features": [
+        "Planstellen- vs. Ist-Auswertung",
+        "Monatsgehalt & Vorsorgekonten",
+        "Auskunft, Beschwerden, Recht & Revision",
+        "Integrierter HR Bridge KI-Assistent"
+      ],
+      "stats": [
+        { "label": "HR & Gehalt", "value": "25+ Module" },
+        { "label": "Lohn & Vorsorge", "value": "Automatisiert" },
+        { "label": "KI-Hilfe", "value": "Sofort" }
+      ],
+      "modules": [
+        {
+          "title": "Personal & Stellenplan",
+          "desc": "Personal- und Organisationsverwaltung: Soll- vs. Ist-Besetzung über feste, befristete, abgeordnete und externe Teams inklusive Austritt und Rückgabe."
+        },
+        {
+          "title": "Gehalt, Vorsorge & Buchhaltung",
+          "desc": "Lohnbuchhaltung, Pensions- und Vorsorgekonten, Bilanz, Budget und Erstattungen: monatliche Gehaltsläufe, Erhöhungen und Reisekosten."
+        },
+        {
+          "title": "Governance, Anträge & Revision",
+          "desc": "Informationsanfragen, Mitarbeiterbeschwerden, Interne Revision, Rechtsfälle, Rundschreiben und Protokolle von Review-Meetings."
+        },
+        {
+          "title": "Betrieb, Anlagen & Projekte",
+          "desc": "Ausstattung, Materialwirtschaft, Liegenschaften, Projekt-Tracking (PMIS) und Öffentlichkeitsarbeit für den laufenden Betrieb."
+        }
+      ],
+      "aiCapabilities": [
+        {
+          "title": "HR Bridge KI-Schnellhilfe",
+          "desc": "Mitarbeitende fragen Urlaubstage, Gehaltszettel, Rentenbeiträge und Steuern direkt im integrierten Chat ab."
+        },
+        {
+          "title": "Proaktive Erinnerungen",
+          "desc": "Zeigt offene Urlaubsanträge, Trainings, Reisekosten, fällige Stufen und Austritte automatisch auf dem Dashboard."
+        }
+      ],
+      "mobileFeatures": [
+        "Gehaltsabrechnung laden, Urlaub prüfen und Reisekosten mobil einreichen",
+        "Gehaltsstufen, Freigaben und Versetzungen von überall bestätigen",
+        "Sofortige Meldungen zu neuen Rundschreiben, Meetings und Statusupdates"
+      ],
+      "competitorEdge": [
+        "Ersetzt getrennte HR-, Finanz-, Rechts- und Excel-Listen durch ein einziges Login",
+        "Unterstützt komplexe Unternehmens- und Behördenstrukturen mit vollem Audit-Trail",
+        "Monatliche Ausgabenkontrolle hilft Finanzen dabei, Abweichungen früh zu sehen"
+      ]
+    }
+  }
+}

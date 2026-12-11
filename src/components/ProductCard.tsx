@@ -3,7 +3,12 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
-import { PRODUCT_KEY_HIGHLIGHTS, PRODUCT_MODULE_CATALOG } from '../data/productModulesCatalog';
+import {
+  PRODUCT_HIGHLIGHT_ICONS,
+  type KeyHighlightCopy,
+  type KeyHighlightItem,
+  type ModuleGroupCatalog,
+} from '../data/productModulesCatalog';
 import type { Product } from '../types/product';
 import { SplitTextHeading } from './animations';
 import './ProductCard.css';
@@ -11,6 +16,8 @@ import './ProductCard.css';
 interface ProductVideoMedia {
   webm?: string;
   mp4?: string;
+  mobileMp4?: string;
+  mobilePoster?: string;
   poster?: string;
 }
 
@@ -20,8 +27,8 @@ interface ProductVideoMedia {
  */
 const PRODUCT_VIDEO_SOURCES: Record<string, ProductVideoMedia | undefined> = {
   'school-erp': {
-    mp4: '/videos/school-demo.mp4?v=3',
-    poster: '/videos/school-poster.jpg?v=3',
+    mp4: '/videos/school-demo.mp4?v=4',
+    poster: '/videos/school-poster.jpg?v=4',
   },
   iums: {
     mp4: '/videos/iums-demo.mp4',
@@ -29,6 +36,8 @@ const PRODUCT_VIDEO_SOURCES: Record<string, ProductVideoMedia | undefined> = {
   },
   finance: {
     mp4: '/videos/finance-demo.mp4',
+    mobileMp4: '/videos/finance-demo-mobile.mp4',
+    mobilePoster: '/images/finance-mobile-img.jpg',
     poster: '/videos/finance-poster.jpg',
   },
   'hr-bridge': {
@@ -76,13 +85,10 @@ function ProductDemoVideo({
   activeChapterIdx,
   onSelectChapter,
 }: ProductDemoVideoProps) {
-  const { i18n } = useTranslation();
-  const isHindi = Boolean(i18n.language?.startsWith('hi'));
+  const { t } = useTranslation();
   const prefersReducedMotion = useReducedMotion();
 
   const wrapRef = useRef<HTMLDivElement | null>(null);
-  const inlineVideoRef = useRef<HTMLVideoElement | null>(null);
-  const modalVideoRef = useRef<HTMLVideoElement | null>(null);
   const inView = useInView(wrapRef, { amount: 0.2 });
   const [isPlaying, setIsPlaying] = useState(true);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
@@ -90,6 +96,8 @@ function ProductDemoVideo({
 
   const customVideo = PRODUCT_VIDEO_SOURCES[product.id];
   const hasRealVideo = Boolean(customVideo?.webm || customVideo?.mp4);
+  const hasMobileVideo = Boolean(customVideo?.mobileMp4);
+  const hasMobilePoster = Boolean(customVideo?.mobilePoster);
   const chapters = moduleTitles.slice(0, 4);
   const currentTitle = chapters[activeChapterIdx] ?? product.shortName;
 
@@ -108,7 +116,10 @@ function ProductDemoVideo({
   }, [isLightboxOpen]);
 
   const openLightbox = () => {
-    setResumeTime(inlineVideoRef.current?.currentTime ?? 0);
+    const visibleVideo = Array.from(wrapRef.current?.querySelectorAll('video') ?? []).find(
+      (el) => el.offsetParent !== null
+    );
+    setResumeTime(visibleVideo?.currentTime ?? 0);
     setIsLightboxOpen(true);
   };
 
@@ -126,34 +137,91 @@ function ProductDemoVideo({
   }, [activeChapterIdx, chapters.length, hasRealVideo, inView, isPlaying, onSelectChapter, prefersReducedMotion]);
 
   if (hasRealVideo && customVideo) {
+    const modalVideoVariants = hasMobileVideo && customVideo.mobileMp4
+      ? [
+          { id: 'desktop', variantClass: 'pcard-video-variant--desktop', webm: customVideo.webm, mp4: customVideo.mp4, poster: customVideo.poster },
+          { id: 'mobile', variantClass: 'pcard-video-variant--mobile', webm: undefined, mp4: customVideo.mobileMp4, poster: undefined },
+        ]
+      : [
+          { id: 'default', variantClass: '', webm: customVideo.webm, mp4: customVideo.mp4, poster: customVideo.poster },
+        ];
+
+    const inlineVideoVariants = hasMobilePoster
+      ? [
+          { id: 'desktop', variantClass: 'pcard-video-variant--desktop', webm: customVideo.webm, mp4: customVideo.mp4, poster: customVideo.poster },
+        ]
+      : modalVideoVariants;
+
+    const wrapClass = [
+      'pcard-native-wrap',
+      hasMobilePoster
+        ? 'pcard-native-wrap--mobile-poster'
+        : hasMobileVideo
+          ? 'pcard-native-wrap--has-mobile'
+          : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+
     return (
       <>
-        <div ref={wrapRef} className="pcard-native-wrap">
-          <video
-            ref={inlineVideoRef}
-            key={product.id}
-            autoPlay
-            muted
-            loop
-            playsInline
-            controls
-            preload="metadata"
-            poster={customVideo.poster}
-            aria-label={`${product.shortName} walkthrough video`}
-            className="pcard-video-native"
-          >
-            {customVideo.webm && <source src={customVideo.webm} type="video/webm" />}
-            {customVideo.mp4 && <source src={customVideo.mp4} type="video/mp4" />}
-          </video>
+        <div ref={wrapRef} className={wrapClass}>
+          {inlineVideoVariants.map((variant) => (
+            <video
+              key={`${product.id}-${variant.id}`}
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              preload="metadata"
+              poster={variant.poster}
+              aria-label={`${product.shortName} walkthrough video`}
+              className={`pcard-video-native${variant.variantClass ? ` ${variant.variantClass}` : ''}`}
+            >
+              {variant.webm && <source src={variant.webm} type="video/webm" />}
+              {variant.mp4 && <source src={variant.mp4} type="video/mp4" />}
+            </video>
+          ))}
+
+          {hasMobilePoster && customVideo.mobilePoster && (
+            <button
+              type="button"
+              onClick={openLightbox}
+              aria-label={t('productCard.watchFullView')}
+              className="pcard-mobile-preview"
+            >
+              <img
+                src={customVideo.mobilePoster}
+                alt={`${product.shortName} preview`}
+                loading="lazy"
+                className="pcard-mobile-preview-img"
+              />
+              <span className="pcard-mobile-preview-scrim" aria-hidden="true" />
+              <span className="pcard-mobile-preview-center">
+                <span className="pcard-play-stage" aria-hidden="true">
+                  <span className="pcard-play-ripple" />
+                  <span className="pcard-play-ripple pcard-play-ripple--delay" />
+                  <span className="pcard-mobile-play-btn">
+                    <i className="pi pi-play" />
+                  </span>
+                </span>
+                <span className="pcard-mobile-preview-pill">
+                  <i className="pi pi-video" aria-hidden="true" />
+                  <span>{t('productCard.watchDemo')}</span>
+                </span>
+              </span>
+            </button>
+          )}
 
           <button
             type="button"
             onClick={openLightbox}
-            aria-label={isHindi ? 'वीडियो बड़ी स्क्रीन में देखें' : 'Watch video in larger view'}
+            aria-label={t('productCard.watchFullView')}
             className="pcard-video-expand-btn"
           >
             <i className="pi pi-expand" aria-hidden="true" />
-            <span>{isHindi ? 'बड़ा करें' : 'Full View'}</span>
+            <span>{t('productCard.fullView')}</span>
           </button>
         </div>
 
@@ -177,7 +245,7 @@ function ProductDemoVideo({
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.96, y: 10 }}
                     transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                    className="pcard-lightbox-card"
+                    className={`pcard-lightbox-card${hasMobileVideo ? ' pcard-lightbox-card--mobile-video' : ''}`}
                     onClick={(e) => e.stopPropagation()}
                   >
                     <div className="pcard-lightbox-header">
@@ -185,31 +253,32 @@ function ProductDemoVideo({
                       <button
                         type="button"
                         onClick={() => setIsLightboxOpen(false)}
-                        aria-label={isHindi ? 'बंद करें' : 'Close video preview'}
+                        aria-label={t('productCard.closePreview')}
                         className="pcard-lightbox-close"
                       >
                         <i className="pi pi-times" aria-hidden="true" />
                       </button>
                     </div>
-                    <video
-                      ref={modalVideoRef}
-                      key={`${product.id}-modal`}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      controls
-                      poster={customVideo.poster}
-                      onLoadedMetadata={() => {
-                        if (modalVideoRef.current && resumeTime > 0) {
-                          modalVideoRef.current.currentTime = resumeTime;
-                        }
-                      }}
-                      className="pcard-lightbox-video"
-                    >
-                      {customVideo.webm && <source src={customVideo.webm} type="video/webm" />}
-                      {customVideo.mp4 && <source src={customVideo.mp4} type="video/mp4" />}
-                    </video>
+                    {modalVideoVariants.map((variant) => (
+                      <video
+                        key={`${product.id}-modal-${variant.id}`}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        controls
+                        poster={variant.poster}
+                        onLoadedMetadata={(e) => {
+                          if (resumeTime > 0 && e.currentTarget.offsetParent !== null) {
+                            e.currentTarget.currentTime = resumeTime;
+                          }
+                        }}
+                        className={`pcard-lightbox-video${variant.variantClass ? ` ${variant.variantClass}` : ''}`}
+                      >
+                        {variant.webm && <source src={variant.webm} type="video/webm" />}
+                        {variant.mp4 && <source src={variant.mp4} type="video/mp4" />}
+                      </video>
+                    ))}
                   </motion.div>
                 </motion.div>
               )}
@@ -236,7 +305,7 @@ function ProductDemoVideo({
                       <span className="pcard-mock-title">{product.shortName}</span>
                     </div>
                     <span className="pcard-mock-sync">
-                      {isHindi ? 'लाइव सिंक' : 'Live Sync'}
+                      {t('productCard.liveSync')}
                     </span>
                   </div>
 
@@ -288,7 +357,7 @@ function ProductDemoVideo({
                                     }}
                                   />
                                   <span className="pcard-mock-active-pill">
-                                    {isHindi ? 'सक्रिय' : 'Active'}
+                                    {t('productCard.activeStatus')}
                                   </span>
                                 </div>
                               );
@@ -320,13 +389,7 @@ function ProductDemoVideo({
                   >
                     <i className={`pi ${isPlaying ? 'pi-pause' : 'pi-play'} text-xs`} />
                     <span>
-                      {isPlaying
-                        ? isHindi
-                          ? 'रोकें'
-                          : 'Pause'
-                        : isHindi
-                          ? 'चलाएं'
-                          : 'Play'}
+                      {isPlaying ? t('productCard.pause') : t('productCard.play')}
                     </span>
                   </button>
                 </div>
@@ -388,7 +451,6 @@ export default function ProductCard({
   onRequestDemo,
 }: ProductCardProps) {
   const { t, i18n } = useTranslation();
-  const isHindi = Boolean(i18n.language?.startsWith('hi'));
   const prefersReducedMotion = useReducedMotion();
   const [activeModIdx, setActiveModIdx] = useState<'all' | number>('all');
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -455,21 +517,34 @@ export default function ProductCard({
 
   const modulesList = product.modules.slice(0, 4);
   const moduleTitles = modulesList.map((m) => m.title);
-  const catalogGroups =
-    PRODUCT_MODULE_CATALOG[product.id]?.[isHindi ? 'hi' : 'en'] ??
-    modulesList.map((m) => ({
-      shortLabel: m.title,
-      items: [{ name: m.title, brief: m.desc.replace(/\*\*/g, '') }],
-    }));
+  const rawCatalogGroups = t(`moduleCatalog.${product.id}`, {
+    ns: 'catalog',
+    returnObjects: true,
+  });
+  const catalogGroups: ModuleGroupCatalog[] = Array.isArray(rawCatalogGroups)
+    ? (rawCatalogGroups as ModuleGroupCatalog[])
+    : modulesList.map((m) => ({
+        shortLabel: m.title,
+        items: [{ name: m.title, brief: m.desc.replace(/\*\*/g, '') }],
+      }));
 
   const allSubModules = catalogGroups.flatMap((group) => group.items);
-  const highlightsList =
-    PRODUCT_KEY_HIGHLIGHTS[product.id]?.[isHindi ? 'hi' : 'en'] ??
-    product.features.slice(0, 4).map((feat) => ({
-      icon: 'pi-check',
-      title: feat,
-      detail: '',
-    }));
+  const rawHighlights = t(`keyHighlights.${product.id}`, {
+    ns: 'catalog',
+    returnObjects: true,
+  });
+  const highlightIcons = PRODUCT_HIGHLIGHT_ICONS[product.id] ?? [];
+  const highlightsList: KeyHighlightItem[] = Array.isArray(rawHighlights)
+    ? (rawHighlights as KeyHighlightCopy[]).map((entry, hIdx) => ({
+        icon: highlightIcons[hIdx] ?? 'pi-check',
+        title: entry.title,
+        detail: entry.detail,
+      }))
+    : product.features.slice(0, 4).map((feat) => ({
+        icon: 'pi-check',
+        title: feat,
+        detail: '',
+      }));
 
   const isReversed = index % 2 === 1;
 
@@ -508,7 +583,7 @@ export default function ProductCard({
 
           <div className="pcard-highlights-header">
             <span className="pcard-modules-label">
-              {isHindi ? 'मुख्य विशेषताएं' : 'Key Highlights'}
+              {t('productCard.keyHighlights')}
             </span>
           </div>
 
@@ -551,12 +626,8 @@ export default function ProductCard({
             >
               <span>
                 {isDrawerOpen
-                  ? isHindi
-                    ? 'मॉड्यूल छुपाएं'
-                    : 'Hide all modules'
-                  : isHindi
-                    ? `सभी ${allSubModules.length} मॉड्यूल देखें`
-                    : `Click to see all ${allSubModules.length} modules`}
+                  ? t('productCard.hideModules')
+                  : t('productCard.showModulesCount', { count: allSubModules.length })}
               </span>
               <i
                 className={`pi ${isDrawerOpen ? 'pi-chevron-up' : 'pi-chevron-down'} text-[10px]`}
@@ -597,9 +668,7 @@ export default function ProductCard({
           >
             <div className="pcard-drawer-topbar">
               <span className="pcard-drawer-heading">
-                {isHindi
-                  ? `संपूर्ण मॉड्यूल डायरेक्टरी (${allSubModules.length})`
-                  : `Complete Module Directory (${allSubModules.length})`}
+                {t('productCard.completeDirectory', { count: allSubModules.length })}
               </span>
 
               <div className="pcard-filter-shell">
@@ -608,7 +677,7 @@ export default function ProductCard({
                     type="button"
                     onClick={() => scrollFilterRow(-1)}
                     disabled={!canScrollPrev}
-                    aria-label={isHindi ? 'पिछली श्रेणी देखें' : 'Scroll categories left'}
+                    aria-label={t('productCard.scrollPrev')}
                     className="pcard-filter-nav"
                   >
                     <i className="pi pi-chevron-left text-[11px]" aria-hidden="true" />
@@ -642,7 +711,7 @@ export default function ProductCard({
                       />
                     )}
                     <span className="pcard-filter-label">
-                      {isHindi ? `सभी (${allSubModules.length})` : `All (${allSubModules.length})`}
+                      {t('productCard.allModulesCount', { count: allSubModules.length })}
                     </span>
                   </button>
 
@@ -681,7 +750,7 @@ export default function ProductCard({
                     type="button"
                     onClick={() => scrollFilterRow(1)}
                     disabled={!canScrollNext}
-                    aria-label={isHindi ? 'अगली श्रेणी देखें' : 'Scroll categories right'}
+                    aria-label={t('productCard.scrollNext')}
                     className="pcard-filter-nav"
                   >
                     <i className="pi pi-chevron-right text-[11px]" aria-hidden="true" />

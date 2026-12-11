@@ -9,6 +9,8 @@
     "dark": "Dark",
     "light": "Light",
     "requestDemo": "Request Demo",
+    "languageLabel": "Language",
+    "changeLanguage": "Change language",
     "sublinks": {
       "school-erp": { "label": "School Management System", "sub": "School, Staff, Student & 4 Apps" },
       "iums": { "label": "University Management", "sub": "55+ Campus Modules & SSO" },
@@ -89,7 +91,35 @@
       "Sports Councils",
       "Public Sector Units",
       "Growing Enterprises"
-    ]
+    ],
+    "liveWorkflow": "Live Workflow",
+    "prevDomain": "Previous domain",
+    "nextDomain": "Next domain",
+    "workflowScenes": {
+      "education": {
+        "steps": ["Student Entry", "Fee & Exam", "Result Ready"],
+        "suites": [
+          { "title": "School Management System", "detail": "Attendance, Timetable & Fees", "badge": "98+ Modules" },
+          { "title": "University Management", "detail": "Admissions, Exams & Degrees", "badge": "55+ Modules" },
+          { "title": "Sports Councils", "detail": "Player Trials & Selection", "badge": "Unified" }
+        ]
+      },
+      "agri": [
+        { "title": "Seed Traceability", "detail": "Lot certification, lab checks & farm distribution", "badge": "Batch Tracked" },
+        { "title": "Forest & e-Nursery", "detail": "Sapling stock, geo-tagged plantation & beat logs", "badge": "GPS Mapped" },
+        { "title": "Cooperative Dairy", "detail": "Milk society intake, fat testing & farmer payouts", "badge": "Daily Collection" }
+      ],
+      "finance": [
+        { "title": "Budget & Finance", "detail": "Vouchers & Duplicate Bill Check", "badge": "64+ Modules" },
+        { "title": "Maker → Checker Flow", "detail": "Step-by-step approval trail", "badge": "Audit Ready" },
+        { "title": "HR Bridge", "detail": "Attendance-linked monthly salary", "badge": "25+ Modules" }
+      ],
+      "governance": [
+        { "title": "e-Work Permit System", "badge": "Safety Verified" },
+        { "title": "Legal Case Management", "badge": "Hearing Alerts" },
+        { "title": "Asset & Geo Tracking", "badge": "Live Location" }
+      ]
+    }
   },
   "howItWorks": {
     "badge": "Flexible Architecture",
@@ -118,7 +148,34 @@
         "description": "Built for Indian institutional norms with maker-checker approvals, OTP verification, and tamper-evident change logs.",
         "chips": ["GST, TDS & GFR", "Maker-Checker", "Full Audit Trail"]
       }
-    ]
+    ],
+    "stage": {
+      "modularHeading": "MODULAR DEPLOYMENT",
+      "ready": "READY",
+      "active": "Active",
+      "unifiedHeading": "UNIFIED DATA FLOW",
+      "liveSync": "SSO · LIVE SYNC",
+      "auditHeading": "AUDIT & COMPLIANCE",
+      "auditPolicy": "GFR · GST · TDS",
+      "makerCheckerTitle": "Maker-Checker & OTP Log",
+      "verified": "100% Verified",
+      "modules": [
+        { "name": "School ERP", "stat": "4 Functional Areas", "color": "#818cf8" },
+        { "name": "University Management", "stat": "52+ Modules", "color": "#fbbf24" },
+        { "name": "Budget & Finance", "stat": "GST + TDS Ready", "color": "#34d399" },
+        { "name": "HR Bridge", "stat": "23 Modules", "color": "#c084fc" }
+      ],
+      "flowNodes": [
+        { "label": "Education Portal", "sub": "Attendance & Fee Entries", "icon": "pi-building" },
+        { "label": "Budget & Finance", "sub": "Auto Vouchers & Ledgers", "icon": "pi-wallet" },
+        { "label": "HR & Payroll", "sub": "Salary & GPF Sync", "icon": "pi-users" }
+      ],
+      "complianceRows": [
+        { "label": "Budget & Payment Approval", "pct": "100%" },
+        { "label": "GST / TDS Return Ready", "pct": "98%" },
+        { "label": "Timestamped Audit Trail", "pct": "100%" }
+      ]
+    }
   },
   "msShowcase": {
     "badge": "4 Core Platforms",
@@ -325,6 +382,22 @@
     "exploreDetails": "Explore Details",
     "exploreNow": "Explore Now",
     "requestDemo": "Request Demo",
+    "watchFullView": "Watch video in larger view",
+    "watchDemo": "Watch Demo",
+    "fullView": "Full View",
+    "closePreview": "Close video preview",
+    "liveSync": "Live Sync",
+    "activeStatus": "Active",
+    "play": "Play",
+    "pause": "Pause",
+    "keyHighlights": "Key Highlights",
+    "hideModules": "Hide Modules",
+    "showModulesCount": "Click to see all {{count}} Modules",
+    "showingOnlyModule": "Showing only: {{title}}",
+    "completeDirectory": "Complete Module Directory ({{count}})",
+    "scrollPrev": "Scroll categories left",
+    "scrollNext": "Scroll categories right",
+    "allModulesCount": "All ({{count}})",
     "schoolMockup": {
       "portalName": "School Education Portal",
       "appsCount": "3 Mobile Apps",

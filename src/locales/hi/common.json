@@ -9,6 +9,8 @@
     "dark": "डार्क",
     "light": "लाइट",
     "requestDemo": "डेमो बुक करें",
+    "languageLabel": "भाषा चुनें",
+    "changeLanguage": "भाषा बदलें",
     "sublinks": {
       "school-erp": { "label": "स्कूल मैनेजमेंट सिस्टम", "sub": "स्कूल, स्टाफ, छात्र और 4 ऐप्स" },
       "iums": { "label": "यूनिवर्सिटी मैनेजमेंट", "sub": "55+ कैंपस मॉड्यूल्स और SSO" },
@@ -89,7 +91,35 @@
       "खेल परिषद",
       "सार्वजनिक उपक्रम",
       "बढ़ते एंटरप्राइज़"
-    ]
+    ],
+    "liveWorkflow": "लाइव वर्कफ़्लो",
+    "prevDomain": "पिछला डोमेन चुनें",
+    "nextDomain": "अगला डोमेन चुनें",
+    "workflowScenes": {
+      "education": {
+        "steps": ["छात्र आवेदन", "शुल्क व परीक्षा", "डिजिटल परिणाम"],
+        "suites": [
+          { "title": "स्कूल मैनेजमेंट सिस्टम", "detail": "हाज़िरी, टाइमटेबल व फीस", "badge": "98+ मॉड्यूल" },
+          { "title": "University Management", "detail": "एडमिशन, परीक्षा व डिग्री", "badge": "55+ मॉड्यूल" },
+          { "title": "खेल परिषद", "detail": "खिलाड़ी पंजीकरण व चयन", "badge": "ऑनलाइन" }
+        ]
+      },
+      "agri": [
+        { "title": "सीड ट्रैकिंग", "detail": "लॉट प्रमाणन, लैब जांच व खेत तक वितरण", "badge": "बीज से खेत तक" },
+        { "title": "वन और ई-नर्सरी", "detail": "पौध स्टॉक, जियो-टैग रोपण व नर्सरी रिकॉर्ड", "badge": "GPS लोकेशन" },
+        { "title": "सहकारी डेयरी", "detail": "दुग्ध संग्रहण, फैट जांच व किसान भुगतान", "badge": "दैनिक संग्रहण" }
+      ],
+      "finance": [
+        { "title": "Budget & Finance", "detail": "बिल व डुप्लीकेट जांच", "badge": "64+ मॉड्यूल" },
+        { "title": "मेकर → चेकर अप्रूवल", "detail": "हर एंट्री का पूरा ऑडिट ट्रेल", "badge": "ऑडिट रेडी" },
+        { "title": "HR Bridge", "detail": "हाज़िरी से सीधा मासिक वेतन", "badge": "25+ मॉड्यूल" }
+      ],
+      "governance": [
+        { "title": "ई-वर्क परमिट सिस्टम", "badge": "सुरक्षा स्वीकृति" },
+        { "title": "विधिक केस प्रबंधन", "badge": "सुनवाई अलर्ट" },
+        { "title": "संपत्ति व जियो ट्रैकिंग", "badge": "लाइव लोकेशन" }
+      ]
+    }
   },
   "howItWorks": {
     "badge": "फ्लेक्सिबल आर्किटेक्चर",
@@ -118,7 +148,34 @@
         "description": "भारतीय संस्थानों के नियमों के हिसाब से Maker-Checker अप्रूवल, OTP वेरिफिकेशन और पूरा ऑडिट लॉग शामिल है।",
         "chips": ["GST, TDS और GFR", "Maker-Checker", "पूरा ऑडिट ट्रेल"]
       }
-    ]
+    ],
+    "stage": {
+      "modularHeading": "स्वतंत्र मॉड्यूल डिप्लॉयमेंट",
+      "ready": "तैयार",
+      "active": "सक्रिय",
+      "unifiedHeading": "एकीकृत डेटा प्रवाह",
+      "liveSync": "SSO · लाइव सिंक",
+      "auditHeading": "ऑडिट और कम्प्लायंस",
+      "auditPolicy": "GFR · GST · TDS",
+      "makerCheckerTitle": "मेकर-चेकर और OTP लॉग",
+      "verified": "100% सत्यापित",
+      "modules": [
+        { "name": "स्कूल ERP", "stat": "4 कार्य क्षेत्र", "color": "#818cf8" },
+        { "name": "यूनिवर्सिटी IUMS", "stat": "52+ मॉड्यूल्स", "color": "#fbbf24" },
+        { "name": "बजट और फाइनेंस", "stat": "GST + TDS", "color": "#34d399" },
+        { "name": "HR ब्रिज", "stat": "23 मॉड्यूल्स", "color": "#c084fc" }
+      ],
+      "flowNodes": [
+        { "label": "स्कूल / यूनिवर्सिटी", "sub": "हाज़िरी और फीस डेटा", "icon": "pi-building" },
+        { "label": "बजट और फाइनेंस", "sub": "ऑटो वाउचर व लेजर", "icon": "pi-wallet" },
+        { "label": "HR और पेरोल", "sub": "सैलरी व GPF सिंक", "icon": "pi-users" }
+      ],
+      "complianceRows": [
+        { "label": "बजट व पेमेंट अप्रूवल", "pct": "100%" },
+        { "label": "GST / TDS रिटर्न रेडी", "pct": "98%" },
+        { "label": "टाइमस्टैम्प ऑडिट ट्रेल", "pct": "100%" }
+      ]
+    }
   },
   "msShowcase": {
     "badge": "4 मुख्य प्लेटफॉर्म्स",
@@ -325,6 +382,22 @@
     "exploreDetails": "पूरी जानकारी देखें",
     "exploreNow": "पोर्टल देखें",
     "requestDemo": "डेमो बुक करें",
+    "watchFullView": "वीडियो बड़ी स्क्रीन में देखें",
+    "watchDemo": "डेमो वीडियो देखें",
+    "fullView": "बड़ा करें",
+    "closePreview": "बंद करें",
+    "liveSync": "लाइव सिंक",
+    "activeStatus": "सक्रिय",
+    "play": "चलाएं",
+    "pause": "रोकें",
+    "keyHighlights": "मुख्य विशेषताएं",
+    "hideModules": "मॉड्यूल्स छुपाएं",
+    "showModulesCount": "सभी {{count}} मॉड्यूल्स देखने के लिए क्लिक करें",
+    "showingOnlyModule": "केवल चयनित मॉड्यूल: {{title}}",
+    "completeDirectory": "पूर्ण मॉड्यूल सूची ({{count}} मॉड्यूल्स)",
+    "scrollPrev": "पिछली श्रेणी देखें",
+    "scrollNext": "अगली श्रेणी देखें",
+    "allModulesCount": "सभी ({{count}})",
     "schoolMockup": {
       "portalName": "School Education Portal",
       "appsCount": "3 Mobile Apps",

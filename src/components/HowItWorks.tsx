@@ -35,28 +35,34 @@ interface PillarText {
   chips: string[];
 }
 
-function ShowcaseStage({ activeIdx, isHindi }: { activeIdx: number; isHindi: boolean }) {
+interface StageCopy {
+  modularHeading: string;
+  ready: string;
+  active: string;
+  unifiedHeading: string;
+  liveSync: string;
+  auditHeading: string;
+  auditPolicy: string;
+  makerCheckerTitle: string;
+  verified: string;
+  modules: { name: string; stat: string; color: string }[];
+  flowNodes: { label: string; sub: string; icon: string }[];
+  complianceRows: { label: string; pct: string }[];
+}
+
+function ShowcaseStage({ activeIdx }: { activeIdx: number }) {
+  const { t } = useTranslation();
+  const stage = t('howItWorks.stage', { returnObjects: true }) as StageCopy;
+
   if (activeIdx === 0) {
-    const modules = isHindi
-      ? [
-          { name: 'स्कूल ERP', stat: '4 कार्य क्षेत्र', color: '#818cf8' },
-          { name: 'यूनिवर्सिटी IUMS', stat: '52+ मॉड्यूल्स', color: '#fbbf24' },
-          { name: 'बजट और फाइनेंस', stat: 'GST + TDS', color: '#34d399' },
-          { name: 'HR ब्रिज', stat: '23 मॉड्यूल्स', color: '#c084fc' },
-        ]
-      : [
-          { name: 'School ERP', stat: '4 Functional Areas', color: '#818cf8' },
-          { name: 'University Management', stat: '52+ Modules', color: '#fbbf24' },
-          { name: 'Budget & Finance', stat: 'GST + TDS Ready', color: '#34d399' },
-          { name: 'HR Bridge', stat: '23 Modules', color: '#c084fc' },
-        ];
+    const modules = stage.modules ?? [];
 
     return (
       <div className="space-y-3 w-full">
         <div className="flex items-center justify-between text-sm text-white/70 font-mono-tag mb-1">
-          <span>{isHindi ? 'स्वतंत्र मॉड्यूल डिप्लॉयमेंट' : 'MODULAR DEPLOYMENT'}</span>
+          <span>{stage.modularHeading}</span>
           <span className="px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 text-sm">
-            ● {isHindi ? 'तैयार' : 'READY'}
+            ● {stage.ready}
           </span>
         </div>
         <div className="grid grid-cols-2 gap-2.5">
@@ -70,7 +76,7 @@ function ShowcaseStage({ activeIdx, isHindi }: { activeIdx: number; isHindi: boo
             >
               <div className="flex items-center justify-between mb-1.5">
                 <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: m.color }} />
-                <span className="text-sm font-semibold text-emerald-600">Active</span>
+                <span className="text-sm font-semibold text-emerald-600">{stage.active}</span>
               </div>
               <div className="text-sm font-bold truncate">{m.name}</div>
               <div className="text-sm font-medium text-slate-500 mt-0.5">{m.stat}</div>
@@ -82,24 +88,14 @@ function ShowcaseStage({ activeIdx, isHindi }: { activeIdx: number; isHindi: boo
   }
 
   if (activeIdx === 1) {
-    const flowNodes = isHindi
-      ? [
-          { label: 'स्कूल / यूनिवर्सिटी', sub: 'हाज़िरी और फीस डेटा', icon: 'pi-building' },
-          { label: 'बजट और फाइनेंस', sub: 'ऑटो वाउचर व लेजर', icon: 'pi-wallet' },
-          { label: 'HR और पेरोल', sub: 'सैलरी व GPF सिंक', icon: 'pi-users' },
-        ]
-      : [
-          { label: 'Education Portal', sub: 'Attendance & Fee Entries', icon: 'pi-building' },
-          { label: 'Budget & Finance', sub: 'Auto Vouchers & Ledgers', icon: 'pi-wallet' },
-          { label: 'HR & Payroll', sub: 'Salary & GPF Sync', icon: 'pi-users' },
-        ];
+    const flowNodes = stage.flowNodes ?? [];
 
     return (
       <div className="w-full space-y-2.5">
         <div className="flex items-center justify-between text-sm text-white/70 font-mono-tag mb-1">
-          <span>{isHindi ? 'एकीकृत डेटा प्रवाह' : 'UNIFIED DATA FLOW'}</span>
+          <span>{stage.unifiedHeading}</span>
           <span className="px-2 py-0.5 rounded-full bg-sky-400/20 text-sky-200 text-sm">
-            SSO · LIVE SYNC
+            {stage.liveSync}
           </span>
         </div>
         {flowNodes.map((node, i) => (
@@ -130,12 +126,14 @@ function ShowcaseStage({ activeIdx, isHindi }: { activeIdx: number; isHindi: boo
     );
   }
 
+  const complianceRows = stage.complianceRows ?? [];
+
   return (
     <div className="w-full space-y-3">
       <div className="flex items-center justify-between text-sm text-white/70 font-mono-tag mb-1">
-        <span>{isHindi ? 'ऑडिट और कम्प्लायंस' : 'AUDIT & COMPLIANCE'}</span>
+        <span>{stage.auditHeading}</span>
         <span className="px-2 py-0.5 rounded-full bg-indigo-400/25 text-indigo-100 text-sm">
-          GFR · GST · TDS
+          {stage.auditPolicy}
         </span>
       </div>
       <motion.div
@@ -145,17 +143,11 @@ function ShowcaseStage({ activeIdx, isHindi }: { activeIdx: number; isHindi: boo
         className="rounded-xl bg-white/95 p-4 shadow-lg text-slate-900 space-y-3"
       >
         <div className="flex items-center justify-between">
-          <span className="text-sm font-bold">
-            {isHindi ? 'मेकर-चेकर और OTP लॉग' : 'Maker-Checker & OTP Log'}
-          </span>
-          <span className="text-sm font-semibold text-indigo-600">100% Verified</span>
+          <span className="text-sm font-bold">{stage.makerCheckerTitle}</span>
+          <span className="text-sm font-semibold text-indigo-600">{stage.verified}</span>
         </div>
         <div className="space-y-2">
-          {[
-            { label: isHindi ? 'बजट व पेमेंट अप्रूवल' : 'Budget & Payment Approval', pct: '100%' },
-            { label: isHindi ? 'GST / TDS रिटर्न रेडी' : 'GST / TDS Return Ready', pct: '98%' },
-            { label: isHindi ? 'टाइमस्टैम्प ऑडिट ट्रेल' : 'Timestamped Audit Trail', pct: '100%' },
-          ].map((row, idx) => (
+          {complianceRows.map((row, idx) => (
             <div key={row.label} className="space-y-1">
               <div className="flex justify-between text-sm font-medium text-slate-600">
                 <span>{row.label}</span>
@@ -178,8 +170,7 @@ function ShowcaseStage({ activeIdx, isHindi }: { activeIdx: number; isHindi: boo
 }
 
 export default function HowItWorks() {
-  const { t, i18n } = useTranslation();
-  const isHindi = i18n.language?.startsWith('hi');
+  const { t } = useTranslation();
   const [activeIdx, setActiveIdx] = useState<number>(0);
   const [paused, setPaused] = useState<boolean>(false);
 
@@ -255,7 +246,7 @@ export default function HowItWorks() {
                 transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 className="w-full relative z-10"
               >
-                <ShowcaseStage activeIdx={activeIdx} isHindi={Boolean(isHindi)} />
+                <ShowcaseStage activeIdx={activeIdx} />
               </motion.div>
             </AnimatePresence>
           </div>

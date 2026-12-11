@@ -83,7 +83,7 @@ export default function ContactSection({ selectedProduct }: ContactSectionProps)
         borderColor: 'var(--border)',
       }}
     >
-      <div className="max-w-[90rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div className="max-w-360 mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         {/* Left: Clean Editorial Copy + Dot Grid (ss-2 style) */}
         <div className="lg:col-span-5">
           <FadeUp>

@@ -11,100 +11,44 @@ const HERO_WORD_CLASS: Record<string, string> = {
   'hr-bridge': 'hero-word-hr',
 };
 
-const HERO_CARD_MODULES: Record<string, { en: string[]; hi: string[] }> = {
-  'school-erp': {
-    en: [
-      'CMS Website & Role-Based Access',
-      'School Registration & OIS Setup',
-      'NOC, Recognition & Fee Regulation',
-      'School Mapping, Merger & Closure',
-      'Infrastructure, Hostel & Transport',
-      'E-Attendance Apps (Online & Offline)',
-      'E-Service Book, ACR & Payroll',
-      'Admissions, Welfare & Online TC',
-      'Class 9 & 11 OTP-Locked Exams',
-      'Procurement, Grants & DSC Approvals',
-    ],
-    hi: [
-      'CMS वेबसाइट और रोल-आधारित एक्सेस',
-      'स्कूल रजिस्ट्रेशन और OIS सेटअप',
-      'NOC, मान्यता और फीस नियमन',
-      'स्कूल मैपिंग, मर्जर और विभाजन',
-      'इंफ्रास्ट्रक्चर, हॉस्टल और ट्रांसपोर्ट',
-      'E-Attendance ऐप्स (ऑनलाइन/ऑफलाइन)',
-      'ई-सर्विस बुक, ACR और पेरोल',
-      'एडमिशन, योजनाएं और Online TC',
-      'कक्षा 9 व 11 OTP-लॉक्ड परीक्षा',
-      'खरीद, ग्रांट फंड और DSC अप्रूवल',
+const HERO_CHIP_SLOTS = [
+  {
+    pos: 'left-[2%] 2xl:left-[6%] top-[19%]',
+    delay: 0,
+    icons: [
+      { icon: 'pi-check-circle', iconColor: '#059669' },
+      { icon: 'pi-sync', iconColor: '#0284c7' },
+      { icon: 'pi-key', iconColor: '#4f46e5' },
     ],
   },
-  iums: {
-    en: [
-      'Single Sign-On & Global Search',
-      'Admissions & Seat Counseling',
-      'Cutoff & Vacant Seat Analytics',
-      'College Affiliation & Inspections',
-      'Academic Masters & Course Setup',
-      'Student & Faculty Mobile Portals',
-      'Hostel & Campus Infrastructure',
-      'HR, Finance, Vouchers & Store',
-    ],
-    hi: [
-      'सिंगल लॉगिन और ग्लोबल सर्च',
-      'एडमिशन और सीट काउंसलिंग',
-      'कटऑफ और खाली सीट एनालिटिक्स',
-      'कॉलेज संबद्धता और इंस्पेक्शन',
-      'एकेडमिक मास्टर्स और कोर्स सेटअप',
-      'छात्र और फैकल्टी मोबाइल पोर्टल',
-      'हॉस्टल और कैंपस इंफ्रास्ट्रक्चर',
-      'HR, फाइनेंस, वाउचर और स्टोर',
+  {
+    pos: 'right-[2%] 2xl:right-[6%] top-[18%]',
+    delay: 0.9,
+    icons: [
+      { icon: 'pi-sparkles', iconColor: '#4f46e5' },
+      { icon: 'pi-shield', iconColor: '#059669' },
+      { icon: 'pi-chart-line', iconColor: '#d97706' },
     ],
   },
-  finance: {
-    en: [
-      'Maker & Checker Approvals',
-      'Office & Cost Center Ledgers',
-      'Receipt, Payment & Journal Vouchers',
-      'Department Payment & PO Tracking',
-      'Inventory, Stock & Transfers',
-      'Bank Reconciliation & Tally Import',
-      'GSTR-1/2/3B, TDS 194Q & e-Invoice',
-      'Audit Trail & Cash-Flow Alerts',
-    ],
-    hi: [
-      'मेकर और चेकर अप्रूवल वर्कफ़्लो',
-      'ऑफिस और कॉस्ट सेंटर लेजर',
-      'रसीद, पेमेंट और जर्नल वाउचर',
-      'विभागीय पेमेंट और PO ट्रैकिंग',
-      'इन्वेंटरी, स्टॉक और ट्रांसफर',
-      'बैंक रिकॉन्सिलिएशन व Tally इम्पोर्ट',
-      'GSTR-1/2/3B, TDS व e-Invoice',
-      'ऑडिट ट्रेल और कैश-फ्लो अलर्ट्स',
+  {
+    pos: 'left-[3%] 2xl:left-[9%] top-[50%]',
+    delay: 0.5,
+    icons: [
+      { icon: 'pi-mobile', iconColor: '#0284c7' },
+      { icon: 'pi-map-marker', iconColor: '#059669' },
+      { icon: 'pi-bolt', iconColor: '#d97706' },
     ],
   },
-  'hr-bridge': {
-    en: [
-      'Sanctioned vs. Working Posts',
-      'Regular, Contract & Daily Rosters',
-      'Automated Monthly Salary Run',
-      'GPF, NPS & Pension Ledgers',
-      'Increments & Time-Scale Promotion',
-      'RTI, Grievances & Legal Cases',
-      'Asset Return & Estate Tracking',
-      'HR Bridge AI Chat Assistant',
-    ],
-    hi: [
-      'स्वीकृत बनाम कार्यरत पद',
-      'रेगुलर, कॉन्ट्रैक्ट व दैनिक रोस्टर',
-      'ऑटोमेटेड मासिक सैलरी रन',
-      'GPF, NPS और पेंशन लेजर',
-      'इंक्रीमेंट और टाइम-स्केल प्रमोशन',
-      'RTI, शिकायतें और लीगल केस',
-      'एसेट रिटर्न और एस्टेट ट्रैकिंग',
-      'HR ब्रिज AI चैट असिस्टेंट',
+  {
+    pos: 'right-[3%] 2xl:right-[9%] top-[48%]',
+    delay: 1.4,
+    icons: [
+      { icon: 'pi-verified', iconColor: '#d97706' },
+      { icon: 'pi-lock', iconColor: '#4f46e5' },
+      { icon: 'pi-headphones', iconColor: '#0284c7' },
     ],
   },
-};
+];
 
 function DynamicHeroWord({ product }: { product: Product | undefined }) {
   const { t } = useTranslation();
@@ -138,14 +82,14 @@ function HoverScrollModules({
   productId,
   color,
   isHovered,
-  isHindi,
 }: {
   productId: string;
   color: string;
   isHovered: boolean;
-  isHindi: boolean;
 }) {
-  const items = HERO_CARD_MODULES[productId]?.[isHindi ? 'hi' : 'en'] ?? [];
+  const { t } = useTranslation();
+  const rawItems = t(`heroCardModules.${productId}`, { ns: 'catalog', returnObjects: true });
+  const items = Array.isArray(rawItems) ? (rawItems as string[]) : [];
   const loopItems = [...items, ...items];
 
   return (
@@ -208,8 +152,7 @@ interface HeroProps {
 }
 
 export default function Hero({ products, onOpenProduct }: HeroProps) {
-  const { t, i18n } = useTranslation();
-  const isHindi = i18n.language?.startsWith('hi');
+  const { t } = useTranslation();
   const [headlineIdx, setHeadlineIdx] = useState<number>(0);
   const [chipSteps, setChipSteps] = useState<number[]>([0, 0, 0, 0]);
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
@@ -256,83 +199,23 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
     });
   };
 
-  const floatingChipSlots = isHindi
-    ? [
-        {
-          pos: 'left-[2%] 2xl:left-[6%] top-[19%]',
-          delay: 0,
-          items: [
-            { label: 'पेपरलेस कामकाज', icon: 'pi-check-circle', iconColor: '#059669' },
-            { label: 'बिना Excel झंझट', icon: 'pi-sync', iconColor: '#0284c7' },
-            { label: 'सिंगल साइन-ऑन (SSO)', icon: 'pi-key', iconColor: '#4f46e5' },
-          ],
-        },
-        {
-          pos: 'right-[2%] 2xl:right-[6%] top-[18%]',
-          delay: 0.9,
-          items: [
-            { label: 'AI-आधारित अलर्ट्स', icon: 'pi-sparkles', iconColor: '#4f46e5' },
-            { label: 'डुप्लीकेट बिल जांच', icon: 'pi-shield', iconColor: '#059669' },
-            { label: 'स्मार्ट बजट अनुमान', icon: 'pi-chart-line', iconColor: '#d97706' },
-          ],
-        },
-        {
-          pos: 'left-[3%] 2xl:left-[9%] top-[50%]',
-          delay: 0.5,
-          items: [
-            { label: 'मोबाइल + वेब पोर्टल', icon: 'pi-mobile', iconColor: '#0284c7' },
-            { label: 'GPS + फेस हाज़िरी', icon: 'pi-map-marker', iconColor: '#059669' },
-            { label: 'तुरंत अप्रूवल इनबॉक्स', icon: 'pi-bolt', iconColor: '#d97706' },
-          ],
-        },
-        {
-          pos: 'right-[3%] 2xl:right-[9%] top-[48%]',
-          delay: 1.4,
-          items: [
-            { label: 'भारतीय नियम तैयार', icon: 'pi-verified', iconColor: '#d97706' },
-            { label: 'पूरा ऑडिट ट्रेल', icon: 'pi-lock', iconColor: '#4f46e5' },
-            { label: '24/7 सपोर्ट टीम', icon: 'pi-headphones', iconColor: '#0284c7' },
-          ],
-        },
-      ]
-    : [
-        {
-          pos: 'left-[2%] 2xl:left-[6%] top-[19%]',
-          delay: 0,
-          items: [
-            { label: 'Paperless Workflows', icon: 'pi-check-circle', iconColor: '#059669' },
-            { label: 'Zero Excel Exports', icon: 'pi-sync', iconColor: '#0284c7' },
-            { label: 'Single Sign-On (SSO)', icon: 'pi-key', iconColor: '#4f46e5' },
-          ],
-        },
-        {
-          pos: 'right-[2%] 2xl:right-[6%] top-[18%]',
-          delay: 0.9,
-          items: [
-            { label: 'AI Error Alerts', icon: 'pi-sparkles', iconColor: '#4f46e5' },
-            { label: 'Duplicate Bill Check', icon: 'pi-shield', iconColor: '#059669' },
-            { label: 'Smart Forecasting', icon: 'pi-chart-line', iconColor: '#d97706' },
-          ],
-        },
-        {
-          pos: 'left-[3%] 2xl:left-[9%] top-[50%]',
-          delay: 0.5,
-          items: [
-            { label: 'Mobile + Web Portal', icon: 'pi-mobile', iconColor: '#0284c7' },
-            { label: 'GPS + Face Attendance', icon: 'pi-map-marker', iconColor: '#059669' },
-            { label: '1-Tap Approvals', icon: 'pi-bolt', iconColor: '#d97706' },
-          ],
-        },
-        {
-          pos: 'right-[3%] 2xl:right-[9%] top-[48%]',
-          delay: 1.4,
-          items: [
-            { label: 'GST, TDS & GFR Ready', icon: 'pi-verified', iconColor: '#d97706' },
-            { label: 'Full Audit Trail', icon: 'pi-lock', iconColor: '#4f46e5' },
-            { label: '24/7 Rollout Support', icon: 'pi-headphones', iconColor: '#0284c7' },
-          ],
-        },
-      ];
+  const rawFloatingChipLabels = t('heroFloatingChips', { ns: 'catalog', returnObjects: true });
+  const chipLabelGroups = Array.isArray(rawFloatingChipLabels)
+    ? (rawFloatingChipLabels as string[][])
+    : [];
+
+  const floatingChipSlots = HERO_CHIP_SLOTS.map((slot, slotIdx) => {
+    const labels = chipLabelGroups[slotIdx] ?? [];
+    return {
+      pos: slot.pos,
+      delay: slot.delay,
+      items: slot.icons.map((iconMeta, itemIdx) => ({
+        label: labels[itemIdx] ?? '',
+        icon: iconMeta.icon,
+        iconColor: iconMeta.iconColor,
+      })),
+    };
+  });
 
   return (
     <section id="hero" className="relative overflow-hidden">
@@ -373,7 +256,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
                 repeat: Infinity,
                 ease: 'easeInOut',
               }}
-              className="hero-grid-tile absolute w-[64px] h-[64px]"
+              className="hero-grid-tile absolute w-16 h-16"
               style={{
                 left: `calc(50% - 32px + ${tile.col * 64}px)`,
                 top: `${tile.row * 64}px`,
@@ -539,7 +422,6 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
                     productId={product.id}
                     color={product.color}
                     isHovered={isDesktop && isHovered}
-                    isHindi={Boolean(isHindi)}
                   />
                 </motion.button>
               </div>

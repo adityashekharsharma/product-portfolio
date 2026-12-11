@@ -1,0 +1,458 @@
+{
+  "heroFloatingChips": [
+    ["Paperless Workflows", "Zero Excel Exports", "Single Sign-On (SSO)"],
+    ["AI Error Alerts", "Duplicate Bill Check", "Smart Forecasting"],
+    ["Mobile + Web Portal", "GPS + Face Attendance", "1-Tap Approvals"],
+    ["GST, TDS & GFR Ready", "Full Audit Trail", "24/7 Rollout Support"]
+  ],
+  "heroCardModules": {
+    "school-erp": [
+      "CMS Website & Role-Based Access",
+      "School Registration & OIS Setup",
+      "NOC, Recognition & Fee Regulation",
+      "School Mapping, Merger & Closure",
+      "Infrastructure, Hostel & Transport",
+      "E-Attendance Apps (Online & Offline)",
+      "E-Service Book, ACR & Payroll",
+      "Admissions, Welfare & Online TC",
+      "Class 9 & 11 OTP-Locked Exams",
+      "Procurement, Grants & DSC Approvals"
+    ],
+    "iums": [
+      "Single Sign-On & Global Search",
+      "Admissions & Seat Counseling",
+      "Cutoff & Vacant Seat Analytics",
+      "College Affiliation & Inspections",
+      "Academic Masters & Course Setup",
+      "Student & Faculty Mobile Portals",
+      "Hostel & Campus Infrastructure",
+      "HR, Finance, Vouchers & Store"
+    ],
+    "finance": [
+      "Maker & Checker Approvals",
+      "Office & Cost Center Ledgers",
+      "Receipt, Payment & Journal Vouchers",
+      "Department Payment & PO Tracking",
+      "Inventory, Stock & Transfers",
+      "Bank Reconciliation & Tally Import",
+      "GSTR-1/2/3B, TDS 194Q & e-Invoice",
+      "Audit Trail & Cash-Flow Alerts"
+    ],
+    "hr-bridge": [
+      "Sanctioned vs. Working Posts",
+      "Regular, Contract & Daily Rosters",
+      "Automated Monthly Salary Run",
+      "GPF, NPS & Pension Ledgers",
+      "Increments & Time-Scale Promotion",
+      "RTI, Grievances & Legal Cases",
+      "Asset Return & Estate Tracking",
+      "HR Bridge AI Chat Assistant"
+    ]
+  },
+  "keyHighlights": {
+    "school-erp": [
+      {
+        "title": "State-to-School Governance",
+        "detail": "Role-based control across state, district, block, Sankul & school panels."
+      },
+      {
+        "title": "4 Dedicated Field Mobile Apps",
+        "detail": "Hamare Shikshak, VTP, Outsource & Shramodaya apps with face-ID & GPS logs."
+      },
+      {
+        "title": "E-Service Book, ACR & Transfers",
+        "detail": "Paperless appraisals, probation, compassionate appointments & promotions."
+      },
+      {
+        "title": "OTP Exams & Mission One Click",
+        "detail": "Class 9 & 11 OTP-locked marks, scholarship DBT & direct e-payments."
+      }
+    ],
+    "iums": [
+      {
+        "title": "Single Sign-On Portal Bridge",
+        "detail": "Unified login linking University, Affiliated Colleges, Students & Finance."
+      },
+      {
+        "title": "Counselling, Cutoffs & CLC Merit",
+        "detail": "Live sanctioned vs. admitted ratios, vacancy alerts & internal branch sliding."
+      },
+      {
+        "title": "Digital Affiliation & GPS Inspections",
+        "detail": "Online college registration, committee inspection uploads & final approvals."
+      },
+      {
+        "title": "SOR Civil Works, LMS & Exams",
+        "detail": "BOQ/E-MB/RA billing, hostel mess, open-book exams & research thesis flow."
+      }
+    ],
+    "finance": [
+      {
+        "title": "Maker-Checker Approval Controls",
+        "detail": "Configurable voucher limits with mandatory remarks & full change audit logs."
+      },
+      {
+        "title": "Ledgers, POs & Stock Valuation",
+        "detail": "Receipt, Payment, Contra & Journal entries synced with weighted-average inventory."
+      },
+      {
+        "title": "1-Click Tally & Bank Statement Import",
+        "detail": "Direct bank reconciliation with custom office, DDO & cost-center mapping."
+      },
+      {
+        "title": "GSTR-1/2/3B, TDS 194Q & e-Invoice",
+        "detail": "Automated statutory tax compliance, Copilot ledger lookup & overrun alerts."
+      }
+    ],
+    "hr-bridge": [
+      {
+        "title": "Sanctioned vs. Working Rosters",
+        "detail": "Live headcount visibility across regular, contract, deputation & daily posts."
+      },
+      {
+        "title": "Automated Payroll, GPF & Pension",
+        "detail": "Monthly salary runs, increments, time-scale promotions & travel claim desk."
+      },
+      {
+        "title": "RTI, Legal Cases & Internal Audit",
+        "detail": "Escalation-tracked grievances, review meetings & exit asset clearances."
+      },
+      {
+        "title": "Built-In HR Bridge AI Assistant",
+        "detail": "Instant employee self-service answers for leave balance, payslips & PF."
+      }
+    ]
+  },
+  "moduleCatalog": {
+    "school-erp": [
+      {
+        "shortLabel": "Core & Admin",
+        "items": [
+          { "name": "Dashboard", "brief": "Real-time overview & planning metrics" },
+          { "name": "CMS Management", "brief": "Official website notices & public portal" },
+          { "name": "User Management", "brief": "Role-based access across state to school" },
+          { "name": "Panel & Set up", "brief": "School and office OIS panel configuration" },
+          { "name": "Master Data", "brief": "Common location, office & HR master data" },
+          { "name": "Administrative Module", "brief": "Departmental workflows & admin setup" },
+          { "name": "Circulars and Orders", "brief": "Digital department circulars & notices" },
+          { "name": "User Manual", "brief": "Step-by-step guides at every level" },
+          { "name": "IT Ticket Resolution", "brief": "Support request logging & resolution" }
+        ]
+      },
+      {
+        "shortLabel": "School & Infrastructure",
+        "items": [
+          { "name": "School Directory", "brief": "Statewide verified school registry" },
+          { "name": "Directory", "brief": "Central portal directory & lookup" },
+          { "name": "School Registration & Verification", "brief": "Registration & school data checks" },
+          { "name": "Sankul Creation & Mapping", "brief": "Cluster setup & school linking" },
+          { "name": "School Merger", "brief": "Merger records & admin updates" },
+          { "name": "School Separation & Closure", "brief": "Separation, closure & inactive logs" },
+          { "name": "Office & Institute Registration", "brief": "Offices & educational institutes setup" },
+          { "name": "NOC Management", "brief": "No Objection Certificate approvals" },
+          { "name": "School Recognition System", "brief": "Recognition applications & reviews" },
+          { "name": "Fee Regulation System", "brief": "Fee structure tracking & review" },
+          { "name": "Surplus Management", "brief": "Surplus staff tracking & placement" },
+          { "name": "School Inspection & Monitoring", "brief": "Inspections, findings & follow-ups" },
+          { "name": "School-Level Meetings (VC)", "brief": "Online video conferences with officials" },
+          { "name": "School-Level Data Collection", "brief": "Structured digital data collection" },
+          { "name": "School Grant Fund Management", "brief": "Grant releases & fund utilization" },
+          { "name": "Budget Planning & Dashboard", "brief": "Budget preparation & summaries" },
+          { "name": "School Infrastructure", "brief": "Buildings, classrooms, labs & assets" },
+          { "name": "New Construction", "brief": "New buildings, wings & lab construction" },
+          { "name": "Building Safety & Compliance", "brief": "Safety checks & compliance logs" },
+          { "name": "Maintenance Request Management", "brief": "Repair tracking to completion" },
+          { "name": "Building & Equipment Inventory", "brief": "Inventories of buildings & gear" },
+          { "name": "Room Allocation & Optimisation", "brief": "Classroom occupancy & free spaces" },
+          { "name": "Utilities Management", "brief": "Electricity, water & energy monitoring" },
+          { "name": "Procurement Management", "brief": "School purchase workflows & buying" },
+          { "name": "School-Level Request (RFP / GeM)", "brief": "RFP & GeM purchase requisitions" },
+          { "name": "Mission One Click", "brief": "Direct electronic payment release" },
+          { "name": "DSC Management", "brief": "Digital signature certificate setup" },
+          { "name": "School Processes Management", "brief": "Core school operational processes" },
+          { "name": "School Transport Management", "brief": "Routes, buses & transport tracking" },
+          { "name": "Special School Management", "brief": "Special school categories & amenities" },
+          { "name": "Teacher & Classroom Management", "brief": "Class, section & subject mapping" },
+          { "name": "School Security Management", "brief": "Security staff & campus protection" },
+          { "name": "Alumni Management", "brief": "Former student outreach & records" }
+        ]
+      },
+      {
+        "shortLabel": "Employee & HR",
+        "items": [
+          { "name": "Employee Directory", "brief": "Staff lookup & office roster" },
+          { "name": "Employee Registration & Verification", "brief": "Service verification & onboarding" },
+          { "name": "E-Attendance", "brief": "Digital staff attendance monitoring" },
+          { "name": "Transfer Management", "brief": "Transfer requests, approvals & orders" },
+          { "name": "Leave Management", "brief": "Leave applications & approval flow" },
+          { "name": "Guest Faculty Management System", "brief": "Guest teacher records & engagement" },
+          { "name": "Vocational Management", "brief": "Vocational trainer & activity logs" },
+          { "name": "New Cadre Appointment System", "brief": "Designated cadre onboarding & joining" },
+          { "name": "Outsource Employee", "brief": "Outsourced staff admin records" },
+          { "name": "Outsource Project Management", "brief": "Project-based outsourced staffing" },
+          { "name": "Probation Management", "brief": "Probation completion & extensions" },
+          { "name": "Compassion Management", "brief": "Compassionate appointment workflows" },
+          { "name": "Grievance Management", "brief": "Staff complaints & resolution tracking" },
+          { "name": "Payroll Management", "brief": "Salary, allowances & deductions" },
+          { "name": "E-Service Book System", "brief": "Digital service history & documents" },
+          { "name": "Annual Confidential Report (ACR)", "brief": "Yearly performance report & review" },
+          { "name": "Annual Property Return (APR)", "brief": "Yearly employee property filing" },
+          { "name": "Shramodaya School Management", "brief": "Staff & admin for Shramodaya schools" },
+          { "name": "Promotion Management", "brief": "Promotions & service record updates" },
+          { "name": "Employee ID Card System", "brief": "Digital staff ID generation" },
+          { "name": "Retirement & Separation", "brief": "Exit workflows & final separation" },
+          { "name": "Higher Designation Counselling", "brief": "Counselling & choice-filling system" },
+          { "name": "Gradation Module", "brief": "Seniority & employee gradation lists" },
+          { "name": "Training & Awards Management", "brief": "Training participation & recognition" },
+          { "name": "Teacher Recruitment System", "brief": "Applications, merit & officer desk" },
+          { "name": "Medical Bill Reimbursement", "brief": "Online claims & multi-level check" }
+        ]
+      },
+      {
+        "shortLabel": "Students, Exams & Apps",
+        "items": [
+          { "name": "Student Directory", "brief": "Statewide student record registry" },
+          { "name": "Student Admission", "brief": "New enrollment & admission entry" },
+          { "name": "Student ID Card", "brief": "Verified student ID card generation" },
+          { "name": "Student Promotion", "brief": "Grade-to-grade class promotions" },
+          { "name": "Student Attendance", "brief": "Daily classroom attendance logs" },
+          { "name": "Online Transfer Certificate", "brief": "Online TC request & issuance" },
+          { "name": "Child Tracking System", "brief": "Uninterrupted child continuity log" },
+          { "name": "Student Achievement Tracking", "brief": "Milestones & progress tracking" },
+          { "name": "Parents Management", "brief": "Linked parent & guardian records" },
+          { "name": "Academic Management", "brief": "Academics, calendar & curriculum" },
+          { "name": "Timetable Creation & Management", "brief": "Class timetables & scheduling" },
+          { "name": "Syllabus & Lesson Planning", "brief": "Syllabus guides & teacher plans" },
+          { "name": "Assessment & Reporting", "brief": "Student evaluations & report cards" },
+          { "name": "Special Academic Interventions", "brief": "Extra academic support tracking" },
+          { "name": "Learning Resource Repository", "brief": "Organized study material access" },
+          { "name": "Career Guidance & Test Prep", "brief": "Career support & practice exams" },
+          { "name": "Sports Management System", "brief": "Sports participation & event logs" },
+          { "name": "Community & Discussion Forums", "brief": "Shared school & student discussions" },
+          { "name": "Scheme Management", "brief": "Eligibility & welfare benefit rules" },
+          { "name": "Scholarship Management", "brief": "Scholarship claims, review & payout" },
+          { "name": "Textbook Management", "brief": "Book demand & stock distribution" },
+          { "name": "Uniform Management", "brief": "Uniform demand & delivery records" },
+          { "name": "Tablet Payment Reimbursement", "brief": "Direct tablet reimbursement flow" },
+          { "name": "Asset Schemes (Laptop / Cycle)", "brief": "Laptop & cycle benefit distribution" },
+          { "name": "Hostel, Mess & Mid-Day Meal", "brief": "Hostel stay, mess & MDM tracking" },
+          { "name": "Exam Management (Classes 9 & 11)", "brief": "OTP-locked marks, admit cards & results" },
+          { "name": "Hamare Shikshak App", "brief": "Face-ID + GPS attendance & grievances" },
+          { "name": "VTP Manpower App", "brief": "Geo-tagged trainer duty & photo proof" },
+          { "name": "Outsource Manpower App", "brief": "GPS/photo attendance, salary & leave" },
+          { "name": "Shramodaya Manpower App", "brief": "Staff attendance, photo proof & leave" }
+        ]
+      }
+    ],
+    "iums": [
+      {
+        "shortLabel": "Governance & Admin",
+        "items": [
+          { "name": "Admission & Cutoff Dashboard", "brief": "Live intake tracking & cutoff charts" },
+          { "name": "All Required Master Pages", "brief": "Location, degree, HRMS & grant masters" },
+          { "name": "User Management", "brief": "Single sign-on roles & org units" },
+          { "name": "College Directory", "brief": "University & affiliated college registry" },
+          { "name": "College Affiliation Management", "brief": "Registration, inspection & committee sign-off" },
+          { "name": "File Management & Tracking", "brief": "Digital file movement & approvals" },
+          { "name": "RTI Management", "brief": "RTI applications & deadline tracking" },
+          { "name": "Grievance Management", "brief": "Complaint filing, review & resolution" },
+          { "name": "Legal Case Management", "brief": "Litigation records & compliance alerts" },
+          { "name": "Policy & Compliance Management", "brief": "Institutional rules & regulatory audits" },
+          { "name": "Service Desk Management", "brief": "Department support tickets & SLA logs" },
+          { "name": "Content Management & Federation", "brief": "Portal CMS & federated college pages" },
+          { "name": "Networking & Communication", "brief": "Circulars, alerts & multi-channel notices" },
+          { "name": "Essential Services Management", "brief": "Core campus utilities & daily operations" }
+        ]
+      },
+      {
+        "shortLabel": "Academics & Exams",
+        "items": [
+          { "name": "Programme Management", "brief": "Degree levels, branches & specializations" },
+          { "name": "Academics", "brief": "Subjects, curriculum & academic calendar" },
+          { "name": "Timetable Management", "brief": "Class schedules & lecture allocation" },
+          { "name": "LMS", "brief": "Learning portal & digital coursework" },
+          { "name": "Exam Management", "brief": "Exam forms, admit cards & scheduling" },
+          { "name": "Open Book Examination", "brief": "Online open-book question & submission flow" },
+          { "name": "Evaluation & Grading", "brief": "Digital marks review & grade publishing" },
+          { "name": "Convocation Management", "brief": "Graduating cohorts & convocation setup" },
+          { "name": "Thesis Management", "brief": "Research thesis submission & evaluation" },
+          { "name": "Certificate Management", "brief": "Auto-generated PDF certificates & logs" },
+          { "name": "Research & Grants Management", "brief": "Grant categories, schemes & funding tracking" }
+        ]
+      },
+      {
+        "shortLabel": "Students & Finance",
+        "items": [
+          { "name": "Student Directory", "brief": "Centralized university student profiles" },
+          { "name": "Admission Management", "brief": "Counselling, CLC merit, sliding & docs" },
+          { "name": "Student Management", "brief": "Enrollment, lifecycle & status tracking" },
+          { "name": "Student Feedback Management", "brief": "Course, faculty & campus feedback" },
+          { "name": "Student Activities & Clubs", "brief": "Societies, clubs & cultural tracking" },
+          { "name": "Scholarship & DBT Management", "brief": "Scheme eligibility & direct benefit payout" },
+          { "name": "Training & Placement Management", "brief": "Recruiter drives & student placements" },
+          { "name": "Sports Management", "brief": "Inter-college tournaments & sports trials" },
+          { "name": "Health Services Management", "brief": "Campus medical care & health records" },
+          { "name": "Alumni Management", "brief": "Graduated student network & outreach" },
+          { "name": "Event & Ticketing Management", "brief": "University events & digital passes" },
+          { "name": "Budget & Finance", "brief": "Budget allocation, locks & fund utilization" },
+          { "name": "Fee Management", "brief": "Fee structure, adjustments & online receipts" },
+          { "name": "Bill Management & Tracking", "brief": "RA bills, deductions & milestone releases" },
+          { "name": "Endowment Management", "brief": "Endowment funds & donor account ledgers" }
+        ]
+      },
+      {
+        "shortLabel": "HR, Campus & Apps",
+        "items": [
+          { "name": "Employee Directory", "brief": "Onboarding, verification & E-Service Book" },
+          { "name": "Recruitment Management", "brief": "Applications, panels & joining orders" },
+          { "name": "Leave Management", "brief": "Leave balances, queue & approvals" },
+          { "name": "Payroll Management", "brief": "Salary runs, TA, medical & allowances" },
+          { "name": "Career Advancement", "brief": "APAR self-assessment & appraisals" },
+          { "name": "Visiting Faculty Management", "brief": "Guest faculty courses, roster & billing" },
+          { "name": "Trainer Development Management", "brief": "Training nominations, sessions & feedback" },
+          { "name": "Civil Infrastructure Management", "brief": "SOR, BOQ, E-MB, tenders & RA bills" },
+          { "name": "Inventory", "brief": "Procurement requests, store & opening stock" },
+          { "name": "Hostel Management", "brief": "Allotment, mess feedback & visitor register" },
+          { "name": "Estate Management", "brief": "Land, building ownership & property records" },
+          { "name": "Residential Allocation", "brief": "Campus quarters & staff housing management" },
+          { "name": "Fleet Management (Transport)", "brief": "University buses, routes & schedules" },
+          { "name": "Security Management", "brief": "In/out gate logs & campus safety" },
+          { "name": "Student & Faculty Mobile Apps", "brief": "GPS attendance, timetables, results & fees" }
+        ]
+      }
+    ],
+    "finance": [
+      {
+        "shortLabel": "Accounting & Setup",
+        "items": [
+          { "name": "Accounting Head & Schemes", "brief": "Chart of accounts & fund setup" },
+          { "name": "HSN/SAC Creation", "brief": "Tax classification codes & slabs" },
+          { "name": "Ledger & Opening Balance", "brief": "Ledger creation & opening balance entry" },
+          { "name": "Ledger to Office Mapping", "brief": "Office & branch ledger assignments" },
+          { "name": "Cost Center Process", "brief": "Department cost-center tracking & links" },
+          { "name": "Voucher Category & Access Rights", "brief": "Voucher head mapping & role limits" },
+          { "name": "Master Data & Tally Import", "brief": "Bulk master & Tally transaction migration" },
+          { "name": "Office & Group Ledger Details", "brief": "Office-wise & group ledger directories" },
+          { "name": "Accounting Book & Voucher Series", "brief": "Book settings, features & auto numbering" },
+          { "name": "Verification, Alerts & Process Flow", "brief": "Maker-checker workflows & overrun alerts" },
+          { "name": "Print Templates", "brief": "Configurable voucher & invoice formats" },
+          { "name": "Company, Office & Bank Setup", "brief": "Company profile, office levels & banks" },
+          { "name": "User Management & Role-Feature", "brief": "RBAC permissions & MFA user creation" },
+          { "name": "Audit Logs & Login History", "brief": "Timestamped create, edit & delete history" },
+          { "name": "Financial Year & Currency", "brief": "Fiscal periods, currency & security setup" },
+          { "name": "Tour & Location Masters", "brief": "Country-to-office hierarchy & tour setup" },
+          { "name": "Notification Management", "brief": "System alerts & approval reminders" },
+          { "name": "AI-Assisted Accounting (Copilot)", "brief": "Ledger hints, invoice scan & forecasts" }
+        ]
+      },
+      {
+        "shortLabel": "Vouchers & POs",
+        "items": [
+          { "name": "Receipt Voucher", "brief": "Collections & inward receipt posting" },
+          { "name": "Payment Voucher", "brief": "Approved payouts with maker-checker limits" },
+          { "name": "Contra Voucher", "brief": "Cash-to-bank intra-fund transfers" },
+          { "name": "Journal Voucher", "brief": "Accrual & non-cash journal entries" },
+          { "name": "State Adjustment Voucher", "brief": "Inter-unit & state-level adjustments" },
+          { "name": "Department Payment Request", "brief": "Dept sanction intake & approval remarks" },
+          { "name": "Payment Invoice Request", "brief": "Vendor bill intake & pre-audit check" },
+          { "name": "Payment Type & Party Mapping", "brief": "Payee creation & payment head linking" },
+          { "name": "Payment Request Tracking Report", "brief": "Live request status & bottleneck log" },
+          { "name": "Purchase Order (PO)", "brief": "Budget-checked order issuance" },
+          { "name": "Purchase Order Receiving", "brief": "PO delivery & goods receipt logging" },
+          { "name": "Purchase Order Receiving Report", "brief": "PO fulfillment & pending delivery sheet" },
+          { "name": "Sale Voucher & Credit Note", "brief": "Sales billing & return credit entries" },
+          { "name": "Purchase Voucher & Debit Note", "brief": "Vendor bills & return debit adjustments" }
+        ]
+      },
+      {
+        "shortLabel": "Inventory & Banking",
+        "items": [
+          { "name": "Stock Unit Type & Unit", "brief": "Measurement units & item categories" },
+          { "name": "Stock Item & Standard Cost", "brief": "Item catalog, standard cost & rate master" },
+          { "name": "Item to Office Mapping", "brief": "Office-wise stock SKU assignment" },
+          { "name": "Stock Opening Entry", "brief": "Initial stock balance & valuation setup" },
+          { "name": "Stock Journal", "brief": "Internal stock issues, assembly & logs" },
+          { "name": "Physical Stock Verification", "brief": "Stock audit counts & discrepancy posting" },
+          { "name": "Closing Stock Adjustment", "brief": "Period-end closing stock valuation" },
+          { "name": "Goods Transfer (Inward / Outward)", "brief": "Inter-office & branch stock transfers" },
+          { "name": "Bank Statement Template & Import", "brief": "Custom bank template mapping & upload" },
+          { "name": "Bank Reconciliation", "brief": "Statement matching & unreconciled alerts" },
+          { "name": "Stock Summary Average Rate", "brief": "Weighted average-rate valuation report" },
+          { "name": "Sales & Purchase of Inventory", "brief": "Inventory movement & turnover analytics" },
+          { "name": "Stock Register & Item Vouchers", "brief": "Full stock ledger & item-wise voucher list" }
+        ]
+      },
+      {
+        "shortLabel": "Reports & Tax",
+        "items": [
+          { "name": "Financial Analytics Dashboard", "brief": "Real-time budgets, spend & cashflow KPIs" },
+          { "name": "Day Book", "brief": "Daily consolidated transaction book" },
+          { "name": "Receipt & Payment Report", "brief": "Cash inflow vs outflow summary" },
+          { "name": "Cash Bank Book", "brief": "Office-wise cash & bank balances" },
+          { "name": "Voucher Register & Group List", "brief": "Voucher directory, multi-print & stats" },
+          { "name": "Ledger Columnar & Summary", "brief": "Columnar, transaction & group reports" },
+          { "name": "Alphabetical Ledger Balance", "brief": "Quick A–Z ledger balance directory" },
+          { "name": "Trial Balance", "brief": "Verified debit/credit trial summary" },
+          { "name": "Profit & Loss", "brief": "Income, expenditure & net surplus report" },
+          { "name": "Balance Sheet", "brief": "Statutory assets & liabilities statement" },
+          { "name": "Outstanding & Aging Reports", "brief": "Age-wise dues & custom ledger aging" },
+          { "name": "GSTR-1, GSTR-2 & GSTR-3B", "brief": "Auto-compiled GST return summaries" },
+          { "name": "TDS-GST Compliance", "brief": "GST TDS deductions & monthly filings" },
+          { "name": "TDS 194Q", "brief": "Threshold-tracked vendor purchase TDS" },
+          { "name": "e-Invoice & e-Way Bill", "brief": "Tax-compliant PDF, Excel & CSV exports" },
+          { "name": "Scheme Transaction Report", "brief": "Scheme-wise grant & budget utilization" },
+          { "name": "Cost Center Report", "brief": "Cost-center expenditure & variance log" },
+          { "name": "Deleted Voucher Audit", "brief": "Deleted voucher trace for compliance" },
+          { "name": "Last Transaction Date", "brief": "Dormant ledger & activity audit report" }
+        ]
+      }
+    ],
+    "hr-bridge": [
+      {
+        "shortLabel": "Workforce & Admin",
+        "items": [
+          { "name": "Organization Management", "brief": "Standard Info, transactions & org reports" },
+          { "name": "Personal Management", "brief": "Employee rosters, service info & reports" },
+          { "name": "Admin", "brief": "Administration masters, flows & reports" },
+          { "name": "Utility", "brief": "Portal utility & operational transactions" },
+          { "name": "Circular", "brief": "Official circulars, memos & standard info" },
+          { "name": "Public Relation", "brief": "Public relations records, PR flows & reports" }
+        ]
+      },
+      {
+        "shortLabel": "Payroll & Accounts",
+        "items": [
+          { "name": "PayRoll Accounting", "brief": "Salary runs, standard info & payroll reports" },
+          { "name": "Financial Accounting", "brief": "Accounting masters, entries & audit reports" },
+          { "name": "GPF & Pension Accounts", "brief": "GPF, pension ledgers, claims & reports" },
+          { "name": "Balance Sheet", "brief": "Establishment balance sheet & statements" },
+          { "name": "Budget", "brief": "Budget transactions, allocations & reports" },
+          { "name": "REFUND (MPONLINE)", "brief": "MPOnline portal refund tracking & processing" },
+          { "name": "Finance Help Desk", "brief": "Dedicated employee finance support desk" }
+        ]
+      },
+      {
+        "shortLabel": "Governance & Review",
+        "items": [
+          { "name": "Right To Information Act", "brief": "RTI tracking, responses & statutory reports" },
+          { "name": "Employee Grievances", "brief": "Grievance transactions & resolution reports" },
+          { "name": "Internal Audit", "brief": "Audit transactions, paras & compliance reports" },
+          { "name": "Legal", "brief": "Legal case info, proceedings & reports" },
+          { "name": "Review Meeting", "brief": "Annual Plan, Finance, Est. & meeting logs" },
+          { "name": "EM Review Meeting", "brief": "Executive EM review meeting dashboard" }
+        ]
+      },
+      {
+        "shortLabel": "Projects, Assets & AI",
+        "items": [
+          { "name": "Estate Management", "brief": "Estate quarters, transactions & reports" },
+          { "name": "Materials Management", "brief": "Stock info, material issues & reports" },
+          { "name": "Construction Projects", "brief": "Civil works info, progress & reports" },
+          { "name": "Architecture", "brief": "Architectural drawings, info & reports" },
+          { "name": "PMIS", "brief": "Project Management Info System & reports" },
+          { "name": "HR Bridge AI Assistant", "brief": "Instant leave, PF & salary slip chat help" }
+        ]
+      }
+    ]
+  }
+}

@@ -37,8 +37,7 @@ export default function ProductShowcaseStrip({
   products,
   onOpenProduct,
 }: ProductShowcaseStripProps) {
-  const { t, i18n } = useTranslation();
-  const isHindi = Boolean(i18n.language?.startsWith('hi'));
+  const { t } = useTranslation();
   const suites = products.slice(0, 4);
 
   return (
@@ -49,9 +48,7 @@ export default function ProductShowcaseStrip({
             <div>
               <span className="mono-badge ms-badge">
                 <span className="ms-badge-dot" />
-                {t('msShowcase.badge', {
-                  defaultValue: isHindi ? '4 मुख्य प्लेटफॉर्म्स' : '4 Core Platforms',
-                })}
+                {t('msShowcase.badge')}
               </span>
               <h2 className="heading">
                 <SplitTextHeading lines={[{ text: t('msShowcase.heading') }]} />

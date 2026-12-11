@@ -1,6 +1,11 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import {
+  SUPPORTED_LANGUAGES,
+  resolveActiveLanguage,
+  type SupportedLangCode,
+} from '../i18n';
 import type { ThemeMode } from '../types/product';
 import './Navbar.css';
 
@@ -36,13 +41,19 @@ export default function Navbar({
   const [scrolled, setScrolled] = useState<boolean>(false);
   const [open, setOpen] = useState<boolean>(false);
   const [productsMenuOpen, setProductsMenuOpen] = useState<boolean>(false);
+  const [langMenuOpen, setLangMenuOpen] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const langRef = useRef<HTMLDivElement | null>(null);
 
-  const currentLang = i18n.language?.startsWith('hi') ? 'hi' : 'en';
-  const toggleLanguage = (lang: 'en' | 'hi') => {
+  const currentLang = resolveActiveLanguage(i18n.resolvedLanguage ?? i18n.language);
+  const activeLangMeta =
+    SUPPORTED_LANGUAGES.find((entry) => entry.code === currentLang) ?? SUPPORTED_LANGUAGES[0];
+
+  const selectLanguage = (lang: SupportedLangCode) => {
     if (lang !== currentLang) {
       i18n.changeLanguage(lang);
     }
+    setLangMenuOpen(false);
   };
 
   useEffect(() => {
@@ -56,9 +67,22 @@ export default function Navbar({
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setProductsMenuOpen(false);
       }
+      if (langRef.current && !langRef.current.contains(e.target as Node)) {
+        setLangMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setProductsMenuOpen(false);
+        setLangMenuOpen(false);
+      }
     };
     document.addEventListener('mousedown', onClickOutside);
-    return () => document.removeEventListener('mousedown', onClickOutside);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onClickOutside);
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, []);
 
   const goSection = (id: string) => {
@@ -197,42 +221,98 @@ export default function Navbar({
 
         {/* Right Controls */}
         <div className="navbar-actions">
-          <div
-            className="navbar-lang-group"
-            role="group"
-            aria-label="Language selector"
-          >
-            {(['en', 'hi'] as const).map((lng) => {
-              const isSelected = currentLang === lng;
-              return (
-                <button
-                  key={lng}
-                  type="button"
-                  onClick={() => toggleLanguage(lng)}
-                  className="navbar-lang-btn"
-                  style={{
-                    backgroundColor: isSelected ? 'var(--pill-bg)' : 'transparent',
-                    color: isSelected ? 'var(--pill-ink)' : 'var(--ink-secondary)',
-                  }}
-                >
-                  {lng === 'en' ? 'EN' : 'हिं'}
-                </button>
-              );
-            })}
-          </div>
+          <div ref={langRef} className="navbar-lang-wrap">
+            <div className="navbar-utility-dock">
+              <button
+                type="button"
+                onClick={() => {
+                  setLangMenuOpen((v) => !v);
+                  setProductsMenuOpen(false);
+                }}
+                aria-haspopup="listbox"
+                aria-expanded={langMenuOpen}
+                aria-label={t('nav.changeLanguage')}
+                title={t('nav.changeLanguage')}
+                className={`navbar-lang-trigger ${langMenuOpen ? 'navbar-lang-trigger--open' : ''}`}
+              >
+                <i className="pi pi-globe navbar-lang-globe-icon" aria-hidden="true" />
+                <span className="navbar-lang-code">{activeLangMeta.shortLabel}</span>
+                <i
+                  className={`pi pi-chevron-down navbar-lang-chevron ${
+                    langMenuOpen ? 'navbar-lang-chevron--open' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
 
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-            title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-            className="navbar-theme-btn"
-          >
-            <i className={`pi ${theme === 'light' ? 'pi-moon' : 'pi-sun'} text-xs`} />
-            <span className="font-mono-tag hidden sm:inline uppercase tracking-wider">
-              {theme === 'light' ? t('nav.dark') : t('nav.light')}
-            </span>
-          </button>
+              <span className="navbar-utility-sep" aria-hidden="true" />
+
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+                title={theme === 'light' ? t('nav.dark') : t('nav.light')}
+                className="navbar-theme-btn"
+              >
+                <i className={`pi ${theme === 'light' ? 'pi-moon' : 'pi-sun'} navbar-theme-icon`} />
+              </button>
+            </div>
+
+            <AnimatePresence>
+              {langMenuOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                  transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                  role="listbox"
+                  aria-label={t('nav.languageLabel')}
+                  className="navbar-lang-menu"
+                >
+                  <div className="navbar-lang-menu-header">
+                    <span className="navbar-lang-menu-header-left">
+                      <i className="pi pi-globe" aria-hidden="true" />
+                      <span>{t('nav.languageLabel')}</span>
+                    </span>
+                    <span className="navbar-lang-menu-count">{SUPPORTED_LANGUAGES.length}</span>
+                  </div>
+
+                  <div className="navbar-lang-options-list">
+                    {SUPPORTED_LANGUAGES.map((lng) => {
+                      const isSelected = lng.code === currentLang;
+                      return (
+                        <button
+                          key={lng.code}
+                          type="button"
+                          role="option"
+                          aria-selected={isSelected}
+                          onClick={() => selectLanguage(lng.code)}
+                          className={`navbar-lang-option ${
+                            isSelected ? 'navbar-lang-option--active' : ''
+                          }`}
+                        >
+                          <span className="navbar-lang-option-left">
+                            <span className="navbar-lang-badge">{lng.shortLabel}</span>
+                            <span className="navbar-lang-option-text">
+                              <span className="navbar-lang-native">{lng.nativeLabel}</span>
+                              <span className="navbar-lang-region">{lng.regionLabel}</span>
+                            </span>
+                          </span>
+                          <span className="navbar-lang-status" aria-hidden="true">
+                            {isSelected ? (
+                              <i className="pi pi-check navbar-lang-check" />
+                            ) : (
+                              <i className="pi pi-arrow-up-right navbar-lang-hover-arrow" />
+                            )}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
 
           <button
             onClick={() => goSection('contact')}
@@ -261,7 +341,7 @@ export default function Navbar({
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="navbar-drawer nav-pill rounded-3xl shadow-xl"
+            className="navbar-drawer rounded-3xl shadow-xl"
           >
             <div className="navbar-drawer-body">
               <div className="navbar-drawer-products-section">

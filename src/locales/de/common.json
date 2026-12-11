@@ -1,0 +1,776 @@
+{
+  "nav": {
+    "products": "Produkte",
+    "sectors": "Bereiche",
+    "howItWorks": "So funktioniert's",
+    "whySaral": "Warum Saral",
+    "contact": "Kontakt",
+    "exploreAll": "Alle Produkte ansehen",
+    "dark": "Dunkel",
+    "light": "Hell",
+    "requestDemo": "Demo anfragen",
+    "languageLabel": "Sprache",
+    "changeLanguage": "Sprache ändern",
+    "sublinks": {
+      "school-erp": { "label": "Schulverwaltung", "sub": "Schulen, Lehrkräfte & 4 Apps" },
+      "iums": { "label": "Hochschul-Portal", "sub": "55+ Campus-Module & SSO" },
+      "finance": { "label": "Finanzen & Budget", "sub": "KI-Konten, Steuern & Lager" },
+      "hr-bridge": { "label": "HR Bridge", "sub": "Personal, Akten & Gehalt" }
+    }
+  },
+  "hero": {
+    "badge": "Enterprise ERP Suite · 4 vernetzte Plattformen",
+    "titlePrefix": "Eine Plattform für",
+    "titleBeforeWord": "",
+    "titleSuffix": "im Alltag.",
+    "words": {
+      "school-erp": "Schulbetrieb",
+      "iums": "Hochschulen",
+      "finance": "Finanzen",
+      "hr-bridge": "HR & Gehalt"
+    },
+    "subtitle": "Ersetzen Sie verstreute Tools und Excel-Listen durch eine zentrale, mobile Plattform – für klare Abläufe, Live-Einblicke und schnelle Freigaben.",
+    "exploreCta": "Produkte entdecken",
+    "bookCta": "Demo buchen"
+  },
+  "trustBar": {
+    "eyebrow": "Im Großeinsatz bewährt",
+    "headingLine1": "Vertraut über Branchen hinweg.",
+    "headingLine2": "Bereit für Wachstum.",
+    "metrics": [
+      { "value": "14+", "label": "Einsatzbereiche" },
+      { "value": "240+", "label": "Live-Module" },
+      { "value": "4", "label": "Komplett-Suites" }
+    ],
+    "clusters": [
+      {
+        "id": "education",
+        "tabLabel": "Bildung & Sport",
+        "title": "Von der Grundschule bis zur Universität.",
+        "description": "Steuern Sie Zulassungen, Online-Prüfungen, Schulzulassungen und Sportverbände sicher und in Echtzeit über ein Portal.",
+        "accent": "#4f46e5",
+        "icon": "pi-graduation-cap"
+      },
+      {
+        "id": "agri",
+        "tabLabel": "Forst, Agrar & Molkerei",
+        "title": "Klare Nachverfolgung vom Feld bis ins Lager.",
+        "description": "Digitalisieren Sie Saatgutdaten, Baumschulen, GPS-gestützte Forsteinsätze und die tägliche Milcherfassung.",
+        "accent": "#059669",
+        "icon": "pi-globe"
+      },
+      {
+        "id": "finance",
+        "tabLabel": "Finanzen & Personal",
+        "title": "Prüfsichere Konten und automatische Abrechnung.",
+        "description": "Mit Vier-Augen-Prinzip, Schutz vor doppelten Rechnungen, klaren Stellenplänen und sauberer Steuerprüfung.",
+        "accent": "#0284c7",
+        "icon": "pi-wallet"
+      },
+      {
+        "id": "governance",
+        "tabLabel": "Verwaltung & Betrieb",
+        "title": "Voller Überblick für Behörden und Betriebe.",
+        "description": "Behalten Sie Rechtsfälle, digitale Arbeitsfreigaben, GPS-Kontrollen und Anlagen jederzeit sauber im Blick.",
+        "accent": "#e11d48",
+        "icon": "pi-shield"
+      }
+    ],
+    "sectors": [
+      "Schulwesen",
+      "Hochschulen",
+      "Forst & E-Baumschule",
+      "Öffentliche Finanzen",
+      "Personal & Gehalt",
+      "Molkereigenossenschaften",
+      "Agrar & Saatgut",
+      "Anlagenverwaltung",
+      "Rechtsfälle",
+      "Digitale Freigaben",
+      "GPS-Tracking",
+      "Sportverbände",
+      "Öffentliche Betriebe",
+      "Wachsende Unternehmen"
+    ],
+    "liveWorkflow": "Live-Ablauf",
+    "prevDomain": "Vorheriger Bereich",
+    "nextDomain": "Nächster Bereich",
+    "workflowScenes": {
+      "education": {
+        "steps": ["Anmeldung", "Gebühr & Prüfung", "Ergebnis bereit"],
+        "suites": [
+          { "title": "Schulverwaltung", "detail": "Präsenz, Pläne & Gebühren", "badge": "98+ Module" },
+          { "title": "Hochschul-Portal", "detail": "Zulassung, Prüfung & Zeugnis", "badge": "55+ Module" },
+          { "title": "Sportverbände", "detail": "Auswahl & Turnier-Tracking", "badge": "Vernetzt" }
+        ]
+      },
+      "agri": [
+        { "title": "Saatgut-Tracking", "detail": "Chargenprüfung, Laborcheck & Feldverteilung", "badge": "Geprüft" },
+        { "title": "Forst & E-Baumschule", "detail": "Pflanzenbestand & GPS-Flächenbuch", "badge": "GPS-Sync" },
+        { "title": "Molkerei-Erfassung", "detail": "Milchannahme, Fettcheck & Auszahlung", "badge": "Täglich" }
+      ],
+      "finance": [
+        { "title": "Finanzen & Budget", "detail": "Belege & Doppel-Rechnungs-Check", "badge": "64+ Module" },
+        { "title": "Vier-Augen-Freigabe", "detail": "Jeder Schritt sauber protokolliert", "badge": "Prüfsicher" },
+        { "title": "HR Bridge", "detail": "Gehalt direkt aus Arbeitszeit", "badge": "25+ Module" }
+      ],
+      "governance": [
+        { "title": "Digitale Arbeitserlaubnis", "badge": "Geprüft" },
+        { "title": "Rechtsfall-Management", "badge": "Fristen-Alarm" },
+        { "title": "Anlagen & GPS-Tracking", "badge": "Live-Standort" }
+      ]
+    }
+  },
+  "howItWorks": {
+    "badge": "Flexible Architektur",
+    "titleLine1": "Einzeln nutzbar,",
+    "titleLine2": "oder als starkes Gesamtsystem.",
+    "subtitle": "Starten Sie mit einer Lösung für eine Abteilung – oder verbinden Sie später alle Bereiche nahtlos miteinander.",
+    "pillars": [
+      {
+        "num": "01",
+        "tag": "Eigenständig",
+        "title": "Unabhängige Plattformen",
+        "description": "Jedes Produkt funktioniert für sich allein. Nutzen Sie gezielt nur Schul-ERP, Hochschul-Portal, Finanzen oder HR Bridge.",
+        "chips": ["Klare Einrichtung", "Schneller Start", "Abteilungsbereit"]
+      },
+      {
+        "num": "02",
+        "tag": "Vernetzt",
+        "title": "Alles in einem System",
+        "description": "Verbinden Sie Lohnbuchhaltung direkt mit Finanzkonten, Bankabgleich und Tally über ein zentrales Login.",
+        "chips": ["HR + Finanzen Sync", "Tally & Bank-API", "Einzel-Login (SSO)"]
+      },
+      {
+        "num": "03",
+        "tag": "Prüfsicher",
+        "title": "Regeln & Compliance",
+        "description": "Gebaut für klare Standards: mit Vier-Augen-Freigabe, OTP-Schutz und lückenlosem Änderungsprotokoll.",
+        "chips": ["Steuern & Belege", "Vier-Augen-Prinzip", "Voller Audit-Log"]
+      }
+    ],
+    "stage": {
+      "modularHeading": "MODULARER START",
+      "ready": "BEREIT",
+      "active": "Aktiv",
+      "unifiedHeading": "VERNETZTER DATENFLUSS",
+      "liveSync": "SSO · LIVE SYNC",
+      "auditHeading": "AUDIT & COMPLIANCE",
+      "auditPolicy": "RECHT · STEUERN · LOG",
+      "makerCheckerTitle": "Vier-Augen & OTP-Protokoll",
+      "verified": "100% Geprüft",
+      "modules": [
+        { "name": "Schul-ERP", "stat": "4 Kernbereiche", "color": "#818cf8" },
+        { "name": "Hochschul-Portal", "stat": "52+ Module", "color": "#fbbf24" },
+        { "name": "Finanzen & Budget", "stat": "Steuer- & Kontenfit", "color": "#34d399" },
+        { "name": "HR Bridge", "stat": "23 Module", "color": "#c084fc" }
+      ],
+      "flowNodes": [
+        { "label": "Bildungsportal", "sub": "Präsenz & Gebührendaten", "icon": "pi-building" },
+        { "label": "Finanzen & Budget", "sub": "Automatische Belege & Konten", "icon": "pi-wallet" },
+        { "label": "HR & Gehalt", "sub": "Lohnlauf & Vorsorge-Sync", "icon": "pi-users" }
+      ],
+      "complianceRows": [
+        { "label": "Budget- & Zahlungsfreigabe", "pct": "100%" },
+        { "label": "Steuer- & Meldeberichte bereit", "pct": "98%" },
+        { "label": "Lückenloses Änderungsprotokoll", "pct": "100%" }
+      ]
+    }
+  },
+  "msShowcase": {
+    "badge": "4 Kernplattformen",
+    "heading": "Für jede Einrichtung & Abteilung",
+    "subtitle": "Wählen Sie eine Plattform, um direkt zu ihren Modulen, Abläufen und der Video-Vorschau zu springen.",
+    "learnMore": "Module ansehen"
+  },
+  "showcase": {
+    "badge": "Produkterlebnis",
+    "title": "Jede Plattform direkt im Einsatz.",
+    "subtitle": "Erleben Sie geführte Einblicke in Schulen, Hochschulen, Buchhaltung und HR – oder binden Sie eigene Videos ein.",
+    "playTour": "Auto-Tour",
+    "pauseTour": "Pause",
+    "walkthroughLabel": "Geführte Tour",
+    "viewModulesCta": "Alle Module unten ansehen",
+    "suites": {
+      "school-erp": {
+        "steps": [
+          {
+            "title": "Schul-Setup & Zulassung",
+            "description": "Schulen anlegen, Anerkennungen prüfen und Gebühren transparent steuern.",
+            "screenHeading": "Schulregistrierung & Gebühren-Desk",
+            "badge": "Schulbehörde",
+            "actionSummary": "Zulassung und Gebührenstruktur zur Freigabe bereit.",
+            "actionStatus": "Geprüft",
+            "cards": [
+              { "label": "Schul-Zuordnung", "meta": "Bezirk & Verbund", "icon": "pi-building" },
+              { "label": "Gebührenregeln", "meta": "Klar dokumentiert", "icon": "pi-receipt" },
+              { "label": "Freigaben", "meta": "Mehrstufige Prüfung", "icon": "pi-verified" }
+            ]
+          },
+          {
+            "title": "Mobile Präsenz",
+            "description": "Tägliche Anwesenheit für Lehrkräfte und Klassen – auch offline per App.",
+            "screenHeading": "Live- & Offline-Anwesenheit",
+            "badge": "App-verknüpft",
+            "actionSummary": "Morgenpräsenz von Team und Klassen sauber synchronisiert.",
+            "actionStatus": "Live synchron",
+            "cards": [
+              { "label": "Lehrkräfte-App", "meta": "GPS-Check-in", "icon": "pi-mobile" },
+              { "label": "Offline-Speicher", "meta": "Sync bei Netz", "icon": "pi-cloud-upload" },
+              { "label": "Eltern-Info", "meta": "Direkte Status-Meldung", "icon": "pi-bell" }
+            ]
+          },
+          {
+            "title": "Gebühren & Zeugnisse",
+            "description": "Beiträge online einziehen und digitale Abgangszeugnisse per Klick erstellen.",
+            "screenHeading": "Digitale Quittungen & Abgangsbelege",
+            "badge": "Papierlos",
+            "actionSummary": "Konto abgeglichen und digitales Dokument sauber ausgestellt.",
+            "actionStatus": "Erledigt",
+            "cards": [
+              { "label": "Online-Zahlung", "meta": "Sofort-Quittung", "icon": "pi-credit-card" },
+              { "label": "Fördermittel", "meta": "Direkte Auszahlung", "icon": "pi-wallet" },
+              { "label": "Online-Urkunde", "meta": "PDF mit QR-Code", "icon": "pi-file-check" }
+            ]
+          }
+        ]
+      },
+      "iums": {
+        "steps": [
+          {
+            "title": "Zulassung & Plätze",
+            "description": "Ranglisten, Vergaberunden und freie Kapazitäten live im Überblick.",
+            "screenHeading": "Zentrale Studienplatz-Vergabe",
+            "badge": "Campus-Flow",
+            "actionSummary": "Platzvergabe über alle angeschlossenen Fakultäten abgeschlossen.",
+            "actionStatus": "Vergeben",
+            "cards": [
+              { "label": "Kurswahl", "meta": "Campus-Portal", "icon": "pi-list-check" },
+              { "label": "Auswahlgrenzen", "meta": "Klare Regel-Logik", "icon": "pi-sliders-h" },
+              { "label": "Belegprüfung", "meta": "Digitale Prüfung", "icon": "pi-verified" }
+            ]
+          },
+          {
+            "title": "Campus & Einzel-Login",
+            "description": "Hochschulen, Fakultäten und Prüfer sicher mit einem Login vernetzen.",
+            "screenHeading": "Fakultätsverwaltung & Single Sign-On",
+            "badge": "Multi-Campus SSO",
+            "actionSummary": "Alle Standorte arbeiten sicher unter einer einheitlichen Anmeldung.",
+            "actionStatus": "Verbunden",
+            "cards": [
+              { "label": "Globale Suche", "meta": "Schnellzugriff", "icon": "pi-search" },
+              { "label": "Begehungen", "meta": "Digitales Protokoll", "icon": "pi-clipboard" },
+              { "label": "Studienpläne", "meta": "Module & Credits", "icon": "pi-sitemap" }
+            ]
+          },
+          {
+            "title": "Prüfungen & Abschlüsse",
+            "description": "Prüfungen planen, Noten auswerten und geprüfte Nachweise veröffentlichen.",
+            "screenHeading": "Prüfungsauswertung & Zeugnisarchiv",
+            "badge": "Prüfsicher",
+            "actionSummary": "Notenprüfung bestätigt und digitales Archiv aktualisiert.",
+            "actionStatus": "Freigegeben",
+            "cards": [
+              { "label": "Zulassungen", "meta": "QR-geprüft", "icon": "pi-id-card" },
+              { "label": "Notenberechnung", "meta": "Schnitt & Moderation", "icon": "pi-calculator" },
+              { "label": "Zeugnisversand", "meta": "Digital signiert", "icon": "pi-graduation-cap" }
+            ]
+          }
+        ]
+      },
+      "finance": {
+        "steps": [
+          {
+            "title": "Doppel-Beleg-Prüfung",
+            "description": "Erkennt doppelte Lieferantenrechnungen automatisch vor der Auszahlung.",
+            "screenHeading": "Schutz vor Doppelzahlungen",
+            "badge": "Smart Guard",
+            "actionSummary": "Eingehende Rechnung geprüft – keine doppelte Buchung gefunden.",
+            "actionStatus": "Geprüft",
+            "cards": [
+              { "label": "Belegerfassung", "meta": "Nach Kostenstelle", "icon": "pi-file-edit" },
+              { "label": "Duplikat-Scan", "meta": "Beleg- & Steuer-Check", "icon": "pi-shield" },
+              { "label": "Budget-Limit", "meta": "Sofortige Prüfung", "icon": "pi-wallet" }
+            ]
+          },
+          {
+            "title": "Vier-Augen-Freigabe",
+            "description": "Klare rollenbasierte Prüfung mit vollständiger Historie für jeden Beleg.",
+            "screenHeading": "Mehrstufige Zahlungsfreigabe",
+            "badge": "Prüfsicher",
+            "actionSummary": "Zahlungsanweisung durch Prüfer mit Zeitstempel freigegeben.",
+            "actionStatus": "Freigegeben",
+            "cards": [
+              { "label": "Entwurf", "meta": "Mit Rechnungsbeleg", "icon": "pi-user-edit" },
+              { "label": "Prüfer-Check", "meta": "Digitale Signatur", "icon": "pi-check-square" },
+              { "label": "Audit-Log", "meta": "Unveränderlich", "icon": "pi-lock" }
+            ]
+          },
+          {
+            "title": "Konten & Bankabgleich",
+            "description": "Kontoauszüge abgleichen, Steuern prüfen und Tally-Daten übernehmen.",
+            "screenHeading": "Hauptbuch, Steuern & Bankabgleich",
+            "badge": "Steuerfit",
+            "actionSummary": "Monatsabschlüsse mit Bankdaten und Steuerberichten abgeglichen.",
+            "actionStatus": "Abgeglichen",
+            "cards": [
+              { "label": "Journal & Beleg", "meta": "Automatisch verbucht", "icon": "pi-book" },
+              { "label": "Bankabgleich", "meta": "Auszugs-Import", "icon": "pi-sync" },
+              { "label": "Steuern & Abgaben", "meta": "Bereit für Meldung", "icon": "pi-percentage" }
+            ]
+          }
+        ]
+      },
+      "hr-bridge": {
+        "steps": [
+          {
+            "title": "Stellenplan & Teams",
+            "description": "Soll- und Ist-Besetzung über feste, befristete und externe Kräfte steuern.",
+            "screenHeading": "Aktueller Stellen- & Personalplan",
+            "badge": "HR-Kern",
+            "actionSummary": "Offene Stellen und Versetzungen abteilungsweit aktualisiert.",
+            "actionStatus": "Aktualisiert",
+            "cards": [
+              { "label": "Stellenmatrix", "meta": "Fest & Befristet", "icon": "pi-sitemap" },
+              { "label": "Personalakte", "meta": "Digitale Laufbahn", "icon": "pi-id-card" },
+              { "label": "Urlaubsportal", "meta": "Anträge & Konten", "icon": "pi-calendar" }
+            ]
+          },
+          {
+            "title": "Gehalt nach Anwesenheit",
+            "description": "Übernimmt erfasste Zeiten und Abwesenheiten direkt in die Lohnabrechnung.",
+            "screenHeading": "Monatliche Gehalts- & Abzugsberechnung",
+            "badge": "Ohne Excel",
+            "actionSummary": "Urlaub, Zuschläge und Vorsorgeabzüge sauber berechnet.",
+            "actionStatus": "Berechnet",
+            "cards": [
+              { "label": "Zeit-Übernahme", "meta": "Keine Doppelerfassung", "icon": "pi-clock" },
+              { "label": "Vorsorge & Rente", "meta": "Automatische Abzüge", "icon": "pi-shield" },
+              { "label": "Gehaltsfreigabe", "meta": "Geprüft & gesperrt", "icon": "pi-lock" }
+            ]
+          },
+          {
+            "title": "Auszahlung & Belege",
+            "description": "Bankdateien erzeugen und monatliche Gehaltsnachweise sofort bereitstellen.",
+            "screenHeading": "Gehaltszahlung & Mitarbeiterportal",
+            "badge": "1-Klick-Lauf",
+            "actionSummary": "Bankdatei exportiert und digitale Abrechnungen freigeschaltet.",
+            "actionStatus": "Ausgezahlt",
+            "cards": [
+              { "label": "Bank-Datei", "meta": "Direkter Export", "icon": "pi-building-columns" },
+              { "label": "Lohnbeleg", "meta": "Im Mitarbeiterportal", "icon": "pi-file-pdf" },
+              { "label": "Finanz-Buchung", "meta": "Auto-Übertrag", "icon": "pi-arrows-h" }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "productsSection": {
+    "badge": "Unsere Produkte",
+    "titleLine1": "Durchdachte ERP-Systeme",
+    "titleLine2": "für echten Großbetrieb.",
+    "subtitle": "Wählen Sie unten eine Plattform, um Module, Dashboards, Berichte und mobile Abläufe anzusehen.",
+    "filters": {
+      "all": "Alle",
+      "education": "Bildung",
+      "finance": "Finanzen",
+      "hr": "HR & Gehalt"
+    }
+  },
+  "productCard": {
+    "exploreDetails": "Details ansehen",
+    "exploreNow": "Jetzt ansehen",
+    "requestDemo": "Demo anfragen",
+    "watchFullView": "Video vergrößert ansehen",
+    "watchDemo": "Demo ansehen",
+    "fullView": "Vollbild",
+    "closePreview": "Video schließen",
+    "liveSync": "Live Sync",
+    "activeStatus": "Aktiv",
+    "play": "Start",
+    "pause": "Pause",
+    "keyHighlights": "Wichtigste Vorteile",
+    "hideModules": "Module ausblenden",
+    "showModulesCount": "Alle {{count}} Module anzeigen",
+    "showingOnlyModule": "Ausgewählt: {{title}}",
+    "completeDirectory": "Alle Module im Überblick ({{count}})",
+    "scrollPrev": "Kategorien nach links",
+    "scrollNext": "Kategorien nach rechts",
+    "allModulesCount": "Alle ({{count}})",
+    "schoolMockup": {
+      "portalName": "Schul-Verwaltungsportal",
+      "appsCount": "3 Mobile Apps",
+      "appsHeading": "E-Präsenz-Apps (Online & Offline)",
+      "chips": ["Digitale Personalakte", "Gesicht + GPS Check-in", "Prüfungen Klasse 9 & 11"]
+    },
+    "iumsMockup": {
+      "layers": [
+        { "label": "Zulassung, Studienplätze & Stammdaten", "status": "52 Module" },
+        { "label": "Vergaberunden, Ränge & Prüfungsdaten", "status": "Live-Tracker" },
+        { "label": "Fakultäten, Wohnheime & Bauprojekte", "status": "OTP-gesichert" },
+        { "label": "Stundenplan, Präsenz, Noten & Gehalt", "status": "Mobilbereit" }
+      ]
+    },
+    "financeMockup": {
+      "header": "KI-Assistent · 9-Tab-Analyse",
+      "badge": "Tally-Import",
+      "rows": [
+        { "label": "Buchhaltung, Zahlungen & Bestellungen", "val": "Multi-Standort" },
+        { "label": "Steuerberichte (GSTR-1/2/3B & TDS)", "val": "Konform" },
+        { "label": "Bankabgleich, Bilanz & GuV", "val": "Prüfsicher" }
+      ]
+    },
+    "hrMockup": {
+      "header": "HR Bridge · 23 Module + KI-Hilfe",
+      "badge": "Behörden-fit",
+      "tiles": [
+        { "k": "Stellen & Team", "v": "Planstellen" },
+        { "k": "Gehalt & Rente", "v": "Automatisiert" },
+        { "k": "KI-Assistent", "v": "HR Bridge AI" }
+      ],
+      "footer": "✓ Gehaltsschritte, Anträge, Beschwerden, Liegenschaften & Revision"
+    }
+  },
+  "differentiators": {
+    "badge": "KI-gestützt · Mobilbereit",
+    "titlePrefix": "Klare Entscheidungen auf Desktop",
+    "titleHighlight": " & Mobilgerät.",
+    "subtitle": "Jede Saral-Anwendung prüft Eingaben automatisch auf Fehler und läuft flüssig auf dem Smartphone – ideal für Freigaben unterwegs.",
+    "aiBadge": "Kern-KI",
+    "aiTitle": "Integrierte KI-Prüfung",
+    "aiDesc": "Erkennt doppelte Rechnungen, Abweichungen im Gehaltslauf und ungewöhnliche Zugriffe frühzeitig.",
+    "mobileBadge": "Mobil",
+    "mobileTitle": "Überall mobil einsetzbar",
+    "mobileDesc": "Eigene Apps und mobile Web-Portale für Anwesenheit vor Ort, Gehaltsbelege und schnelle Freigaben.",
+    "tableBadge": "Unser Unterschied",
+    "tableTitle": "Saral vs. klassische ERPs",
+    "tableChip": "Desktop + Mobil",
+    "rows": [
+      { "feature": "Fehlerprüfung & Prognosen", "legacy": "Manuelle Excel-Prüfung", "saral": "Integrierte KI-Warnungen" },
+      { "feature": "Mobile Freigaben & Zugriff", "legacy": "Nur am Büro-PC", "saral": "100% mobil & unterwegs nutzbar" },
+      { "feature": "Abteilungsübergreifend", "legacy": "Getrennte Einzeltools", "saral": "Bildung, Finanzen & HR per SSO" },
+      { "feature": "Compliance & Standards", "legacy": "Komplexe Zusatz-Plugins", "saral": "Steuer- & Prüfregeln ab Werk" }
+    ]
+  },
+  "about": {
+    "reasonsHeadingLine1": "6 Gründe, warum Teams",
+    "reasonsHeadingLine2": "auf Saral vertrauen",
+    "reasons": [
+      { "title": "Von Grund auf prüfsicher", "description": "Entwickelt für klare Steuervorgaben, transparente Buchführung und saubere Audit-Protokolle." },
+      { "title": "KI-Hilfe für Finanzen & HR", "description": "Smarte Hinweise melden doppelte Rechnungen, Lohnabweichungen und unklare Buchungen sofort." },
+      { "title": "Mobile Arbeitsabläufe", "description": "Eigene Apps und mobile Portale für Zeiterfassung, Freigaben und Live-Auswertungen." },
+      { "title": "Keine Datensilos mehr", "description": "Schul-, Hochschul-, Finanz- und HR-Daten greifen direkt ineinander – ganz ohne CSV-Exporte." },
+      { "title": "Einzel-Login & Rollenrechte", "description": "Zentrale Anmeldung mit OTP-Schutz, Mehrfaktor-Login und feinen Zugriffsrechten." },
+      { "title": "Begleitete Einführung", "description": "Komplette Einrichtung, Datenübernahme, Team-Schulung und verlässlicher Support rund um die Uhr." }
+    ],
+    "testimonialsBadge": "Kundenstimmen",
+    "testimonialsTitle": "Für Teams gebaut, die keinen Stillstand dulden.",
+    "testimonialsSubtitle": "Schulen, Hochschulen, Finanzteams und Personalabteilungen steuern ihre tägliche Arbeit mit Saral aus einer Hand.",
+    "testimonialsCta": "Mit unserem Team sprechen",
+    "testimonials": [
+      {
+        "quote": "Vorher lagen Buchhaltung und Gehalt in getrennten Listen. Der Monatsabschluss, der früher Tage dauerte, ist jetzt noch am selben Abend erledigt.",
+        "author": "Finanzleitung",
+        "role": "Öffentlicher Infrastrukturbetrieb · Mehrere Standorte"
+      },
+      {
+        "quote": "Über 10.000 Personalakten und Monatsabrechnungen mit drei Anbietern zu verwalten war mühsam. HR Bridge hat alles an einem Ort gebündelt.",
+        "author": "Personal- & Gehaltsteam",
+        "role": "Öffentliches Unternehmen · 25 Module im Einsatz"
+      },
+      {
+        "quote": "Mit IUMS haben wir Einzel-Login und klare Rollenrechte für alle Fakultäten in weniger als zwei Wochen ausgerollt.",
+        "author": "Hochschulleitung & IT",
+        "role": "Landesuniversität · Campus- & Zulassungssuite"
+      }
+    ]
+  },
+  "faq": {
+    "badge": "Häufige Fragen",
+    "title": "Antworten auf die wichtigsten Fragen vor dem Start.",
+    "subtitle": "Klare Infos zu Einführung, Datenübernahme, Beschaffung und Support.",
+    "cta": "Noch Fragen? Sprechen Sie mit uns",
+    "items": [
+      {
+        "question": "Können wir mit nur einem Produkt starten statt der gesamten Suite?",
+        "answer": "Ja. Schul-ERP, Hochschul-Portal, Finanzen & Budget sowie HR Bridge laufen jeweils eigenständig. Sie starten einfach mit einem Bereich und verbinden später weitere."
+      },
+      {
+        "question": "Unterstützen Sie sowohl Cloud- als auch On-Premise-Betrieb?",
+        "answer": "Ja. Private Einrichtungen wählen oft unsere gemanagte Cloud, während Hochschulen und Behörden das System auch direkt auf eigenen Servern betreiben können."
+      },
+      {
+        "question": "Wie übernehmen wir Daten aus Tally, Excel oder Altsystemen?",
+        "answer": "Finanzen & Budget bietet einen 1-Klick-Tally-Import und Vorlagen für Bankauszüge. Für alle anderen Bereiche übernimmt unser Team den strukturierten Excel-Umzug."
+      },
+      {
+        "question": "Wie laufen Lizenzen und Beschaffung für Firmen vs. öffentliche Stellen?",
+        "answer": "Unternehmen wählen flexible Jahres- oder Mehrjahreslizenzen mit regulärer Rechnung. Öffentliche Einrichtungen nutzen Bestellaufträge, Ausschreibungen oder Rahmenverträge."
+      },
+      {
+        "question": "Gibt es mobilen Zugriff und wie schnell geht der Start?",
+        "answer": "Jede Plattform läuft direkt im mobilen Browser; das Schul-ERP bringt zusätzlich eigene Android-Apps mit. Standard-Cloud-Setups starten meist in wenigen Tagen."
+      }
+    ]
+  },
+  "contact": {
+    "badge": "Jetzt starten",
+    "titleLine1": "Bereit für einen",
+    "titleLine2": "Live-Einblick?",
+    "subtitle": "Sagen Sie uns kurz, welches System für Sie spannend ist – wir zeigen Ihnen alles persönlich in einer Live-Demo.",
+    "namePlaceholder": "Ihr Name *",
+    "emailPlaceholder": "Geschäftliche E-Mail *",
+    "orgPlaceholder": "Einrichtung / Unternehmen *",
+    "selectInterest": "Bereich wählen",
+    "fullSuite": "Gesamte Enterprise Suite",
+    "submit": "Demo anfragen",
+    "success": "Anfrage erhalten! Unser Team meldet sich in Kürze bei Ihnen."
+  },
+  "footer": {
+    "headingLine1": "Gemeinsam den",
+    "headingLine2": "nächsten Schritt gehen.",
+    "description": "Saral entwickelt modulare ERP-Software für Bildung, Finanzen und Personal – flexibel für Cloud und eigene Server.",
+    "cta": "Kontakt aufnehmen",
+    "productsHeading": "Produkte",
+    "navigationHeading": "Navigation",
+    "status": "Alle Systeme laufen stabil",
+    "copyright": "Alle Rechte vorbehalten."
+  },
+  "detail": {
+    "backToProducts": "Zurück zu allen Produkten",
+    "switchProduct": "Produkt wechseln:",
+    "productOverview": "Produktübersicht",
+    "exploreNow": "Jetzt ansehen",
+    "scheduleWalkthrough": "Live-Demo planen",
+    "interactiveExplorer": "Module entdecken",
+    "coreModulesTitle": "Kernmodule in {{name}}",
+    "coreModulesSub": "Klicken Sie links auf ein Modul, um tägliche Aufgaben, Freigaben und Belege anzusehen.",
+    "moduleLabel": "Modul",
+    "productionReady": "● Einsatzbereit",
+    "requestWalkthrough": "Demo anfragen",
+    "liveOversight": "Live-Kontrolle",
+    "oversight": {
+      "school-erp": {
+        "title": "Klare Prüfung & Kontrolle in Echtzeit.",
+        "desc": "Von der Gesichtserkennung bei der Zeiterfassung bis zu OTP-gesicherten Prüfungen – jeder Schritt wird sauber verifiziert."
+      },
+      "iums": {
+        "title": "Automatische Checks im laufenden Betrieb.",
+        "desc": "{{name}} prüft Eingänge direkt bei der Erfassung und meldet Abweichungen oder fehlende Freigaben frühzeitig."
+      },
+      "default": {
+        "title": "Smarte Prüfungen & Warnungen dank integrierter KI.",
+        "desc": "{{name}} prüft Eingänge direkt bei der Erfassung und meldet Abweichungen oder fehlende Freigaben frühzeitig."
+      }
+    },
+    "mobileLabelApps": "Mobile Apps",
+    "mobileLabelWeb": "Mobilbereit",
+    "mobileTitle": "Mobile Nutzung",
+    "benefitsLabel": "Vorteile",
+    "benefitsTitle": "Warum diese Lösung",
+    "plansBadge": "Betrieb & Lizenzen",
+    "plansTitle": "Flexible Modelle für jede Größe.",
+    "annualBilling": "Jährlich",
+    "multiYearBilling": "Mehrjährig / Auftrag",
+    "recommended": "Empfohlen",
+    "requestQuote": "Angebot anfragen",
+    "plansFooters": {
+      "school-erp": "✓ Mehrstufiger Schulzugriff · ✓ Online & Offline E-Präsenz · ✓ Bereit für Ausschreibungen",
+      "iums": "✓ Single Sign-On Login · ✓ Hochschule & Fakultäten · ✓ Bereit für Aufträge & Vergabe",
+      "finance": "✓ Tally- & Bankauszug-Import · ✓ Steuern & Audit-Logs · ✓ Klare Prüfprotokolle",
+      "hr-bridge": "✓ Personalakte & Gehalt · ✓ Mehrstufige Behördenstruktur · ✓ Voller Audit-Trail"
+    },
+    "overviewLabel": "Übersicht",
+    "statusActive": "Aktiv",
+    "statusReady": "Bereit",
+    "mobileAppTitle": "Mobile App",
+    "mobileViewTitle": "Mobile Ansicht",
+    "moduleFooterNotes": {
+      "school-erp": "Mehrstufiger Zugriff · Online & Offline Präsenz",
+      "iums": "Single Sign-On · Rollenbasierte Freigaben",
+      "finance": "Vier-Augen-Prinzip · Zeitstempel-Logs",
+      "hr-bridge": "Stellenplan-Kontrolle · Voller Audit-Trail"
+    },
+    "mobileCard": {
+      "school-erp": { "title": "3 Mobile Apps", "sub": "Online & Offline E-Präsenz", "badge": "Gesicht + GPS geprüft" },
+      "iums": { "title": "Studenten- & Dozentenportal", "sub": "Stundenplan, Präsenz & Noten", "badge": "Mobilbereit" },
+      "finance": { "title": "Finanz-Freigaben", "sub": "Rechnungen & Zahlungsfreigabe", "badge": "Prüfsichere Kontrolle" },
+      "hr-bridge": { "title": "Mitarbeiter-Portal", "sub": "Urlaub, Gehalt & Zeiterfassung", "badge": "Self-Service bereit" }
+    },
+    "plans": {
+      "school-erp": [
+        {
+          "name": "Standard",
+          "audience": "Private & freie Schulen",
+          "annualNote": "Jahreslizenz · Cloud-gehostet",
+          "multiyearNote": "Mehrjahres-Tarif · Reguläre Rechnung",
+          "variant": "light",
+          "features": [
+            "Aufnahme, Online-Zeugnisse & Schülerdaten",
+            "Digitale Personalakte & Gehalt",
+            "Gemanagtes Hosting & tägliche Backups",
+            "Begleiteter Start & Ticket-Support"
+          ]
+        },
+        {
+          "name": "Enterprise",
+          "audience": "Schulverbünde & Träger",
+          "annualNote": "Multi-Team-Lizenz · Eigene Einrichtung",
+          "multiyearNote": "Mehrjahres-Support · Priorisierte Updates",
+          "variant": "dark",
+          "features": [
+            "Alle Schul-ERP- & Prüfungsmodule",
+            "Lehrkräfte- & Außendienst-Apps",
+            "Online/Offline Gesicht + GPS Präsenz",
+            "Förderung, Wohnheim, Bus & LMS inklusive",
+            "Prioritäts-Support & fester Ansprechpartner"
+          ]
+        },
+        {
+          "name": "Behörden & Träger",
+          "audience": "Schulbehörden & Landesstellen",
+          "annualNote": "Cloud oder eigene Server (On-Premise)",
+          "multiyearNote": "Beschaffung per Auftrag oder Ausschreibung",
+          "variant": "light",
+          "features": [
+            "Landes- bis Schulebene mit Rollenrechten",
+            "Mehrsprachiges CMS & Rundschreiben",
+            "OTP-gesicherte Prüfungen & Auswahlverfahren",
+            "Eigene Cloud oder On-Premise-Betrieb",
+            "Datenübernahme & Team-Schulungen"
+          ]
+        }
+      ],
+      "iums": [
+        {
+          "name": "Standard",
+          "audience": "Hochschulen & Institute",
+          "annualNote": "Jahreslizenz · Cloud-gehostet",
+          "multiyearNote": "Mehrjahres-Tarif · Reguläre Rechnung",
+          "variant": "light",
+          "features": [
+            "Zulassung, Stundenplan & Lernportal",
+            "Prüfungsplanung & Notenauswertung",
+            "Gemanagtes Hosting & tägliche Backups",
+            "Begleiteter Start & Ticket-Support"
+          ]
+        },
+        {
+          "name": "Enterprise",
+          "audience": "Private Universitäten & Campus-Gruppen",
+          "annualNote": "Multi-Team-Lizenz · Eigene Einrichtung",
+          "multiyearNote": "Mehrjahres-Support · Priorisierte Updates",
+          "variant": "dark",
+          "features": [
+            "Alle 52 Campus- & Fakultätsmodule",
+            "Single Sign-On für alle Portale",
+            "Mobile Portale für Studierende & Lehrende",
+            "Vergabe-Analysen & freie Platz-Warnungen",
+            "Prioritäts-Support & fester Ansprechpartner"
+          ]
+        },
+        {
+          "name": "Behörden & Träger",
+          "audience": "Staatliche Universitäten & Ministerien",
+          "annualNote": "Cloud oder eigene Server (On-Premise)",
+          "multiyearNote": "Beschaffung per Auftrag oder Ausschreibung",
+          "variant": "light",
+          "features": [
+            "Universität + angeschlossene Fakultäten",
+            "Inspektion, Wohnheim & Bauprojekte",
+            "HR, Lager & Finanzen unter einem SSO",
+            "Eigene Cloud oder On-Premise-Betrieb",
+            "Campus-Rollout & Dozenten-Schulung"
+          ]
+        }
+      ],
+      "finance": [
+        {
+          "name": "Standard",
+          "audience": "KMU, Vereine & Kanzleien",
+          "annualNote": "Jahreslizenz · Cloud-gehostet",
+          "multiyearNote": "Mehrjahres-Tarif · Reguläre Rechnung",
+          "variant": "light",
+          "features": [
+            "Kontenplan, Belege & Hauptbuch",
+            "Steuerberichte & Auswertungen",
+            "1-Klick Tally- & Bankauszug-Import",
+            "Begleiteter Start & Ticket-Support"
+          ]
+        },
+        {
+          "name": "Enterprise",
+          "audience": "Unternehmen mit mehreren Standorten",
+          "annualNote": "Multi-Team-Lizenz · Eigene Einrichtung",
+          "multiyearNote": "Mehrjahres-Support · Priorisierte Updates",
+          "variant": "dark",
+          "features": [
+            "Alle 8 Finanz-, Einkaufs- & Lagermodule",
+            "Integrierter KI-Finanzassistent",
+            "Vier-Augen-Prinzip & Kostenstellen",
+            "Automatisierte Steuer- & E-Rechnungsberichte",
+            "Prioritäts-Support & fester Ansprechpartner"
+          ]
+        },
+        {
+          "name": "Behörden & Träger",
+          "audience": "Öffentliche Stellen & Verbände",
+          "annualNote": "Cloud oder eigene Server (On-Premise)",
+          "multiyearNote": "Beschaffung per Auftrag oder Ausschreibung",
+          "variant": "light",
+          "features": [
+            "Abteilungs- & Auszahlungsverfolgung",
+            "Projekt-Budget & Kostenkontrolle",
+            "MFA-Schutz & lückenlose Änderungslogs",
+            "Eigene Cloud oder On-Premise-Betrieb",
+            "Alt-Konten-Übernahme & Schulung"
+          ]
+        }
+      ],
+      "hr-bridge": [
+        {
+          "name": "Standard",
+          "audience": "Wachsende Unternehmen & Teams",
+          "annualNote": "Jahreslizenz · Cloud-gehostet",
+          "multiyearNote": "Mehrjahres-Tarif · Reguläre Rechnung",
+          "variant": "light",
+          "features": [
+            "Personalakte, Urlaub & Präsenz",
+            "Monatlicher Gehaltslauf & Belege",
+            "Rollenrechte & komplettes Audit-Log",
+            "Begleiteter Start & Ticket-Support"
+          ]
+        },
+        {
+          "name": "Enterprise",
+          "audience": "Mittelstand & Konzerne",
+          "annualNote": "Multi-Team-Lizenz · Eigene Einrichtung",
+          "multiyearNote": "Mehrjahres-Support · Priorisierte Updates",
+          "variant": "dark",
+          "features": [
+            "Alle 23 HR-, Gehalts- & Finanzmodule",
+            "Mobiles Self-Service-Portal & Freigaben",
+            "HR Bridge KI-Chat & Erinnerungen",
+            "Stufen, Reisekosten & Anlagen-Tracking",
+            "Prioritäts-Support & fester Ansprechpartner"
+          ]
+        },
+        {
+          "name": "Behörden & Träger",
+          "audience": "Öffentlicher Dienst & Einrichtungen",
+          "annualNote": "Cloud oder eigene Server (On-Premise)",
+          "multiyearNote": "Beschaffung per Auftrag oder Ausschreibung",
+          "variant": "light",
+          "features": [
+            "Soll- vs. Ist-Stellen-Analysen",
+            "Vorsorge, Auskunft & Interne Revision",
+            "Festangestellte, Zeitverträge & Abordnung",
+            "Eigene Cloud oder On-Premise-Betrieb",
+            "Akten-Übernahme & Team-Schulungen"
+          ]
+        }
+      ]
+    }
+  }
+}
