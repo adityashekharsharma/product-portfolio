@@ -50,7 +50,7 @@ export default function Footer({ company, products, onNavigateHome, onOpenProduc
                   <button
                     type="button"
                     onClick={() => onOpenProduct(p.id)}
-                    className="group text-sm text-neutral-300 hover:text-white transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                    className="group text-left text-sm text-neutral-300 hover:text-white transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>{p.shortName}</span>
                     <i className="pi pi-arrow-up-right text-[10px] text-neutral-500 group-hover:text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -74,7 +74,7 @@ export default function Footer({ company, products, onNavigateHome, onOpenProduc
                 <li key={l.id}>
                   <button
                     onClick={() => scrollTo(l.id)}
-                    className="text-sm text-neutral-300 hover:text-white transition-colors cursor-pointer"
+                    className="text-left text-sm text-neutral-300 hover:text-white transition-colors cursor-pointer"
                   >
                     {l.label}
                   </button>

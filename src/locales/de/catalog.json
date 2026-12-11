@@ -1,9 +1,9 @@
 {
   "heroFloatingChips": [
-    ["Papierlose Abläufe", "Ohne Excel-Exporte", "Single Sign-On (SSO)"],
+    ["Papierlose Abläufe", "Ohne Excel-Exporte", "Zentral-Login (SSO)"],
     ["KI-Fehlerwarnungen", "Doppel-Beleg-Check", "Smarte Budget-Prognose"],
     ["Mobil + Web-Portal", "GPS + Gesichts-Check-in", "1-Klick-Freigaben"],
-    ["Prüf- & Steuerfit", "Lückenloser Audit-Log", "24/7 Rollout-Support"]
+    ["Prüf- & Steuerfit", "Lückenlose Prüf-Logs", "24/7 Team-Support"]
   ],
   "heroCardModules": {
     "school-erp": [
@@ -56,7 +56,7 @@
         "detail": "Rollenbasierter Zugriff über Landes-, Bezirks-, Verbund- und Schulportale."
       },
       {
-        "title": "4 eigene Mobile Apps",
+        "title": "4 eigene Mobile-Apps",
         "detail": "Apps für Lehrkräfte, Trainer und Teams mit Gesichts-ID und GPS-Erfassung."
       },
       {

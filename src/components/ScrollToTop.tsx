@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 export default function ScrollToTop() {
+  const { t } = useTranslation();
   const [visible, setVisible] = useState<boolean>(false);
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 180, damping: 28 });
@@ -27,8 +29,8 @@ export default function ScrollToTop() {
         <motion.button
           type="button"
           onClick={scrollToTop}
-          aria-label="Scroll back to top"
-          title="Back to Top"
+          aria-label={t('scrollTop.label')}
+          title={t('scrollTop.title')}
           initial={{ opacity: 0, y: 20, scale: 0.85 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.85 }}

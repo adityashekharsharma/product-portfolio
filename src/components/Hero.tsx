@@ -51,7 +51,7 @@ const HERO_CHIP_SLOTS = [
 ];
 
 function DynamicHeroWord({ product }: { product: Product | undefined }) {
-  const { t } = useTranslation();
+  const { t } = useTranslation(['common', 'catalog']);
   if (!product) return null;
   const word = t(`hero.words.${product.id}`, { defaultValue: product.shortName.toLowerCase() });
   const wordClass = HERO_WORD_CLASS[product.id] ?? 'hero-word-iums';
@@ -69,7 +69,7 @@ function DynamicHeroWord({ product }: { product: Product | undefined }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-          className={`inline-block italic pr-1 ${wordClass}`}
+          className={`inline-block italic hero-dynamic-word ${wordClass}`}
         >
           {word}
         </motion.span>
@@ -87,7 +87,7 @@ function HoverScrollModules({
   color: string;
   isHovered: boolean;
 }) {
-  const { t } = useTranslation();
+  const { t } = useTranslation(['common', 'catalog']);
   const rawItems = t(`heroCardModules.${productId}`, { ns: 'catalog', returnObjects: true });
   const items = Array.isArray(rawItems) ? (rawItems as string[]) : [];
   const loopItems = [...items, ...items];
@@ -152,7 +152,7 @@ interface HeroProps {
 }
 
 export default function Hero({ products, onOpenProduct }: HeroProps) {
-  const { t } = useTranslation();
+  const { t } = useTranslation(['common', 'catalog']);
   const [headlineIdx, setHeadlineIdx] = useState<number>(0);
   const [chipSteps, setChipSteps] = useState<number[]>([0, 0, 0, 0]);
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
@@ -190,6 +190,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
   const heroCards = products.slice(0, 4);
 
   const titleBeforeWord = t('hero.titleBeforeWord', { defaultValue: '' });
+  const titleSuffix = t('hero.titleSuffix', { defaultValue: '' });
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -307,7 +308,7 @@ export default function Hero({ products, onOpenProduct }: HeroProps) {
             <span className="hero-rotating-line">
               {titleBeforeWord && <span>{titleBeforeWord}</span>}
               <DynamicHeroWord product={currentProduct} />
-              <span>{t('hero.titleSuffix')}</span>
+              {titleSuffix && <span>{titleSuffix}</span>}
             </span>
           </motion.h1>
 

@@ -1,11 +1,30 @@
+.contact-section {
+  padding: var(--space-20) var(--space-4);
+}
+
+.contact-grid {
+  gap: var(--space-10);
+}
+
 .contact-section-wash {
   background:
-    radial-gradient(ellipse 35% 45% at 8% 95%, rgba(16, 185, 129, 0.11), transparent 70%),
-    radial-gradient(ellipse 35% 45% at 92% 95%, rgba(99, 102, 241, 0.10), transparent 70%);
+    radial-gradient(
+      ellipse 35% 45% at 8% 95%,
+      rgba(16, 185, 129, 0.11),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 35% 45% at 92% 95%,
+      rgba(99, 102, 241, 0.1),
+      transparent 70%
+    );
 }
 
 .contact-dot-grid {
-  background-image: radial-gradient(var(--border-strong) 1.5px, transparent 1.5px);
+  background-image: radial-gradient(
+    var(--border-strong) 1.5px,
+    transparent 1.5px
+  );
   background-size: 12px 12px;
 }
 
@@ -13,7 +32,9 @@
   background-color: var(--surface-card);
   border: 1px solid var(--border-strong);
   color: var(--ink);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .contact-input::placeholder {
@@ -26,7 +47,9 @@
 
 .contact-dropdown-option {
   background-color: transparent;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .contact-dropdown-option:hover,
@@ -35,7 +58,7 @@
   color: var(--ink) !important;
 }
 
-.contact-dropdown-option[data-selected='true'] {
+.contact-dropdown-option[data-selected="true"] {
   background-color: rgba(99, 102, 241, 0.14);
 }
 
@@ -45,4 +68,30 @@
 
 .contact-subtitle {
   margin-bottom: var(--space-8);
+}
+
+/* Tablet (640px–1023px): tighten vertical spacing so text and form card sit closer */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .contact-section {
+    padding: var(--space-16) var(--space-8);
+  }
+
+  .contact-grid {
+    gap: var(--space-0);
+  }
+
+  .contact-subtitle {
+    margin-bottom: var(--space-5);
+  }
+}
+
+/* Desktop (1024px+) */
+@media (min-width: 1024px) {
+  .contact-section {
+    padding: 7rem var(--space-8);
+  }
+
+  .contact-grid {
+    gap: var(--space-16);
+  }
 }

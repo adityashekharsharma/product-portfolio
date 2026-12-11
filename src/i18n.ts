@@ -63,6 +63,7 @@ i18n
     fallbackLng: 'en',
     supportedLngs: SUPPORTED_LANGUAGES.map((entry) => entry.code),
     load: 'languageOnly',
+    returnEmptyString: true,
     defaultNS: 'common',
     ns: ['common', 'products', 'catalog'],
     detection: {

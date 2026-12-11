@@ -176,7 +176,7 @@ function ProductDemoVideo({
               controls
               preload="metadata"
               poster={variant.poster}
-              aria-label={`${product.shortName} walkthrough video`}
+              aria-label={t('productCard.walkthroughAria', { name: product.shortName })}
               className={`pcard-video-native${variant.variantClass ? ` ${variant.variantClass}` : ''}`}
             >
               {variant.webm && <source src={variant.webm} type="video/webm" />}
@@ -237,7 +237,7 @@ function ProductDemoVideo({
                   className="pcard-lightbox-backdrop"
                   role="dialog"
                   aria-modal="true"
-                  aria-label={`${product.shortName} demo video`}
+                  aria-label={t('productCard.demoVideoAria', { name: product.shortName })}
                   onClick={() => setIsLightboxOpen(false)}
                 >
                   <motion.div
@@ -395,7 +395,7 @@ function ProductDemoVideo({
                 </div>
               </div>
 
-              <div className="pcard-track-row" aria-label="Video chapters">
+              <div className="pcard-track-row" aria-label={t('productCard.chaptersAria')}>
                 {chapters.map((title, cIdx) => {
                   const isPast = cIdx < activeChapterIdx;
                   const isCurrent = cIdx === activeChapterIdx;

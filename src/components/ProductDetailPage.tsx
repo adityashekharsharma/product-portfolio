@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Counter } from './animations';
@@ -49,13 +49,13 @@ function DeviceShowcase({ product }: DeviceShowcaseProps) {
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
           </div>
           <span className="font-mono-tag text-sm text-slate-400">
-            {product.shortName} Â· Workspace
+            {product.shortName} · {t('detail.workspaceLabel')}
           </span>
           <span
             className="font-mono-tag text-[9px] px-2 py-0.5 rounded-full uppercase"
             style={{ backgroundColor: `${product.color}30`, color: '#ffffff' }}
           >
-            Live
+            {t('detail.liveBadge')}
           </span>
         </div>
 
@@ -63,7 +63,7 @@ function DeviceShowcase({ product }: DeviceShowcaseProps) {
           <div className="p-3.5 rounded-xl bg-white/5 border border-white/10">
             <div className="flex items-center justify-between mb-2.5">
               <span className="font-mono-tag text-sm uppercase tracking-wider text-slate-300">
-                {product.category} Â· {t('detail.overviewLabel')}
+                {product.category} · {t('detail.overviewLabel')}
               </span>
               <span className="font-mono-tag text-sm text-emerald-400 uppercase">
                 {t('detail.statusActive')}
@@ -366,7 +366,7 @@ export default function ProductDetailPage({
                   >
                     <span className="font-mono-tag text-sm" style={{ color: 'var(--ink-muted)' }}>
                       {t(`detail.moduleFooterNotes.${product.id}`, {
-                        defaultValue: 'Role-based access Â· Full audit trail',
+                        defaultValue: 'Role-based access · Full audit trail',
                       })}
                     </span>
                     <button

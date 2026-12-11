@@ -92,7 +92,7 @@
   font-size: clamp(1.6rem, 3.8vw, 3.35rem);
   color: #ffffff;
   letter-spacing: 0.01em;
-  line-height: 1.2;
+  line-height: 1.24;
   margin-bottom: var(--space-0);
 }
 
@@ -101,9 +101,24 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
-  column-gap: var(--space-2);
-  margin-top: var(--space-1);
+  column-gap: 0.28em;
+  row-gap: 0.14em;
+  margin-top: 0.16em;
   min-height: 2.45em;
+}
+
+.hero-dynamic-word {
+  padding-right: 0.14em;
+}
+
+html[lang="hi"] .hero-heading {
+  line-height: 1.46 !important;
+}
+
+html[lang="hi"] .hero-rotating-line {
+  column-gap: 0.34em;
+  row-gap: 0.22em;
+  margin-top: 0.24em;
 }
 
 .hero-subtitle {

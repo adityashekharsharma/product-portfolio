@@ -11,6 +11,9 @@
     "requestDemo": "Request Demo",
     "languageLabel": "Language",
     "changeLanguage": "Change language",
+    "switchToDark": "Switch to dark mode",
+    "switchToLight": "Switch to light mode",
+    "toggleMenu": "Toggle navigation menu",
     "sublinks": {
       "school-erp": { "label": "School Management System", "sub": "School, Staff, Student & 4 Apps" },
       "iums": { "label": "University Management", "sub": "55+ Campus Modules & SSO" },
@@ -384,6 +387,9 @@
     "requestDemo": "Request Demo",
     "watchFullView": "Watch video in larger view",
     "watchDemo": "Watch Demo",
+    "walkthroughAria": "{{name}} walkthrough video",
+    "demoVideoAria": "{{name}} demo video",
+    "chaptersAria": "Video chapters",
     "fullView": "Full View",
     "closePreview": "Close video preview",
     "liveSync": "Live Sync",
@@ -468,6 +474,9 @@
     "testimonialsTitle": "Built for teams that can't afford downtime.",
     "testimonialsSubtitle": "Schools, universities, finance teams, and HR departments use Saral to get daily work done without chasing multiple vendors.",
     "testimonialsCta": "Talk to Our Team",
+    "prevTestimonial": "Previous testimonial",
+    "nextTestimonial": "Next testimonial",
+    "showTestimonial": "Show testimonial {{index}}",
     "testimonials": [
       {
         "quote": "Before Saral, our finance ledgers and payroll lived in separate sheets. Month-end reconciliation that took days now wraps up before evening.",
@@ -582,8 +591,10 @@
       "hr-bridge": "✓ Service Book & Payroll Ready · ✓ Multi-Office Hierarchy · ✓ GST, PO & GeM Ready"
     },
     "overviewLabel": "Overview",
+    "workspaceLabel": "Workspace",
     "statusActive": "Active",
     "statusReady": "Ready",
+    "liveBadge": "Live",
     "mobileAppTitle": "Mobile App",
     "mobileViewTitle": "Mobile View",
     "moduleFooterNotes": {
@@ -772,5 +783,9 @@
         }
       ]
     }
+  },
+  "scrollTop": {
+    "label": "Scroll back to top",
+    "title": "Back to Top"
   }
 }

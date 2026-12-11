@@ -121,18 +121,18 @@ export default function App() {
 
   return (
     <div className="bg-black min-h-screen">
+      <Navbar
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        activeProductId={activeProductId}
+        onNavigateHome={navigateHome}
+        onOpenProduct={scrollToProductCard}
+      />
+
       <div
         className="relative z-10 rounded-b-[28px] md:rounded-b-[40px] overflow-x-clip transition-colors duration-300"
         style={{ backgroundColor: 'var(--bg)' }}
       >
-        <Navbar
-          theme={theme}
-          onToggleTheme={toggleTheme}
-          activeProductId={activeProductId}
-          onNavigateHome={navigateHome}
-          onOpenProduct={scrollToProductCard}
-        />
-
         {activeProduct ? (
           <ProductDetailPage
             product={activeProduct}

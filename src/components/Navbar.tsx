@@ -250,7 +250,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={onToggleTheme}
-                aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+                aria-label={theme === 'light' ? t('nav.switchToDark') : t('nav.switchToLight')}
                 title={theme === 'light' ? t('nav.dark') : t('nav.light')}
                 className="navbar-theme-btn"
               >
@@ -326,7 +326,7 @@ export default function Navbar({
             type="button"
             className={`navbar-menu-btn ${open ? 'navbar-menu-btn--open' : ''}`}
             onClick={() => setOpen(!open)}
-            aria-label="Toggle navigation menu"
+            aria-label={t('nav.toggleMenu')}
             aria-expanded={open}
           >
             <i className={`pi ${open ? 'pi-times' : 'pi-bars'}`} aria-hidden="true" />

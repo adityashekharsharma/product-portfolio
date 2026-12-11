@@ -11,6 +11,9 @@
     "requestDemo": "डेमो बुक करें",
     "languageLabel": "भाषा चुनें",
     "changeLanguage": "भाषा बदलें",
+    "switchToDark": "डार्क मोड चालू करें",
+    "switchToLight": "लाइट मोड चालू करें",
+    "toggleMenu": "मेनू खोलें या बंद करें",
     "sublinks": {
       "school-erp": { "label": "स्कूल मैनेजमेंट सिस्टम", "sub": "स्कूल, स्टाफ, छात्र और 4 ऐप्स" },
       "iums": { "label": "यूनिवर्सिटी मैनेजमेंट", "sub": "55+ कैंपस मॉड्यूल्स और SSO" },
@@ -20,9 +23,9 @@
   },
   "hero": {
     "badge": "एंटरप्राइज ERP सूट · 4 एकीकृत प्लेटफॉर्म्स",
-    "titlePrefix": "एक जुड़ा हुआ प्लेटफॉर्म,",
-    "titleBeforeWord": "हर",
-    "titleSuffix": "काम के लिए।",
+    "titlePrefix": "एक सिंगल प्लेटफॉर्म जो संभाले",
+    "titleBeforeWord": "",
+    "titleSuffix": "का पूरा संचालन।",
     "words": {
       "school-erp": "स्कूल",
       "iums": "यूनिवर्सिटी",
@@ -384,6 +387,9 @@
     "requestDemo": "डेमो बुक करें",
     "watchFullView": "वीडियो बड़ी स्क्रीन में देखें",
     "watchDemo": "डेमो वीडियो देखें",
+    "walkthroughAria": "{{name}} डेमो वीडियो",
+    "demoVideoAria": "{{name}} वीडियो प्रिव्यू",
+    "chaptersAria": "वीडियो अध्याय",
     "fullView": "बड़ा करें",
     "closePreview": "बंद करें",
     "liveSync": "लाइव सिंक",
@@ -468,6 +474,9 @@
     "testimonialsTitle": "उन टीमों के लिए बना, जो काम रुकने नहीं दे सकतीं।",
     "testimonialsSubtitle": "स्कूल, यूनिवर्सिटी, फाइनेंस और HR टीमें अलग-अलग वेंडर्स के पीछे भागे बिना रोज़ का काम Saral पर निपटाती हैं।",
     "testimonialsCta": "हमारी टीम से बात करें",
+    "prevTestimonial": "पिछला अनुभव",
+    "nextTestimonial": "अगला अनुभव",
+    "showTestimonial": "अनुभव {{index}} देखें",
     "testimonials": [
       {
         "quote": "Saral से पहले हमारे फाइनेंस लेजर और पेरोल अलग-अलग शीट्स में रहते थे। महीने के अंत का मिलान, जिसमें पहले कई दिन लगते थे, अब शाम से पहले पूरा हो जाता है।",
@@ -582,8 +591,10 @@
       "hr-bridge": "✓ सर्विस बुक और पेरोल के लिए तैयार · ✓ मल्टी-ऑफिस हायरार्की · ✓ GST, PO और GeM सुविधा"
     },
     "overviewLabel": "ओवरव्यू",
+    "workspaceLabel": "वर्कस्पेस",
     "statusActive": "सक्रिय",
     "statusReady": "तैयार",
+    "liveBadge": "लाइव",
     "mobileAppTitle": "मोबाइल ऐप",
     "mobileViewTitle": "मोबाइल व्यू",
     "moduleFooterNotes": {
@@ -772,5 +783,9 @@
         }
       ]
     }
+  },
+  "scrollTop": {
+    "label": "ऊपर जाएं",
+    "title": "ऊपर जाएं"
   }
 }

@@ -77,13 +77,13 @@ export default function ContactSection({ selectedProduct }: ContactSectionProps)
   return (
     <section
       id="contact"
-      className="relative py-20 md:py-28 px-4 sm:px-8 border-t overflow-x-clip contact-section-wash rounded-b-[28px] md:rounded-b-[40px]"
+      className="contact-section relative border-t overflow-x-clip contact-section-wash rounded-b-[28px] md:rounded-b-[40px]"
       style={{
         backgroundColor: 'var(--surface)',
         borderColor: 'var(--border)',
       }}
     >
-      <div className="max-w-360 mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div className="contact-grid max-w-360 mx-auto grid grid-cols-1 lg:grid-cols-12 items-center">
         {/* Left: Clean Editorial Copy + Dot Grid (ss-2 style) */}
         <div className="lg:col-span-5">
           <FadeUp>
@@ -131,7 +131,7 @@ export default function ContactSection({ selectedProduct }: ContactSectionProps)
                   type="text"
                   autoComplete="name"
                   required
-                  aria-label="Your Name"
+                  aria-label={t('contact.namePlaceholder')}
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder={t('contact.namePlaceholder')}

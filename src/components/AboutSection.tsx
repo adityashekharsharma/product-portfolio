@@ -240,7 +240,7 @@ export default function AboutSection() {
                   <button
                     type="button"
                     onClick={prevQuote}
-                    aria-label="Previous testimonial"
+                    aria-label={t('about.prevTestimonial')}
                     className="w-9 h-9 rounded-full flex items-center justify-center shadow-md transition-transform hover:scale-105 cursor-pointer"
                     style={{
                       backgroundColor: 'var(--surface-card)',
@@ -253,7 +253,7 @@ export default function AboutSection() {
                   <button
                     type="button"
                     onClick={nextQuote}
-                    aria-label="Next testimonial"
+                    aria-label={t('about.nextTestimonial')}
                     className="w-9 h-9 rounded-full flex items-center justify-center shadow-md transition-transform hover:scale-105 cursor-pointer"
                     style={{
                       backgroundColor: 'var(--surface-card)',
@@ -268,12 +268,12 @@ export default function AboutSection() {
 
               {/* 3 Pagination Dots centered below card */}
               <div className="flex items-center justify-center gap-2 mt-6">
-                {testimonials.map((t, idx) => (
+                {testimonials.map((item, idx) => (
                   <button
-                    key={t.author}
+                    key={item.author}
                     type="button"
                     onClick={() => setQuoteIdx(idx)}
-                    aria-label={`Show testimonial ${idx + 1}`}
+                    aria-label={t('about.showTestimonial', { index: idx + 1 })}
                     className="h-2 rounded-full transition-all duration-300 cursor-pointer"
                     style={{
                       width: quoteIdx === idx ? 18 : 8,
