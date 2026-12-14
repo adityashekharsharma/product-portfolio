@@ -375,16 +375,14 @@
     if (!allChars.length) return;
     window.gsap.fromTo(
       allChars,
-      { y: 18, opacity: 0, rotateX: -45, scale: 0.9 },
+      { y: 8, opacity: 0 },
       {
         y: 0,
         opacity: 1,
-        rotateX: 0,
-        scale: 1,
-        duration: 0.38,
+        duration: 0.28,
         delay: delay || 0,
-        stagger: staggerStep || 0.022,
-        ease: 'back.out(1.6)',
+        stagger: staggerStep || 0.012,
+        ease: 'power2.out',
         clearProps: 'transform,opacity',
         onComplete: function () {
           restoreList.forEach(function (r) {
@@ -406,23 +404,24 @@
       document.getElementById('hero-dynamic-word'),
       document.getElementById('hero-title-suffix')
     ];
-    animateHeroTextLetters(headingSpans, 0.04, 0.022);
+    animateHeroTextLetters(headingSpans, 0.02, 0.012);
 
-    var tl = window.gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.from('#hero-banner .hero-subtitle', { y: 18, opacity: 0, duration: 0.5, delay: 0.25, clearProps: 'transform,opacity' })
-      .from('#hero-banner .hero-cta-wrap', { y: 16, opacity: 0, duration: 0.45, clearProps: 'transform,opacity' }, '-=0.32')
-      .from('#hero-banner .hero-floating-chip-inner', { scale: 0.85, opacity: 0, duration: 0.45, stagger: 0.08, clearProps: 'transform,opacity' }, '-=0.35');
+    var tl = window.gsap.timeline({ defaults: { ease: 'power2.out' } });
+    tl.from('#hero-banner .hero-subtitle', { y: 12, opacity: 0, duration: 0.42, delay: 0.14, clearProps: 'transform,opacity' })
+      .from('#hero-banner .hero-cta-wrap', { y: 10, opacity: 0, duration: 0.36, clearProps: 'transform,opacity' }, '-=0.26')
+      .from('#hero-banner .hero-floating-chip-inner', { scale: 0.94, opacity: 0, duration: 0.38, stagger: 0.06, clearProps: 'transform,opacity' }, '-=0.3');
 
     var heroCards = Array.prototype.slice.call(banner.querySelectorAll('.hero-rampay-card'));
     var isDesktop = window.innerWidth >= 1024;
+    var cardTilts = [-6, -4.5, -3.5, -2.5];
     heroCards.forEach(function (card, idx) {
       window.gsap.fromTo(
         card,
         {
-          x: isDesktop ? -(340 + idx * 110) : -190,
-          y: idx % 2 === 0 ? 36 : -28,
-          rotation: isDesktop ? -(360 + idx * 45) : -240,
-          scale: 0.72,
+          x: isDesktop ? -72 : -32,
+          y: 22,
+          rotation: isDesktop ? cardTilts[idx % cardTilts.length] : -3,
+          scale: 0.96,
           opacity: 0
         },
         {
@@ -431,8 +430,8 @@
           rotation: 0,
           scale: 1,
           opacity: 1,
-          duration: 0.95,
-          delay: 0.18 + idx * 0.11,
+          duration: 0.62,
+          delay: 0.14 + idx * 0.11,
           ease: 'power3.out',
           clearProps: 'transform,opacity'
         }
@@ -453,7 +452,11 @@
     wordEl.textContent = word;
 
     if (animateChange && hasGsap()) {
-      animateHeroTextLetters([wordEl], 0, 0.032);
+      window.gsap.fromTo(
+        wordEl,
+        { y: 10, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out', clearProps: 'transform,opacity' }
+      );
     }
 
     document.querySelectorAll('[data-hero-card]').forEach(function (card) {
