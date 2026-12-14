@@ -2993,13 +2993,14 @@ html[lang="hi"] .pcard-title {
   background-color: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #ffffff;
-  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 
 .about-reason-card:hover .about-reason-icon {
   background-color: rgba(220, 38, 38, 0.18);
   border-color: rgba(220, 38, 38, 0.48);
   color: #fca5a5;
+  transform: scale(1.06);
 }
 
 .about-reason-title {
@@ -3643,11 +3644,14 @@ html[lang="hi"] .pcard-title {
   align-items: center;
   text-align: center;
   border-radius: 1rem;
-  transition: background-color 0.2s ease, transform 0.25s ease;
+  border: 1px solid transparent;
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .about-reason-card:hover {
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 36px -16px rgba(0, 0, 0, 0.45);
   transform: translateY(-4px);
 }
 

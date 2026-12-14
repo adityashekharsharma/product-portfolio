@@ -1303,21 +1303,37 @@
         }
       });
 
-      var reasons = document.querySelectorAll('.about-reason-card');
+      var reasons = Array.prototype.slice.call(document.querySelectorAll('.about-reason-card'));
       if (reasons.length) {
-        window.gsap.fromTo(
-          reasons,
-          { y: 22, opacity: 0 },
-          {
+        var is3Col = window.innerWidth >= 1024;
+        reasons.forEach(function (card, idx) {
+          var col = idx % 3;
+          var row = Math.floor(idx / 3);
+          var fromVars = is3Col
+            ? {
+                x: col === 0 ? -44 : (col === 2 ? 44 : 0),
+                y: col === 1 ? 18 : 10,
+                scale: col === 1 ? 0.94 : 0.97,
+                opacity: 0,
+                filter: 'blur(6px)'
+              }
+            : { y: 20, opacity: 0, filter: 'blur(5px)' };
+          var delay = is3Col
+            ? (col === 1 ? 0.04 : 0.14) + row * 0.08
+            : idx * 0.07;
+          window.gsap.fromTo(card, fromVars, {
+            x: 0,
             y: 0,
+            scale: 1,
             opacity: 1,
-            duration: 0.5,
-            stagger: 0.08,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: { trigger: reasons[0], start: 'top 92%', once: true }
-          }
-        );
+            filter: 'blur(0px)',
+            duration: 0.56,
+            delay: delay,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity,filter',
+            scrollTrigger: { trigger: reasons[0], start: 'top 90%', once: true }
+          });
+        });
       }
 
       var faqs = document.querySelectorAll('[data-faq-card]');
