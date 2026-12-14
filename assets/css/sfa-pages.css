@@ -64,7 +64,7 @@
   width: 0.42rem;
   height: 0.42rem;
   border-radius: 9999px;
-  background-color: var(--accent, #dc2626);
+  background-color: #dc2626;
   flex-shrink: 0;
 }
 
