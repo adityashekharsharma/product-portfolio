@@ -156,7 +156,9 @@ html[lang="hi"] .hero-rotating-line {
 }
 
 .hero-cta-btn:hover {
-  background-color: #eff6ff;
+  background-color: #111214;
+  color: #ffffff;
+  box-shadow: 0 18px 36px -12px rgba(220, 38, 38, 0.42);
   transform: translateY(-2px);
 }
 
@@ -479,11 +481,11 @@ html[lang="hi"] .hero-rotating-line {
 
 /* Dark Theme Overrides */
 [data-theme="dark"] .trust-section {
-  --trust-eyebrow-bg: rgba(96, 165, 250, 0.12);
-  --trust-eyebrow-border: rgba(96, 165, 250, 0.25);
-  --trust-eyebrow-ink: #60a5fa;
+  --trust-eyebrow-bg: rgba(239, 68, 68, 0.14);
+  --trust-eyebrow-border: rgba(239, 68, 68, 0.28);
+  --trust-eyebrow-ink: #fca5a5;
   --trust-tab-idle: rgba(255, 255, 255, 0.06);
-  --trust-tab-active-bg: #2563eb;
+  --trust-tab-active-bg: #dc2626;
   --trust-tab-active-ink: #ffffff;
   --trust-stage-bg: #0c1324;
   --trust-stage-border: rgba(255, 255, 255, 0.12);
@@ -1569,7 +1571,15 @@ html[lang="hi"] .hero-rotating-line {
   width: 0.42rem;
   height: 0.42rem;
   border-radius: 9999px;
-  background-color: #2563eb;
+  background-color: #dc2626;
+}
+
+.split-heading-accent {
+  color: #dc2626;
+}
+
+[data-theme="dark"] .split-heading-accent {
+  color: #f87171;
 }
 
 .psection-controls-col {
@@ -2954,10 +2964,10 @@ html[lang="hi"] .pcard-title {
 .about-dark-block {
   padding: var(--space-10) var(--space-5);
   background:
-    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(91, 94, 244, 0.22) 0%, transparent 65%),
-    linear-gradient(160deg, #090b14 0%, #0e1326 55%, #070910 100%);
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(220, 38, 38, 0.18) 0%, transparent 65%),
+    linear-gradient(155deg, #0b0d14 0%, #141824 55%, #1d141a 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 32px 72px -24px rgba(10, 12, 24, 0.4);
+  box-shadow: 0 32px 72px -24px rgba(10, 12, 24, 0.45);
 }
 
 .about-reasons-header {
@@ -2983,6 +2993,13 @@ html[lang="hi"] .pcard-title {
   background-color: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #ffffff;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.about-reason-card:hover .about-reason-icon {
+  background-color: rgba(220, 38, 38, 0.18);
+  border-color: rgba(220, 38, 38, 0.48);
+  color: #fca5a5;
 }
 
 .about-reason-title {
@@ -3040,14 +3057,20 @@ html[lang="hi"] .pcard-title {
 }
 
 .testimonial-orb {
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.18) 0%, rgba(99, 102, 241, 0.06) 65%, transparent 100%);
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.14) 0%, rgba(17, 18, 20, 0.05) 65%, transparent 100%);
 }
 
 .testimonial-quote-badge {
-  background-color: #eef0ff;
-  color: #5b5ef4;
-  border: 1px solid rgba(91, 94, 244, 0.18);
-  box-shadow: 0 8px 20px -6px rgba(91, 94, 244, 0.25);
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  box-shadow: 0 8px 20px -6px rgba(220, 38, 38, 0.22);
+}
+
+[data-theme="dark"] .testimonial-quote-badge {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.3);
 }
 
 .about-testimonials-heading {
@@ -3732,6 +3755,12 @@ html[lang="hi"] .pcard-title {
   gap: 0.5rem;
 }
 
+.testimonials-cta-btn:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 14px 28px -10px rgba(220, 38, 38, 0.42);
+}
+
 .testimonials-cta-btn i { font-size: 10px; }
 
 .testimonials-right {
@@ -3805,7 +3834,7 @@ html[lang="hi"] .pcard-title {
   font-size: 0.875rem;
   font-weight: 700;
   flex-shrink: 0;
-  background: linear-gradient(135deg, #5b5ef4, #059669);
+  background: linear-gradient(135deg, #111214, #dc2626);
   color: #ffffff;
 }
 
@@ -3864,7 +3893,7 @@ html[lang="hi"] .pcard-title {
   width: 0.375rem;
   height: 0.375rem;
   border-radius: 9999px;
-  background-color: #4f46e5;
+  background-color: #dc2626;
 }
 
 .faq-cta-btn i { font-size: 0.75rem; }
@@ -3875,7 +3904,7 @@ html[lang="hi"] .pcard-title {
 }
 
 .faq-item-card.is-open {
-  border-color: var(--border-strong);
+  border-color: rgba(220, 38, 38, 0.3);
   box-shadow: var(--shadow-card);
 }
 
@@ -3885,8 +3914,8 @@ html[lang="hi"] .pcard-title {
 }
 
 .faq-item-card.is-open .faq-item-toggle {
-  background-color: var(--pill-bg);
-  color: var(--pill-ink);
+  background-color: #dc2626;
+  color: #ffffff;
   transform: rotate(45deg);
 }
 
@@ -3935,16 +3964,22 @@ html[lang="hi"] .pcard-title {
 
 .contact-badge {
   margin-bottom: 1.25rem;
-  background-color: rgba(124, 58, 237, 0.1);
-  color: #5b21b6;
-  border-color: rgba(124, 58, 237, 0.24);
+  background-color: rgba(220, 38, 38, 0.085);
+  color: #b91c1c;
+  border-color: rgba(220, 38, 38, 0.24);
+}
+
+[data-theme="dark"] .contact-badge {
+  background-color: rgba(239, 68, 68, 0.14);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.3);
 }
 
 .contact-badge-dot {
   width: 0.375rem;
   height: 0.375rem;
   border-radius: 9999px;
-  background-color: #7c3aed;
+  background-color: #dc2626;
 }
 
 .contact-dot-grid {
@@ -4081,6 +4116,12 @@ html[lang="hi"] .pcard-title {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+}
+
+.contact-submit-btn:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 16px 32px -10px rgba(220, 38, 38, 0.42);
 }
 
 .contact-success-pill {

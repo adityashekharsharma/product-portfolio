@@ -508,6 +508,12 @@
   cursor: pointer;
 }
 
+.navbar-cta-btn:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 10px 24px -8px rgba(220, 38, 38, 0.42);
+}
+
 .navbar-cta-arrow {
   display: inline-flex;
   align-items: center;

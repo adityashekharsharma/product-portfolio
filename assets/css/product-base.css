@@ -92,8 +92,8 @@ video {
   --border-strong: rgba(17, 18, 20, 0.15);
   --pill-bg: #111214;
   --pill-ink: #fbfaf8;
-  --accent: #5b5ef4;
-  --accent-soft: rgba(91, 94, 244, 0.1);
+  --accent: #dc2626;
+  --accent-soft: rgba(220, 38, 38, 0.085);
   --green: #059669;
   --amber: #d97706;
   --shadow-card: 0 10px 35px -15px rgba(10, 10, 12, 0.08);
@@ -133,8 +133,8 @@ video {
   --border-strong: rgba(255, 255, 255, 0.16);
   --pill-bg: #ffffff;
   --pill-ink: #07070c;
-  --accent: #8183f4;
-  --accent-soft: rgba(129, 131, 244, 0.14);
+  --accent: #ef4444;
+  --accent-soft: rgba(239, 68, 68, 0.14);
   --green: #10b981;
   --amber: #f59e0b;
   --shadow-card: 0 16px 40px -18px rgba(0, 0, 0, 0.55);
@@ -312,15 +312,15 @@ html[lang="hi"] .heading {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  background-color: rgba(91, 94, 244, 0.09);
-  color: #3730a3;
-  border: 1px solid rgba(91, 94, 244, 0.2);
+  background-color: rgba(220, 38, 38, 0.08);
+  color: #b91c1c;
+  border: 1px solid rgba(220, 38, 38, 0.2);
 }
 
 [data-theme="dark"] .mono-badge {
-  background-color: rgba(129, 131, 244, 0.14);
-  color: #c7d2fe;
-  border: 1px solid rgba(129, 131, 244, 0.28);
+  background-color: rgba(239, 68, 68, 0.14);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.28);
 }
 
 .btn-primary-pill {
@@ -393,8 +393,14 @@ html[lang="hi"] .heading {
 .btn-secondary-pill:hover {
   transform: translateY(-2px);
   background-color: var(--surface);
-  border-color: var(--ink-muted);
-  box-shadow: 0 10px 22px -10px rgba(17, 18, 20, 0.2);
+  border-color: rgba(220, 38, 38, 0.45);
+  color: #dc2626;
+  box-shadow: 0 10px 22px -10px rgba(220, 38, 38, 0.22);
+}
+
+[data-theme="dark"] .btn-secondary-pill:hover {
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.45);
 }
 
 .btn-secondary-pill:hover i {
@@ -408,8 +414,8 @@ html[lang="hi"] .heading {
 /* 7. Atmospheric Section Washes */
 .section-wash-lavender {
   background-image:
-    radial-gradient(ellipse 48% 55% at 88% 20%, rgba(129, 140, 248, 0.13), transparent 70%),
-    radial-gradient(ellipse 42% 50% at 12% 85%, rgba(56, 189, 248, 0.1), transparent 70%);
+    radial-gradient(ellipse 48% 55% at 88% 20%, rgba(220, 38, 38, 0.06), transparent 70%),
+    radial-gradient(ellipse 42% 50% at 12% 85%, rgba(17, 18, 20, 0.045), transparent 70%);
 }
 
 /* 8. Scroll-Triggered Smooth Reveal Transitions */
