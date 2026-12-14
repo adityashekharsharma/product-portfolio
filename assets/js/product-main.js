@@ -1253,6 +1253,7 @@
 
       document.querySelectorAll('.reveal-up').forEach(function (node) {
         node.classList.add('is-visible');
+        if (node.classList.contains('about-dark-block')) return;
         window.gsap.fromTo(
           node,
           { y: 26, opacity: 0 },
@@ -1303,36 +1304,67 @@
         }
       });
 
+      var reasonsBlock = document.querySelector('.about-dark-block');
       var reasons = Array.prototype.slice.call(document.querySelectorAll('.about-reason-card'));
       if (reasons.length) {
-        var is3Col = window.innerWidth >= 1024;
-        reasons.forEach(function (card, idx) {
-          var col = idx % 3;
-          var row = Math.floor(idx / 3);
-          var fromVars = is3Col
-            ? {
-                x: col === 0 ? -44 : (col === 2 ? 44 : 0),
-                y: col === 1 ? 18 : 10,
-                scale: col === 1 ? 0.94 : 0.97,
-                opacity: 0,
-                filter: 'blur(6px)'
+        var is3Col = window.innerWidth >= 1024 && reasons.length === 6;
+        var hasStartedReasons = false;
+        if (is3Col) {
+          window.gsap.set(reasons, { opacity: 0 });
+        }
+        window.ScrollTrigger.create({
+          trigger: reasonsBlock || reasons[0],
+          start: 'top 78%',
+          once: true,
+          onEnter: function () {
+            if (hasStartedReasons) return;
+            hasStartedReasons = true;
+            var grid3Col = window.innerWidth >= 1024 && reasons.length === 6;
+            reasons.forEach(function (card, idx) {
+              var col = idx % 3;
+              var row = Math.floor(idx / 3);
+              if (grid3Col) {
+                var centerCard = reasons[row * 3 + 1];
+                var dx = centerCard ? (centerCard.offsetLeft - card.offsetLeft) : 0;
+                card.style.zIndex = col === 1 ? '3' : '1';
+                window.gsap.fromTo(
+                  card,
+                  {
+                    x: dx,
+                    y: col === 1 ? 10 : 4,
+                    scale: col === 1 ? 0.94 : 0.88,
+                    opacity: col === 1 ? 0.15 : 0,
+                    filter: col === 1 ? 'blur(2px)' : 'blur(6px)'
+                  },
+                  {
+                    x: 0,
+                    y: 0,
+                    scale: 1,
+                    opacity: 1,
+                    filter: 'blur(0px)',
+                    duration: 0.85,
+                    delay: (col === 1 ? 0.04 : 0.16) + row * 0.1,
+                    ease: 'power3.out',
+                    clearProps: 'transform,opacity,filter,zIndex'
+                  }
+                );
+              } else {
+                window.gsap.fromTo(
+                  card,
+                  { y: 20, opacity: 0, filter: 'blur(5px)' },
+                  {
+                    y: 0,
+                    opacity: 1,
+                    filter: 'blur(0px)',
+                    duration: 0.55,
+                    delay: idx * 0.07,
+                    ease: 'power3.out',
+                    clearProps: 'transform,opacity,filter'
+                  }
+                );
               }
-            : { y: 20, opacity: 0, filter: 'blur(5px)' };
-          var delay = is3Col
-            ? (col === 1 ? 0.04 : 0.14) + row * 0.08
-            : idx * 0.07;
-          window.gsap.fromTo(card, fromVars, {
-            x: 0,
-            y: 0,
-            scale: 1,
-            opacity: 1,
-            filter: 'blur(0px)',
-            duration: 0.56,
-            delay: delay,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity,filter',
-            scrollTrigger: { trigger: reasons[0], start: 'top 90%', once: true }
-          });
+            });
+          }
         });
       }
 
