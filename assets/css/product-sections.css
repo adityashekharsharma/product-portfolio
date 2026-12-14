@@ -3442,6 +3442,20 @@ html[lang="hi"] .pcard-title {
   vertical-align: baseline;
 }
 
+.hero-heading {
+  perspective: 700px;
+}
+
+.hero-word-group {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
 .hero-dynamic-word {
   display: inline-block;
   font-style: italic;

@@ -324,6 +324,122 @@
   }
 
   /* ── Hero Interactivity ─────────────────────────────────── */
+  var heroHasAnimated = false;
+
+  function splitElementIntoChars(targetEl) {
+    if (!targetEl) return [];
+    var text = targetEl.textContent || '';
+    if (!text.trim()) return [];
+    var segmenter = (typeof Intl !== 'undefined' && Intl.Segmenter)
+      ? new Intl.Segmenter(state.lang || 'en', { granularity: 'grapheme' })
+      : null;
+
+    targetEl.textContent = '';
+    var chars = [];
+    var parts = text.split(/(\s+)/);
+    parts.forEach(function (part) {
+      if (!part) return;
+      if (/^\s+$/.test(part)) {
+        targetEl.appendChild(document.createTextNode(part));
+        return;
+      }
+      var wg = document.createElement('span');
+      wg.className = 'hero-word-group';
+      var units = segmenter
+        ? Array.prototype.map.call(Array.from(segmenter.segment(part)), function (s) { return s.segment; })
+        : part.split('');
+      units.forEach(function (ch) {
+        var chSpan = document.createElement('span');
+        chSpan.className = 'hero-char';
+        chSpan.textContent = ch;
+        wg.appendChild(chSpan);
+        chars.push(chSpan);
+      });
+      targetEl.appendChild(wg);
+    });
+    return chars;
+  }
+
+  function animateHeroTextLetters(elements, delay, staggerStep) {
+    if (!hasGsap()) return;
+    var restoreList = [];
+    var allChars = [];
+    elements.forEach(function (elNode) {
+      if (!elNode || elNode.classList.contains('is-hidden')) return;
+      var origText = elNode.textContent || '';
+      if (!origText.trim()) return;
+      window.gsap.killTweensOf(elNode.querySelectorAll('.hero-char'));
+      restoreList.push({ el: elNode, text: origText });
+      allChars = allChars.concat(splitElementIntoChars(elNode));
+    });
+    if (!allChars.length) return;
+    window.gsap.fromTo(
+      allChars,
+      { y: 18, opacity: 0, rotateX: -45, scale: 0.9 },
+      {
+        y: 0,
+        opacity: 1,
+        rotateX: 0,
+        scale: 1,
+        duration: 0.38,
+        delay: delay || 0,
+        stagger: staggerStep || 0.022,
+        ease: 'back.out(1.6)',
+        clearProps: 'transform,opacity',
+        onComplete: function () {
+          restoreList.forEach(function (r) {
+            r.el.textContent = r.text;
+          });
+        }
+      }
+    );
+  }
+
+  function runHeroEntrance() {
+    if (!hasGsap()) return;
+    var banner = document.getElementById('hero-banner');
+    if (!banner) return;
+
+    var headingSpans = [
+      banner.querySelector('[data-i18n="hero.titlePrefix"]'),
+      document.getElementById('hero-before-word'),
+      document.getElementById('hero-dynamic-word'),
+      document.getElementById('hero-title-suffix')
+    ];
+    animateHeroTextLetters(headingSpans, 0.04, 0.022);
+
+    var tl = window.gsap.timeline({ defaults: { ease: 'power3.out' } });
+    tl.from('#hero-banner .hero-subtitle', { y: 18, opacity: 0, duration: 0.5, delay: 0.25, clearProps: 'transform,opacity' })
+      .from('#hero-banner .hero-cta-wrap', { y: 16, opacity: 0, duration: 0.45, clearProps: 'transform,opacity' }, '-=0.32')
+      .from('#hero-banner .hero-floating-chip-inner', { scale: 0.85, opacity: 0, duration: 0.45, stagger: 0.08, clearProps: 'transform,opacity' }, '-=0.35');
+
+    var heroCards = Array.prototype.slice.call(banner.querySelectorAll('.hero-rampay-card'));
+    var isDesktop = window.innerWidth >= 1024;
+    heroCards.forEach(function (card, idx) {
+      window.gsap.fromTo(
+        card,
+        {
+          x: isDesktop ? -(340 + idx * 110) : -190,
+          y: idx % 2 === 0 ? 36 : -28,
+          rotation: isDesktop ? -(360 + idx * 45) : -240,
+          scale: 0.72,
+          opacity: 0
+        },
+        {
+          x: 0,
+          y: 0,
+          rotation: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.95,
+          delay: 0.18 + idx * 0.11,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        }
+      );
+    });
+  }
+
   function updateHeroHeadlineDisplay(animateChange) {
     var wordEl = document.getElementById('hero-dynamic-word');
     var beforeEl = document.getElementById('hero-before-word');
@@ -337,11 +453,7 @@
     wordEl.textContent = word;
 
     if (animateChange && hasGsap()) {
-      window.gsap.fromTo(
-        wordEl,
-        { y: 12, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.42, ease: 'power3.out', clearProps: 'transform,opacity' }
-      );
+      animateHeroTextLetters([wordEl], 0, 0.032);
     }
 
     document.querySelectorAll('[data-hero-card]').forEach(function (card) {
@@ -383,15 +495,6 @@
     var banner = document.getElementById('hero-banner');
     var spotlight = document.getElementById('hero-spotlight');
     if (!banner) return;
-
-    if (hasGsap()) {
-      var tl = window.gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.from('#hero-banner .hero-heading', { y: 24, opacity: 0, duration: 0.6, clearProps: 'transform,opacity' })
-        .from('#hero-banner .hero-subtitle', { y: 18, opacity: 0, duration: 0.5, clearProps: 'transform,opacity' }, '-=0.38')
-        .from('#hero-banner .hero-cta-wrap', { y: 16, opacity: 0, duration: 0.45, clearProps: 'transform,opacity' }, '-=0.34')
-        .from('#hero-banner .hero-rampay-card', { y: 26, opacity: 0, duration: 0.55, stagger: 0.08, clearProps: 'transform,opacity' }, '-=0.3')
-        .from('#hero-banner .hero-floating-chip-inner', { scale: 0.88, opacity: 0, duration: 0.45, stagger: 0.07, clearProps: 'transform,opacity' }, '-=0.4');
-    }
 
     if (spotlight) {
       banner.addEventListener('mousemove', function (e) {
@@ -1306,6 +1409,11 @@
       applyLanguage(state.lang);
     } else {
       applyLanguage('en');
+    }
+
+    if (!heroHasAnimated) {
+      heroHasAnimated = true;
+      runHeroEntrance();
     }
   });
 })();
