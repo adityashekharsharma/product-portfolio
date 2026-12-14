@@ -432,6 +432,16 @@ html.gsap-ready .reveal-up {
   transition: none;
 }
 
+.sfa-anim-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.sfa-anim-char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
 @keyframes saralPulse {
   0%,
   100% {

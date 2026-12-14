@@ -155,14 +155,92 @@
         });
       }
 
+  function splitHeadingNodesForBlur(rootEl) {
+    var segmenter = (typeof Intl !== 'undefined' && Intl.Segmenter)
+      ? new Intl.Segmenter('en', { granularity: 'grapheme' })
+      : null;
+    var chars = [];
+    var textNodes = [];
+    var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null);
+    var cur;
+    while ((cur = walker.nextNode())) {
+      if (cur.parentElement && cur.parentElement.closest('.is-hidden')) continue;
+      if (cur.nodeValue && cur.nodeValue.trim()) textNodes.push(cur);
+    }
+    textNodes.forEach(function (tn) {
+      var frag = document.createDocumentFragment();
+      var parts = tn.nodeValue.split(/(\s+)/);
+      parts.forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          frag.appendChild(document.createTextNode(' '));
+          return;
+        }
+        var wg = document.createElement('span');
+        wg.className = 'sfa-anim-word';
+        var units = segmenter
+          ? Array.prototype.map.call(Array.from(segmenter.segment(part)), function (s) { return s.segment; })
+          : part.split('');
+        units.forEach(function (ch) {
+          var cs = document.createElement('span');
+          cs.className = 'sfa-anim-char';
+          cs.textContent = ch;
+          wg.appendChild(cs);
+          chars.push(cs);
+        });
+        frag.appendChild(wg);
+      });
+      tn.parentNode.replaceChild(frag, tn);
+    });
+    return chars;
+  }
+
+  function animateHeadingBlurSweep(headingEl, immediate) {
+    if (!headingEl || !hasGsap()) return;
+    var play = function () {
+      var origHtml = headingEl.innerHTML;
+      headingEl.style.opacity = '1';
+      var chars = splitHeadingNodesForBlur(headingEl);
+      if (!chars.length) return;
+      window.gsap.fromTo(
+        chars,
+        { opacity: 0, y: 6, filter: 'blur(8px)' },
+        {
+          opacity: 1,
+          y: 0,
+          filter: 'blur(0px)',
+          duration: 0.34,
+          stagger: 0.014,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity,filter',
+          onComplete: function () {
+            headingEl.innerHTML = origHtml;
+          }
+        }
+      );
+    };
+    if (immediate) {
+      play();
+      return;
+    }
+    headingEl.style.opacity = '0';
+    window.ScrollTrigger.create({
+      trigger: headingEl,
+      start: 'top 92%',
+      once: true,
+      onEnter: play
+    });
+  }
+
       if (hasGsap() && typeof window.ScrollTrigger !== 'undefined') {
         window.gsap.registerPlugin(window.ScrollTrigger);
         document.documentElement.classList.add('gsap-ready');
 
         var homeHero = document.querySelector('.sfa-home-hero');
         if (homeHero) {
+          animateHeadingBlurSweep(homeHero.querySelector('h1'), true);
           var htl = window.gsap.timeline({ defaults: { ease: 'power3.out' } });
-          htl.from('.sfa-home-hero .sfa-hero-badge, .sfa-home-hero h1, .sfa-home-hero p, .sfa-home-hero .sfa-hero-cta-row', {
+          htl.from('.sfa-home-hero .sfa-hero-badge, .sfa-home-hero p, .sfa-home-hero .sfa-hero-cta-row', {
             y: 22, opacity: 0, duration: 0.52, stagger: 0.08, clearProps: 'transform,opacity'
           }).from('.sfa-hero-photo-frame', {
             scale: 0.96, y: 18, opacity: 0, duration: 0.55, clearProps: 'transform,opacity'
@@ -173,10 +251,16 @@
 
         var innerHero = document.querySelector('.sfa-inner-hero');
         if (innerHero) {
-          window.gsap.from('.sfa-inner-hero h1, .sfa-inner-hero .sfa-inner-sub, .sfa-inner-hero .sfa-btn-crimson', {
+          animateHeadingBlurSweep(innerHero.querySelector('h1'), true);
+          window.gsap.from('.sfa-inner-hero .sfa-inner-sub, .sfa-inner-hero .sfa-btn-crimson', {
             y: 20, opacity: 0, duration: 0.5, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity'
           });
         }
+
+        document.querySelectorAll('h2.heading, h2.sfa-service-title, h2.sfa-leader-name').forEach(function (h2) {
+          if (h2.closest('.sfa-modal-backdrop, .is-hidden')) return;
+          animateHeadingBlurSweep(h2, false);
+        });
 
         document.querySelectorAll('.reveal-up').forEach(function (node) {
           node.classList.add('is-visible');
