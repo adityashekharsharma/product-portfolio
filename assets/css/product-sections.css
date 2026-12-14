@@ -3572,12 +3572,8 @@ html[lang="hi"] .pcard-title {
 }
 
 @media (min-width: 1024px) {
-  .hero-modules-list {
-    animation: heroTickerScroll 13s linear infinite;
-  }
-
   .hero-rampay-card:hover .hero-modules-list {
-    animation-play-state: paused;
+    animation: heroTickerScroll 11s linear infinite;
   }
 }
 
@@ -3589,7 +3585,7 @@ html[lang="hi"] .pcard-title {
 @media (prefers-reduced-motion: reduce) {
   .hero-grid-tile,
   .hero-floating-chip,
-  .hero-modules-list {
+  .hero-rampay-card:hover .hero-modules-list {
     animation: none !important;
   }
 }
