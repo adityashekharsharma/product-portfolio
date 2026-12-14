@@ -1307,34 +1307,32 @@
       var reasonsBlock = document.querySelector('.about-dark-block');
       var reasons = Array.prototype.slice.call(document.querySelectorAll('.about-reason-card'));
       if (reasons.length) {
-        var is3Col = window.innerWidth >= 1024 && reasons.length === 6;
+        var anchorIdx = reasons.length > 1 ? 1 : 0;
         var hasStartedReasons = false;
-        if (is3Col) {
-          window.gsap.set(reasons, { opacity: 0 });
-        }
+        window.gsap.set(reasons, { opacity: 0 });
         window.ScrollTrigger.create({
           trigger: reasonsBlock || reasons[0],
-          start: 'top 78%',
+          start: 'top 76%',
           once: true,
           onEnter: function () {
             if (hasStartedReasons) return;
             hasStartedReasons = true;
-            var grid3Col = window.innerWidth >= 1024 && reasons.length === 6;
+            var grid3Col = window.innerWidth >= 1024 && reasons.length >= 4;
+            var anchorCard = reasons[anchorIdx];
             reasons.forEach(function (card, idx) {
-              var col = idx % 3;
-              var row = Math.floor(idx / 3);
-              if (grid3Col) {
-                var centerCard = reasons[row * 3 + 1];
-                var dx = centerCard ? (centerCard.offsetLeft - card.offsetLeft) : 0;
-                card.style.zIndex = col === 1 ? '3' : '1';
+              if (grid3Col && anchorCard) {
+                var isAnchor = idx === anchorIdx;
+                var dx = isAnchor ? 0 : (anchorCard.offsetLeft - card.offsetLeft);
+                var dy = isAnchor ? 0 : (anchorCard.offsetTop - card.offsetTop);
+                card.style.zIndex = isAnchor ? '6' : String(5 - Math.abs(idx - anchorIdx));
                 window.gsap.fromTo(
                   card,
                   {
                     x: dx,
-                    y: col === 1 ? 10 : 4,
-                    scale: col === 1 ? 0.94 : 0.88,
-                    opacity: col === 1 ? 0.15 : 0,
-                    filter: col === 1 ? 'blur(2px)' : 'blur(6px)'
+                    y: dy,
+                    scale: isAnchor ? 0.92 : 0.85,
+                    opacity: isAnchor ? 0.25 : 0,
+                    filter: isAnchor ? 'blur(2px)' : 'blur(5px)'
                   },
                   {
                     x: 0,
@@ -1342,8 +1340,8 @@
                     scale: 1,
                     opacity: 1,
                     filter: 'blur(0px)',
-                    duration: 0.85,
-                    delay: (col === 1 ? 0.04 : 0.16) + row * 0.1,
+                    duration: isAnchor ? 0.45 : 0.92,
+                    delay: isAnchor ? 0.02 : 0.14 + (idx < 3 ? 0 : 0.07),
                     ease: 'power3.out',
                     clearProps: 'transform,opacity,filter,zIndex'
                   }
