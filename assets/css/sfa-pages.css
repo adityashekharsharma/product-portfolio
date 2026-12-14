@@ -1,0 +1,1950 @@
+/* =========================================================
+   SFA TECHNOLOGIES — ARCHITECTURAL DESIGN SYSTEM
+   Refined Ink Black + Subtle Crimson Red Brand Tokens
+   100% Pure CSS | Light & Dark Themes | Zero Inline Styles
+   ========================================================= */
+
+/* 1. Brand Tokens (Subtle Editorial Black + Crimson Red) */
+[data-sfa-site="true"] {
+  --accent: #dc2626;
+  --accent-hover: #b91c1c;
+  --accent-soft: rgba(220, 38, 38, 0.085);
+  --accent-border: rgba(220, 38, 38, 0.22);
+  --crimson: #dc2626;
+  --crimson-deep: #991b1b;
+  --crimson-soft: rgba(220, 38, 38, 0.08);
+  --sfa-hero-bg: linear-gradient(155deg, #0b0d14 0%, #141824 55%, #1d141a 100%);
+}
+
+[data-theme="dark"][data-sfa-site="true"] {
+  --accent: #ef4444;
+  --accent-hover: #f87171;
+  --accent-soft: rgba(239, 68, 68, 0.14);
+  --accent-border: rgba(239, 68, 68, 0.28);
+  --crimson: #ef4444;
+  --crimson-soft: rgba(239, 68, 68, 0.14);
+  --sfa-hero-bg: linear-gradient(155deg, #07090e 0%, #10141f 60%, #1f1116 100%);
+}
+
+/* 2. Unified Navbar Extensions (SFA Logo + Multi-Dropdown + Active States) */
+.navbar-sfa-logo-img {
+  height: 1.95rem;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.navbar-sfa-logo-img--dark {
+  display: none;
+}
+
+[data-theme="dark"] .navbar-sfa-logo-img--light {
+  display: none;
+}
+
+[data-theme="dark"] .navbar-sfa-logo-img--dark {
+  display: block;
+}
+
+.navbar-link--active {
+  color: var(--ink) !important;
+  background-color: var(--surface-card);
+  box-shadow: 0 1px 4px rgba(17, 18, 20, 0.07);
+}
+
+[data-theme="dark"] .navbar-link--active {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.navbar-link--products-pill {
+  gap: 0.42rem;
+}
+
+.navbar-products-dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 9999px;
+  background-color: var(--accent, #dc2626);
+  flex-shrink: 0;
+}
+
+.navbar-dropdown-wrap--wide {
+  width: 34rem;
+}
+
+.navbar-dropdown-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.navbar-badge--crimson {
+  background-color: #18181b;
+  box-shadow: 0 6px 14px -4px rgba(24, 24, 27, 0.35);
+}
+
+.navbar-badge--red {
+  background-color: #dc2626;
+  box-shadow: 0 6px 14px -4px rgba(220, 38, 38, 0.4);
+}
+
+.navbar-badge--slate {
+  background-color: #334155;
+  box-shadow: 0 6px 14px -4px rgba(51, 65, 85, 0.35);
+}
+
+.navbar-badge--amber {
+  background-color: #b45309;
+  box-shadow: 0 6px 14px -4px rgba(180, 83, 9, 0.35);
+}
+
+.navbar-badge--emerald {
+  background-color: #047857;
+  box-shadow: 0 6px 14px -4px rgba(4, 120, 87, 0.35);
+}
+
+.navbar-badge--indigo {
+  background-color: #4338ca;
+  box-shadow: 0 6px 14px -4px rgba(67, 56, 202, 0.35);
+}
+
+.navbar-badge--violet {
+  background-color: #6d28d9;
+  box-shadow: 0 6px 14px -4px rgba(109, 40, 217, 0.35);
+}
+
+/* Mobile Accordion inside Drawer */
+.navbar-drawer-group + .navbar-drawer-group {
+  margin-top: 0.35rem;
+}
+
+.navbar-drawer-sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.35rem 0 0.5rem 0.65rem;
+  border-left: 2px solid var(--accent-border, rgba(220, 38, 38, 0.22));
+  margin-left: 0.4rem;
+}
+
+.navbar-drawer-sublink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.navbar-drawer-sublink:hover {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+/* 3. Unified SFA Footer Extensions */
+.footer-sfa-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  padding-bottom: 3.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 768px) {
+  .footer-sfa-top-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .footer-sfa-brand-col { grid-column: span 5 / span 5; }
+  .footer-sfa-nav-col { grid-column: span 2 / span 2; }
+  .footer-sfa-services-col { grid-column: span 2 / span 2; }
+  .footer-sfa-products-col { grid-column: span 3 / span 3; }
+}
+
+.footer-sfa-logo {
+  height: 2.35rem;
+  width: auto;
+  margin-bottom: 1.25rem;
+}
+
+.footer-sfa-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 1.5rem;
+}
+
+.footer-sfa-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.footer-sfa-contact-item i {
+  color: #ef4444;
+  margin-top: 0.25rem;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+
+.footer-sfa-contact-item a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.footer-sfa-bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.footer-privacy-btn {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.footer-privacy-btn:hover {
+  color: #ffffff;
+}
+
+/* 4. Architectural Page Sections & Shared Helpers */
+.sfa-section {
+  position: relative;
+  padding: 4.5rem 1rem;
+  background-color: var(--bg);
+}
+
+.sfa-section--surface {
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.sfa-section--bordered-top {
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 640px) {
+  .sfa-section {
+    padding: 5.5rem 2rem;
+  }
+}
+
+.sfa-container {
+  max-width: 82rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.sfa-container--wide {
+  max-width: 90rem;
+}
+
+.sfa-badge {
+  color: var(--accent);
+  border-color: var(--accent-border);
+  background-color: var(--accent-soft);
+  margin-bottom: 1rem;
+}
+
+.sfa-badge-dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 9999px;
+  background-color: var(--accent);
+}
+
+.sfa-badge--dark {
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.3);
+  background-color: rgba(220, 38, 38, 0.14);
+}
+
+.sfa-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2.75rem;
+}
+
+@media (min-width: 1024px) {
+  .sfa-section-header--split {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.sfa-lead {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.sfa-btn-crimson {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.65rem;
+  border: 0;
+  border-radius: 9999px;
+  background-color: #dc2626;
+  color: #ffffff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 12px 26px -10px rgba(220, 38, 38, 0.45);
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
+}
+
+.sfa-btn-crimson i {
+  font-size: 0.8rem;
+  transition: transform 0.22s ease;
+}
+
+.sfa-btn-crimson:hover {
+  background-color: #b91c1c;
+  box-shadow: 0 16px 32px -10px rgba(220, 38, 38, 0.55);
+  transform: translateY(-2px);
+}
+
+.sfa-btn-crimson:hover i {
+  transform: translateX(3px);
+}
+
+.sfa-btn-crimson:active {
+  transform: translateY(0);
+}
+
+.sfa-btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.88rem 1.55rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sfa-btn-outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.48);
+  transform: translateY(-2px);
+}
+
+.sfa-btn-outline-light:active {
+  transform: translateY(0);
+}
+
+[data-sfa-site="true"] .sfa-service-chapter .btn-primary-pill {
+  margin-top: 0.35rem;
+}
+
+[data-sfa-site="true"] .sfa-service-chapter .btn-primary-pill:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 14px 28px -10px rgba(220, 38, 38, 0.42);
+}
+
+[data-sfa-site="true"] .btn-secondary-pill:hover {
+  border-color: rgba(220, 38, 38, 0.45);
+  color: #dc2626;
+}
+
+[data-theme="dark"][data-sfa-site="true"] .btn-secondary-pill:hover {
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+/* 5. SFA Home Hero Banner + S·F·A Editorial Cards */
+.sfa-home-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--sfa-hero-bg);
+  color: #ffffff;
+  padding: 8.5rem 1rem 0;
+}
+
+@media (min-width: 640px) {
+  .sfa-home-hero {
+    padding: 9.25rem 2rem 0;
+  }
+}
+
+.sfa-hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 70%, transparent 100%);
+}
+
+.sfa-hero-glow-crimson {
+  position: absolute;
+  top: -7rem;
+  right: 8%;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.24) 0%, transparent 68%);
+  filter: blur(42px);
+  pointer-events: none;
+}
+
+.sfa-hero-glow-slate {
+  position: absolute;
+  bottom: 4rem;
+  left: 6%;
+  width: 24rem;
+  height: 24rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(148, 163, 184, 0.14) 0%, transparent 70%);
+  filter: blur(48px);
+  pointer-events: none;
+}
+
+.sfa-hero-main-grid {
+  position: relative;
+  z-index: 10;
+  max-width: 82rem;
+  margin-left: auto;
+  margin-right: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  padding-bottom: 3.5rem;
+}
+
+@media (min-width: 1024px) {
+  .sfa-hero-main-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3.5rem;
+    padding-bottom: 4rem;
+  }
+}
+
+.sfa-hero-h1 {
+  font-size: clamp(2.15rem, 4.4vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin-bottom: 1.25rem;
+}
+
+.sfa-hero-h1 em {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: #f87171;
+  font-weight: 600;
+}
+
+.sfa-hero-sub {
+  font-size: clamp(1rem, 1.3vw, 1.1875rem);
+  line-height: 1.65;
+  color: #cbd5e1;
+  max-width: 40rem;
+  margin-bottom: 1.75rem;
+}
+
+.sfa-hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 2.25rem;
+}
+
+.sfa-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  max-width: 34rem;
+}
+
+.sfa-hero-stat-val {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(1.4rem, 2.2vw, 1.95rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.sfa-hero-stat-lbl {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  margin-top: 0.3rem;
+}
+
+/* Framed Architectural HQ Card on Right of Home Hero */
+.sfa-hero-visual-frame {
+  position: relative;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: #0f131f;
+  box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.75);
+}
+
+.sfa-hero-hq-img {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  display: block;
+}
+
+.sfa-hero-hq-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.15rem;
+  background-color: rgba(11, 13, 20, 0.94);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sfa-hero-hq-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.sfa-hero-hq-loc {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: #fca5a5;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* S · F · A 3-Pillar Anchored Cards Row */
+.sfa-pillars-strip {
+  position: relative;
+  z-index: 10;
+  max-width: 82rem;
+  margin-left: auto;
+  margin-right: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .sfa-pillars-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-bottom: 0;
+  }
+}
+
+.sfa-pillar-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.35rem 1.45rem;
+  border-radius: 1.15rem;
+  background-color: var(--surface-card);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.32);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (min-width: 768px) {
+  .sfa-pillar-card {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom: none;
+  }
+}
+
+.sfa-pillar-card:hover {
+  transform: translateY(-4px);
+}
+
+.sfa-pillar-letter {
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 0.85rem;
+  background-color: #111214;
+  color: #ffffff;
+  font-family: "Playfair Display", serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-bottom: 3px solid #dc2626;
+}
+
+[data-theme="dark"] .sfa-pillar-letter {
+  background-color: #1e2436;
+}
+
+.sfa-pillar-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+
+.sfa-pillar-desc {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+/* 6. Home: About SFA & 6 Core Services Directory Split */
+.sfa-about-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .sfa-about-split {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3.5rem;
+  }
+}
+
+.sfa-story-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sfa-story-card {
+  padding: 1.75rem;
+  border-radius: 1.35rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 30px -18px rgba(17, 18, 20, 0.12);
+}
+
+.sfa-story-card--accent {
+  border-left: 3px solid var(--accent);
+}
+
+.sfa-story-heading {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sfa-story-heading i {
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.sfa-story-text {
+  font-size: 0.9625rem;
+  line-height: 1.68;
+  color: var(--ink-secondary);
+}
+
+.sfa-story-text + .sfa-story-text {
+  margin-top: 0.75rem;
+}
+
+/* Interactive 6 Core Services List */
+.sfa-services-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sfa-service-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 1.25rem;
+  border-radius: 1.1rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border);
+  transition:
+    border-color 0.22s ease,
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.sfa-service-row:hover {
+  border-color: var(--accent-border);
+  transform: translateX(4px);
+  box-shadow: 0 14px 28px -18px rgba(220, 38, 38, 0.25);
+}
+
+.sfa-service-row-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.sfa-service-row-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.85rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem;
+  flex-shrink: 0;
+}
+
+.sfa-service-row-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sfa-service-row-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+
+.sfa-service-row-sub {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sfa-service-row-arrow {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background-color: var(--surface);
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sfa-service-row-arrow i {
+  display: inline-block;
+  transform: rotate(-45deg);
+}
+
+.sfa-service-row:hover .sfa-service-row-arrow {
+  background-color: var(--accent);
+  color: #ffffff;
+  transform: translate(1px, -1px);
+}
+
+/* 7. See What We Do — 4-Step Delivery Pipeline */
+.sfa-steps-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .sfa-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .sfa-steps-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.sfa-step-card {
+  position: relative;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border);
+  text-align: center;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.sfa-step-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-border);
+}
+
+.sfa-step-thumb-wrap {
+  position: relative;
+  width: 6.5rem;
+  height: 6.5rem;
+  margin: 0 auto 1.15rem;
+  border-radius: 9999px;
+  padding: 0.35rem;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.2), rgba(17, 18, 20, 0.08));
+}
+
+.sfa-step-thumb {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  object-fit: cover;
+}
+
+.sfa-step-num {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--surface-card);
+}
+
+.sfa-step-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.sfa-step-desc {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* 8. Our Solutions — Horizontal Architectural Grid / Carousel */
+.sfa-solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .sfa-solutions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .sfa-solutions-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .sfa-solutions-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.sfa-sol-card {
+  position: relative;
+  border-radius: 1.15rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: #0c0e16;
+  aspect-ratio: 4 / 4.4;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.sfa-sol-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 36px -18px rgba(15, 23, 42, 0.45);
+}
+
+.sfa-sol-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.82;
+  transition: transform 0.45s ease, opacity 0.3s ease;
+}
+
+.sfa-sol-card:hover .sfa-sol-img {
+  transform: scale(1.06);
+  opacity: 0.95;
+}
+
+.sfa-sol-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 14, 22, 0.1) 25%, rgba(12, 14, 22, 0.92) 96%);
+}
+
+.sfa-sol-body {
+  position: relative;
+  z-index: 2;
+  padding: 1.1rem;
+}
+
+.sfa-sol-cat {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #fca5a5;
+  margin-bottom: 0.25rem;
+}
+
+.sfa-sol-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+/* 9. Latest Technologies Filterable Grid */
+.sfa-tech-filter-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.35rem;
+  border-radius: 9999px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+
+.sfa-tech-pill {
+  padding: 0.45rem 0.95rem;
+  border-radius: 9999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sfa-tech-pill:hover:not(.is-active) {
+  color: var(--ink);
+}
+
+.sfa-tech-pill.is-active {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+.sfa-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+@media (min-width: 640px) {
+  .sfa-tech-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .sfa-tech-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.sfa-tech-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.15rem 0.85rem;
+  border-radius: 1rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border);
+  gap: 0.65rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sfa-tech-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-border);
+  box-shadow: 0 14px 28px -18px rgba(15, 23, 42, 0.2);
+}
+
+.sfa-tech-icon-box {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  padding: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(17, 18, 20, 0.06);
+}
+
+.sfa-tech-icon-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sfa-tech-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.sfa-tech-role {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* 10. Inner Page Editorial Header */
+.sfa-inner-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 8.25rem 1rem 4rem;
+  background: var(--sfa-hero-bg);
+  color: #ffffff;
+}
+
+@media (min-width: 640px) {
+  .sfa-inner-hero {
+    padding: 9rem 2rem 4.75rem;
+  }
+}
+
+.sfa-inner-hero-grid {
+  position: relative;
+  z-index: 10;
+  max-width: 82rem;
+  margin-left: auto;
+  margin-right: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .sfa-inner-hero-grid--with-media {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3rem;
+  }
+}
+
+.sfa-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  margin-bottom: 1.1rem;
+}
+
+.sfa-breadcrumb a:hover {
+  color: #ffffff;
+}
+
+.sfa-breadcrumb-sep {
+  color: #ef4444;
+}
+
+.sfa-inner-h1 {
+  font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.sfa-inner-sub {
+  font-size: 1.0625rem;
+  line-height: 1.68;
+  color: #cbd5e1;
+  max-width: 44rem;
+  margin-bottom: 1.65rem;
+}
+
+.sfa-inner-media-card {
+  border-radius: 1.25rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: #ffffff;
+  padding: 1rem;
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.65);
+}
+
+.sfa-inner-media-card--photo {
+  padding: 0;
+  background-color: #0b0d14;
+}
+
+.sfa-inner-media-img {
+  width: 100%;
+  max-height: 20rem;
+  object-fit: contain;
+  display: block;
+}
+
+.sfa-inner-media-card--photo .sfa-inner-media-img {
+  object-fit: cover;
+  max-height: 22rem;
+}
+
+/* 11. Leadership & Team Alternating Architectural Profiles */
+.sfa-leader-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.sfa-leader-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 1.75rem;
+  border-radius: 1.65rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 40px -24px rgba(17, 18, 20, 0.14);
+}
+
+@media (min-width: 768px) {
+  .sfa-leader-card {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    padding: 2.25rem;
+    gap: 2.75rem;
+  }
+  .sfa-leader-card--reverse {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+  }
+  .sfa-leader-card--reverse .sfa-leader-photo-wrap {
+    order: 2;
+  }
+}
+
+.sfa-leader-photo-wrap {
+  width: 13.5rem;
+  height: 13.5rem;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 9999px;
+  padding: 0.4rem;
+  background: linear-gradient(145deg, rgba(220, 38, 38, 0.25), rgba(17, 18, 20, 0.08));
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .sfa-leader-photo-wrap {
+    width: 15.5rem;
+    height: 15.5rem;
+  }
+}
+
+.sfa-leader-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  object-fit: cover;
+  object-position: top center;
+  border: 3px solid var(--surface-card);
+}
+
+.sfa-leader-name {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.55rem, 2.4vw, 2rem);
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+
+.sfa-leader-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.sfa-leader-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.sfa-leader-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+}
+
+.sfa-leader-highlights i {
+  color: var(--accent);
+  font-size: 0.78rem;
+  margin-top: 0.32rem;
+  flex-shrink: 0;
+}
+
+.sfa-leader-bio {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--ink-muted);
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+/* 12. Services Overview Numbered Rows & Subpage Capability Cards */
+.sfa-service-chapter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.sfa-service-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 1.75rem;
+  border-radius: 1.5rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border);
+  box-shadow: 0 16px 38px -22px rgba(17, 18, 20, 0.14);
+}
+
+@media (min-width: 1024px) {
+  .sfa-service-chapter {
+    grid-template-columns: 1.15fr 0.85fr;
+    padding: 2.5rem;
+    gap: 3rem;
+  }
+  .sfa-service-chapter--reverse {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+  .sfa-service-chapter--reverse .sfa-service-visual {
+    order: -1;
+  }
+}
+
+.sfa-service-num {
+  font-family: "Playfair Display", serif;
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(17, 18, 20, 0.14);
+  margin-bottom: 0.65rem;
+}
+
+[data-theme="dark"] .sfa-service-num {
+  color: rgba(255, 255, 255, 0.16);
+}
+
+.sfa-service-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.55rem;
+}
+
+.sfa-service-bullets {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.45rem;
+  margin: 1.15rem 0 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .sfa-service-bullets--2col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sfa-service-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+.sfa-service-bullets i {
+  color: var(--accent);
+  font-size: 0.72rem;
+  margin-top: 0.34rem;
+  flex-shrink: 0;
+}
+
+.sfa-service-visual {
+  border-radius: 1.15rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sfa-service-visual img {
+  max-height: 15.5rem;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Modules / Tracks Multi-Column Grid (ERP, Cloud, BI, Blockchain, Web) */
+.sfa-modules-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+}
+
+@media (min-width: 640px) {
+  .sfa-modules-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .sfa-modules-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sfa-modules-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sfa-modules-grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.sfa-module-card {
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.sfa-module-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+}
+
+.sfa-module-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.95rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sfa-module-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sfa-module-card-index {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+}
+
+.sfa-module-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sfa-module-items li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+}
+
+.sfa-module-items i {
+  color: var(--accent);
+  font-size: 0.7rem;
+  margin-top: 0.34rem;
+  flex-shrink: 0;
+}
+
+/* Why Choose SFA Interactive Band */
+.sfa-why-block {
+  border-radius: 1.75rem;
+  background: linear-gradient(145deg, #0b0d14 0%, #161b26 100%);
+  color: #ffffff;
+  padding: 2.5rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 768px) {
+  .sfa-why-block {
+    padding: 3.25rem 2.75rem;
+  }
+}
+
+.sfa-why-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 640px) {
+  .sfa-why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .sfa-why-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.sfa-why-card {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sfa-why-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.65rem;
+  background-color: rgba(220, 38, 38, 0.18);
+  color: #f87171;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+}
+
+.sfa-why-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.35rem;
+}
+
+.sfa-why-desc {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #94a3b8;
+}
+
+/* 13. Office Photo Gallery Strip (About SFA) */
+.sfa-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .sfa-gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.sfa-gallery-item {
+  border-radius: 1.15rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  aspect-ratio: 16 / 10;
+  background-color: var(--surface);
+}
+
+.sfa-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.sfa-gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+/* 14. Careers Open Positions & Apply Modal */
+.sfa-jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.sfa-job-card {
+  border-radius: 1.25rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sfa-job-card.is-open {
+  border-color: var(--accent-border);
+  box-shadow: 0 16px 32px -22px rgba(220, 38, 38, 0.25);
+}
+
+.sfa-job-trigger {
+  width: 100%;
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sfa-job-left {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.sfa-job-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.6rem;
+}
+
+.sfa-job-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sfa-job-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sfa-job-count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.sfa-job-arrow {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.sfa-job-card.is-open .sfa-job-arrow {
+  transform: rotate(180deg);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.sfa-job-body {
+  display: none;
+  padding: 0 1.5rem 1.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
+}
+
+.sfa-job-card.is-open .sfa-job-body {
+  display: block;
+}
+
+.sfa-job-desc {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  margin-bottom: 1rem;
+}
+
+.sfa-culture-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .sfa-culture-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sfa-culture-card {
+  padding: 1.75rem;
+  border-radius: 1.35rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.sfa-culture-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.95rem;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+/* Modal Backdrop (Careers Apply & Privacy Policy) */
+.sfa-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: rgba(11, 13, 20, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.sfa-modal-card {
+  width: 100%;
+  max-width: 34rem;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 1.5rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-strong);
+  padding: 1.75rem;
+  box-shadow: 0 28px 60px -16px rgba(0, 0, 0, 0.45);
+}
+
+.sfa-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sfa-modal-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sfa-modal-close {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 9999px;
+  background-color: var(--surface);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* 15. Contact Page Split & Office HQ Info Cards */
+.sfa-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .sfa-contact-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 3.5rem;
+  }
+}
+
+.sfa-hq-card {
+  padding: 1.75rem;
+  border-radius: 1.5rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 40px -24px rgba(17, 18, 20, 0.14);
+}
+
+.sfa-hq-photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.sfa-hq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sfa-hq-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.sfa-hq-icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.7rem;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sfa-hq-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.sfa-hq-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.sfa-form-card {
+  padding: 2rem;
+  border-radius: 1.5rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 44px -22px rgba(17, 18, 20, 0.16);
+}
+
+.sfa-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sfa-form-stack > button[type="submit"] {
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 1rem 2rem;
+  border-radius: 9999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 14px 28px -12px rgba(17, 18, 20, 0.35);
+}
+
+.sfa-form-stack > .btn-primary-pill:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 16px 32px -10px rgba(220, 38, 38, 0.42);
+}
+
+.sfa-form-row-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .sfa-form-row-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sfa-field-label {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin-bottom: 0.35rem;
+}
+
+.sfa-textarea {
+  min-height: 7.5rem;
+  resize: vertical;
+  padding-top: 0.75rem;
+}
+
+.sfa-form-status {
+  padding: 0.9rem 1.15rem;
+  border-radius: 0.85rem;
+  background-color: rgba(5, 150, 105, 0.12);
+  border: 1px solid rgba(5, 150, 105, 0.3);
+  color: var(--green);
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sfa-modal-field-row {
+  margin-top: 1rem;
+}
+
+.sfa-input {
+  width: 100%;
+  border-radius: 0.85rem;
+  padding: 0.78rem 1rem;
+  font-size: 0.9375rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sfa-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.sfa-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.sfa-privacy-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.sfa-privacy-body strong {
+  color: var(--ink);
+}
+
+@media (min-width: 768px) {
+  [data-sfa-site="true"] .navbar-link {
+    padding-left: 0.72rem;
+    padding-right: 0.72rem;
+    white-space: nowrap;
+  }
+}
+
+.navbar-drawer-link-icon {
+  font-size: 0.75rem;
+  transition: transform 0.2s ease;
+}
+
+[data-drawer-toggle].is-open .navbar-drawer-link-icon {
+  transform: rotate(180deg);
+}
+
+.sfa-tech-card.is-hidden {
+  display: none;
+}

@@ -297,7 +297,7 @@
           menuBtn.classList.remove('navbar-menu-btn--open');
           menuBtn.setAttribute('aria-expanded', 'false');
           var icon = menuBtn.querySelector('i');
-          if (icon) icon.className = 'pi fa-bars';
+          if (icon) icon.className = 'fa-solid fa-bars';
         });
       });
     }
