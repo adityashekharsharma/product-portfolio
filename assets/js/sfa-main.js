@@ -7,6 +7,11 @@
 
   var THEME_KEY = 'saral_theme';
   var isProductsPage = document.body.hasAttribute('data-products-page');
+  var prefersReducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function hasGsap() {
+    return !prefersReducedMotion && typeof window.gsap !== 'undefined';
+  }
 
   function safeGet(key) {
     try { return window.localStorage.getItem(key); } catch (_) { return null; }
@@ -145,7 +150,85 @@
         });
       }
 
-      if ('IntersectionObserver' in window) {
+      if (hasGsap() && typeof window.ScrollTrigger !== 'undefined') {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+        document.documentElement.classList.add('gsap-ready');
+
+        var homeHero = document.querySelector('.sfa-home-hero');
+        if (homeHero) {
+          var htl = window.gsap.timeline({ defaults: { ease: 'power3.out' } });
+          htl.from('.sfa-home-hero .sfa-hero-badge, .sfa-home-hero h1, .sfa-home-hero p, .sfa-home-hero .sfa-hero-cta-row', {
+            y: 22, opacity: 0, duration: 0.52, stagger: 0.08, clearProps: 'transform,opacity'
+          }).from('.sfa-hero-photo-frame', {
+            scale: 0.96, y: 18, opacity: 0, duration: 0.55, clearProps: 'transform,opacity'
+          }, '-=0.35').from('.sfa-pillar-card', {
+            y: 20, opacity: 0, duration: 0.45, stagger: 0.08, clearProps: 'transform,opacity'
+          }, '-=0.25');
+        }
+
+        var innerHero = document.querySelector('.sfa-inner-hero');
+        if (innerHero) {
+          window.gsap.from('.sfa-inner-hero h1, .sfa-inner-hero .sfa-inner-sub, .sfa-inner-hero .sfa-btn-crimson', {
+            y: 20, opacity: 0, duration: 0.5, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity'
+          });
+        }
+
+        document.querySelectorAll('.reveal-up').forEach(function (node) {
+          node.classList.add('is-visible');
+          if (
+            node.classList.contains('sfa-sol-card') ||
+            node.classList.contains('sfa-service-chapter') ||
+            node.classList.contains('sfa-mgmt-card') ||
+            node.classList.contains('sfa-team-card') ||
+            node.classList.contains('sfa-module-card') ||
+            node.classList.contains('sfa-job-card')
+          ) {
+            return;
+          }
+          window.gsap.fromTo(
+            node,
+            { y: 22, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.55,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: { trigger: node, start: 'top 92%', once: true }
+            }
+          );
+        });
+
+        [
+          '.sfa-service-row',
+          '.sfa-process-step',
+          '.sfa-sol-card',
+          '.sfa-tech-card',
+          '.sfa-why-card',
+          '.sfa-service-chapter',
+          '.sfa-mgmt-card',
+          '.sfa-team-card',
+          '.sfa-module-card',
+          '.sfa-job-card'
+        ].forEach(function (sel) {
+          var items = document.querySelectorAll(sel);
+          if (!items.length) return;
+          var perItemDelay = sel === '.sfa-tech-card' ? 0.02 : 0.05;
+          window.gsap.fromTo(
+            items,
+            { y: 20, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.45,
+              stagger: perItemDelay,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: { trigger: items[0], start: 'top 92%', once: true }
+            }
+          );
+        });
+      } else if ('IntersectionObserver' in window) {
         var obs = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
@@ -175,11 +258,20 @@
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
+        var visibleCards = [];
         cards.forEach(function (card) {
           var cardCats = (card.getAttribute('data-tech-cat') || '').split(',');
           var show = cat === 'all' || cardCats.indexOf(cat) !== -1;
           card.classList.toggle('is-hidden', !show);
+          if (show) visibleCards.push(card);
         });
+        if (hasGsap() && visibleCards.length) {
+          window.gsap.fromTo(
+            visibleCards,
+            { scale: 0.94, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 0.28, stagger: 0.025, ease: 'power2.out', clearProps: 'transform,opacity' }
+          );
+        }
       });
     });
   }

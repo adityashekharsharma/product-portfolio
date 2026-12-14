@@ -426,6 +426,12 @@ html[lang="hi"] .heading {
   transform: translateY(0);
 }
 
+html.gsap-ready .reveal-up {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 @keyframes saralPulse {
   0%,
   100% {

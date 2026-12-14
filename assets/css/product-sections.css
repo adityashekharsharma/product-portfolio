@@ -3558,16 +3558,25 @@ html[lang="hi"] .pcard-title {
 }
 
 @media (min-width: 1024px) {
-  .hero-rampay-card:hover .hero-modules-list {
-    animation: heroTickerScroll 11s linear infinite;
+  .hero-modules-list {
+    animation: heroTickerScroll 13s linear infinite;
   }
+
+  .hero-rampay-card:hover .hero-modules-list {
+    animation-play-state: paused;
+  }
+}
+
+.hero-rampay-card.is-hero-active {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 52px -18px rgba(15, 23, 42, 0.22);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-grid-tile,
   .hero-floating-chip,
-  .hero-rampay-card:hover .hero-modules-list {
-    animation: none;
+  .hero-modules-list {
+    animation: none !important;
   }
 }
 

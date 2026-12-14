@@ -82,6 +82,11 @@
   };
 
   var highlightTimer = null;
+  var prefersReducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function hasGsap() {
+    return !prefersReducedMotion && typeof window.gsap !== 'undefined';
+  }
 
   var state = {
     lang: resolveInitialLang(),
@@ -319,7 +324,7 @@
   }
 
   /* ── Hero Interactivity ─────────────────────────────────── */
-  function updateHeroHeadlineDisplay() {
+  function updateHeroHeadlineDisplay(animateChange) {
     var wordEl = document.getElementById('hero-dynamic-word');
     var beforeEl = document.getElementById('hero-before-word');
     var suffixEl = document.getElementById('hero-title-suffix');
@@ -331,13 +336,21 @@
     wordEl.className = 'hero-dynamic-word hero-word-' + (prod.id === 'school-erp' ? 'school' : prod.id === 'hr-bridge' ? 'hr' : prod.id);
     wordEl.textContent = word;
 
+    if (animateChange && hasGsap()) {
+      window.gsap.fromTo(
+        wordEl,
+        { y: 12, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.42, ease: 'power3.out', clearProps: 'transform,opacity' }
+      );
+    }
+
     document.querySelectorAll('[data-hero-card]').forEach(function (card) {
       var id = card.getAttribute('data-hero-card');
-      card.style.transform = id === prod.id ? 'translateY(-4px)' : '';
+      card.classList.toggle('is-hero-active', id === prod.id);
     });
   }
 
-  function updateHeroChipsDisplay() {
+  function updateHeroChipsDisplay(changedSlot) {
     var chipLabels = t('heroFloatingChips', null, 'catalog') || [];
     for (var s = 0; s < 4; s++) {
       var chipEl = document.getElementById('hero-chip-' + s);
@@ -353,6 +366,16 @@
       if (textEl && chipLabels[s] && chipLabels[s][step]) {
         textEl.textContent = chipLabels[s][step];
       }
+      if (changedSlot === s && hasGsap()) {
+        var inner = chipEl.querySelector('.hero-floating-chip-inner');
+        if (inner) {
+          window.gsap.fromTo(
+            inner,
+            { scale: 0.92, opacity: 0.65 },
+            { scale: 1, opacity: 1, duration: 0.38, ease: 'back.out(1.7)', clearProps: 'transform,opacity' }
+          );
+        }
+      }
     }
   }
 
@@ -360,6 +383,15 @@
     var banner = document.getElementById('hero-banner');
     var spotlight = document.getElementById('hero-spotlight');
     if (!banner) return;
+
+    if (hasGsap()) {
+      var tl = window.gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.from('#hero-banner .hero-heading', { y: 24, opacity: 0, duration: 0.6, clearProps: 'transform,opacity' })
+        .from('#hero-banner .hero-subtitle', { y: 18, opacity: 0, duration: 0.5, clearProps: 'transform,opacity' }, '-=0.38')
+        .from('#hero-banner .hero-cta-wrap', { y: 16, opacity: 0, duration: 0.45, clearProps: 'transform,opacity' }, '-=0.34')
+        .from('#hero-banner .hero-rampay-card', { y: 26, opacity: 0, duration: 0.55, stagger: 0.08, clearProps: 'transform,opacity' }, '-=0.3')
+        .from('#hero-banner .hero-floating-chip-inner', { scale: 0.88, opacity: 0, duration: 0.45, stagger: 0.07, clearProps: 'transform,opacity' }, '-=0.4');
+    }
 
     if (spotlight) {
       banner.addEventListener('mousemove', function (e) {
@@ -372,14 +404,15 @@
 
     document.querySelectorAll('[data-hero-card]').forEach(function (card, idx) {
       card.addEventListener('mouseenter', function () {
+        var prevIdx = state.headlineIdx;
         state.headlineIdx = idx;
-        updateHeroHeadlineDisplay();
+        updateHeroHeadlineDisplay(prevIdx !== idx);
       });
     });
 
     window.setInterval(function () {
       state.headlineIdx = (state.headlineIdx + 1) % DATA.productMeta.length;
-      updateHeroHeadlineDisplay();
+      updateHeroHeadlineDisplay(true);
     }, 3200);
 
     var cursor = 0;
@@ -387,7 +420,7 @@
       var slot = cursor % 4;
       state.chipSteps[slot] = (state.chipSteps[slot] + 1) % 3;
       cursor += 1;
-      updateHeroChipsDisplay();
+      updateHeroChipsDisplay(slot);
     }, 1800);
   }
 
@@ -503,6 +536,14 @@
       footer.textContent = '';
       footer.appendChild(track);
     }
+
+    if (hasGsap() && body) {
+      window.gsap.fromTo(
+        body.querySelectorAll('.trust-row-card, .trust-step-pill'),
+        { y: 12, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.36, stagger: 0.05, ease: 'power2.out', clearProps: 'transform,opacity' }
+      );
+    }
   }
 
   function buildWorkflowRow(title, detail, badgeText, meta) {
@@ -574,11 +615,21 @@
     document.querySelectorAll('[data-filter-key]').forEach(function (b) {
       b.classList.toggle('psection-filter-btn--active', b.getAttribute('data-filter-key') === state.activeFilter);
     });
+    var visibleChapters = [];
     document.querySelectorAll('[data-product-chapter]').forEach(function (chapter) {
       var pid = chapter.getAttribute('data-product-chapter');
       var match = state.activeFilter === 'all' || FILTER_MAP[pid] === state.activeFilter;
       chapter.classList.toggle('is-hidden', !match);
+      if (match) visibleChapters.push(chapter);
     });
+    if (hasGsap() && visibleChapters.length) {
+      window.gsap.fromTo(
+        visibleChapters,
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.42, stagger: 0.07, ease: 'power2.out', clearProps: 'transform,opacity' }
+      );
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    }
   }
 
   function initProductAnchors() {
@@ -713,6 +764,14 @@
         });
         content.appendChild(singleGrid);
       }
+      if (hasGsap()) {
+        window.gsap.fromTo(
+          content.querySelectorAll('.pcard-drawer-col, .pcard-drawer-single-card'),
+          { y: 14, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.34, stagger: 0.04, ease: 'power2.out', clearProps: 'transform,opacity' }
+        );
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      }
     }
   }
 
@@ -825,7 +884,7 @@
   }
 
   /* ── Testimonials, FAQ, Contact & Scroll-To-Top ─────────── */
-  function renderTestimonial() {
+  function renderTestimonial(animateChange) {
     var list = t('about.testimonials') || [];
     var item = list[state.quoteIdx % list.length];
     if (!item) return;
@@ -845,6 +904,14 @@
     document.querySelectorAll('[data-quote-dot]').forEach(function (dot, idx) {
       dot.classList.toggle('is-active', idx === state.quoteIdx);
     });
+
+    if (animateChange && hasGsap()) {
+      window.gsap.fromTo(
+        '#testimonial-quote, #testimonials-stage .testimonial-author-row',
+        { y: 10, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.38, stagger: 0.05, ease: 'power2.out', clearProps: 'transform,opacity' }
+      );
+    }
   }
 
   function initTestimonialsAndFaq() {
@@ -860,26 +927,26 @@
     if (prevBtn) {
       prevBtn.addEventListener('click', function () {
         state.quoteIdx = (state.quoteIdx - 1 + count) % count;
-        renderTestimonial();
+        renderTestimonial(true);
       });
     }
     if (nextBtn) {
       nextBtn.addEventListener('click', function () {
         state.quoteIdx = (state.quoteIdx + 1) % count;
-        renderTestimonial();
+        renderTestimonial(true);
       });
     }
     document.querySelectorAll('[data-quote-dot]').forEach(function (dot, idx) {
       dot.addEventListener('click', function () {
         state.quoteIdx = idx;
-        renderTestimonial();
+        renderTestimonial(true);
       });
     });
 
     window.setInterval(function () {
       if (state.quotePaused || !document.getElementById('testimonial-quote')) return;
       state.quoteIdx = (state.quoteIdx + 1) % count;
-      renderTestimonial();
+      renderTestimonial(true);
     }, 5000);
 
     document.querySelectorAll('[data-faq-btn]').forEach(function (btn, idx) {
@@ -998,7 +1065,96 @@
       });
     }
 
-    if ('IntersectionObserver' in window) {
+    if (hasGsap() && typeof window.ScrollTrigger !== 'undefined') {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+      document.documentElement.classList.add('gsap-ready');
+
+      document.querySelectorAll('.reveal-up').forEach(function (node) {
+        node.classList.add('is-visible');
+        window.gsap.fromTo(
+          node,
+          { y: 26, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.62,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: { trigger: node, start: 'top 92%', once: true }
+          }
+        );
+      });
+
+      document.querySelectorAll('[data-product-chapter]').forEach(function (chapter) {
+        var highlights = chapter.querySelectorAll('.pcard-highlight-item');
+        if (highlights.length) {
+          window.gsap.fromTo(
+            highlights,
+            { y: 18, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.45,
+              stagger: 0.07,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: { trigger: highlights[0], start: 'top 92%', once: true }
+            }
+          );
+        }
+        var statTiles = chapter.querySelectorAll('.pcard-stat-tile');
+        if (statTiles.length) {
+          window.gsap.fromTo(
+            statTiles,
+            { scale: 0.94, y: 14, opacity: 0 },
+            {
+              scale: 1,
+              y: 0,
+              opacity: 1,
+              duration: 0.42,
+              stagger: 0.08,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: { trigger: statTiles[0], start: 'top 92%', once: true }
+            }
+          );
+        }
+      });
+
+      var reasons = document.querySelectorAll('.about-reason-card');
+      if (reasons.length) {
+        window.gsap.fromTo(
+          reasons,
+          { y: 22, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.5,
+            stagger: 0.08,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: { trigger: reasons[0], start: 'top 92%', once: true }
+          }
+        );
+      }
+
+      var faqs = document.querySelectorAll('[data-faq-card]');
+      if (faqs.length) {
+        window.gsap.fromTo(
+          faqs,
+          { y: 16, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.42,
+            stagger: 0.06,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: { trigger: faqs[0], start: 'top 92%', once: true }
+          }
+        );
+      }
+    } else if ('IntersectionObserver' in window) {
       var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
@@ -1131,6 +1287,7 @@
     renderTestimonial();
 
     applyTheme(state.theme);
+    if (hasGsap() && window.ScrollTrigger) window.ScrollTrigger.refresh();
   }
 
   /* ── Initialize Everything on DOM Ready ─────────────────── */
