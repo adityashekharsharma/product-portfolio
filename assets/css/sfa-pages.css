@@ -1948,3 +1948,205 @@
 .sfa-tech-card.is-hidden {
   display: none;
 }
+
+/* Gallery / Events & Happenings Grid & Lightbox */
+.sfa-events-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .sfa-events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .sfa-events-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.sfa-event-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 30px -18px rgba(17, 18, 20, 0.22);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.sfa-event-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(220, 38, 38, 0.35);
+  box-shadow: 0 22px 44px -18px rgba(17, 18, 20, 0.3);
+}
+
+.sfa-event-card.is-hidden {
+  display: none;
+}
+
+.sfa-event-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--surface);
+}
+
+.sfa-event-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sfa-event-card:hover .sfa-event-media img {
+  transform: scale(1.06);
+}
+
+.sfa-event-zoom {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(15, 16, 21, 0.72);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.82rem;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.22s ease, transform 0.22s ease, background-color 0.2s ease;
+}
+
+.sfa-event-card:hover .sfa-event-zoom {
+  opacity: 1;
+  transform: scale(1);
+  background-color: #dc2626;
+}
+
+.sfa-event-body {
+  padding: 1.05rem 1.25rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sfa-event-cat {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #dc2626;
+}
+
+[data-theme="dark"] .sfa-event-cat {
+  color: #f87171;
+}
+
+.sfa-event-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--ink);
+}
+
+.sfa-lightbox-card {
+  width: 100%;
+  max-width: 56rem;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  background-color: #0b0c10;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.65);
+}
+
+.sfa-lightbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sfa-lightbox-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.sfa-lightbox-cat {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #f87171;
+}
+
+.sfa-lightbox-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.sfa-lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.sfa-lightbox-nav {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.sfa-lightbox-nav:hover {
+  background-color: #dc2626;
+  border-color: #dc2626;
+  transform: translateY(-1px);
+}
+
+.sfa-lightbox-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #050508;
+  max-height: 75vh;
+  padding: 0.75rem;
+}
+
+.sfa-lightbox-img {
+  max-width: 100%;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0.75rem;
+}

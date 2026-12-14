@@ -83,6 +83,11 @@
       if (e.key === 'Escape') {
         closeAllDropdowns(null);
         closeApplyModal();
+        closeGalleryModal();
+      } else if (e.key === 'ArrowLeft') {
+        stepGalleryModal(-1);
+      } else if (e.key === 'ArrowRight') {
+        stepGalleryModal(1);
       }
     });
 
@@ -209,7 +214,8 @@
           '.sfa-mgmt-card',
           '.sfa-team-card',
           '.sfa-module-card',
-          '.sfa-job-card'
+          '.sfa-job-card',
+          '.sfa-event-card'
         ].forEach(function (sel) {
           var items = document.querySelectorAll(sel);
           if (!items.length) return;
@@ -346,10 +352,107 @@
     });
   }
 
+  /* ── Gallery Filter & Lightbox ──────────────────────────── */
+  var activeGalleryIdx = -1;
+
+  function getVisibleGalleryCards() {
+    return Array.prototype.slice.call(document.querySelectorAll('.sfa-event-card')).filter(function (c) {
+      return !c.classList.contains('is-hidden');
+    });
+  }
+
+  function renderGalleryModalCard(card) {
+    if (!card) return;
+    var img = document.getElementById('gallery-lightbox-img');
+    var cat = document.getElementById('gallery-lightbox-cat');
+    var title = document.getElementById('gallery-lightbox-title');
+    if (img) {
+      img.src = card.getAttribute('data-gallery-src') || '';
+      img.alt = card.getAttribute('data-gallery-title') || 'SFA Gallery Photo';
+    }
+    if (cat) cat.textContent = card.getAttribute('data-gallery-label') || 'SFA Gallery';
+    if (title) title.textContent = card.getAttribute('data-gallery-title') || '';
+  }
+
+  function closeGalleryModal() {
+    var modal = document.getElementById('sfa-gallery-lightbox');
+    if (!modal || modal.classList.contains('is-hidden')) return;
+    modal.classList.add('is-hidden');
+    document.body.style.overflow = '';
+    activeGalleryIdx = -1;
+  }
+
+  function stepGalleryModal(delta) {
+    var modal = document.getElementById('sfa-gallery-lightbox');
+    if (!modal || modal.classList.contains('is-hidden')) return;
+    var cards = getVisibleGalleryCards();
+    if (!cards.length) return;
+    activeGalleryIdx = (activeGalleryIdx + delta + cards.length) % cards.length;
+    renderGalleryModalCard(cards[activeGalleryIdx]);
+  }
+
+  function initGallery() {
+    var filterBtns = document.querySelectorAll('[data-gallery-filter]');
+    var cards = document.querySelectorAll('.sfa-event-card');
+    if (!cards.length) return;
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cat = btn.getAttribute('data-gallery-filter') || 'all';
+        filterBtns.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        var shown = [];
+        cards.forEach(function (card) {
+          var cardCat = card.getAttribute('data-gallery-cat') || '';
+          var match = cat === 'all' || cardCat === cat;
+          card.classList.toggle('is-hidden', !match);
+          if (match) shown.push(card);
+        });
+        if (hasGsap() && shown.length) {
+          window.gsap.fromTo(
+            shown,
+            { scale: 0.95, y: 12, opacity: 0 },
+            { scale: 1, y: 0, opacity: 1, duration: 0.34, stagger: 0.035, ease: 'power2.out', clearProps: 'transform,opacity' }
+          );
+        }
+      });
+    });
+
+    var modal = document.getElementById('sfa-gallery-lightbox');
+    var closeBtn = document.getElementById('gallery-lightbox-close');
+    var prevBtn = document.getElementById('gallery-lightbox-prev');
+    var nextBtn = document.getElementById('gallery-lightbox-next');
+
+    cards.forEach(function (card) {
+      card.addEventListener('click', function () {
+        var visible = getVisibleGalleryCards();
+        activeGalleryIdx = Math.max(0, visible.indexOf(card));
+        renderGalleryModalCard(card);
+        if (modal) {
+          modal.classList.remove('is-hidden');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeGalleryModal);
+    if (prevBtn) prevBtn.addEventListener('click', function () { stepGalleryModal(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { stepGalleryModal(1); });
+    if (modal) {
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeGalleryModal();
+      });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initSharedChrome();
     initTechFilter();
     initCareers();
     initInquiryForm();
+    initGallery();
   });
 })();
