@@ -153,7 +153,7 @@ video {
   background-color: var(--bg);
   border-bottom-left-radius: 28px;
   border-bottom-right-radius: 28px;
-  overflow-x: clip;
+  overflow: clip;
   transition: background-color 0.3s ease;
 }
 
@@ -541,8 +541,8 @@ html.gsap-ready .reveal-up {
   color: #ffffff;
   padding: 5rem 1rem 3rem;
   background:
-    radial-gradient(ellipse 48% 55% at 86% 78%, rgba(91, 94, 244, 0.14), transparent 72%),
-    radial-gradient(ellipse 42% 48% at 14% 90%, rgba(16, 185, 129, 0.08), transparent 70%),
+    radial-gradient(ellipse 48% 55% at 86% 78%, rgba(220, 38, 38, 0.12), transparent 72%),
+    radial-gradient(ellipse 42% 48% at 14% 90%, rgba(255, 255, 255, 0.04), transparent 70%),
     #030408;
 }
 
