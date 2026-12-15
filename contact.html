@@ -266,17 +266,48 @@
             </div>
           </div>
           <div>
-            <label for="inq-service" class="sfa-field-label">Service / Product Interest</label>
-            <select id="inq-service" class="sfa-input">
-              <option value="General Inquiry">Select Service or Product Suite</option>
-              <option value="Enterprise Products (School / IUMS / Finance / HR)">Enterprise Products (School ERP, IUMS, Finance, HR Bridge)</option>
-              <option value="System Integration">System Integration (Turnkey / PPP / BOOT)</option>
-              <option value="Custom ERP Solutions">Custom ERP Solutions</option>
-              <option value="Block Chain Solutions">Block Chain Solutions</option>
-              <option value="Cloud Solutions">Cloud Solutions (SaaS / PaaS / IaaS / Hybrid)</option>
-              <option value="Web & Mobile App Development">Web &amp; Mobile App Development</option>
-              <option value="Business Intelligence">Business Intelligence &amp; AI Analytics</option>
-            </select>
+            <span id="inq-service-label" class="sfa-field-label">Service / Product Interest</span>
+            <input id="inq-service" type="hidden" value="" />
+            <div id="sfa-select-wrap" class="sfa-select-wrap">
+              <button type="button" id="sfa-select-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="inq-service-label sfa-select-label" class="sfa-input sfa-select-btn">
+                <span id="sfa-select-label" class="sfa-select-label">Select Service or Product Suite</span>
+                <i class="fa-solid fa-chevron-down sfa-select-chevron" aria-hidden="true"></i>
+              </button>
+              <div id="sfa-select-menu" role="listbox" aria-labelledby="inq-service-label" class="sfa-select-menu">
+                <button type="button" role="option" aria-selected="true" data-sfa-opt="" data-sfa-label="Select Service or Product Suite" data-selected="true" class="sfa-select-option">
+                  <span>Select Service or Product Suite</span>
+                  <i class="fa-solid fa-check sfa-select-check is-hidden" aria-hidden="true"></i>
+                </button>
+                <button type="button" role="option" aria-selected="false" data-sfa-opt="Enterprise Products (School / IUMS / Finance / HR)" data-sfa-label="Enterprise Products (School ERP, IUMS, Finance, HR Bridge)" data-selected="false" class="sfa-select-option">
+                  <span>Enterprise Products (School ERP, IUMS, Finance, HR Bridge)</span>
+                  <i class="fa-solid fa-check sfa-select-check is-hidden" aria-hidden="true"></i>
+                </button>
+                <button type="button" role="option" aria-selected="false" data-sfa-opt="System Integration" data-sfa-label="System Integration (Turnkey / PPP / BOOT)" data-selected="false" class="sfa-select-option">
+                  <span>System Integration (Turnkey / PPP / BOOT)</span>
+                  <i class="fa-solid fa-check sfa-select-check is-hidden" aria-hidden="true"></i>
+                </button>
+                <button type="button" role="option" aria-selected="false" data-sfa-opt="Custom ERP Solutions" data-sfa-label="Custom ERP Solutions" data-selected="false" class="sfa-select-option">
+                  <span>Custom ERP Solutions</span>
+                  <i class="fa-solid fa-check sfa-select-check is-hidden" aria-hidden="true"></i>
+                </button>
+                <button type="button" role="option" aria-selected="false" data-sfa-opt="Block Chain Solutions" data-sfa-label="Block Chain Solutions" data-selected="false" class="sfa-select-option">
+                  <span>Block Chain Solutions</span>
+                  <i class="fa-solid fa-check sfa-select-check is-hidden" aria-hidden="true"></i>
+                </button>
+                <button type="button" role="option" aria-selected="false" data-sfa-opt="Cloud Solutions" data-sfa-label="Cloud Solutions (SaaS / PaaS / IaaS / Hybrid)" data-selected="false" class="sfa-select-option">
+                  <span>Cloud Solutions (SaaS / PaaS / IaaS / Hybrid)</span>
+                  <i class="fa-solid fa-check sfa-select-check is-hidden" aria-hidden="true"></i>
+                </button>
+                <button type="button" role="option" aria-selected="false" data-sfa-opt="Web &amp; Mobile App Development" data-sfa-label="Web &amp; Mobile App Development" data-selected="false" class="sfa-select-option">
+                  <span>Web &amp; Mobile App Development</span>
+                  <i class="fa-solid fa-check sfa-select-check is-hidden" aria-hidden="true"></i>
+                </button>
+                <button type="button" role="option" aria-selected="false" data-sfa-opt="Business Intelligence" data-sfa-label="Business Intelligence &amp; AI Analytics" data-selected="false" class="sfa-select-option">
+                  <span>Business Intelligence &amp; AI Analytics</span>
+                  <i class="fa-solid fa-check sfa-select-check is-hidden" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
           </div>
           <div>
             <label for="inq-message" class="sfa-field-label">Project Details *</label>

@@ -4025,7 +4025,7 @@ html[lang="hi"] .pcard-title {
 }
 
 .contact-input:focus {
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .contact-select-wrap {
@@ -4101,9 +4101,20 @@ html[lang="hi"] .pcard-title {
   font-weight: 500;
 }
 
-.contact-dropdown-option[data-selected="true"] {
+.contact-dropdown-option:hover {
+  background-color: var(--accent-soft);
   color: var(--ink);
+}
+
+.contact-dropdown-option[data-selected="true"] {
+  background-color: var(--accent-soft);
+  color: var(--accent);
   font-weight: 600;
+}
+
+.contact-opt-check {
+  color: var(--accent);
+  font-size: 0.75rem;
 }
 
 .contact-submit-wrap {

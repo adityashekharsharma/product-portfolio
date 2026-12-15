@@ -426,10 +426,63 @@
     var form = document.getElementById('sfa-inquiry-form');
     if (!form) return;
     var status = document.getElementById('sfa-inquiry-status');
+
+    var wrap = document.getElementById('sfa-select-wrap');
+    var selBtn = document.getElementById('sfa-select-btn');
+    var selLabel = document.getElementById('sfa-select-label');
+    var selMenu = document.getElementById('sfa-select-menu');
+    var selHidden = document.getElementById('inq-service');
+
+    function setServiceVal(val, text) {
+      if (selHidden) selHidden.value = val;
+      if (selLabel) selLabel.textContent = text;
+      if (selBtn) selBtn.classList.toggle('has-value', val !== '');
+      if (selMenu) {
+        selMenu.querySelectorAll('[data-sfa-opt]').forEach(function (opt) {
+          var isSel = (opt.getAttribute('data-sfa-opt') || '') === val;
+          opt.setAttribute('data-selected', isSel ? 'true' : 'false');
+          opt.setAttribute('aria-selected', isSel ? 'true' : 'false');
+          var chk = opt.querySelector('.sfa-select-check');
+          if (chk) chk.classList.toggle('is-hidden', !isSel || val === '');
+        });
+      }
+    }
+
+    if (wrap && selBtn && selMenu) {
+      selBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = wrap.classList.toggle('is-open');
+        selBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      selMenu.addEventListener('click', function (e) {
+        var opt = e.target.closest('[data-sfa-opt]');
+        if (!opt) return;
+        setServiceVal(opt.getAttribute('data-sfa-opt') || '', opt.getAttribute('data-sfa-label') || opt.textContent.trim());
+        wrap.classList.remove('is-open');
+        selBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      document.addEventListener('mousedown', function (e) {
+        if (!wrap.contains(e.target)) {
+          wrap.classList.remove('is-open');
+          selBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && wrap.classList.contains('is-open')) {
+          wrap.classList.remove('is-open');
+          selBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (status) status.classList.remove('is-hidden');
       form.reset();
+      setServiceVal('', 'Select Service or Product Suite');
       window.setTimeout(function () {
         if (status) status.classList.add('is-hidden');
       }, 5000);

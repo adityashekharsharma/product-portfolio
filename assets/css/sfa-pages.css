@@ -1915,6 +1915,109 @@
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
+/* Custom Dropdown for SFA Inquiry Form */
+.sfa-select-wrap {
+  position: relative;
+}
+
+.sfa-select-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  padding-right: 2.5rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.sfa-select-btn.has-value {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.sfa-select-wrap.is-open .sfa-select-btn {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.sfa-select-label {
+  display: block;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sfa-select-chevron {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  transition: transform 0.22s ease, color 0.2s ease;
+}
+
+.sfa-select-wrap.is-open .sfa-select-chevron {
+  transform: translateY(-50%) rotate(180deg);
+  color: var(--accent);
+}
+
+.sfa-select-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 0.45rem);
+  z-index: 50;
+  border-radius: 1rem;
+  padding: 0.4rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 22px 48px -14px rgba(10, 12, 24, 0.28);
+  max-height: 17rem;
+  overflow-y: auto;
+  display: none;
+}
+
+.sfa-select-wrap.is-open .sfa-select-menu {
+  display: block;
+}
+
+.sfa-select-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: left;
+  padding: 0.68rem 0.85rem;
+  border-radius: 0.7rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.sfa-select-option:hover {
+  background-color: var(--accent-soft);
+  color: var(--ink);
+}
+
+.sfa-select-option[data-selected="true"] {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sfa-select-check {
+  font-size: 0.75rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
 .sfa-privacy-body {
   display: flex;
   flex-direction: column;
