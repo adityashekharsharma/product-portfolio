@@ -286,27 +286,6 @@
       });
     }
 
-    if (menuBtn && drawer) {
-      menuBtn.addEventListener('click', function () {
-        var open = !drawer.classList.contains('is-hidden');
-        drawer.classList.toggle('is-hidden', open);
-        menuBtn.classList.toggle('navbar-menu-btn--open', !open);
-        menuBtn.setAttribute('aria-expanded', !open ? 'true' : 'false');
-        var icon = menuBtn.querySelector('i');
-        if (icon) icon.className = 'fa-solid ' + (!open ? 'fa-xmark' : 'fa-bars');
-      });
-
-      drawer.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          drawer.classList.add('is-hidden');
-          menuBtn.classList.remove('navbar-menu-btn--open');
-          menuBtn.setAttribute('aria-expanded', 'false');
-          var icon = menuBtn.querySelector('i');
-          if (icon) icon.className = 'fa-solid fa-bars';
-        });
-      });
-    }
-
     document.addEventListener('mousedown', function (e) {
       if (langWrap && !langWrap.contains(e.target)) closeLangMenu();
       if (productsGroup && !productsGroup.contains(e.target)) {
@@ -1425,7 +1404,7 @@
       opt.classList.toggle('navbar-lang-option--active', sel);
       opt.setAttribute('aria-selected', sel ? 'true' : 'false');
       var st = opt.querySelector('.navbar-lang-status i');
-      if (st) st.className = sel ? 'pi fa-check navbar-lang-check' : 'pi fa-arrow-right navbar-lang-hover-arrow';
+      if (st) st.className = sel ? 'fa-solid fa-check navbar-lang-check' : 'fa-solid fa-arrow-right navbar-lang-hover-arrow';
     });
 
     // Generic declarative i18n text, placeholders & aria attributes

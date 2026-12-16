@@ -1,0 +1,170 @@
+<header id="site-navbar" class="sfa-header">
+  <div class="sfa-header-inner">
+    <div class="sfa-header-left">
+      <a href="mailto:info@sfatechgroup.com" class="sfa-header-email-pill" aria-label="Email info@sfatechgroup.com">
+        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+        <span class="sfa-header-email-prefix">Email:</span>
+        <span class="sfa-header-email-addr">info@sfatechgroup.com</span>
+      </a>
+    </div>
+
+    <div class="sfa-header-center">
+      <a href="./index.html" class="sfa-header-logo-link" aria-label="SFA Technologies Home">
+        <img src="./assets/images/sfa/logo.png" alt="SFA Technologies" class="sfa-header-logo-img sfa-header-logo-img--dark-ink" />
+        <img src="./assets/images/sfa/logo-light.png" alt="SFA Technologies" class="sfa-header-logo-img sfa-header-logo-img--light-ink" />
+      </a>
+    </div>
+
+    <div class="sfa-header-right">
+      <div id="nav-lang-wrap" class="navbar-lang-wrap">
+        <div class="navbar-utility-dock">
+          <button type="button" id="nav-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Change language" title="Change language" class="navbar-lang-trigger">
+            <i class="fa-solid fa-globe navbar-lang-globe-icon" aria-hidden="true"></i>
+            <span id="nav-lang-code" class="navbar-lang-code">EN</span>
+            <i class="fa-solid fa-chevron-down navbar-lang-chevron" aria-hidden="true"></i>
+          </button>
+          <span class="navbar-utility-sep" aria-hidden="true"></span>
+          <button type="button" id="theme-toggle-btn" aria-label="Switch to Dark Mode" title="Dark" class="navbar-theme-btn">
+            <i id="theme-toggle-icon" class="fa-solid fa-moon navbar-theme-icon" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div id="nav-lang-menu" role="listbox" aria-label="Language" class="navbar-lang-menu is-hidden">
+          <div class="navbar-lang-menu-header">
+            <span class="navbar-lang-menu-header-left"><i class="fa-solid fa-globe" aria-hidden="true"></i><span data-i18n="nav.languageLabel">Language</span></span>
+            <span class="navbar-lang-menu-count">3</span>
+          </div>
+          <div class="navbar-lang-options-list">
+            <button type="button" role="option" aria-selected="true" data-lang-option="en" class="navbar-lang-option navbar-lang-option--active">
+              <span class="navbar-lang-option-left"><span class="navbar-lang-badge">EN</span><span class="navbar-lang-option-text"><span class="navbar-lang-native">English</span><span class="navbar-lang-region">International</span></span></span>
+              <span class="navbar-lang-status" aria-hidden="true"><i class="fa-solid fa-check navbar-lang-check"></i></span>
+            </button>
+            <button type="button" role="option" aria-selected="false" data-lang-option="hi" class="navbar-lang-option">
+              <span class="navbar-lang-option-left"><span class="navbar-lang-badge">&#2361;&#2367;&#2306;</span><span class="navbar-lang-option-text"><span class="navbar-lang-native">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</span><span class="navbar-lang-region">Hindi &middot; &#2349;&#2366;&#2352;&#2340;</span></span></span>
+              <span class="navbar-lang-status" aria-hidden="true"><i class="fa-solid fa-arrow-right navbar-lang-hover-arrow"></i></span>
+            </button>
+            <button type="button" role="option" aria-selected="false" data-lang-option="de" class="navbar-lang-option">
+              <span class="navbar-lang-option-left"><span class="navbar-lang-badge">DE</span><span class="navbar-lang-option-text"><span class="navbar-lang-native">Deutsch</span><span class="navbar-lang-region">German &middot; DACH</span></span></span>
+              <span class="navbar-lang-status" aria-hidden="true"><i class="fa-solid fa-arrow-right navbar-lang-hover-arrow"></i></span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <button type="button" id="nav-mobile-toggle" class="sfa-menu-trigger-btn" aria-label="Open Navigation Menu" aria-controls="nav-mobile-drawer" aria-expanded="false">
+        <span class="sfa-menu-trigger-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span class="sfa-menu-trigger-label">MENU</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="nav-drawer-backdrop" class="sfa-drawer-backdrop" aria-hidden="true"></div>
+
+<aside id="nav-mobile-drawer" class="sfa-slide-drawer" role="dialog" aria-modal="true" aria-label="Site Navigation" aria-hidden="true">
+  <div class="sfa-drawer-top">
+    <a href="./index.html" class="sfa-drawer-brand" aria-label="SFA Technologies Home">
+      <img src="./assets/images/sfa/logo.png" alt="SFA Technologies" class="sfa-drawer-logo-img sfa-drawer-logo-img--light" />
+      <img src="./assets/images/sfa/logo-light.png" alt="SFA Technologies" class="sfa-drawer-logo-img sfa-drawer-logo-img--dark" />
+    </a>
+    <button type="button" id="nav-drawer-close" class="sfa-drawer-close-btn" aria-label="Close Navigation Menu">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <div class="sfa-drawer-scroll">
+    <nav class="sfa-drawer-nav-list" aria-label="Primary Slide Navigation">
+      <div class="sfa-drawer-nav-item">
+        <a href="./index.html" class="sfa-drawer-nav-link" data-nav-route="index.html">
+          <span>Home</span>
+        </a>
+      </div>
+
+      <div class="sfa-drawer-nav-item">
+        <button type="button" data-drawer-toggle="drawer-sub-about" aria-expanded="false" class="sfa-drawer-nav-link">
+          <span>About Us</span>
+          <i class="fa-solid fa-plus sfa-drawer-plus-icon" aria-hidden="true"></i>
+        </button>
+        <div id="drawer-sub-about" class="sfa-drawer-subpanel is-hidden">
+          <a href="./about.html" class="sfa-drawer-subanchor" data-nav-route="about.html">About SFA</a>
+          <a href="./management.html" class="sfa-drawer-subanchor" data-nav-route="management.html">Our Management</a>
+          <a href="./team.html" class="sfa-drawer-subanchor" data-nav-route="team.html">Core Team</a>
+          <a href="./gallery.html" class="sfa-drawer-subanchor" data-nav-route="gallery.html">Gallery</a>
+        </div>
+      </div>
+
+      <div class="sfa-drawer-nav-item">
+        <button type="button" data-drawer-toggle="drawer-sub-services" aria-expanded="false" class="sfa-drawer-nav-link">
+          <span>Services</span>
+          <i class="fa-solid fa-plus sfa-drawer-plus-icon" aria-hidden="true"></i>
+        </button>
+        <div id="drawer-sub-services" class="sfa-drawer-subpanel is-hidden">
+          <a href="./services.html" class="sfa-drawer-subanchor" data-nav-route="services.html">Services Overview</a>
+          <a href="./system-integration.html" class="sfa-drawer-subanchor" data-nav-route="system-integration.html">System Integration</a>
+          <a href="./erp.html" class="sfa-drawer-subanchor" data-nav-route="erp.html">ERP Solutions</a>
+          <a href="./blockchain.html" class="sfa-drawer-subanchor" data-nav-route="blockchain.html">Block Chain</a>
+          <a href="./cloud.html" class="sfa-drawer-subanchor" data-nav-route="cloud.html">Cloud Solutions</a>
+          <a href="./web-mobile.html" class="sfa-drawer-subanchor" data-nav-route="web-mobile.html">Web &amp; Mobile Apps</a>
+          <a href="./bi.html" class="sfa-drawer-subanchor" data-nav-route="bi.html">Business Intelligence</a>
+        </div>
+      </div>
+
+      <div class="sfa-drawer-nav-item">
+        <a href="./products.html" class="sfa-drawer-nav-link" data-nav-route="products.html">
+          <span class="sfa-drawer-link-meta">
+            <span>Products</span>
+            <span class="sfa-drawer-products-pill">4 Suites</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="sfa-drawer-nav-item">
+        <a href="./careers.html" class="sfa-drawer-nav-link" data-nav-route="careers.html">
+          <span>Careers</span>
+        </a>
+      </div>
+
+      <div class="sfa-drawer-nav-item">
+        <a href="./contact.html" class="sfa-drawer-nav-link" data-nav-route="contact.html">
+          <span>Contact Us</span>
+        </a>
+      </div>
+
+      <div class="sfa-drawer-nav-item">
+        <a href="./privacy-policy.html" class="sfa-drawer-nav-link" data-nav-route="privacy-policy.html">
+          <span>Privacy Policy</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sfa-drawer-contact-box">
+      <h2 class="sfa-drawer-contact-heading">Contact Us</h2>
+      <div class="sfa-drawer-contact-row">
+        <span class="sfa-drawer-contact-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+        <span>28-Sector A, Kasturba Nagar, Chetak Bridge, Bhopal - 462023, India</span>
+      </div>
+      <div class="sfa-drawer-contact-row">
+        <span class="sfa-drawer-contact-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+        <a href="tel:07554279933">0755-4279933</a>
+      </div>
+      <div class="sfa-drawer-contact-row">
+        <span class="sfa-drawer-contact-icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+        <a href="mailto:info@sfatechgroup.com">info@sfatechgroup.com</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sfa-drawer-bottom-bar">
+    <a href="./contact.html" class="sfa-drawer-bottom-cta">
+      <span>Let's Talk</span>
+      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+    </a>
+    <div class="sfa-drawer-socials">
+      <a href="tel:07554279933" class="sfa-drawer-social-link" aria-label="Call SFA Technologies"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+      <a href="mailto:info@sfatechgroup.com" class="sfa-drawer-social-link" aria-label="Email SFA Technologies"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+      <a href="./products.html" class="sfa-drawer-social-link" aria-label="Explore Enterprise Products"><i class="fa-solid fa-cubes" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</aside>

@@ -10,12 +10,12 @@
   z-index: 50;
   display: flex;
   justify-content: center;
-  padding: 14px var(--space-4) 0;
+  padding: var(--space-14px) var(--space-4) 0;
   transition: padding-top 0.3s ease;
 }
 
 .navbar-header--scrolled {
-  padding-top: 10px;
+  padding-top: var(--space-10px);
 }
 
 .navbar-pill-bar {
@@ -50,16 +50,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 0.875rem;
-  color: #ffffff;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-body-sm);
+  color: var(--white);
   background: linear-gradient(160deg, #1d64e6 0%, #458ef7 58%, #96c5ff 100%);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
 .navbar-logo-text {
-  font-weight: 700;
-  font-size: 1rem;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-md);
   letter-spacing: 0.025em;
   color: var(--ink);
 }
@@ -79,7 +79,7 @@
 }
 
 .navbar-chevron-icon {
-  font-size: 10px;
+  font-size: var(--fs-10px);
   transition: transform 0.2s ease;
 }
 
@@ -140,14 +140,14 @@
 }
 
 .navbar-dropdown-item-title {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: var(--fs-15px);
+  font-weight: var(--fw-bold);
   line-height: 1.375;
   color: var(--ink);
 }
 
 .navbar-dropdown-item-sub {
-  font-size: 13px;
+  font-size: var(--fs-13px);
   color: var(--ink-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -164,15 +164,15 @@
   justify-content: space-between;
   padding: var(--space-2) var(--space-3);
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-semibold);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--accent);
 }
 
 .navbar-dropdown-explore-arrow {
-  font-size: 10px;
+  font-size: var(--fs-10px);
 }
 
 .navbar-actions {
@@ -189,10 +189,10 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: #ffffff;
+  color: var(--white);
   background-color: var(--product-color, #5b5ef4);
   box-shadow: var(--product-badge-shadow, 0 6px 14px -4px rgba(91, 94, 244, 0.4));
-  font-size: 0.95rem;
+  font-size: var(--fs-card);
   transition: transform 0.2s ease;
 }
 
@@ -205,9 +205,9 @@
 .navbar-utility-dock {
   display: inline-flex;
   align-items: center;
-  gap: 0.15rem;
+  gap: var(--space-0-6);
   height: 2.5rem;
-  padding: 0.2rem;
+  padding: var(--space-0-8);
   border-radius: 9999px;
   background-color: var(--surface);
   border: 1px solid var(--border);
@@ -217,7 +217,7 @@
 .navbar-utility-sep {
   width: 1px;
   height: 1.05rem;
-  margin: 0 0.1rem;
+  margin: 0 var(--space-0-4);
   background-color: var(--border-strong);
   flex-shrink: 0;
 }
@@ -247,7 +247,7 @@
 }
 
 .navbar-theme-icon {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   line-height: 1;
 }
 
@@ -258,9 +258,9 @@
 .navbar-lang-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 0.36rem;
+  gap: var(--space-1-44);
   height: 2.05rem;
-  padding: 0 0.68rem 0 0.58rem;
+  padding: 0 var(--space-2-7) 0 var(--space-2-3);
   border-radius: 9999px;
   background-color: var(--surface-card);
   color: var(--ink);
@@ -288,7 +288,7 @@
 }
 
 .navbar-lang-globe-icon {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--accent);
   line-height: 1;
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
@@ -300,15 +300,15 @@
 }
 
 .navbar-lang-code {
-  font-size: 13px;
-  font-weight: 700;
+  font-size: var(--fs-13px);
+  font-weight: var(--fw-bold);
   letter-spacing: 0.02em;
   line-height: 1;
   color: var(--ink);
 }
 
 .navbar-lang-chevron {
-  font-size: 9px;
+  font-size: var(--fs-9px);
   color: var(--ink-muted);
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -338,11 +338,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.65rem 0.85rem;
+  padding: var(--space-2-6) var(--space-3-4);
   border-bottom: 1px solid var(--border);
   font-family: "JetBrains Mono", monospace;
-  font-size: 10.5px;
-  font-weight: 700;
+  font-size: var(--fs-10-5px);
+  font-weight: var(--fw-bold);
   text-transform: uppercase;
   letter-spacing: 0.09em;
   color: var(--ink-muted);
@@ -351,28 +351,28 @@
 .navbar-lang-menu-header-left {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: var(--space-1-6);
 }
 
 .navbar-lang-menu-header-left i {
-  font-size: 11px;
+  font-size: var(--fs-11px);
   color: var(--accent);
 }
 
 .navbar-lang-menu-count {
-  padding: 0.12rem 0.42rem;
+  padding: var(--space-0-5) var(--space-1-7);
   border-radius: 9999px;
   background-color: var(--surface);
   color: var(--ink-secondary);
   border: 1px solid var(--border);
-  font-size: 10px;
+  font-size: var(--fs-10px);
 }
 
 .navbar-lang-options-list {
-  padding: 0.45rem;
+  padding: var(--space-1-8);
   display: flex;
   flex-direction: column;
-  gap: 0.28rem;
+  gap: var(--space-1-1);
 }
 
 .navbar-lang-option {
@@ -381,7 +381,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2-5);
-  padding: 0.55rem 0.62rem;
+  padding: var(--space-2-2) var(--space-2-48);
   border-radius: 0.82rem;
   background-color: transparent;
   border: 1px solid transparent;
@@ -407,7 +407,7 @@
 .navbar-lang-option-left {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: var(--space-2-6);
   min-width: 0;
 }
 
@@ -417,11 +417,11 @@
   justify-content: center;
   min-width: 2.15rem;
   height: 1.8rem;
-  padding: 0 0.35rem;
+  padding: 0 var(--space-1-4);
   border-radius: 0.55rem;
   font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: var(--fs-11px);
+  font-weight: var(--fw-bold);
   background-color: var(--surface);
   color: var(--ink-secondary);
   border: 1px solid var(--border);
@@ -434,7 +434,7 @@
 
 .navbar-lang-option--active .navbar-lang-badge {
   background-color: var(--accent);
-  color: #ffffff;
+  color: var(--white);
   border-color: transparent;
   box-shadow: 0 4px 10px -2px rgba(91, 94, 244, 0.42);
 }
@@ -446,14 +446,14 @@
 }
 
 .navbar-lang-native {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--fs-14px);
+  font-weight: var(--fw-semibold);
   line-height: 1.25;
   color: var(--ink);
 }
 
 .navbar-lang-region {
-  font-size: 11.5px;
+  font-size: var(--fs-11-5px);
   line-height: 1.25;
   color: var(--ink-muted);
 }
@@ -473,13 +473,13 @@
   align-items: center;
   justify-content: center;
   background-color: var(--accent);
-  color: #ffffff;
-  font-size: 9.5px;
+  color: var(--white);
+  font-size: var(--fs-9-5px);
 }
 
 .navbar-lang-hover-arrow {
   display: inline-block;
-  font-size: 10.5px;
+  font-size: var(--fs-10-5px);
   color: var(--ink-muted);
   opacity: 0;
   transform: translate(-2px, 2px) rotate(-45deg);
@@ -497,20 +497,20 @@
   display: none;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: var(--space-1-8);
   height: 2.5rem;
-  padding: 0 1.25rem;
+  padding: 0 var(--space-5);
   border-radius: 9999px;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: var(--fs-16px);
+  font-weight: var(--fw-semibold);
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
 }
 
 .navbar-cta-btn:hover {
-  background-color: #dc2626;
-  color: #ffffff;
+  background-color: var(--accent-bright);
+  color: var(--white);
   box-shadow: 0 10px 24px -8px rgba(220, 38, 38, 0.42);
 }
 
@@ -518,7 +518,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.78rem;
+  font-size: var(--fs-xs-plus);
   line-height: 1;
   transform: translateY(-0.5px);
 }
@@ -532,11 +532,11 @@
 .navbar-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
-  padding: 0.5rem 1rem;
+  gap: var(--space-1-5);
+  padding: var(--space-2) var(--space-4);
   border-radius: 9999px;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: var(--fs-16px);
+  font-weight: var(--fw-semibold);
   line-height: 1.4;
   white-space: nowrap;
   color: var(--ink);
@@ -587,7 +587,7 @@
   padding-left: var(--space-1);
   padding-right: var(--space-1);
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.875rem;
+  font-size: var(--fs-body-sm);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--ink-muted);
@@ -611,8 +611,8 @@
   background-color: transparent;
   border: 1px solid transparent;
   color: var(--ink);
-  font-size: 15px;
-  font-weight: 600;
+  font-size: var(--fs-15px);
+  font-weight: var(--fw-semibold);
   text-align: left;
   cursor: pointer;
   transition:
@@ -637,7 +637,7 @@
   .navbar-drawer-product {
     gap: var(--space-3);
     padding: var(--space-2-5) var(--space-3);
-    font-size: 16px;
+    font-size: var(--fs-16px);
   }
 
   .navbar-drawer-product-content {
@@ -663,8 +663,8 @@
   padding: var(--space-3) var(--space-4);
   border-radius: 1rem;
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-semibold);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   text-align: center;
@@ -682,7 +682,7 @@
 
 .navbar-drawer-product-arrow {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: var(--fs-caption);
   color: var(--ink-muted);
   transform: rotate(-45deg);
   transition: transform 0.2s ease, color 0.2s ease;
@@ -697,14 +697,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: var(--space-2);
   text-align: left;
-  padding: 0.68rem 0.85rem;
+  padding: var(--space-2-7) var(--space-3-4);
   border-radius: 0.85rem;
   background-color: transparent;
   border: 1px solid transparent;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: var(--fs-16px);
+  font-weight: var(--fw-semibold);
   color: var(--ink);
   cursor: pointer;
   transition:
@@ -722,7 +722,7 @@
 }
 
 .navbar-mobile-link-arrow {
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   color: var(--ink-muted);
   transition: transform 0.2s ease, color 0.2s ease;
 }
@@ -739,7 +739,7 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 9999px;
-  font-size: 1.125rem;
+  font-size: var(--fs-lg);
   background-color: var(--surface);
   color: var(--ink);
   border: 1px solid var(--border-strong);

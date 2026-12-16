@@ -11,199 +11,197 @@
   <link rel="icon" type="image/png" href="./assets/images/sfa/favicon.png" />
   <link rel="stylesheet" href="./assets/css/product-fonts.css" />
   <link rel="stylesheet" href="./assets/css/fontawesome.min.css" />
-  <link rel="stylesheet" href="./assets/css/product-base.css?v=4" />
-  <link rel="stylesheet" href="./assets/css/product-navbar.css?v=4" />
-  <link rel="stylesheet" href="./assets/css/sfa-pages.css?v=1" />
+  <link rel="stylesheet" href="./assets/css/index.css?v=1" />
+  <link rel="stylesheet" href="./assets/css/product-base.css?v=5" />
+  <link rel="stylesheet" href="./assets/css/header.css?v=1" />
+  <link rel="stylesheet" href="./assets/css/footer.css?v=1" />
+  <link rel="stylesheet" href="./assets/css/sfa-pages.css?v=2" />
 </head>
 <body data-sfa-site="true">
   <div class="page-shell">
-    <header id="site-navbar" class="navbar-header">
-  <div class="navbar-pill-bar nav-pill">
-    <a href="./index.html" class="navbar-logo-btn" aria-label="SFA Technologies Home">
-      <img src="./assets/images/sfa/logo.png" alt="SFA Technologies" class="navbar-sfa-logo-img navbar-sfa-logo-img--light" />
-      <img src="./assets/images/sfa/logo-light.png" alt="SFA Technologies" class="navbar-sfa-logo-img navbar-sfa-logo-img--dark" />
-    </a>
+    <header id="site-navbar" class="sfa-header">
+  <div class="sfa-header-inner">
+    <div class="sfa-header-left">
+      <a href="mailto:info@sfatechgroup.com" class="sfa-header-email-pill" aria-label="Email info@sfatechgroup.com">
+        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+        <span class="sfa-header-email-prefix">Email:</span>
+        <span class="sfa-header-email-addr">info@sfatechgroup.com</span>
+      </a>
+    </div>
 
-    <nav class="navbar-desktop-nav" aria-label="Primary navigation">
-      <a href="./index.html" class="navbar-link navbar-link--active">Home</a>
+    <div class="sfa-header-center">
+      <a href="./index.html" class="sfa-header-logo-link" aria-label="SFA Technologies Home">
+        <img src="./assets/images/sfa/logo.png" alt="SFA Technologies" class="sfa-header-logo-img sfa-header-logo-img--dark-ink" />
+        <img src="./assets/images/sfa/logo-light.png" alt="SFA Technologies" class="sfa-header-logo-img sfa-header-logo-img--light-ink" />
+      </a>
+    </div>
 
-      <div data-nav-dropdown class="navbar-products-group">
-        <button type="button" aria-expanded="false" aria-haspopup="true" class="navbar-link">
-          <span>About</span>
-          <i class="fa-solid fa-chevron-down navbar-chevron-icon" aria-hidden="true"></i>
-        </button>
-        <div class="navbar-dropdown-wrap">
-          <div class="navbar-dropdown">
-            <a href="./about.html" class="navbar-dropdown-item">
-              <div class="navbar-product-badge navbar-badge--crimson"><i class="fa-solid fa-building" aria-hidden="true"></i></div>
-              <div class="navbar-dropdown-item-body">
-                <div class="navbar-dropdown-item-title">About SFA</div>
-                <div class="navbar-dropdown-item-sub">Company overview, mission &amp; work model</div>
-              </div>
-            </a>
-            <a href="./management.html" class="navbar-dropdown-item">
-              <div class="navbar-product-badge navbar-badge--red"><i class="fa-solid fa-award" aria-hidden="true"></i></div>
-              <div class="navbar-dropdown-item-body">
-                <div class="navbar-dropdown-item-title">Our Management</div>
-                <div class="navbar-dropdown-item-sub">Founders &amp; Board of Directors</div>
-              </div>
-            </a>
-            <a href="./team.html" class="navbar-dropdown-item">
-              <div class="navbar-product-badge navbar-badge--slate"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
-              <div class="navbar-dropdown-item-body">
-                <div class="navbar-dropdown-item-title">Core Team</div>
-                <div class="navbar-dropdown-item-sub">Technology &amp; Operations leadership</div>
-              </div>
-            </a>
-            <a href="./gallery.html" class="navbar-dropdown-item">
-              <div class="navbar-product-badge navbar-badge--amber"><i class="fa-solid fa-images" aria-hidden="true"></i></div>
-              <div class="navbar-dropdown-item-body">
-                <div class="navbar-dropdown-item-title">Gallery</div>
-                <div class="navbar-dropdown-item-sub">Events, Awards, Celebrations &amp; Office</div>
-              </div>
-            </a>
+    <div class="sfa-header-right">
+      <div id="nav-lang-wrap" class="navbar-lang-wrap">
+        <div class="navbar-utility-dock">
+          <button type="button" id="nav-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Change language" title="Change language" class="navbar-lang-trigger">
+            <i class="fa-solid fa-globe navbar-lang-globe-icon" aria-hidden="true"></i>
+            <span id="nav-lang-code" class="navbar-lang-code">EN</span>
+            <i class="fa-solid fa-chevron-down navbar-lang-chevron" aria-hidden="true"></i>
+          </button>
+          <span class="navbar-utility-sep" aria-hidden="true"></span>
+          <button type="button" id="theme-toggle-btn" aria-label="Switch to Dark Mode" title="Dark" class="navbar-theme-btn">
+            <i id="theme-toggle-icon" class="fa-solid fa-moon navbar-theme-icon" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div id="nav-lang-menu" role="listbox" aria-label="Language" class="navbar-lang-menu is-hidden">
+          <div class="navbar-lang-menu-header">
+            <span class="navbar-lang-menu-header-left"><i class="fa-solid fa-globe" aria-hidden="true"></i><span data-i18n="nav.languageLabel">Language</span></span>
+            <span class="navbar-lang-menu-count">3</span>
+          </div>
+          <div class="navbar-lang-options-list">
+            <button type="button" role="option" aria-selected="true" data-lang-option="en" class="navbar-lang-option navbar-lang-option--active">
+              <span class="navbar-lang-option-left"><span class="navbar-lang-badge">EN</span><span class="navbar-lang-option-text"><span class="navbar-lang-native">English</span><span class="navbar-lang-region">International</span></span></span>
+              <span class="navbar-lang-status" aria-hidden="true"><i class="fa-solid fa-check navbar-lang-check"></i></span>
+            </button>
+            <button type="button" role="option" aria-selected="false" data-lang-option="hi" class="navbar-lang-option">
+              <span class="navbar-lang-option-left"><span class="navbar-lang-badge">&#2361;&#2367;&#2306;</span><span class="navbar-lang-option-text"><span class="navbar-lang-native">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</span><span class="navbar-lang-region">Hindi &middot; &#2349;&#2366;&#2352;&#2340;</span></span></span>
+              <span class="navbar-lang-status" aria-hidden="true"><i class="fa-solid fa-arrow-right navbar-lang-hover-arrow"></i></span>
+            </button>
+            <button type="button" role="option" aria-selected="false" data-lang-option="de" class="navbar-lang-option">
+              <span class="navbar-lang-option-left"><span class="navbar-lang-badge">DE</span><span class="navbar-lang-option-text"><span class="navbar-lang-native">Deutsch</span><span class="navbar-lang-region">German &middot; DACH</span></span></span>
+              <span class="navbar-lang-status" aria-hidden="true"><i class="fa-solid fa-arrow-right navbar-lang-hover-arrow"></i></span>
+            </button>
           </div>
         </div>
       </div>
-
-      <div data-nav-dropdown class="navbar-products-group">
-        <button type="button" aria-expanded="false" aria-haspopup="true" class="navbar-link">
-          <span>Services</span>
-          <i class="fa-solid fa-chevron-down navbar-chevron-icon" aria-hidden="true"></i>
-        </button>
-        <div class="navbar-dropdown-wrap navbar-dropdown-wrap--wide">
-          <div class="navbar-dropdown">
-            <div class="navbar-dropdown-grid-2">
-              <a href="./services.html" class="navbar-dropdown-item">
-                <div class="navbar-product-badge navbar-badge--crimson"><i class="fa-solid fa-cubes" aria-hidden="true"></i></div>
-                <div class="navbar-dropdown-item-body">
-                  <div class="navbar-dropdown-item-title">Services Overview</div>
-                  <div class="navbar-dropdown-item-sub">SI, ERP, BeSpoke, COTS &amp; ITES</div>
-                </div>
-              </a>
-              <a href="./system-integration.html" class="navbar-dropdown-item">
-                <div class="navbar-product-badge navbar-badge--red"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div>
-                <div class="navbar-dropdown-item-body">
-                  <div class="navbar-dropdown-item-title">System Integration</div>
-                  <div class="navbar-dropdown-item-sub">PPP, BOOT &amp; Enterprise EAI projects</div>
-                </div>
-              </a>
-              <a href="./erp.html" class="navbar-dropdown-item">
-                <div class="navbar-product-badge navbar-badge--amber"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
-                <div class="navbar-dropdown-item-body">
-                  <div class="navbar-dropdown-item-title">ERP Solutions</div>
-                  <div class="navbar-dropdown-item-sub">Finance, HRMS, Payroll &amp; Inventory</div>
-                </div>
-              </a>
-              <a href="./blockchain.html" class="navbar-dropdown-item">
-                <div class="navbar-product-badge navbar-badge--emerald"><i class="fa-solid fa-link" aria-hidden="true"></i></div>
-                <div class="navbar-dropdown-item-body">
-                  <div class="navbar-dropdown-item-title">Block Chain</div>
-                  <div class="navbar-dropdown-item-sub">Hyperledger, Ethereum &amp; Audit ledgers</div>
-                </div>
-              </a>
-              <a href="./cloud.html" class="navbar-dropdown-item">
-                <div class="navbar-product-badge navbar-badge--indigo"><i class="fa-solid fa-cloud" aria-hidden="true"></i></div>
-                <div class="navbar-dropdown-item-body">
-                  <div class="navbar-dropdown-item-title">Cloud Solutions</div>
-                  <div class="navbar-dropdown-item-sub">SaaS, PaaS, IaaS &amp; Hybrid Cloud</div>
-                </div>
-              </a>
-              <a href="./web-mobile.html" class="navbar-dropdown-item">
-                <div class="navbar-product-badge navbar-badge--violet"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></div>
-                <div class="navbar-dropdown-item-body">
-                  <div class="navbar-dropdown-item-title">Web &amp; Mobile Apps</div>
-                  <div class="navbar-dropdown-item-sub">PWA, Flutter, .NET Core &amp; React</div>
-                </div>
-              </a>
-              <a href="./bi.html" class="navbar-dropdown-item">
-                <div class="navbar-product-badge navbar-badge--slate"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></div>
-                <div class="navbar-dropdown-item-body">
-                  <div class="navbar-dropdown-item-title">Business Intelligence</div>
-                  <div class="navbar-dropdown-item-sub">AI analytics, PowerBI &amp; Tableau</div>
-                </div>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <a href="./products.html" class="navbar-link navbar-link--products-pill">
-        <span class="navbar-products-dot" aria-hidden="true"></span>
-        <span>Products</span>
-      </a>
-      <a href="./careers.html" class="navbar-link">Careers</a>
-      <a href="./contact.html" class="navbar-link">Contact</a>
-    </nav>
-
-    <div class="navbar-actions">
-      <div class="navbar-utility-dock">
-        <button type="button" id="theme-toggle-btn" aria-label="Switch to Dark Mode" title="Dark" class="navbar-theme-btn">
-          <i id="theme-toggle-icon" class="fa-solid fa-moon navbar-theme-icon" aria-hidden="true"></i>
-        </button>
-      </div>
-
-      <a href="./contact.html" class="navbar-cta-btn btn-primary-pill">
-        <span>Let's Talk</span>
-        <i class="fa-solid fa-arrow-right navbar-cta-arrow" aria-hidden="true"></i>
-      </a>
-
-      <button type="button" id="nav-mobile-toggle" class="navbar-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
-        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      <button type="button" id="nav-mobile-toggle" class="sfa-menu-trigger-btn" aria-label="Open Navigation Menu" aria-controls="nav-mobile-drawer" aria-expanded="false">
+        <span class="sfa-menu-trigger-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span class="sfa-menu-trigger-label">MENU</span>
       </button>
     </div>
   </div>
+</header>
 
-  <div id="nav-mobile-drawer" class="navbar-drawer is-hidden">
-    <div class="navbar-drawer-body">
-      <div class="navbar-drawer-links-grid">
-        <a href="./index.html" class="navbar-mobile-link"><span>Home</span><i class="fa-solid fa-arrow-right navbar-mobile-link-arrow" aria-hidden="true"></i></a>
-        <a href="./products.html" class="navbar-mobile-link"><span>Products (Enterprise Suites)</span><i class="fa-solid fa-arrow-right navbar-mobile-link-arrow" aria-hidden="true"></i></a>
+<div id="nav-drawer-backdrop" class="sfa-drawer-backdrop" aria-hidden="true"></div>
+
+<aside id="nav-mobile-drawer" class="sfa-slide-drawer" role="dialog" aria-modal="true" aria-label="Site Navigation" aria-hidden="true">
+  <div class="sfa-drawer-top">
+    <a href="./index.html" class="sfa-drawer-brand" aria-label="SFA Technologies Home">
+      <img src="./assets/images/sfa/logo.png" alt="SFA Technologies" class="sfa-drawer-logo-img sfa-drawer-logo-img--light" />
+      <img src="./assets/images/sfa/logo-light.png" alt="SFA Technologies" class="sfa-drawer-logo-img sfa-drawer-logo-img--dark" />
+    </a>
+    <button type="button" id="nav-drawer-close" class="sfa-drawer-close-btn" aria-label="Close Navigation Menu">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <div class="sfa-drawer-scroll">
+    <nav class="sfa-drawer-nav-list" aria-label="Primary Slide Navigation">
+      <div class="sfa-drawer-nav-item">
+        <a href="./index.html" class="sfa-drawer-nav-link" data-nav-route="index.html">
+          <span>Home</span>
+        </a>
       </div>
 
-      <div class="navbar-drawer-group">
-        <button type="button" data-drawer-toggle="drawer-sub-about" aria-expanded="false" class="navbar-mobile-link">
-          <span>About SFA</span>
-          <i class="fa-solid fa-chevron-down navbar-drawer-link-icon" aria-hidden="true"></i>
+      <div class="sfa-drawer-nav-item">
+        <button type="button" data-drawer-toggle="drawer-sub-about" aria-expanded="false" class="sfa-drawer-nav-link">
+          <span>About Us</span>
+          <i class="fa-solid fa-plus sfa-drawer-plus-icon" aria-hidden="true"></i>
         </button>
-        <div id="drawer-sub-about" class="navbar-drawer-sublist is-hidden">
-          <a href="./about.html" class="navbar-drawer-sublink">About SFA</a>
-          <a href="./management.html" class="navbar-drawer-sublink">Our Management</a>
-          <a href="./team.html" class="navbar-drawer-sublink">Core Team</a>
-          <a href="./gallery.html" class="navbar-drawer-sublink">Gallery</a>
+        <div id="drawer-sub-about" class="sfa-drawer-subpanel is-hidden">
+          <a href="./about.html" class="sfa-drawer-subanchor" data-nav-route="about.html">About SFA</a>
+          <a href="./management.html" class="sfa-drawer-subanchor" data-nav-route="management.html">Our Management</a>
+          <a href="./team.html" class="sfa-drawer-subanchor" data-nav-route="team.html">Core Team</a>
+          <a href="./gallery.html" class="sfa-drawer-subanchor" data-nav-route="gallery.html">Gallery</a>
         </div>
       </div>
 
-      <div class="navbar-drawer-group">
-        <button type="button" data-drawer-toggle="drawer-sub-services" aria-expanded="false" class="navbar-mobile-link">
-          <span>Our Services</span>
-          <i class="fa-solid fa-chevron-down navbar-drawer-link-icon" aria-hidden="true"></i>
+      <div class="sfa-drawer-nav-item">
+        <button type="button" data-drawer-toggle="drawer-sub-services" aria-expanded="false" class="sfa-drawer-nav-link">
+          <span>Services</span>
+          <i class="fa-solid fa-plus sfa-drawer-plus-icon" aria-hidden="true"></i>
         </button>
-        <div id="drawer-sub-services" class="navbar-drawer-sublist is-hidden">
-          <a href="./services.html" class="navbar-drawer-sublink">Services Overview</a>
-          <a href="./system-integration.html" class="navbar-drawer-sublink">System Integration</a>
-          <a href="./erp.html" class="navbar-drawer-sublink">ERP Solutions</a>
-          <a href="./blockchain.html" class="navbar-drawer-sublink">Block Chain</a>
-          <a href="./cloud.html" class="navbar-drawer-sublink">Cloud Solutions</a>
-          <a href="./web-mobile.html" class="navbar-drawer-sublink">Web &amp; Mobile Apps</a>
-          <a href="./bi.html" class="navbar-drawer-sublink">Business Intelligence</a>
+        <div id="drawer-sub-services" class="sfa-drawer-subpanel is-hidden">
+          <a href="./services.html" class="sfa-drawer-subanchor" data-nav-route="services.html">Services Overview</a>
+          <a href="./system-integration.html" class="sfa-drawer-subanchor" data-nav-route="system-integration.html">System Integration</a>
+          <a href="./erp.html" class="sfa-drawer-subanchor" data-nav-route="erp.html">ERP Solutions</a>
+          <a href="./blockchain.html" class="sfa-drawer-subanchor" data-nav-route="blockchain.html">Block Chain</a>
+          <a href="./cloud.html" class="sfa-drawer-subanchor" data-nav-route="cloud.html">Cloud Solutions</a>
+          <a href="./web-mobile.html" class="sfa-drawer-subanchor" data-nav-route="web-mobile.html">Web &amp; Mobile Apps</a>
+          <a href="./bi.html" class="sfa-drawer-subanchor" data-nav-route="bi.html">Business Intelligence</a>
         </div>
       </div>
 
-      <div class="navbar-drawer-links-grid">
-        <a href="./careers.html" class="navbar-mobile-link"><span>Careers</span><i class="fa-solid fa-arrow-right navbar-mobile-link-arrow" aria-hidden="true"></i></a>
-        <a href="./contact.html" class="navbar-mobile-link"><span>Contact Us</span><i class="fa-solid fa-arrow-right navbar-mobile-link-arrow" aria-hidden="true"></i></a>
+      <div class="sfa-drawer-nav-item">
+        <a href="./products.html" class="sfa-drawer-nav-link" data-nav-route="products.html">
+          <span class="sfa-drawer-link-meta">
+            <span>Products</span>
+            <span class="sfa-drawer-products-pill">4 Suites</span>
+          </span>
+        </a>
       </div>
-      <a href="./contact.html" class="navbar-drawer-cta btn-primary-pill">Let's Talk About Your Project</a>
+
+      <div class="sfa-drawer-nav-item">
+        <a href="./careers.html" class="sfa-drawer-nav-link" data-nav-route="careers.html">
+          <span>Careers</span>
+        </a>
+      </div>
+
+      <div class="sfa-drawer-nav-item">
+        <a href="./contact.html" class="sfa-drawer-nav-link" data-nav-route="contact.html">
+          <span>Contact Us</span>
+        </a>
+      </div>
+
+      <div class="sfa-drawer-nav-item">
+        <a href="./privacy-policy.html" class="sfa-drawer-nav-link" data-nav-route="privacy-policy.html">
+          <span>Privacy Policy</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sfa-drawer-contact-box">
+      <h2 class="sfa-drawer-contact-heading">Contact Us</h2>
+      <div class="sfa-drawer-contact-row">
+        <span class="sfa-drawer-contact-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+        <span>28-Sector A, Kasturba Nagar, Chetak Bridge, Bhopal - 462023, India</span>
+      </div>
+      <div class="sfa-drawer-contact-row">
+        <span class="sfa-drawer-contact-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+        <a href="tel:07554279933">0755-4279933</a>
+      </div>
+      <div class="sfa-drawer-contact-row">
+        <span class="sfa-drawer-contact-icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+        <a href="mailto:info@sfatechgroup.com">info@sfatechgroup.com</a>
+      </div>
     </div>
   </div>
-</header>
+
+  <div class="sfa-drawer-bottom-bar">
+    <a href="./contact.html" class="sfa-drawer-bottom-cta">
+      <span>Let's Talk</span>
+      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+    </a>
+    <div class="sfa-drawer-socials">
+      <a href="tel:07554279933" class="sfa-drawer-social-link" aria-label="Call SFA Technologies"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+      <a href="mailto:info@sfatechgroup.com" class="sfa-drawer-social-link" aria-label="Email SFA Technologies"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+      <a href="./products.html" class="sfa-drawer-social-link" aria-label="Explore Enterprise Products"><i class="fa-solid fa-cubes" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</aside>
     <div class="page-canvas">
       <main>
-        <section class="sfa-home-hero">
+        <section class="sfa-home-hero sfa-home-hero--fullbleed">
+  <div class="sfa-hero-bg-media" aria-hidden="true">
+    <img src="./assets/images/sfa/banner/banner-opt-2.jpg" alt="SFA Technologies Headquarters Building in Bhopal" loading="eager" decoding="async" class="sfa-hero-bg-img" />
+  </div>
+  <div class="sfa-hero-vignette" aria-hidden="true"></div>
   <div class="sfa-hero-grid-bg" aria-hidden="true"></div>
-  <div class="sfa-hero-glow-crimson" aria-hidden="true"></div>
-  <div class="sfa-hero-glow-slate" aria-hidden="true"></div>
+  <div class="sfa-hero-accent-tiles" aria-hidden="true">
+    <span class="sfa-hero-tile sfa-hero-tile--a"></span>
+    <span class="sfa-hero-tile sfa-hero-tile--b"></span>
+    <span class="sfa-hero-tile sfa-hero-tile--c"></span>
+  </div>
 
   <div class="sfa-hero-main-grid">
     <div>
@@ -223,12 +221,10 @@
       </div>
     </div>
 
-    <div class="sfa-hero-visual-frame">
-      <img src="./assets/images/sfa/banner/banner-two-thumb.png" alt="SFA Technologies Corporate Headquarters in Bhopal" loading="eager" class="sfa-hero-hq-img" />
-      <div class="sfa-hero-hq-caption">
-        <span class="sfa-hero-hq-title">SFA Technologies Pvt. Ltd.</span>
-        <span class="sfa-hero-hq-loc">Bhopal &middot; Pan-India Delivery</span>
-      </div>
+    <div class="sfa-hero-hq-badge">
+      <span class="sfa-hero-hq-eyebrow"><i class="fa-solid fa-building" aria-hidden="true"></i><span>SFA Corporate Headquarters</span></span>
+      <span class="sfa-hero-hq-title">SFA Technologies Pvt. Ltd.</span>
+      <span class="sfa-hero-hq-loc">28-Sector A, Kasturba Nagar, Chetak Bridge, Bhopal &middot; Pan-India E-Governance &amp; Enterprise Delivery</span>
     </div>
   </div>
 
@@ -405,267 +401,382 @@
 
 <section class="sfa-section">
   <div class="sfa-container sfa-container--wide">
-    <div class="sfa-section-header sfa-section-header--split">
-      <div>
-        <span class="mono-badge sfa-badge"><span class="sfa-badge-dot" aria-hidden="true"></span>Our Solutions &middot; Our Strength</span>
-        <h2 class="heading">Flagship Systems &amp; Product Suites</h2>
-      </div>
-      <a href="./products.html" class="sfa-btn-crimson"><span>Launch Interactive Product Showcase</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-    </div>
+    <div id="sfa-sol-showcase" class="sfa-sol-showcase">
+      <div class="sfa-sol-left">
+        <div class="sfa-sol-head">
+          <span class="mono-badge sfa-badge"><span class="sfa-badge-dot" aria-hidden="true"></span>Our Solutions &middot; Our Strength</span>
+          <h2 class="heading">Digital Solutions Across Core Sectors</h2>
+          <p class="subheading sfa-sol-intro">Built across universities, state departments, and enterprise operations for scale, auditability, and daily governance.</p>
+        </div>
 
-    <div class="sfa-solutions-grid">
-      <a href="./products.html#product-card-school-erp" class="sfa-sol-card reveal-up">
-        <img src="./assets/images/showcase-school.jpg" alt="School Education Management" loading="lazy" class="sfa-sol-img" />
-        <span class="sfa-sol-scrim" aria-hidden="true"></span>
-        <div class="sfa-sol-body">
-          <div class="sfa-sol-cat">Product Suite</div>
-          <h3 class="sfa-sol-title">School Education Management</h3>
+        <div class="sfa-sol-list-viewport" id="sfa-sol-list-viewport">
+          <nav class="sfa-sol-list-track" id="sfa-sol-list-track" aria-label="Flagship systems and product suites">
+            <a href="./products.html#product-card-school-erp" class="sfa-sol-list-item is-active" data-sol-idx="0">
+              <span class="sfa-sol-list-dash" aria-hidden="true"></span>
+              <span class="sfa-sol-list-name">School Education Management</span>
+            </a>
+            <a href="./products.html#product-card-iums" class="sfa-sol-list-item" data-sol-idx="1">
+              <span class="sfa-sol-list-dash" aria-hidden="true"></span>
+              <span class="sfa-sol-list-name">University Management (IUMS)</span>
+            </a>
+            <a href="./products.html#product-card-finance" class="sfa-sol-list-item" data-sol-idx="2">
+              <span class="sfa-sol-list-dash" aria-hidden="true"></span>
+              <span class="sfa-sol-list-name">Finance Management System</span>
+            </a>
+            <a href="./products.html#product-card-hr-bridge" class="sfa-sol-list-item" data-sol-idx="3">
+              <span class="sfa-sol-list-dash" aria-hidden="true"></span>
+              <span class="sfa-sol-list-name">HRMS &amp; Payroll Solutions</span>
+            </a>
+            <a href="./erp.html" class="sfa-sol-list-item" data-sol-idx="4">
+              <span class="sfa-sol-list-dash" aria-hidden="true"></span>
+              <span class="sfa-sol-list-name">Forest ERP</span>
+            </a>
+            <a href="./erp.html" class="sfa-sol-list-item" data-sol-idx="5">
+              <span class="sfa-sol-list-dash" aria-hidden="true"></span>
+              <span class="sfa-sol-list-name">Cooperative Dairy ERP</span>
+            </a>
+            <a href="./erp.html" class="sfa-sol-list-item" data-sol-idx="6">
+              <span class="sfa-sol-list-dash" aria-hidden="true"></span>
+              <span class="sfa-sol-list-name">e-Nursery Management</span>
+            </a>
+            <a href="./erp.html" class="sfa-sol-list-item" data-sol-idx="7">
+              <span class="sfa-sol-list-dash" aria-hidden="true"></span>
+              <span class="sfa-sol-list-name">Seedtrace Management</span>
+            </a>
+            <a href="./erp.html" class="sfa-sol-list-item" data-sol-idx="8">
+              <span class="sfa-sol-list-dash" aria-hidden="true"></span>
+              <span class="sfa-sol-list-name">Agri ERP</span>
+            </a>
+            <a href="./erp.html" class="sfa-sol-list-item" data-sol-idx="9">
+              <span class="sfa-sol-list-dash" aria-hidden="true"></span>
+              <span class="sfa-sol-list-name">Asset Management System</span>
+            </a>
+            <a href="./erp.html" class="sfa-sol-list-item" data-sol-idx="10">
+              <span class="sfa-sol-list-dash" aria-hidden="true"></span>
+              <span class="sfa-sol-list-name">e-Work Permit System</span>
+            </a>
+            <a href="./erp.html" class="sfa-sol-list-item" data-sol-idx="11">
+              <span class="sfa-sol-list-dash" aria-hidden="true"></span>
+              <span class="sfa-sol-list-name">Sports Management System</span>
+            </a>
+            <a href="./erp.html" class="sfa-sol-list-item" data-sol-idx="12">
+              <span class="sfa-sol-list-dash" aria-hidden="true"></span>
+              <span class="sfa-sol-list-name">Legal Cases Monitoring</span>
+            </a>
+            <a href="./erp.html" class="sfa-sol-list-item" data-sol-idx="13">
+              <span class="sfa-sol-list-dash" aria-hidden="true"></span>
+              <span class="sfa-sol-list-name">Bankers Management System</span>
+            </a>
+          </nav>
         </div>
-      </a>
-      <a href="./products.html#product-card-iums" class="sfa-sol-card reveal-up">
-        <img src="./assets/images/sfa/project-products/university_management_system.png" alt="University Management (IUMS)" loading="lazy" class="sfa-sol-img" />
-        <span class="sfa-sol-scrim" aria-hidden="true"></span>
-        <div class="sfa-sol-body">
-          <div class="sfa-sol-cat">Product Suite</div>
-          <h3 class="sfa-sol-title">University Management (IUMS)</h3>
+      </div>
+
+      <div class="sfa-sol-right">
+        <div class="sfa-sol-right-top">
+          <a href="./products.html" class="sfa-sol-circle-cta" aria-label="View All Product Suites">
+            <span>View All</span>
+            <i class="fa-solid fa-arrow-right sfa-sol-diag-arrow" aria-hidden="true"></i>
+          </a>
         </div>
-      </a>
-      <a href="./products.html#product-card-finance" class="sfa-sol-card reveal-up">
-        <img src="./assets/images/sfa/project-products/finance_management_system.png" alt="Finance Management System" loading="lazy" class="sfa-sol-img" />
-        <span class="sfa-sol-scrim" aria-hidden="true"></span>
-        <div class="sfa-sol-body">
-          <div class="sfa-sol-cat">Product Suite</div>
-          <h3 class="sfa-sol-title">Finance Management System</h3>
+
+        <div class="sfa-sol-carousel-viewport" id="sfa-sol-carousel-viewport">
+          <div class="sfa-sol-carousel-track" id="sfa-sol-carousel-track">
+            <a href="./erp.html" class="sfa-sol-slide" data-sol-idx="13" data-sol-slide="0" aria-hidden="true" tabindex="-1">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/bankers_management_system.png" alt="Bankers Management System" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">Bankers Management System</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./erp.html" class="sfa-sol-slide" data-sol-idx="12" data-sol-slide="1" aria-hidden="true" tabindex="-1">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/legal_cases_monitoring_system.png" alt="Legal Cases Monitoring" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">Legal Cases Monitoring</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./erp.html" class="sfa-sol-slide" data-sol-idx="11" data-sol-slide="2" aria-hidden="true" tabindex="-1">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/sports_management_system.png" alt="Sports Management System" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">Sports Management System</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./erp.html" class="sfa-sol-slide" data-sol-idx="10" data-sol-slide="3" aria-hidden="true" tabindex="-1">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/e-work_permit_system.png" alt="e-Work Permit System" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">e-Work Permit System</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./erp.html" class="sfa-sol-slide" data-sol-idx="9" data-sol-slide="4" aria-hidden="true" tabindex="-1">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/assat-management-system.png" alt="Asset Management System" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">Asset Management System</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./erp.html" class="sfa-sol-slide" data-sol-idx="8" data-sol-slide="5" aria-hidden="true" tabindex="-1">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/agri_erp.png" alt="Agri ERP" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">Agri ERP</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./erp.html" class="sfa-sol-slide" data-sol-idx="7" data-sol-slide="6" aria-hidden="true" tabindex="-1">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/seed_trace_management_system.png" alt="Seedtrace Management" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">Seedtrace Management</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./erp.html" class="sfa-sol-slide" data-sol-idx="6" data-sol-slide="7" aria-hidden="true" tabindex="-1">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/nursery_management_system.png" alt="e-Nursery Management" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">e-Nursery Management</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./erp.html" class="sfa-sol-slide" data-sol-idx="5" data-sol-slide="8" aria-hidden="true" tabindex="-1">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/cooperative_dairy_erp.png" alt="Cooperative Dairy ERP" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">Cooperative Dairy ERP</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./erp.html" class="sfa-sol-slide" data-sol-idx="4" data-sol-slide="9" aria-hidden="true" tabindex="-1">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/forest_erp.png" alt="Forest ERP" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">Forest ERP</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./products.html#product-card-hr-bridge" class="sfa-sol-slide" data-sol-idx="3" data-sol-slide="10" aria-hidden="true" tabindex="-1">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/hrms_payroll_solutions.png" alt="HRMS &amp; Payroll Solutions" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">HRMS &amp; Payroll Solutions</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./products.html#product-card-finance" class="sfa-sol-slide" data-sol-idx="2" data-sol-slide="11" aria-hidden="true" tabindex="-1">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/finance_management_system.png" alt="Finance Management System" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">Finance Management System</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./products.html#product-card-iums" class="sfa-sol-slide" data-sol-idx="1" data-sol-slide="12" aria-hidden="true" tabindex="-1">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/university_management_system.png" alt="University Management (IUMS)" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">University Management (IUMS)</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./products.html#product-card-school-erp" class="sfa-sol-slide" data-sol-idx="0" data-sol-slide="13" aria-hidden="true" tabindex="-1">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/showcase-school.jpg" alt="School Education Management" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">School Education Management</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./erp.html" class="sfa-sol-slide" data-sol-idx="13" data-sol-slide="14">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/bankers_management_system.png" alt="Bankers Management System" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">Bankers Management System</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./erp.html" class="sfa-sol-slide" data-sol-idx="12" data-sol-slide="15">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/legal_cases_monitoring_system.png" alt="Legal Cases Monitoring" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">Legal Cases Monitoring</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./erp.html" class="sfa-sol-slide" data-sol-idx="11" data-sol-slide="16">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/sports_management_system.png" alt="Sports Management System" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">Sports Management System</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./erp.html" class="sfa-sol-slide" data-sol-idx="10" data-sol-slide="17">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/e-work_permit_system.png" alt="e-Work Permit System" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">e-Work Permit System</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./erp.html" class="sfa-sol-slide" data-sol-idx="9" data-sol-slide="18">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/assat-management-system.png" alt="Asset Management System" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">Asset Management System</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./erp.html" class="sfa-sol-slide" data-sol-idx="8" data-sol-slide="19">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/agri_erp.png" alt="Agri ERP" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">Agri ERP</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./erp.html" class="sfa-sol-slide" data-sol-idx="7" data-sol-slide="20">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/seed_trace_management_system.png" alt="Seedtrace Management" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">Seedtrace Management</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./erp.html" class="sfa-sol-slide" data-sol-idx="6" data-sol-slide="21">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/nursery_management_system.png" alt="e-Nursery Management" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">e-Nursery Management</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./erp.html" class="sfa-sol-slide" data-sol-idx="5" data-sol-slide="22">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/cooperative_dairy_erp.png" alt="Cooperative Dairy ERP" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">Cooperative Dairy ERP</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./erp.html" class="sfa-sol-slide" data-sol-idx="4" data-sol-slide="23">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/forest_erp.png" alt="Forest ERP" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">Forest ERP</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./products.html#product-card-hr-bridge" class="sfa-sol-slide" data-sol-idx="3" data-sol-slide="24">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/hrms_payroll_solutions.png" alt="HRMS &amp; Payroll Solutions" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">HRMS &amp; Payroll Solutions</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./products.html#product-card-finance" class="sfa-sol-slide" data-sol-idx="2" data-sol-slide="25">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/finance_management_system.png" alt="Finance Management System" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">Finance Management System</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./products.html#product-card-iums" class="sfa-sol-slide" data-sol-idx="1" data-sol-slide="26">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/sfa/project-products/university_management_system.png" alt="University Management (IUMS)" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">University Management (IUMS)</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+            <a href="./products.html#product-card-school-erp" class="sfa-sol-slide is-featured is-spotlight" data-sol-idx="0" data-sol-slide="27">
+              <div class="sfa-sol-frame">
+                <img src="./assets/images/showcase-school.jpg" alt="School Education Management" loading="lazy" class="sfa-sol-img" />
+                <span class="sfa-sol-hover-tag" aria-hidden="true">School Education Management</span>
+                <span class="sfa-sol-arrow-box" aria-hidden="true"><i class="fa-solid fa-arrow-right sfa-sol-diag-arrow"></i></span>
+              </div>
+            </a>
+          </div>
         </div>
-      </a>
-      <a href="./products.html#product-card-hr-bridge" class="sfa-sol-card reveal-up">
-        <img src="./assets/images/sfa/project-products/hrms_payroll_solutions.png" alt="HRMS &amp; Payroll Solutions" loading="lazy" class="sfa-sol-img" />
-        <span class="sfa-sol-scrim" aria-hidden="true"></span>
-        <div class="sfa-sol-body">
-          <div class="sfa-sol-cat">Product Suite</div>
-          <h3 class="sfa-sol-title">HRMS &amp; Payroll Solutions</h3>
-        </div>
-      </a>
-      <a href="./erp.html" class="sfa-sol-card reveal-up">
-        <img src="./assets/images/sfa/project-products/forest_erp.png" alt="Forest ERP" loading="lazy" class="sfa-sol-img" />
-        <span class="sfa-sol-scrim" aria-hidden="true"></span>
-        <div class="sfa-sol-body">
-          <div class="sfa-sol-cat">E-Governance</div>
-          <h3 class="sfa-sol-title">Forest ERP</h3>
-        </div>
-      </a>
-      <a href="./erp.html" class="sfa-sol-card reveal-up">
-        <img src="./assets/images/sfa/project-products/cooperative_dairy_erp.png" alt="Cooperative Dairy ERP" loading="lazy" class="sfa-sol-img" />
-        <span class="sfa-sol-scrim" aria-hidden="true"></span>
-        <div class="sfa-sol-body">
-          <div class="sfa-sol-cat">Enterprise ERP</div>
-          <h3 class="sfa-sol-title">Cooperative Dairy ERP</h3>
-        </div>
-      </a>
-      <a href="./erp.html" class="sfa-sol-card reveal-up">
-        <img src="./assets/images/sfa/project-products/nursery_management_system.png" alt="e-Nursery Management" loading="lazy" class="sfa-sol-img" />
-        <span class="sfa-sol-scrim" aria-hidden="true"></span>
-        <div class="sfa-sol-body">
-          <div class="sfa-sol-cat">E-Governance</div>
-          <h3 class="sfa-sol-title">e-Nursery Management</h3>
-        </div>
-      </a>
-      <a href="./erp.html" class="sfa-sol-card reveal-up">
-        <img src="./assets/images/sfa/project-products/seed_trace_management_system.png" alt="Seedtrace Management" loading="lazy" class="sfa-sol-img" />
-        <span class="sfa-sol-scrim" aria-hidden="true"></span>
-        <div class="sfa-sol-body">
-          <div class="sfa-sol-cat">Agriculture</div>
-          <h3 class="sfa-sol-title">Seedtrace Management</h3>
-        </div>
-      </a>
-      <a href="./erp.html" class="sfa-sol-card reveal-up">
-        <img src="./assets/images/sfa/project-products/agri_erp.png" alt="Agri ERP" loading="lazy" class="sfa-sol-img" />
-        <span class="sfa-sol-scrim" aria-hidden="true"></span>
-        <div class="sfa-sol-body">
-          <div class="sfa-sol-cat">Agriculture</div>
-          <h3 class="sfa-sol-title">Agri ERP</h3>
-        </div>
-      </a>
-      <a href="./erp.html" class="sfa-sol-card reveal-up">
-        <img src="./assets/images/sfa/project-products/assat-management-system.png" alt="Asset Management System" loading="lazy" class="sfa-sol-img" />
-        <span class="sfa-sol-scrim" aria-hidden="true"></span>
-        <div class="sfa-sol-body">
-          <div class="sfa-sol-cat">Infrastructure</div>
-          <h3 class="sfa-sol-title">Asset Management System</h3>
-        </div>
-      </a>
-      <a href="./erp.html" class="sfa-sol-card reveal-up">
-        <img src="./assets/images/sfa/project-products/e-work_permit_system.png" alt="e-Work Permit System" loading="lazy" class="sfa-sol-img" />
-        <span class="sfa-sol-scrim" aria-hidden="true"></span>
-        <div class="sfa-sol-body">
-          <div class="sfa-sol-cat">Safety &amp; Ops</div>
-          <h3 class="sfa-sol-title">e-Work Permit System</h3>
-        </div>
-      </a>
-      <a href="./erp.html" class="sfa-sol-card reveal-up">
-        <img src="./assets/images/sfa/project-products/sports_management_system.png" alt="Sports Management System" loading="lazy" class="sfa-sol-img" />
-        <span class="sfa-sol-scrim" aria-hidden="true"></span>
-        <div class="sfa-sol-body">
-          <div class="sfa-sol-cat">State Portals</div>
-          <h3 class="sfa-sol-title">Sports Management System</h3>
-        </div>
-      </a>
-      <a href="./erp.html" class="sfa-sol-card reveal-up">
-        <img src="./assets/images/sfa/project-products/legal_cases_monitoring_system.png" alt="Legal Cases Monitoring" loading="lazy" class="sfa-sol-img" />
-        <span class="sfa-sol-scrim" aria-hidden="true"></span>
-        <div class="sfa-sol-body">
-          <div class="sfa-sol-cat">Governance</div>
-          <h3 class="sfa-sol-title">Legal Cases Monitoring</h3>
-        </div>
-      </a>
-      <a href="./erp.html" class="sfa-sol-card reveal-up">
-        <img src="./assets/images/sfa/project-products/bankers_management_system.png" alt="Bankers Management System" loading="lazy" class="sfa-sol-img" />
-        <span class="sfa-sol-scrim" aria-hidden="true"></span>
-        <div class="sfa-sol-body">
-          <div class="sfa-sol-cat">Finance</div>
-          <h3 class="sfa-sol-title">Bankers Management System</h3>
-        </div>
-      </a>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="sfa-section sfa-section--surface">
   <div class="sfa-container">
-    <div class="sfa-section-header">
-      <span class="mono-badge sfa-badge"><span class="sfa-badge-dot" aria-hidden="true"></span>Technology Ecosystem</span>
-      <h2 class="heading">Latest Technologies We Are Using</h2>
-    </div>
+    <div id="sfa-tech-mosaic" class="sfa-tech-mosaic" data-tech-active-cat="all">
+      <div class="sfa-tech-mosaic-head">
+        <span class="mono-badge sfa-badge"><span class="sfa-badge-dot" aria-hidden="true"></span>Technology Ecosystem</span>
+        <h2 class="heading sfa-tech-mosaic-h2">Technologies That Shape Our Software</h2>
+        <p class="subheading">Our 24+ core platforms across AI, Blockchain, Cloud, BI, and Mobile cycle live across this stack.</p>
+        <div class="sfa-tech-filter-bar" role="group" aria-label="Filter technologies">
+          <button type="button" data-tech-filter="all" aria-pressed="true" class="sfa-tech-pill is-active">All (24)</button>
+          <button type="button" data-tech-filter="blockchain" aria-pressed="false" class="sfa-tech-pill">BlockChain</button>
+          <button type="button" data-tech-filter="ai" aria-pressed="false" class="sfa-tech-pill">AI &amp; ML</button>
+          <button type="button" data-tech-filter="cloud" aria-pressed="false" class="sfa-tech-pill">Cloud</button>
+          <button type="button" data-tech-filter="bi" aria-pressed="false" class="sfa-tech-pill">BI</button>
+          <button type="button" data-tech-filter="web" aria-pressed="false" class="sfa-tech-pill">Web &amp; Mobile</button>
+        </div>
+      </div>
 
-    <div class="sfa-tech-filter-bar" role="group" aria-label="Filter technologies">
-      <button type="button" data-tech-filter="all" aria-pressed="true" class="sfa-tech-pill is-active">All</button>
-      <button type="button" data-tech-filter="blockchain" aria-pressed="false" class="sfa-tech-pill">BlockChain</button>
-      <button type="button" data-tech-filter="ai" aria-pressed="false" class="sfa-tech-pill">AI &amp; ML</button>
-      <button type="button" data-tech-filter="cloud" aria-pressed="false" class="sfa-tech-pill">Cloud</button>
-      <button type="button" data-tech-filter="bi" aria-pressed="false" class="sfa-tech-pill">BI</button>
-      <button type="button" data-tech-filter="web" aria-pressed="false" class="sfa-tech-pill">Web &amp; Mobile</button>
-    </div>
-
-    <div class="sfa-tech-grid">
-      <div data-tech-cat="blockchain" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/bc1.png" alt="Hyperledger Fabric" loading="lazy" /></div>
-        <div class="sfa-tech-name">Hyperledger Fabric</div>
-        <div class="sfa-tech-role">Blockchain</div>
+      <div class="sfa-tech-tile sfa-tech-tile--s0" data-tech-slot="0" data-tech-cat="blockchain">
+        <div class="sfa-tech-tile-inner">
+          <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/bc1.png" alt="Hyperledger Fabric" loading="lazy" /></div>
+          <div class="sfa-tech-name">Hyperledger Fabric</div>
+          <div class="sfa-tech-role">Blockchain</div>
+        </div>
       </div>
-      <div data-tech-cat="ai" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/ai1.png" alt="NLP" loading="lazy" /></div>
-        <div class="sfa-tech-name">NLP</div>
-        <div class="sfa-tech-role">AI Engine</div>
+      <div class="sfa-tech-tile sfa-tech-tile--s1" data-tech-slot="1" data-tech-cat="ai">
+        <div class="sfa-tech-tile-inner">
+          <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/ai1.png" alt="NLP" loading="lazy" /></div>
+          <div class="sfa-tech-name">NLP</div>
+          <div class="sfa-tech-role">AI Engine</div>
+        </div>
       </div>
-      <div data-tech-cat="ai" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/ai5.png" alt="Generative AI" loading="lazy" /></div>
-        <div class="sfa-tech-name">Generative AI</div>
-        <div class="sfa-tech-role">Content &amp; RAG</div>
+      <div class="sfa-tech-tile sfa-tech-tile--s2" data-tech-slot="2" data-tech-cat="ai">
+        <div class="sfa-tech-tile-inner">
+          <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/ai5.png" alt="Generative AI" loading="lazy" /></div>
+          <div class="sfa-tech-name">Generative AI</div>
+          <div class="sfa-tech-role">Content &amp; RAG</div>
+        </div>
       </div>
-      <div data-tech-cat="web" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/web1.png" alt="Node.js" loading="lazy" /></div>
-        <div class="sfa-tech-name">Node.js</div>
-        <div class="sfa-tech-role">Web &amp; API</div>
+      <div class="sfa-tech-tile sfa-tech-tile--s3" data-tech-slot="3" data-tech-cat="web">
+        <div class="sfa-tech-tile-inner">
+          <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/web1.png" alt="Node.js" loading="lazy" /></div>
+          <div class="sfa-tech-name">Node.js</div>
+          <div class="sfa-tech-role">Web &amp; API</div>
+        </div>
       </div>
-      <div data-tech-cat="web" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/web2.png" alt="React Native" loading="lazy" /></div>
-        <div class="sfa-tech-name">React Native</div>
-        <div class="sfa-tech-role">Mobile UI</div>
+      <div class="sfa-tech-tile sfa-tech-tile--s4" data-tech-slot="4" data-tech-cat="web">
+        <div class="sfa-tech-tile-inner">
+          <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/web2.png" alt="React Native" loading="lazy" /></div>
+          <div class="sfa-tech-name">React Native</div>
+          <div class="sfa-tech-role">Mobile UI</div>
+        </div>
       </div>
-      <div data-tech-cat="web" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/web3.png" alt=".NET Core" loading="lazy" /></div>
-        <div class="sfa-tech-name">.NET Core</div>
-        <div class="sfa-tech-role">Enterprise Web</div>
+      <div class="sfa-tech-tile sfa-tech-tile--s5" data-tech-slot="5" data-tech-cat="web">
+        <div class="sfa-tech-tile-inner">
+          <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/web3.png" alt=".NET Core" loading="lazy" /></div>
+          <div class="sfa-tech-name">.NET Core</div>
+          <div class="sfa-tech-role">Enterprise Web</div>
+        </div>
       </div>
-      <div data-tech-cat="web" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/web4.png" alt="Meteor" loading="lazy" /></div>
-        <div class="sfa-tech-name">Meteor</div>
-        <div class="sfa-tech-role">Full Stack</div>
+      <div class="sfa-tech-tile sfa-tech-tile--s6" data-tech-slot="6" data-tech-cat="web">
+        <div class="sfa-tech-tile-inner">
+          <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/web4.png" alt="Meteor" loading="lazy" /></div>
+          <div class="sfa-tech-name">Meteor</div>
+          <div class="sfa-tech-role">Full Stack</div>
+        </div>
       </div>
-      <div data-tech-cat="web" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/web5.png" alt="Flutter" loading="lazy" /></div>
-        <div class="sfa-tech-name">Flutter</div>
-        <div class="sfa-tech-role">Cross-Platform</div>
+      <div class="sfa-tech-tile sfa-tech-tile--s7" data-tech-slot="7" data-tech-cat="web">
+        <div class="sfa-tech-tile-inner">
+          <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/web5.png" alt="Flutter" loading="lazy" /></div>
+          <div class="sfa-tech-name">Flutter</div>
+          <div class="sfa-tech-role">Cross-Platform</div>
+        </div>
       </div>
-      <div data-tech-cat="web" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/web6.png" alt="Xcode" loading="lazy" /></div>
-        <div class="sfa-tech-name">Xcode</div>
-        <div class="sfa-tech-role">iOS Suite</div>
+      <div class="sfa-tech-tile sfa-tech-tile--s8" data-tech-slot="8" data-tech-cat="web">
+        <div class="sfa-tech-tile-inner">
+          <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/web6.png" alt="Xcode" loading="lazy" /></div>
+          <div class="sfa-tech-name">Xcode</div>
+          <div class="sfa-tech-role">iOS Suite</div>
+        </div>
       </div>
-      <div data-tech-cat="web" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/web7.png" alt="Android Studio" loading="lazy" /></div>
-        <div class="sfa-tech-name">Android Studio</div>
-        <div class="sfa-tech-role">Android Suite</div>
+      <div class="sfa-tech-tile sfa-tech-tile--s9" data-tech-slot="9" data-tech-cat="web">
+        <div class="sfa-tech-tile-inner">
+          <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/web7.png" alt="Android Studio" loading="lazy" /></div>
+          <div class="sfa-tech-name">Android Studio</div>
+          <div class="sfa-tech-role">Android Suite</div>
+        </div>
       </div>
-      <div data-tech-cat="web" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/web8.png" alt="Laravel" loading="lazy" /></div>
-        <div class="sfa-tech-name">Laravel</div>
-        <div class="sfa-tech-role">PHP Framework</div>
-      </div>
-      <div data-tech-cat="web" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/web9.png" alt="Angular" loading="lazy" /></div>
-        <div class="sfa-tech-name">Angular</div>
-        <div class="sfa-tech-role">TypeScript UI</div>
-      </div>
-      <div data-tech-cat="ai" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/ai2.png" alt="Deep Learning" loading="lazy" /></div>
-        <div class="sfa-tech-name">Deep Learning</div>
-        <div class="sfa-tech-role">AI Technique</div>
-      </div>
-      <div data-tech-cat="blockchain" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/bc2.png" alt="Ethereum" loading="lazy" /></div>
-        <div class="sfa-tech-name">Ethereum</div>
-        <div class="sfa-tech-role">Ledger Security</div>
-      </div>
-      <div data-tech-cat="blockchain" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/bc3.png" alt="Quant Overledger" loading="lazy" /></div>
-        <div class="sfa-tech-name">Quant Overledger</div>
-        <div class="sfa-tech-role">Blockchain</div>
-      </div>
-      <div data-tech-cat="ai" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/ai4.png" alt="OpenAI" loading="lazy" /></div>
-        <div class="sfa-tech-name">OpenAI</div>
-        <div class="sfa-tech-role">Autonomous AI</div>
-      </div>
-      <div data-tech-cat="cloud" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/cloud1.png" alt="SaaS Cloud" loading="lazy" /></div>
-        <div class="sfa-tech-name">SaaS Cloud</div>
-        <div class="sfa-tech-role">Cloud Solution</div>
-      </div>
-      <div data-tech-cat="bi" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/bi1.png" alt="Tableau" loading="lazy" /></div>
-        <div class="sfa-tech-name">Tableau</div>
-        <div class="sfa-tech-role">BI Analytics</div>
-      </div>
-      <div data-tech-cat="cloud" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/cloud2.png" alt="IaaS Cloud" loading="lazy" /></div>
-        <div class="sfa-tech-name">IaaS Cloud</div>
-        <div class="sfa-tech-role">Cloud Infra</div>
-      </div>
-      <div data-tech-cat="cloud" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/cloud3.png" alt="PaaS Cloud" loading="lazy" /></div>
-        <div class="sfa-tech-name">PaaS Cloud</div>
-        <div class="sfa-tech-role">Cloud Platform</div>
-      </div>
-      <div data-tech-cat="cloud" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/cloud4.png" alt="Hybrid Cloud" loading="lazy" /></div>
-        <div class="sfa-tech-name">Hybrid Cloud</div>
-        <div class="sfa-tech-role">Cloud Solution</div>
-      </div>
-      <div data-tech-cat="bi" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/bi2.png" alt="Power BI" loading="lazy" /></div>
-        <div class="sfa-tech-name">Power BI</div>
-        <div class="sfa-tech-role">BI Dashboards</div>
-      </div>
-      <div data-tech-cat="cloud" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/cloud6.png" alt="Edge Computing" loading="lazy" /></div>
-        <div class="sfa-tech-name">Edge Computing</div>
-        <div class="sfa-tech-role">Distributed</div>
-      </div>
-      <div data-tech-cat="cloud" class="sfa-tech-card">
-        <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/cloud5.png" alt="Serverless" loading="lazy" /></div>
-        <div class="sfa-tech-name">Serverless</div>
-        <div class="sfa-tech-role">Backend Cloud</div>
+      <div class="sfa-tech-tile sfa-tech-tile--s10" data-tech-slot="10" data-tech-cat="web">
+        <div class="sfa-tech-tile-inner">
+          <div class="sfa-tech-icon-box"><img src="./assets/images/sfa/blog/web8.png" alt="Laravel" loading="lazy" /></div>
+          <div class="sfa-tech-name">Laravel</div>
+          <div class="sfa-tech-role">PHP Framework</div>
+        </div>
       </div>
     </div>
   </div>

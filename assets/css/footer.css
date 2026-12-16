@@ -1,0 +1,307 @@
+/* =========================================================
+   SFA TECHNOLOGIES — GLOBAL FOOTER & SCROLL-TOP PROGRESS
+   Depends on tokens from assets/css/index.css
+   ========================================================= */
+
+.footer-dotted-bg {
+  position: sticky;
+  bottom: 0;
+  z-index: 0;
+  background-color: var(--sfa-footer-bg);
+  color: var(--white);
+  padding: var(--space-20) var(--space-4) var(--space-16);
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .footer-dotted-bg {
+    padding-left: var(--space-8);
+    padding-right: var(--space-8);
+  }
+}
+
+.footer-dotted-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/dotted-world-map.svg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  opacity: 0.095;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, var(--black) 18%, var(--black) 84%, rgba(0, 0, 0, 0.45) 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, var(--black) 18%, var(--black) 84%, rgba(0, 0, 0, 0.45) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.footer-container {
+  position: relative;
+  z-index: 10;
+  max-width: 90rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.footer-sfa-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-10);
+  padding-bottom: var(--space-14);
+  border-bottom: 1px solid var(--sfa-footer-border);
+}
+
+@media (min-width: 768px) {
+  .footer-sfa-top-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .footer-sfa-brand-col { grid-column: span 5 / span 5; }
+  .footer-sfa-nav-col { grid-column: span 2 / span 2; }
+  .footer-sfa-services-col { grid-column: span 2 / span 2; }
+  .footer-sfa-products-col { grid-column: span 3 / span 3; }
+}
+
+.footer-sfa-logo {
+  height: 2.35rem;
+  width: auto;
+  margin-bottom: var(--space-5);
+}
+
+.footer-desc {
+  margin-bottom: var(--space-6);
+}
+
+.footer-sfa-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-8);
+  margin-bottom: var(--space-6);
+}
+
+.footer-sfa-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2-6);
+  font-size: var(--fs-card-sm);
+  line-height: 1.5;
+  color: var(--slate-300);
+}
+
+.footer-sfa-contact-item i {
+  color: var(--crimson);
+  margin-top: var(--space-1);
+  font-size: var(--fs-compact);
+  flex-shrink: 0;
+}
+
+.footer-sfa-contact-item a:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+.footer-cta-btn {
+  font-family: var(--font-mono);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-pill);
+  background-color: var(--white);
+  color: var(--black);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-cta-btn:hover {
+  background-color: var(--accent);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.footer-cta-btn i {
+  font-size: var(--fs-10px);
+}
+
+.footer-links-heading {
+  font-family: var(--font-mono);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--neutral-500);
+  margin-bottom: var(--space-4);
+}
+
+.footer-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+}
+
+.footer-link-btn {
+  text-align: left;
+  font-size: var(--fs-body-sm);
+  color: var(--neutral-300);
+  transition: color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+.footer-link-btn:hover {
+  color: var(--white);
+}
+
+.footer-link-btn i {
+  display: inline-block;
+  font-size: var(--fs-10px);
+  color: var(--neutral-500);
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.footer-link-btn:hover i {
+  color: var(--white);
+  transform: translate(2px, -2px) rotate(-45deg);
+}
+
+.footer-bottom {
+  padding-top: var(--space-10);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .footer-bottom {
+    padding-right: var(--space-20);
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.footer-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-body-sm);
+  color: var(--emerald-400);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.footer-status-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--emerald-400);
+}
+
+.footer-sfa-bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.footer-copy {
+  font-family: var(--font-mono);
+  font-size: var(--fs-body-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--neutral-500);
+}
+
+.footer-privacy-btn {
+  font-family: var(--font-mono);
+  font-size: var(--fs-13);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--neutral-400);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.footer-privacy-btn:hover {
+  color: var(--white);
+}
+
+.footer-wordmark {
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.025em;
+  color: var(--white);
+  user-select: none;
+}
+
+@media (min-width: 640px) {
+  .footer-wordmark {
+    font-size: var(--fs-display);
+  }
+}
+
+.footer-wordmark-dot {
+  color: var(--accent);
+}
+
+/* Scroll To Top Floating Progress Ring */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 50;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px) scale(0.85);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.scroll-top-btn.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.scroll-top-btn:hover {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.scroll-top-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.scroll-top-arrow {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+}
