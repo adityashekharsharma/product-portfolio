@@ -1193,7 +1193,7 @@ html[lang="hi"] .hero-rotating-line {
   padding: var(--space-18) var(--space-4);
 }
 
-/* Softly blended team-bg.png organic curves shifted into pale Saral sapphire/indigo hues */
+/* Softly blended team-bg.png organic curves behind the showcase */
 .ms-section::before {
   content: "";
   position: absolute;
@@ -1202,9 +1202,7 @@ html[lang="hi"] .hero-rotating-line {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  opacity: 0.28;
-  filter: hue-rotate(175deg) saturate(1.25) brightness(0.76);
-  mix-blend-mode: multiply;
+  opacity: 0.14;
   pointer-events: none;
   z-index: 0;
 }
@@ -1260,9 +1258,7 @@ html[lang="hi"] .hero-rotating-line {
 }
 
 [data-theme="dark"] .ms-section::before {
-  opacity: 0.72;
-  filter: hue-rotate(168deg) saturate(1.1);
-  mix-blend-mode: normal;
+  opacity: 0.42;
 }
 
 /* 2. Section Header */
@@ -1384,7 +1380,6 @@ html[lang="hi"] .hero-rotating-line {
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: contrast(1.04) saturate(1.08);
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -3382,6 +3377,11 @@ html[lang="hi"] .pcard-title {
   font-weight: var(--fw-semibold);
   overflow: hidden;
   animation: heroChipFloat 5.5s ease-in-out infinite;
+}
+
+.hero-banner--paused .hero-grid-tile,
+.hero-banner--paused .hero-floating-chip {
+  animation-play-state: paused;
 }
 
 @keyframes heroChipFloat {

@@ -252,11 +252,25 @@
 
   function initSharedChrome() {
     var header = document.getElementById('site-navbar');
-    var updateHeaderScroll = function () {
-      if (header) header.classList.toggle('navbar-header--scrolled', window.scrollY > 24);
-    };
-    window.addEventListener('scroll', updateHeaderScroll, { passive: true });
-    updateHeaderScroll();
+    if (!isProductsPage && header) {
+      var lastScrolled = null;
+      var headerTicking = false;
+      var updateHeaderScroll = function () {
+        headerTicking = false;
+        var scrolled = window.scrollY > 24;
+        if (scrolled !== lastScrolled) {
+          lastScrolled = scrolled;
+          header.classList.toggle('navbar-header--scrolled', scrolled);
+        }
+      };
+      window.addEventListener('scroll', function () {
+        if (!headerTicking) {
+          headerTicking = true;
+          window.requestAnimationFrame(updateHeaderScroll);
+        }
+      }, { passive: true });
+      updateHeaderScroll();
+    }
 
     // Right Slide-Over Drawer (unified across all 16 pages including products.html)
     var menuBtn = document.getElementById('nav-mobile-toggle');
@@ -422,13 +436,36 @@
       if (scrollBtn && circle && scrollBtn.getAttribute('data-scroll-bound') !== '1') {
         scrollBtn.setAttribute('data-scroll-bound', '1');
         circle.style.strokeDasharray = String(circumference);
-        var updateScroll = function () {
-          scrollBtn.classList.toggle('is-visible', window.scrollY > 260);
-          var docH = document.documentElement.scrollHeight - window.innerHeight;
-          var ratio = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
-          circle.style.strokeDashoffset = String(circumference * (1 - ratio));
+        var cachedDocH = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        var lastBtnVisible = null;
+        var lastOffset = '';
+        var scrollTicking = false;
+        var measureDocH = function () {
+          cachedDocH = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
         };
-        window.addEventListener('scroll', updateScroll, { passive: true });
+        window.addEventListener('resize', measureDocH, { passive: true });
+        window.addEventListener('load', measureDocH, { passive: true });
+        var updateScroll = function () {
+          scrollTicking = false;
+          var y = window.scrollY;
+          var visible = y > 260;
+          if (visible !== lastBtnVisible) {
+            lastBtnVisible = visible;
+            scrollBtn.classList.toggle('is-visible', visible);
+          }
+          var ratio = cachedDocH > 0 ? Math.min(1, Math.max(0, y / cachedDocH)) : 0;
+          var nextOffset = (circumference * (1 - ratio)).toFixed(2);
+          if (nextOffset !== lastOffset) {
+            lastOffset = nextOffset;
+            circle.style.strokeDashoffset = nextOffset;
+          }
+        };
+        window.addEventListener('scroll', function () {
+          if (!scrollTicking) {
+            scrollTicking = true;
+            window.requestAnimationFrame(updateScroll);
+          }
+        }, { passive: true });
         updateScroll();
         scrollBtn.addEventListener('click', function () {
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -477,10 +514,7 @@
 
   function animateHeadingBlurSweep(headingEl, immediate) {
     if (!headingEl || !hasGsap()) return;
-    var hasPlayed = false;
-    var play = function () {
-      if (hasPlayed) return;
-      hasPlayed = true;
+    if (immediate) {
       var startLang = document.documentElement.lang || 'en';
       var origHtml = headingEl.innerHTML;
       headingEl.style.opacity = '1';
@@ -493,7 +527,7 @@
           opacity: 1,
           y: 0,
           duration: 0.3,
-          stagger: 0.011,
+          stagger: 0.01,
           ease: 'power2.out',
           clearProps: 'transform,opacity',
           onComplete: function () {
@@ -503,12 +537,23 @@
           }
         }
       );
+      return;
+    }
+    var hasPlayed = false;
+    var play = function () {
+      if (hasPlayed) return;
+      hasPlayed = true;
+      window.gsap.fromTo(
+        headingEl,
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.42, ease: 'power2.out', clearProps: 'transform,opacity' }
+      );
     };
-    if (immediate) {
+    if (headingEl.getBoundingClientRect().top <= window.innerHeight * 0.96) {
       play();
       return;
     }
-    headingEl.style.opacity = '0';
+    window.gsap.set(headingEl, { opacity: 0, y: 14 });
     window.ScrollTrigger.create({
       trigger: headingEl,
       start: 'top 96%',

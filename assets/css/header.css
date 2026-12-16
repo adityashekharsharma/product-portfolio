@@ -80,8 +80,6 @@ body[data-sfa-site="true"]
 .sfa-header.navbar-header--scrolled .sfa-header-inner,
 body[data-products-page="true"] .sfa-header .sfa-header-inner {
   background-color: var(--surface-nav);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border-color: var(--border-strong);
   box-shadow: var(--shadow-nav);
 }
@@ -165,10 +163,9 @@ body[data-products-page="true"] .sfa-header .sfa-header-inner {
 body[data-sfa-site="true"]
   .sfa-header:not(.navbar-header--scrolled)
   .sfa-header-email-pill {
-  background-color: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
   color: var(--white);
-  backdrop-filter: blur(8px);
 }
 
 body[data-sfa-site="true"]
@@ -368,9 +365,8 @@ body[data-sfa-site="true"]
 body[data-sfa-site="true"]
   .sfa-header:not(.navbar-header--scrolled)
   .navbar-utility-dock {
-  background-color: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(8px);
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
 }
 
 body[data-sfa-site="true"]

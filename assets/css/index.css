@@ -30,7 +30,7 @@
   --bg: #fbfaf8;
   --surface: #f2f1ec;
   --surface-card: var(--white);
-  --surface-nav: rgba(251, 250, 248, 0.92);
+  --surface-nav: rgba(251, 250, 248, 0.97);
   --surface-drawer: var(--white);
   --ink: var(--ink-dark);
   --ink-secondary: #424349;
@@ -263,7 +263,7 @@
   --bg: #07070c;
   --surface: #111119;
   --surface-card: #151520;
-  --surface-nav: rgba(15, 16, 24, 0.9);
+  --surface-nav: rgba(15, 16, 24, 0.96);
   --surface-drawer: #12131d;
   --ink: #f2f3f9;
   --ink-secondary: #b6b8cc;

@@ -232,10 +232,24 @@
     var menuBtn = document.getElementById('nav-mobile-toggle');
     var drawer = document.getElementById('nav-mobile-drawer');
 
-    window.addEventListener('scroll', function () {
+    var lastHeaderScrolled = null;
+    var headerTicking = false;
+    var updateHeaderScroll = function () {
+      headerTicking = false;
       if (!header) return;
-      header.classList.toggle('navbar-header--scrolled', window.scrollY > 24);
+      var scrolled = window.scrollY > 24;
+      if (scrolled !== lastHeaderScrolled) {
+        lastHeaderScrolled = scrolled;
+        header.classList.toggle('navbar-header--scrolled', scrolled);
+      }
+    };
+    window.addEventListener('scroll', function () {
+      if (!headerTicking) {
+        headerTicking = true;
+        window.requestAnimationFrame(updateHeaderScroll);
+      }
     }, { passive: true });
+    updateHeaderScroll();
 
     if (productsGroup && productsBtn) {
       productsGroup.addEventListener('mouseenter', function () {
@@ -417,30 +431,23 @@
     if (!hasGsap() || typeof window.ScrollTrigger === 'undefined') return;
     document.querySelectorAll('h2.heading').forEach(function (h2) {
       if (h2.closest('.pcard-lightbox-backdrop, .sfa-modal-backdrop')) return;
+      var targets = h2.querySelectorAll('.split-heading-line');
+      var animTargets = targets.length ? targets : [h2];
       var hasPlayed = false;
       var play = function () {
         if (hasPlayed) return;
         hasPlayed = true;
-        var startLang = state.lang || 'en';
-        var origHtml = h2.innerHTML;
         h2.style.opacity = '1';
-        var chars = splitHeadingNodesForBlur(h2, startLang);
-        if (!chars.length) return;
         window.gsap.fromTo(
-          chars,
-          { opacity: 0, y: 8 },
+          animTargets,
+          { opacity: 0, y: 12 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.3,
-            stagger: 0.011,
+            duration: 0.36,
+            stagger: animTargets.length > 1 ? 0.08 : 0,
             ease: 'power2.out',
-            clearProps: 'transform,opacity',
-            onComplete: function () {
-              if ((state.lang || 'en') === startLang) {
-                h2.innerHTML = origHtml;
-              }
-            }
+            clearProps: 'transform,opacity'
           }
         );
       };
@@ -448,7 +455,7 @@
         play();
         return;
       }
-      h2.style.opacity = '0';
+      window.gsap.set(animTargets, { opacity: 0, y: 12 });
       window.ScrollTrigger.create({
         trigger: h2,
         start: 'top 96%',
@@ -573,6 +580,15 @@
         var y = ((e.clientY - rect.top) / rect.height) * 100;
         spotlight.style.background = 'radial-gradient(460px circle at ' + x + '% ' + y + '%, rgba(255, 255, 255, 0.14), transparent 62%)';
       });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var heroObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          banner.classList.toggle('hero-banner--paused', !entry.isIntersecting);
+        });
+      }, { threshold: 0.01 });
+      heroObs.observe(banner);
     }
 
     document.querySelectorAll('[data-hero-card]').forEach(function (card, idx) {
@@ -1267,13 +1283,36 @@
     if (scrollBtn && circle && scrollBtn.getAttribute('data-scroll-bound') !== '1') {
       scrollBtn.setAttribute('data-scroll-bound', '1');
       circle.style.strokeDasharray = String(circumference);
-      var updateScrollUI = function () {
-        scrollBtn.classList.toggle('is-visible', window.scrollY > 280);
-        var docH = document.documentElement.scrollHeight - window.innerHeight;
-        var ratio = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
-        circle.style.strokeDashoffset = String(circumference * (1 - ratio));
+      var cachedDocH = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      var lastBtnVisible = null;
+      var lastOffset = '';
+      var scrollTicking = false;
+      var measureDocH = function () {
+        cachedDocH = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       };
-      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      window.addEventListener('resize', measureDocH, { passive: true });
+      window.addEventListener('load', measureDocH, { passive: true });
+      var updateScrollUI = function () {
+        scrollTicking = false;
+        var y = window.scrollY;
+        var visible = y > 280;
+        if (visible !== lastBtnVisible) {
+          lastBtnVisible = visible;
+          scrollBtn.classList.toggle('is-visible', visible);
+        }
+        var ratio = cachedDocH > 0 ? Math.min(1, Math.max(0, y / cachedDocH)) : 0;
+        var nextOffset = (circumference * (1 - ratio)).toFixed(2);
+        if (nextOffset !== lastOffset) {
+          lastOffset = nextOffset;
+          circle.style.strokeDashoffset = nextOffset;
+        }
+      };
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          window.requestAnimationFrame(updateScrollUI);
+        }
+      }, { passive: true });
       updateScrollUI();
 
       scrollBtn.addEventListener('click', function () {
