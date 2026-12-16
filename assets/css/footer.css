@@ -23,7 +23,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("../images/dotted-world-map.svg");
+  background-image: url("../images/dotted-world-map.png");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: contain;
