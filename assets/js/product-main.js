@@ -1210,7 +1210,8 @@
     var circle = document.getElementById('scroll-top-circle');
     var circumference = 2 * Math.PI * 20;
 
-    if (scrollBtn && circle) {
+    if (scrollBtn && circle && scrollBtn.getAttribute('data-scroll-bound') !== '1') {
+      scrollBtn.setAttribute('data-scroll-bound', '1');
       circle.style.strokeDasharray = String(circumference);
       var updateScrollUI = function () {
         scrollBtn.classList.toggle('is-visible', window.scrollY > 280);

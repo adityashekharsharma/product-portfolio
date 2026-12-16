@@ -4,9 +4,8 @@
    ========================================================= */
 
 .footer-dotted-bg {
-  position: sticky;
-  bottom: 0;
-  z-index: 0;
+  position: relative;
+  z-index: 1;
   background-color: var(--sfa-footer-bg);
   color: var(--white);
   padding: var(--space-20) var(--space-4) var(--space-16);
@@ -28,9 +27,7 @@
   background-repeat: no-repeat;
   background-position: center center;
   background-size: contain;
-  opacity: 0.095;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, var(--black) 18%, var(--black) 84%, rgba(0, 0, 0, 0.45) 100%);
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, var(--black) 18%, var(--black) 84%, rgba(0, 0, 0, 0.45) 100%);
+  opacity: 0.085;
   pointer-events: none;
   z-index: 0;
 }
@@ -258,11 +255,11 @@
 /* Scroll To Top Floating Progress Ring */
 .scroll-top-btn {
   position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
+  bottom: var(--space-4);
+  right: var(--space-4);
   z-index: 50;
-  width: 3.25rem;
-  height: 3.25rem;
+  width: 2.85rem;
+  height: 2.85rem;
   border-radius: var(--radius-pill);
   display: flex;
   align-items: center;
@@ -272,13 +269,24 @@
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(20px) scale(0.85);
+  pointer-events: none;
+  transform: translateY(16px) scale(0.88);
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+@media (min-width: 640px) {
+  .scroll-top-btn {
+    bottom: var(--space-6);
+    right: var(--space-6);
+    width: 3.25rem;
+    height: 3.25rem;
+  }
 }
 
 .scroll-top-btn.is-visible {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: translateY(0) scale(1);
 }
 
@@ -293,6 +301,11 @@
   height: 100%;
   transform: rotate(-90deg);
   pointer-events: none;
+}
+
+#scroll-top-circle {
+  stroke-dasharray: 125.664;
+  stroke-dashoffset: 125.664;
 }
 
 .scroll-top-arrow {
