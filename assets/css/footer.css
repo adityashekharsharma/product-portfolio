@@ -26,7 +26,7 @@
   background-image: url("../images/dotted-world-map.png");
   background-repeat: no-repeat;
   background-position: center center;
-  background-size: cover;
+  background-size: contain;
   opacity: 0.085;
   pointer-events: none;
   z-index: 0;
@@ -52,10 +52,18 @@
   .footer-sfa-top-grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
-  .footer-sfa-brand-col { grid-column: span 5 / span 5; }
-  .footer-sfa-nav-col { grid-column: span 2 / span 2; }
-  .footer-sfa-services-col { grid-column: span 2 / span 2; }
-  .footer-sfa-products-col { grid-column: span 3 / span 3; }
+  .footer-sfa-brand-col {
+    grid-column: span 5 / span 5;
+  }
+  .footer-sfa-nav-col {
+    grid-column: span 2 / span 2;
+  }
+  .footer-sfa-services-col {
+    grid-column: span 2 / span 2;
+  }
+  .footer-sfa-products-col {
+    grid-column: span 3 / span 3;
+  }
 }
 
 .footer-sfa-logo {
@@ -109,7 +117,10 @@
   font-weight: var(--fw-semibold);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .footer-cta-btn:hover {
@@ -157,7 +168,9 @@
   font-size: var(--fs-10px);
   color: var(--neutral-500);
   transform: rotate(-45deg);
-  transition: transform 0.2s ease, color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
 }
 
 .footer-link-btn:hover i {
@@ -271,7 +284,10 @@
   visibility: hidden;
   pointer-events: none;
   transform: translateY(16px) scale(0.88);
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s ease;
 }
 
 @media (min-width: 640px) {
