@@ -476,7 +476,10 @@
 
   function animateHeadingBlurSweep(headingEl, immediate) {
     if (!headingEl || !hasGsap()) return;
+    var hasPlayed = false;
     var play = function () {
+      if (hasPlayed) return;
+      hasPlayed = true;
       var origHtml = headingEl.innerHTML;
       headingEl.style.opacity = '1';
       var chars = splitHeadingNodesForBlur(headingEl);
@@ -505,9 +508,10 @@
     headingEl.style.opacity = '0';
     window.ScrollTrigger.create({
       trigger: headingEl,
-      start: 'top 92%',
+      start: 'top 96%',
       once: true,
-      onEnter: play
+      onEnter: play,
+      onEnterBack: play
     });
   }
 
@@ -1118,5 +1122,10 @@
     initCareers();
     initInquiryForm();
     initGallery();
+    window.addEventListener('load', function () {
+      if (hasGsap() && typeof window.ScrollTrigger !== 'undefined') {
+        window.ScrollTrigger.refresh();
+      }
+    });
   });
 })();
