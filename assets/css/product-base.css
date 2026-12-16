@@ -110,6 +110,12 @@ video {
   }
 }
 
+/* Avoid vertical overflow:clip + border-radius mask over multi-video long pages on Safari */
+body[data-products-page="true"] .page-canvas {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -391,7 +397,6 @@ html.gsap-ready .reveal-up {
 
 .sfa-anim-char {
   display: inline-block;
-  will-change: transform, opacity, filter;
 }
 
 @keyframes saralPulse {

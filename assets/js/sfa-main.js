@@ -481,23 +481,25 @@
     var play = function () {
       if (hasPlayed) return;
       hasPlayed = true;
+      var startLang = document.documentElement.lang || 'en';
       var origHtml = headingEl.innerHTML;
       headingEl.style.opacity = '1';
       var chars = splitHeadingNodesForBlur(headingEl);
       if (!chars.length) return;
       window.gsap.fromTo(
         chars,
-        { opacity: 0, y: 6, filter: 'blur(8px)' },
+        { opacity: 0, y: 8 },
         {
           opacity: 1,
           y: 0,
-          filter: 'blur(0px)',
-          duration: 0.34,
-          stagger: 0.014,
+          duration: 0.3,
+          stagger: 0.011,
           ease: 'power2.out',
-          clearProps: 'transform,opacity,filter',
+          clearProps: 'transform,opacity',
           onComplete: function () {
-            headingEl.innerHTML = origHtml;
+            if ((document.documentElement.lang || 'en') === startLang) {
+              headingEl.innerHTML = origHtml;
+            }
           }
         }
       );

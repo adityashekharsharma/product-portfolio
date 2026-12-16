@@ -166,10 +166,9 @@ html[lang="hi"] .hero-rotating-line {
 .hero-floating-chip {
   gap: var(--space-2);
   padding: var(--space-2) var(--space-4);
-  background-color: rgba(226, 240, 255, 0.85);
+  background-color: rgba(226, 240, 255, 0.94);
   color: #1e293b;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
   font-size: var(--fs-15px);
   box-shadow: 0 10px 25px -6px rgba(23, 37, 84, 0.14);
 }
@@ -189,7 +188,6 @@ html[lang="hi"] .hero-rotating-line {
   max-width: 90rem; /* 1280px */
   margin-left: auto;
   margin-right: auto;
-  perspective: 1200px;
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
   align-items: end;
@@ -307,9 +305,9 @@ html[lang="hi"] .hero-rotating-line {
 
 /* Dark Theme Hero Cards & Chips */
 [data-theme="dark"] .hero-floating-chip {
-  background-color: rgba(15, 23, 42, 0.78);
+  background-color: rgba(15, 23, 42, 0.9);
   color: var(--slate-200);
-  border-color: rgba(148, 163, 184, 0.28);
+  border-color: rgba(148, 163, 184, 0.3);
 }
 
 [data-theme="dark"] .hero-rampay-card {
@@ -1288,7 +1286,6 @@ html[lang="hi"] .hero-rotating-line {
   background-color: var(--ms-badge-bg);
   border-color: var(--ms-badge-border);
   color: var(--ms-badge-ink);
-  backdrop-filter: blur(8px);
 }
 
 .ms-badge-dot {
@@ -1401,8 +1398,7 @@ html[lang="hi"] .hero-rotating-line {
   right: 0.55rem;
   padding: var(--space-0-65) var(--space-2);
   border-radius: 9999px;
-  background-color: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(8px);
+  background-color: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(15, 23, 42, 0.08);
   font-family: "JetBrains Mono", monospace;
   font-size: var(--fs-2xs-plus);
@@ -1420,8 +1416,7 @@ html[lang="hi"] .hero-rotating-line {
   gap: var(--space-1-52);
   padding: var(--space-1) var(--space-2-6);
   border-radius: 9999px;
-  background-color: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
+  background-color: rgba(255, 255, 255, 0.95);
   border: 1px solid rgba(15, 23, 42, 0.08);
   box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.22);
   font-family: "JetBrains Mono", monospace;
@@ -2500,11 +2495,9 @@ html[lang="hi"] .pcard-title {
   gap: var(--space-1-4);
   padding: var(--space-1-28) var(--space-2-9);
   border-radius: 9999px;
-  background-color: rgba(11, 17, 32, 0.78);
+  background-color: rgba(11, 17, 32, 0.86);
   color: var(--white);
   border: 1px solid rgba(255, 255, 255, 0.26);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   font-family: "JetBrains Mono", monospace;
   font-size: var(--fs-11px);
   font-weight: var(--fw-semibold);
@@ -2551,11 +2544,9 @@ html[lang="hi"] .pcard-title {
   gap: var(--space-1-4);
   padding: var(--space-1-35) var(--space-2-6);
   border-radius: 9999px;
-  background-color: rgba(15, 23, 42, 0.72);
+  background-color: rgba(15, 23, 42, 0.84);
   color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.26);
   font-family: "JetBrains Mono", monospace;
   font-size: var(--fs-caption);
   font-weight: var(--fw-semibold);
@@ -3316,22 +3307,21 @@ html[lang="hi"] .pcard-title {
 .hero-orb {
   pointer-events: none;
   position: absolute;
-  width: 24rem;
-  height: 24rem;
+  width: 30rem;
+  height: 30rem;
   border-radius: 9999px;
-  filter: blur(64px);
 }
 
 .hero-orb--left {
-  top: -6rem;
-  left: 12%;
-  background-color: rgba(125, 211, 252, 0.2);
+  top: -8rem;
+  left: 8%;
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.24) 0%, transparent 68%);
 }
 
 .hero-orb--right {
-  top: 4rem;
-  right: 10%;
-  background-color: rgba(165, 180, 252, 0.2);
+  top: 2rem;
+  right: 6%;
+  background: radial-gradient(circle, rgba(165, 180, 252, 0.24) 0%, transparent 68%);
 }
 
 .hero-spotlight {
@@ -3466,10 +3456,6 @@ html[lang="hi"] .pcard-title {
   vertical-align: baseline;
 }
 
-.hero-heading {
-  perspective: 700px;
-}
-
 .hero-word-group {
   display: inline-block;
   white-space: nowrap;
@@ -3477,7 +3463,6 @@ html[lang="hi"] .pcard-title {
 
 .hero-char {
   display: inline-block;
-  will-change: transform, opacity;
 }
 
 .hero-dynamic-word {
