@@ -26,7 +26,7 @@
   background-image: url("../images/dotted-world-map.png");
   background-repeat: no-repeat;
   background-position: center center;
-  background-size: contain;
+  background-size: cover;
   opacity: 0.085;
   pointer-events: none;
   z-index: 0;
