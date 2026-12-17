@@ -224,11 +224,10 @@
     }
   }
 
-  function pulseSoftFade(node) {
-    if (!node || prefersReducedMotion) return;
-    node.classList.remove('sfa-soft-fade');
-    void node.offsetWidth;
-    node.classList.add('sfa-soft-fade');
+  function pulseAnim(node, cls) {
+    if (window.SfaAnim && typeof window.SfaAnim.pulse === 'function') {
+      window.SfaAnim.pulse(node, cls);
+    }
   }
 
   function safeGet(key) {
@@ -473,40 +472,6 @@
         scrollBtn.addEventListener('click', function () {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
-      }
-
-      var revealNodes = Array.prototype.slice.call(document.querySelectorAll('.reveal-up'));
-      var revealInOrAboveViewport = function () {
-        var cutoff = window.innerHeight * 1.15;
-        revealNodes.forEach(function (node) {
-          if (node.classList.contains('is-visible')) return;
-          if (node.getBoundingClientRect().top <= cutoff) {
-            node.classList.add('is-visible');
-          }
-        });
-      };
-
-      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-        revealNodes.forEach(function (n) { n.classList.add('is-visible'); });
-      } else {
-        revealInOrAboveViewport();
-        document.documentElement.classList.add('reveal-ready');
-        var obs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { rootMargin: '120px 0px', threshold: 0.01 });
-        revealNodes.forEach(function (n) {
-          if (!n.classList.contains('is-visible')) obs.observe(n);
-        });
-        window.addEventListener('hashchange', revealInOrAboveViewport, { passive: true });
-        window.addEventListener('load', revealInOrAboveViewport, { passive: true });
-        window.setTimeout(function () {
-          revealNodes.forEach(function (n) { n.classList.add('is-visible'); });
-        }, 2500);
       }
     }
   }
@@ -846,113 +811,134 @@
   }
 
   /* ── Home: NEXIN Staircase Showcase (Left Chhoti + Right Badi) */
+
+  /* Home: Full-Width Centered Peek Carousel Showcase */
   function initSolutionsShowcase() {
     var root = document.getElementById('sfa-sol-showcase');
-    var listViewport = document.getElementById('sfa-sol-list-viewport');
-    var carViewport = document.getElementById('sfa-sol-carousel-viewport');
-    var carTrack = document.getElementById('sfa-sol-carousel-track');
-    if (!root || !listViewport || !carViewport || !carTrack) return;
+    var viewport = document.getElementById('sfa-sol-carousel-viewport');
+    var track = document.getElementById('sfa-sol-carousel-track');
+    if (!root || !viewport || !track) return;
 
-    var listItems = Array.prototype.slice.call(root.querySelectorAll('.sfa-sol-list-item[data-sol-idx]'));
-    var slides = Array.prototype.slice.call(carTrack.querySelectorAll('.sfa-sol-slide[data-sol-slide]'));
-    var count = listItems.length;
-    if (!count || slides.length < count * 2) return;
+    var prevBtn = document.getElementById('sfa-sol-prev');
+    var nextBtn = document.getElementById('sfa-sol-next');
+    var counterEl = document.getElementById('sfa-works-counter');
 
-    var activeIdx = 0; // 0 .. count-1, slides smoothly on reversed track R = count*2 - 1 - idx
+    var originals = Array.prototype.slice.call(track.querySelectorAll('.sfa-works-card[data-sol-idx]'));
+    var count = originals.length;
+    if (count < 3) return;
+
+    var CLONE_COUNT = 2;
+
+    function buildClone(card) {
+      var clone = card.cloneNode(true);
+      clone.classList.remove('is-active');
+      clone.setAttribute('aria-hidden', 'true');
+      clone.setAttribute('tabindex', '-1');
+      clone.setAttribute('data-works-clone', '1');
+      return clone;
+    }
+
+    // Prepend trailing clones and append leading clones so left & right peeks stay full seamlessly
+    for (var p = CLONE_COUNT; p >= 1; p--) {
+      track.insertBefore(buildClone(originals[count - p]), track.firstChild);
+    }
+    for (var a = 0; a < CLONE_COUNT; a++) {
+      track.appendChild(buildClone(originals[a]));
+    }
+
+    var allCards = Array.prototype.slice.call(track.querySelectorAll('.sfa-works-card'));
+    var activeCanon = 0; // 0 .. count - 1
+    var domPos = CLONE_COUNT; // active DOM position in allCards
     var paused = false;
-    var wrapResetTimer = null;
+    var wrapTimer = null;
 
-    function getStepPx() {
-      var refSm = slides[0]; // always compact wSm
-      var trackCs = window.getComputedStyle(carTrack);
-      var gapPx = parseFloat(trackCs.columnGap || trackCs.gap || '28') || 28;
-      var w = refSm ? refSm.getBoundingClientRect().width : 264;
-      return w + gapPx;
+    function padTwo(n) {
+      return n < 10 ? '0' + n : String(n);
     }
 
-    function scrollListIntoWindow(idx) {
-      var item = listItems[idx];
-      if (!item) return;
-      var targetTop = item.offsetTop - (listViewport.clientHeight * 0.36);
-      var maxScroll = Math.max(0, listViewport.scrollHeight - listViewport.clientHeight);
-      var clamped = Math.max(0, Math.min(maxScroll, targetTop));
-      listViewport.scrollTo({ top: clamped, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-    }
+    function applyPosition(targetDomPos, canonIdx, immediate) {
+      var slideEl = allCards[targetDomPos];
+      if (!slideEl) return;
 
-    function applyShowcaseStep(idx, immediate, shouldScrollList) {
-      var canon = ((idx % count) + count) % count;
-      var posRightFeatured = slides.length - 1 - idx; // 27 -> 26 -> ... -> 14 (then wraps back to 27)
-      var leftCompactPos = Math.max(0, posRightFeatured - 1);
+      if (immediate) track.classList.add('no-transition');
+      else track.classList.remove('no-transition');
 
-      if (immediate) carTrack.classList.add('no-transition');
-      else carTrack.classList.remove('no-transition');
-
-      slides.forEach(function (slide, pos) {
-        slide.classList.toggle('is-featured', pos === posRightFeatured);
-        slide.classList.toggle('is-spotlight', pos === posRightFeatured);
+      allCards.forEach(function (card, pos) {
+        card.classList.toggle('is-active', pos === targetDomPos);
       });
 
-      listItems.forEach(function (el) {
-        el.classList.toggle('is-active', Number(el.getAttribute('data-sol-idx')) === canon);
-      });
-      if (shouldScrollList) scrollListIntoWindow(canon);
+      if (counterEl) {
+        counterEl.textContent = padTwo(canonIdx + 1) + ' / ' + padTwo(count);
+      }
 
-      var offsetLeft = leftCompactPos * getStepPx();
-      carTrack.style.transform = 'translate3d(' + (-offsetLeft).toFixed(2) + 'px, 0, 0)';
+      var vpWidth = viewport.clientWidth;
+      var targetX = slideEl.offsetLeft - (vpWidth - slideEl.offsetWidth) / 2;
+      track.style.transform = 'translate3d(' + (-targetX).toFixed(2) + 'px, 0, 0)';
 
       if (immediate) {
-        void carTrack.offsetWidth;
-        carTrack.classList.remove('no-transition');
+        void track.offsetWidth;
+        track.classList.remove('no-transition');
       }
     }
 
-    function goToShowcase(nextIdx, shouldScrollList) {
-      if (wrapResetTimer) {
-        window.clearTimeout(wrapResetTimer);
-        wrapResetTimer = null;
+    function stepToDom(nextDomPos) {
+      if (wrapTimer) {
+        window.clearTimeout(wrapTimer);
+        wrapTimer = null;
       }
-      activeIdx = nextIdx;
-      applyShowcaseStep(activeIdx, prefersReducedMotion, shouldScrollList);
 
-      if (activeIdx >= count) {
-        var wrapped = activeIdx % count;
-        wrapResetTimer = window.setTimeout(function () {
-          activeIdx = wrapped;
-          applyShowcaseStep(activeIdx, true, false);
-        }, 880);
+      domPos = nextDomPos;
+      activeCanon = (((domPos - CLONE_COUNT) % count) + count) % count;
+      applyPosition(domPos, activeCanon, prefersReducedMotion);
+
+      if (domPos >= CLONE_COUNT + count || domPos < CLONE_COUNT) {
+        var settledPos = CLONE_COUNT + activeCanon;
+        wrapTimer = window.setTimeout(function () {
+          domPos = settledPos;
+          applyPosition(domPos, activeCanon, true);
+        }, 740);
       }
     }
 
-    listItems.forEach(function (item) {
-      var idx = Number(item.getAttribute('data-sol-idx'));
-      item.addEventListener('mouseenter', function () {
-        paused = true;
-        goToShowcase(idx, false);
-      });
-      item.addEventListener('focusin', function () {
-        paused = true;
-        goToShowcase(idx, true);
+    // Clicking a side peek card smoothly centers it; clicking the active card opens its link
+    allCards.forEach(function (card, pos) {
+      card.addEventListener('click', function (e) {
+        if (pos !== domPos) {
+          e.preventDefault();
+          paused = true;
+          stepToDom(pos);
+        }
       });
     });
 
-    slides.forEach(function (slide) {
-      slide.addEventListener('mouseenter', function () { paused = true; });
-    });
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        paused = true;
+        stepToDom(domPos - 1);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        paused = true;
+        stepToDom(domPos + 1);
+      });
+    }
 
     root.addEventListener('mouseenter', function () { paused = true; });
     root.addEventListener('mouseleave', function () { paused = false; });
 
     window.addEventListener('resize', function () {
-      applyShowcaseStep(activeIdx, true, false);
+      applyPosition(domPos, activeCanon, true);
     });
 
-    applyShowcaseStep(0, true, false);
+    applyPosition(domPos, 0, true);
 
     if (!prefersReducedMotion) {
       window.setInterval(function () {
         if (paused || document.hidden) return;
-        goToShowcase(activeIdx + 1, true);
-      }, 3600);
+        stepToDom(domPos + 1);
+      }, 4200);
     }
   }
 

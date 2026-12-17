@@ -3,7 +3,7 @@
    HERO BANNER STYLES (Easy-to-edit colors, sizes & spacing)
    ========================================================= */
 
-/* 1. Main Blue Banner Background & Height */
+/* 1. Main Dark Obsidian Banner Background & Height (Matches SFA Home & Inner Pages) */
 .hero-rampay-banner {
   padding-top: var(--space-36);
   padding-left: var(--space-4);
@@ -11,21 +11,16 @@
   padding-bottom: 0;
   background:
     radial-gradient(
-      ellipse 62% 48% at 50% 34%,
-      rgba(12, 54, 165, 0.28),
-      transparent 74%
+      ellipse 68% 50% at 50% 8%,
+      rgba(201, 52, 56, 0.18),
+      transparent 66%
     ),
     radial-gradient(
-      ellipse 58% 44% at 50% 88%,
-      rgba(255, 255, 255, 0.3),
+      ellipse 52% 42% at 50% 88%,
+      rgba(148, 163, 184, 0.1),
       transparent 68%
     ),
-    radial-gradient(
-      ellipse 70% 45% at 50% 0%,
-      rgba(191, 219, 254, 0.22),
-      transparent 62%
-    ),
-    linear-gradient(180deg, #2876f2 0%, #458ef7 42%, #7ab4ff 78%, #96c5ff 100%);
+    var(--sfa-hero-bg, linear-gradient(155deg, #0b0d14 0%, #141824 55%, #1d141a 100%));
 }
 
 @media (min-width: 640px) {
@@ -38,43 +33,34 @@
 [data-theme="dark"] .hero-rampay-banner {
   background:
     radial-gradient(
-      ellipse 80% 55% at 50% 0%,
-      rgba(96, 165, 250, 0.24),
+      ellipse 72% 52% at 50% 8%,
+      rgba(201, 52, 56, 0.22),
       transparent 65%
     ),
-    linear-gradient(180deg, #093596 0%, #1550c7 55%, #1d4ed8 100%);
+    var(--sfa-hero-bg, linear-gradient(155deg, #07090e 0%, #10141f 60%, #1f1116 100%));
 }
 
-/* 2. Rotating Headline Word Colors */
-.hero-word-school {
-  color: #00e5ff;
-}
-
-.hero-word-iums {
-  color: #fff740;
-}
-
-.hero-word-finance {
-  color: #ffd470;
-}
-
+/* 2. Rotating Headline Word Colors (Matches SFA Hero Crimson Italic Accent) */
+.hero-word-school,
+.hero-word-iums,
+.hero-word-finance,
 .hero-word-hr {
-  color: #b8ff72;
+  color: #e35d60;
 }
 
 /* 3. Boxy Grid & Subtle Accent Grid Tiles */
 .hero-boxy-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.13) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.13) 1px, transparent 1px);
+    linear-gradient(to right, var(--sfa-hero-grid-line, rgba(255, 255, 255, 0.065)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--sfa-hero-grid-line, rgba(255, 255, 255, 0.065)) 1px, transparent 1px);
   background-size: 64px 64px;
   background-position: 50% 0;
 }
 
 .hero-grid-tile {
-  background: rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
-  opacity: 0.45;
+  background: rgba(201, 52, 56, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  opacity: 0.55;
 }
 
 /* 4. Hero Heading, Subtitle & CTA Button */
@@ -113,7 +99,7 @@ html[lang="hi"] .hero-rotating-line {
 
 .hero-subtitle {
   font-size: var(--fs-fluid-sub);
-  color: var(--white);
+  color: var(--slate-200);
   max-width: 55rem;
   line-height: 1.65;
   margin-left: auto;
@@ -131,35 +117,37 @@ html[lang="hi"] .hero-rotating-line {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-7);
+  padding: var(--space-3-3) var(--space-7);
   border-radius: 9999px;
   background-color: var(--white);
-  color: var(--slate-900);
+  color: var(--ink-dark);
   font-size: var(--fs-15px);
   font-weight: var(--fw-semibold);
   cursor: pointer;
-  box-shadow: 0 12px 28px -6px rgba(23, 37, 84, 0.25);
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.45);
   transition:
     transform 0.2s ease,
-    background-color 0.2s ease;
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .hero-cta-btn:hover {
-  background-color: var(--ink-dark);
+  background-color: var(--accent-bright);
   color: var(--white);
-  box-shadow: 0 18px 36px -12px rgba(220, 38, 38, 0.42);
+  box-shadow: 0 18px 36px -12px rgba(220, 38, 38, 0.5);
   transform: translateY(-2px);
 }
 
-/* 5. Floating Side Pills */
+/* 5. Floating Side Pills (Crisp White Pills echoing Header & Hero Cards) */
 .hero-floating-chip {
   gap: var(--space-2);
   padding: var(--space-2) var(--space-4);
-  background-color: rgba(226, 240, 255, 0.94);
-  color: #1e293b;
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.96);
+  color: var(--ink-dark);
+  border: 1px solid rgba(255, 255, 255, 0.92);
   font-size: var(--fs-15px);
-  box-shadow: 0 10px 25px -6px rgba(23, 37, 84, 0.14);
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.42);
 }
 
 .hero-floating-chip-inner {
@@ -203,9 +191,9 @@ html[lang="hi"] .hero-rotating-line {
   width: 100%;
   padding: var(--space-5);
   background: var(--white);
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 20px 44px -16px rgba(15, 23, 42, 0.16);
-  transition: box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1px solid rgba(17, 18, 20, 0.14);
+  box-shadow: 0 22px 46px -14px rgba(17, 18, 20, 0.22);
+  transition: box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
 }
 
 .hero-card-header {
@@ -440,14 +428,14 @@ html[lang="hi"] .hero-rotating-line {
 .trust-section {
   --trust-bg: var(--bg);
   --trust-divider: var(--border);
-  --trust-eyebrow-bg: rgba(15, 23, 42, 0.045);
-  --trust-eyebrow-border: rgba(15, 23, 42, 0.14);
-  --trust-eyebrow-ink: #1e3a8a;
-  --trust-tab-idle: rgba(15, 23, 42, 0.05);
-  --trust-tab-active-bg: var(--slate-900);
+  --trust-eyebrow-bg: var(--accent-soft);
+  --trust-eyebrow-border: var(--accent-border);
+  --trust-eyebrow-ink: var(--accent);
+  --trust-tab-idle: rgba(17, 18, 20, 0.05);
+  --trust-tab-active-bg: var(--ink-dark);
   --trust-tab-active-ink: var(--white);
-  --trust-stage-bg: #131d35;
-  --trust-stage-border: rgba(15, 23, 42, 0.25);
+  --trust-stage-bg: #111216;
+  --trust-stage-border: rgba(17, 18, 20, 0.28);
   --trust-window-bg: var(--white);
   --trust-window-border: rgba(255, 255, 255, 0.9);
   --trust-grid-line: rgba(255, 255, 255, 0.055);
@@ -777,14 +765,15 @@ html[lang="hi"] .hero-rotating-line {
 
 .trust-tab-btn:hover:not(.trust-tab-btn--active) {
   color: var(--ink);
-  background: rgba(37, 99, 235, 0.09);
+  background: var(--accent-soft);
 }
 
 .trust-tab-btn--active,
 .trust-tab-btn--active:hover,
 .trust-tab-btn--active:focus-visible {
-  background: var(--trust-tab-active-bg, var(--slate-900));
+  background: var(--trust-tab-active-bg, var(--ink-dark));
   color: var(--trust-tab-active-ink, var(--white));
+  box-shadow: inset 0 -2px 0 var(--accent);
 }
 
 .trust-tab-text {
@@ -836,7 +825,7 @@ html[lang="hi"] .hero-rotating-line {
   }
 }
 
-/* 4. Right Side — Visual Product Workflow Stage (Solid Matte Deep Navy) */
+/* 4. Right Side — Visual Product Workflow Stage (Obsidian Ink + Crimson Top Hairline) */
 .trust-visual-stage {
   position: relative;
   border-radius: 1.25rem;
@@ -846,9 +835,22 @@ html[lang="hi"] .hero-rotating-line {
     linear-gradient(to bottom, var(--trust-grid-line) 1px, transparent 1px);
   background-size: 44px 44px;
   border: 1px solid var(--trust-stage-border);
-  box-shadow: 0 22px 44px -20px rgba(15, 23, 42, 0.35);
+  box-shadow: 0 22px 44px -20px rgba(17, 18, 20, 0.35);
   padding: var(--space-4);
   overflow: hidden;
+}
+
+.trust-visual-stage::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent 0%, var(--accent) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
 }
 
 @media (min-width: 640px) {
@@ -927,8 +929,8 @@ html[lang="hi"] .hero-rotating-line {
   font-size: var(--fs-body-sm);
   font-weight: var(--fw-semibold);
   flex-shrink: 0;
-  color: var(--badge-accent, #2563eb);
-  background-color: var(--badge-bg, rgba(37, 99, 235, 0.08));
+  color: var(--badge-accent, #c93438);
+  background-color: var(--badge-bg, rgba(201, 52, 56, 0.08));
 }
 
 .trust-visual-body {
@@ -1159,31 +1161,31 @@ html[lang="hi"] .hero-rotating-line {
    Soft luminous Saral backdrop blended subtly with organic ../images/team-bg.png waves.
    ========================================================= */
 
-/* 1. Section Container & Soft Luminous Backdrop */
+/* 1. Section Container & Clean Neutral Stone Backdrop (Matches SFA Surface Sections) */
 .ms-section {
   --ms-bg:
     radial-gradient(
-      ellipse 65% 55% at 14% 14%,
-      rgba(59, 130, 246, 0.1),
+      ellipse 62% 52% at 14% 16%,
+      rgba(201, 52, 56, 0.065),
       transparent 64%
     ),
     radial-gradient(
-      ellipse 58% 50% at 88% 82%,
-      rgba(99, 102, 241, 0.09),
+      ellipse 56% 48% at 88% 82%,
+      rgba(17, 18, 20, 0.045),
       transparent 62%
     ),
-    linear-gradient(160deg, #f3f7ff 0%, #eaf1fe 52%, #e4ecfc 100%);
-  --ms-badge-bg: rgba(255, 255, 255, 0.85);
-  --ms-badge-border: rgba(37, 99, 235, 0.16);
-  --ms-badge-ink: #1e40af;
+    linear-gradient(180deg, var(--surface) 0%, #eceae3 100%);
+  --ms-badge-bg: var(--white);
+  --ms-badge-border: var(--accent-border);
+  --ms-badge-ink: var(--accent);
   --ms-card-bg: var(--white);
-  --ms-card-border: rgba(15, 23, 42, 0.08);
+  --ms-card-border: var(--border);
   --ms-card-shadow:
-    0 12px 30px -14px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
-  --ms-card-title-ink: var(--slate-900);
-  --ms-card-desc-ink: #475569;
-  --ms-btn-bg: var(--slate-900);
-  --ms-btn-border: var(--slate-900);
+    0 12px 30px -14px rgba(17, 18, 20, 0.12), 0 2px 6px rgba(17, 18, 20, 0.04);
+  --ms-card-title-ink: var(--ink-dark);
+  --ms-card-desc-ink: var(--ink-secondary);
+  --ms-btn-bg: var(--ink-dark);
+  --ms-btn-border: var(--ink-dark);
   --ms-btn-ink: var(--white);
 
   position: relative;
@@ -1234,24 +1236,24 @@ html[lang="hi"] .hero-rotating-line {
   --ms-bg:
     radial-gradient(
       ellipse 60% 50% at 12% 18%,
-      rgba(59, 130, 246, 0.16),
+      rgba(201, 52, 56, 0.14),
       transparent 65%
     ),
     radial-gradient(
       ellipse 55% 48% at 88% 80%,
-      rgba(99, 102, 241, 0.16),
+      rgba(255, 255, 255, 0.04),
       transparent 65%
     ),
-    linear-gradient(155deg, #090f1f 0%, #0d1528 55%, #091022 100%);
-  --ms-badge-bg: rgba(255, 255, 255, 0.09);
-  --ms-badge-border: rgba(147, 197, 253, 0.25);
-  --ms-badge-ink: #bfdbfe;
-  --ms-card-bg: rgba(20, 28, 48, 0.94);
-  --ms-card-border: rgba(255, 255, 255, 0.12);
+    linear-gradient(155deg, #0b0d14 0%, #12141e 55%, #0c0e15 100%);
+  --ms-badge-bg: rgba(201, 52, 56, 0.14);
+  --ms-badge-border: rgba(239, 68, 68, 0.3);
+  --ms-badge-ink: var(--crimson-soft-ink);
+  --ms-card-bg: #151621;
+  --ms-card-border: rgba(255, 255, 255, 0.1);
   --ms-card-shadow: 0 22px 46px -18px rgba(0, 0, 0, 0.75);
   --ms-card-title-ink: var(--slate-50);
   --ms-card-desc-ink: #b6b8cc;
-  --ms-btn-bg: #0b1120;
+  --ms-btn-bg: #0b0d14;
   --ms-btn-border: rgba(255, 255, 255, 0.18);
   --ms-btn-ink: var(--white);
   border-top-color: rgba(255, 255, 255, 0.08);
@@ -1289,11 +1291,11 @@ html[lang="hi"] .hero-rotating-line {
   width: 0.42rem;
   height: 0.42rem;
   border-radius: 9999px;
-  background-color: #2563eb;
+  background-color: var(--accent);
 }
 
 [data-theme="dark"] .ms-badge-dot {
-  background-color: #60a5fa;
+  background-color: var(--crimson-soft-ink);
 }
 
 /* 3. Responsive 4-Card Studio Grid */
@@ -1699,12 +1701,12 @@ html[lang="hi"] .hero-rotating-line {
 /* 1. Chapter Card Shell (Light-First Elevated Architectural Surface) */
 .pcard-chapter {
   --pcard-bg: var(--white);
-  --pcard-border: rgba(15, 23, 42, 0.09);
-  --pcard-shadow: 0 18px 46px -24px rgba(15, 23, 42, 0.14);
-  --pcard-row-bg: var(--slate-50);
+  --pcard-border: rgba(17, 18, 20, 0.09);
+  --pcard-shadow: 0 18px 46px -24px rgba(17, 18, 20, 0.14);
+  --pcard-row-bg: var(--surface);
   --pcard-row-active-bg: var(--white);
-  --pcard-bezel-bg: #f1f5fd;
-  --pcard-bezel-border: rgba(37, 99, 235, 0.14);
+  --pcard-bezel-bg: #f5f2ec;
+  --pcard-bezel-border: rgba(17, 18, 20, 0.12);
 
   border-radius: 1.5rem;
   background-color: var(--pcard-bg);
@@ -1729,10 +1731,10 @@ html[lang="hi"] .hero-rotating-line {
 }
 
 .pcard-chapter--highlighted {
-  border-color: var(--suite-accent, #2563eb);
+  border-color: var(--suite-accent, var(--accent));
   box-shadow:
-    0 0 0 4px rgba(37, 99, 235, 0.18),
-    0 24px 56px -20px rgba(37, 99, 235, 0.28);
+    0 0 0 4px rgba(201, 52, 56, 0.16),
+    0 24px 56px -20px rgba(201, 52, 56, 0.24);
 }
 
 /* Dark Theme Override */
@@ -1845,21 +1847,21 @@ html[lang="hi"] .pcard-title {
   gap: var(--space-1-6);
   padding: var(--space-1-2) var(--space-3-2);
   border-radius: 9999px;
-  background-color: rgba(59, 130, 246, 0.11);
-  border: 1px solid rgba(59, 130, 246, 0.26);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
   font-family: "JetBrains Mono", monospace;
   font-size: var(--fs-13);
   font-weight: var(--fw-bold);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #2563eb;
+  color: var(--accent);
   white-space: nowrap;
 }
 
 [data-theme="dark"] .pcard-modules-label {
-  color: #60a5fa;
-  background-color: rgba(96, 165, 250, 0.14);
-  border-color: rgba(96, 165, 250, 0.28);
+  color: var(--crimson-soft-ink);
+  background-color: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.28);
 }
 
 .pcard-highlights-list {
@@ -1892,23 +1894,27 @@ html[lang="hi"] .pcard-title {
   align-items: center;
   justify-content: center;
   font-size: var(--fs-sm);
-  background-color: #131d35;
+  background-color: var(--ink-dark);
   color: var(--white);
-  border: 1px solid rgba(19, 29, 53, 0.9);
+  border: 1px solid rgba(17, 18, 20, 0.9);
   margin-top: var(--space-0-3);
   transition:
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
     box-shadow 0.25s ease;
 }
 
 [data-theme="dark"] .pcard-highlight-icon {
-  background-color: #131d35;
-  border-color: rgba(96, 165, 250, 0.35);
+  background-color: #1c1e28;
+  border-color: rgba(201, 52, 56, 0.38);
 }
 
 .pcard-highlight-row:hover .pcard-highlight-icon {
   transform: scale(1.07);
-  box-shadow: 0 6px 14px -4px rgba(19, 29, 53, 0.45);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 6px 14px -4px rgba(201, 52, 56, 0.38);
 }
 
 .pcard-highlight-body {
@@ -2272,12 +2278,16 @@ html[lang="hi"] .pcard-title {
   cursor: pointer;
   transition:
     transform 0.2s ease,
-    opacity 0.2s ease;
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.25s ease;
 }
 
 .pcard-btn-primary:hover {
-  transform: translateY(-1px);
-  opacity: 0.92;
+  transform: translateY(-2px);
+  background-color: var(--accent-bright);
+  color: var(--white);
+  box-shadow: 0 14px 28px -10px rgba(220, 38, 38, 0.42);
 }
 
 .pcard-btn-secondary {
@@ -3314,13 +3324,13 @@ html[lang="hi"] .pcard-title {
 .hero-orb--left {
   top: -8rem;
   left: 8%;
-  background: radial-gradient(circle, rgba(125, 211, 252, 0.24) 0%, transparent 68%);
+  background: radial-gradient(circle, rgba(201, 52, 56, 0.2) 0%, transparent 68%);
 }
 
 .hero-orb--right {
   top: 2rem;
   right: 6%;
-  background: radial-gradient(circle, rgba(165, 180, 252, 0.24) 0%, transparent 68%);
+  background: radial-gradient(circle, rgba(148, 163, 184, 0.14) 0%, transparent 68%);
 }
 
 .hero-spotlight {

@@ -59,26 +59,9 @@
   }
 }
 
-/* Over Dark Hero (SFA Home & Inner Pages at Top) */
-body[data-sfa-site="true"] .sfa-header:not(.navbar-header--scrolled) {
-  background: linear-gradient(
-    180deg,
-    rgba(8, 10, 16, 0.78) 0%,
-    rgba(8, 10, 16, 0) 100%
-  );
-}
-
-body[data-sfa-site="true"]
-  .sfa-header:not(.navbar-header--scrolled)
-  .sfa-header-inner {
-  background-color: transparent;
-  border-color: transparent;
-  box-shadow: none;
-}
-
-/* Scrolled Header OR Light/Dark Canvas Pages (e.g. products.html) */
-.sfa-header.navbar-header--scrolled .sfa-header-inner,
-body[data-products-page="true"] .sfa-header .sfa-header-inner {
+/* Floating Pill Header Across All Pages (Crisp Light Pill in Light Mode; Dark Pill in Dark Mode) */
+.sfa-header .sfa-header-inner,
+.sfa-header.navbar-header--scrolled .sfa-header-inner {
   background-color: var(--surface-nav);
   border-color: var(--border-strong);
   box-shadow: var(--shadow-nav);
@@ -159,29 +142,6 @@ body[data-products-page="true"] .sfa-header .sfa-header-inner {
   transform: translateY(-1px);
 }
 
-/* Email pill on dark transparent hero */
-body[data-sfa-site="true"]
-  .sfa-header:not(.navbar-header--scrolled)
-  .sfa-header-email-pill {
-  background-color: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.24);
-  color: var(--white);
-}
-
-body[data-sfa-site="true"]
-  .sfa-header:not(.navbar-header--scrolled)
-  .sfa-header-email-pill
-  i {
-  color: #e05256;
-}
-
-body[data-sfa-site="true"]
-  .sfa-header:not(.navbar-header--scrolled)
-  .sfa-header-email-pill:hover {
-  background-color: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.36);
-}
-
 /* Zone 2: Center Prominent Logo */
 .sfa-header-center {
   display: flex;
@@ -217,21 +177,15 @@ body[data-sfa-site="true"]
   }
 }
 
-/* Logo variant switching: dark ink on light bar, white ink on dark hero / dark theme */
+/* Logo variant switching: dark ink on light pill bar, white ink in dark theme */
 .sfa-header-logo-img--light-ink {
   display: none;
 }
 
-body[data-sfa-site="true"]
-  .sfa-header:not(.navbar-header--scrolled)
-  .sfa-header-logo-img--dark-ink,
 [data-theme="dark"] .sfa-header-logo-img--dark-ink {
   display: none;
 }
 
-body[data-sfa-site="true"]
-  .sfa-header:not(.navbar-header--scrolled)
-  .sfa-header-logo-img--light-ink,
 [data-theme="dark"] .sfa-header-logo-img--light-ink {
   display: block;
 }
@@ -359,57 +313,6 @@ body[data-sfa-site="true"]
 .navbar-theme-icon {
   font-size: var(--fs-sm);
   line-height: 1;
-}
-
-/* Dark Hero Glass State for Unified Dock */
-body[data-sfa-site="true"]
-  .sfa-header:not(.navbar-header--scrolled)
-  .navbar-utility-dock {
-  background-color: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.24);
-}
-
-body[data-sfa-site="true"]
-  .sfa-header:not(.navbar-header--scrolled)
-  .navbar-utility-sep {
-  background-color: rgba(255, 255, 255, 0.24);
-}
-
-body[data-sfa-site="true"]
-  .sfa-header:not(.navbar-header--scrolled)
-  .navbar-lang-trigger {
-  background-color: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.22);
-  color: var(--white);
-  box-shadow: none;
-}
-
-body[data-sfa-site="true"]
-  .sfa-header:not(.navbar-header--scrolled)
-  .navbar-lang-code,
-body[data-sfa-site="true"]
-  .sfa-header:not(.navbar-header--scrolled)
-  .navbar-lang-chevron,
-body[data-sfa-site="true"]
-  .sfa-header:not(.navbar-header--scrolled)
-  .navbar-theme-btn {
-  color: var(--white);
-}
-
-body[data-sfa-site="true"]
-  .sfa-header:not(.navbar-header--scrolled)
-  .navbar-lang-globe-icon {
-  color: #e86c70;
-}
-
-body[data-sfa-site="true"]
-  .sfa-header:not(.navbar-header--scrolled)
-  .navbar-theme-btn:hover,
-body[data-sfa-site="true"]
-  .sfa-header:not(.navbar-header--scrolled)
-  .navbar-lang-trigger:hover {
-  background-color: rgba(255, 255, 255, 0.24);
-  color: var(--white);
 }
 
 /* Language Popover Menu */
