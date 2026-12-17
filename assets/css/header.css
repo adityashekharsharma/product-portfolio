@@ -718,8 +718,6 @@ body[data-sfa-site="true"]
   inset: 0;
   z-index: 80;
   background-color: var(--drawer-backdrop);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;

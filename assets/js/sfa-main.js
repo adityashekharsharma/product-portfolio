@@ -224,8 +224,11 @@
     }
   }
 
-  function hasGsap() {
-    return !prefersReducedMotion && typeof window.gsap !== 'undefined';
+  function pulseSoftFade(node) {
+    if (!node || prefersReducedMotion) return;
+    node.classList.remove('sfa-soft-fade');
+    void node.offsetWidth;
+    node.classList.add('sfa-soft-fade');
   }
 
   function safeGet(key) {
@@ -472,181 +475,22 @@
         });
       }
 
-  function splitHeadingNodesForBlur(rootEl) {
-    var segmenter = (typeof Intl !== 'undefined' && Intl.Segmenter)
-      ? new Intl.Segmenter('en', { granularity: 'grapheme' })
-      : null;
-    var chars = [];
-    var textNodes = [];
-    var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null);
-    var cur;
-    while ((cur = walker.nextNode())) {
-      if (cur.parentElement && cur.parentElement.closest('.is-hidden')) continue;
-      if (cur.nodeValue && cur.nodeValue.trim()) textNodes.push(cur);
-    }
-    textNodes.forEach(function (tn) {
-      var frag = document.createDocumentFragment();
-      var parts = tn.nodeValue.split(/(\s+)/);
-      parts.forEach(function (part) {
-        if (!part) return;
-        if (/^\s+$/.test(part)) {
-          frag.appendChild(document.createTextNode(' '));
-          return;
-        }
-        var wg = document.createElement('span');
-        wg.className = 'sfa-anim-word';
-        var units = segmenter
-          ? Array.prototype.map.call(Array.from(segmenter.segment(part)), function (s) { return s.segment; })
-          : part.split('');
-        units.forEach(function (ch) {
-          var cs = document.createElement('span');
-          cs.className = 'sfa-anim-char';
-          cs.textContent = ch;
-          wg.appendChild(cs);
-          chars.push(cs);
-        });
-        frag.appendChild(wg);
-      });
-      tn.parentNode.replaceChild(frag, tn);
-    });
-    return chars;
-  }
-
-  function animateHeadingBlurSweep(headingEl, immediate) {
-    if (!headingEl || !hasGsap()) return;
-    if (immediate) {
-      var startLang = document.documentElement.lang || 'en';
-      var origHtml = headingEl.innerHTML;
-      headingEl.style.opacity = '1';
-      var chars = splitHeadingNodesForBlur(headingEl);
-      if (!chars.length) return;
-      window.gsap.fromTo(
-        chars,
-        { opacity: 0, y: 8 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.3,
-          stagger: 0.01,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          onComplete: function () {
-            if ((document.documentElement.lang || 'en') === startLang) {
-              headingEl.innerHTML = origHtml;
-            }
+      var revealNodes = Array.prototype.slice.call(document.querySelectorAll('.reveal-up'));
+      var revealInOrAboveViewport = function () {
+        var cutoff = window.innerHeight * 1.15;
+        revealNodes.forEach(function (node) {
+          if (node.classList.contains('is-visible')) return;
+          if (node.getBoundingClientRect().top <= cutoff) {
+            node.classList.add('is-visible');
           }
-        }
-      );
-      return;
-    }
-    var hasPlayed = false;
-    var play = function () {
-      if (hasPlayed) return;
-      hasPlayed = true;
-      window.gsap.fromTo(
-        headingEl,
-        { opacity: 0, y: 14 },
-        { opacity: 1, y: 0, duration: 0.42, ease: 'power2.out', clearProps: 'transform,opacity' }
-      );
-    };
-    if (headingEl.getBoundingClientRect().top <= window.innerHeight * 0.96) {
-      play();
-      return;
-    }
-    window.gsap.set(headingEl, { opacity: 0, y: 14 });
-    window.ScrollTrigger.create({
-      trigger: headingEl,
-      start: 'top 96%',
-      once: true,
-      onEnter: play,
-      onEnterBack: play
-    });
-  }
-
-      if (hasGsap() && typeof window.ScrollTrigger !== 'undefined') {
-        window.gsap.registerPlugin(window.ScrollTrigger);
-        document.documentElement.classList.add('gsap-ready');
-
-        var homeHero = document.querySelector('.sfa-home-hero');
-        if (homeHero) {
-          animateHeadingBlurSweep(homeHero.querySelector('h1'), true);
-          var htl = window.gsap.timeline({ defaults: { ease: 'power3.out' } });
-          htl.from('.sfa-home-hero .sfa-badge, .sfa-home-hero .sfa-hero-sub, .sfa-home-hero .sfa-hero-cta-row', {
-            y: 22, opacity: 0, duration: 0.52, stagger: 0.08, clearProps: 'transform,opacity'
-          }).from('.sfa-hero-stats, .sfa-hero-hq-badge', {
-            scale: 0.97, y: 18, opacity: 0, duration: 0.5, stagger: 0.08, clearProps: 'transform,opacity'
-          }, '-=0.35').from('.sfa-pillar-card', {
-            y: 20, opacity: 0, duration: 0.45, stagger: 0.08, clearProps: 'transform,opacity'
-          }, '-=0.25');
-        }
-
-        var innerHero = document.querySelector('.sfa-inner-hero');
-        if (innerHero) {
-          animateHeadingBlurSweep(innerHero.querySelector('h1'), true);
-          window.gsap.from('.sfa-inner-hero .sfa-inner-sub, .sfa-inner-hero .sfa-btn-crimson', {
-            y: 20, opacity: 0, duration: 0.5, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity'
-          });
-        }
-
-        document.querySelectorAll('h2.heading, h2.sfa-service-title, h2.sfa-leader-name').forEach(function (h2) {
-          if (h2.closest('.sfa-modal-backdrop, .is-hidden')) return;
-          animateHeadingBlurSweep(h2, false);
         });
+      };
 
-        document.querySelectorAll('.reveal-up').forEach(function (node) {
-          node.classList.add('is-visible');
-          if (
-            node.classList.contains('sfa-service-chapter') ||
-            node.classList.contains('sfa-mgmt-card') ||
-            node.classList.contains('sfa-team-card') ||
-            node.classList.contains('sfa-module-card') ||
-            node.classList.contains('sfa-job-card')
-          ) {
-            return;
-          }
-          window.gsap.fromTo(
-            node,
-            { y: 22, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.55,
-              ease: 'power2.out',
-              clearProps: 'transform,opacity',
-              scrollTrigger: { trigger: node, start: 'top 92%', once: true }
-            }
-          );
-        });
-
-        [
-          '.sfa-service-row',
-          '.sfa-process-step',
-          '.sfa-why-card',
-          '.sfa-service-chapter',
-          '.sfa-mgmt-card',
-          '.sfa-team-card',
-          '.sfa-module-card',
-          '.sfa-job-card',
-          '.sfa-event-card'
-        ].forEach(function (sel) {
-          var items = document.querySelectorAll(sel);
-          if (!items.length) return;
-          var perItemDelay = sel === '.sfa-tech-tile' ? 0.03 : 0.05;
-          window.gsap.fromTo(
-            items,
-            { y: 20, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.45,
-              stagger: perItemDelay,
-              ease: 'power2.out',
-              clearProps: 'transform,opacity',
-              scrollTrigger: { trigger: items[0], start: 'top 92%', once: true }
-            }
-          );
-        });
-      } else if ('IntersectionObserver' in window) {
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealNodes.forEach(function (n) { n.classList.add('is-visible'); });
+      } else {
+        revealInOrAboveViewport();
+        document.documentElement.classList.add('reveal-ready');
         var obs = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
@@ -654,10 +498,15 @@
               obs.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal-up').forEach(function (n) { obs.observe(n); });
-      } else {
-        document.querySelectorAll('.reveal-up').forEach(function (n) { n.classList.add('is-visible'); });
+        }, { rootMargin: '120px 0px', threshold: 0.01 });
+        revealNodes.forEach(function (n) {
+          if (!n.classList.contains('is-visible')) obs.observe(n);
+        });
+        window.addEventListener('hashchange', revealInOrAboveViewport, { passive: true });
+        window.addEventListener('load', revealInOrAboveViewport, { passive: true });
+        window.setTimeout(function () {
+          revealNodes.forEach(function (n) { n.classList.add('is-visible'); });
+        }, 2500);
       }
     }
   }
@@ -690,48 +539,6 @@
     { name: 'Serverless', role: 'Backend Cloud', cats: 'cloud', img: './assets/images/sfa/blog/cloud5.png' }
   ];
 
-  var TECH_ENTRY_DIRS = [
-    { x: 0, y: -38 }, // Card 1: Top
-    { x: 42, y: 0 },  // Card 2: Right
-    { x: -42, y: 0 }, // Card 3: Left
-    { x: 0, y: 38 }   // Card 4: Bottom
-  ];
-
-  function assembleTechMosaic(tiles, opts) {
-    if (!hasGsap() || !tiles || !tiles.length) return;
-    var visible = Array.prototype.slice.call(tiles).filter(function (tile) {
-      return !tile.classList.contains('is-hidden') && window.getComputedStyle(tile).display !== 'none';
-    });
-    if (!visible.length) return;
-
-    var cfg = opts || {};
-    var duration = cfg.duration || 0.52;
-    var stagger = cfg.stagger || 0.085;
-
-    window.gsap.killTweensOf(visible);
-    visible.forEach(function (tile, idx) {
-      var dir = TECH_ENTRY_DIRS[idx % TECH_ENTRY_DIRS.length];
-      window.gsap.set(tile, { x: dir.x, y: dir.y, scale: 0.94, opacity: 0 });
-    });
-
-    var tl = window.gsap.timeline(cfg.scrollTrigger ? { scrollTrigger: cfg.scrollTrigger } : {});
-    visible.forEach(function (tile, idx) {
-      tl.to(
-        tile,
-        {
-          x: 0,
-          y: 0,
-          scale: 1,
-          opacity: 1,
-          duration: duration,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity'
-        },
-        idx * stagger
-      );
-    });
-  }
-
   function initTechFilter() {
     var mosaic = document.getElementById('sfa-tech-mosaic');
     var btns = document.querySelectorAll('[data-tech-filter]');
@@ -745,14 +552,6 @@
     var waveOffset = 0;
     var rotateTimer = null;
     var filterGen = 0;
-
-    if (hasGsap() && typeof window.ScrollTrigger !== 'undefined') {
-      assembleTechMosaic(tiles, {
-        duration: 0.54,
-        stagger: 0.085,
-        scrollTrigger: { trigger: mosaic, start: 'top 84%', once: true }
-      });
-    }
 
     tiles.forEach(function (tile) {
       tile.addEventListener('mouseenter', function () { tile._sfaPaused = true; });
@@ -872,13 +671,11 @@
             tile.classList.remove('is-hidden');
             writeTileDom(tile, item);
             slotItems[idx] = item;
+            pulseSoftFade(tile);
           } else {
             tile.classList.add('is-hidden');
           }
         });
-        if (hasGsap()) {
-          assembleTechMosaic(tiles, { duration: 0.44, stagger: 0.065 });
-        }
         startRotation();
       });
     });
@@ -1015,13 +812,9 @@
           card.classList.toggle('is-hidden', !match);
           if (match) shown.push(card);
         });
-        if (hasGsap() && shown.length) {
-          window.gsap.fromTo(
-            shown,
-            { scale: 0.95, y: 12, opacity: 0 },
-            { scale: 1, y: 0, opacity: 1, duration: 0.34, stagger: 0.035, ease: 'power2.out', clearProps: 'transform,opacity' }
-          );
-        }
+        shown.forEach(function (c) {
+          pulseSoftFade(c);
+        });
       });
     });
 
@@ -1170,10 +963,5 @@
     initCareers();
     initInquiryForm();
     initGallery();
-    window.addEventListener('load', function () {
-      if (hasGsap() && typeof window.ScrollTrigger !== 'undefined') {
-        window.ScrollTrigger.refresh();
-      }
-    });
   });
 })();

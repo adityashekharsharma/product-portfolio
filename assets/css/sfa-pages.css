@@ -23,7 +23,7 @@
 }
 
 .sfa-home-hero--fullbleed {
-  isolation: isolate;
+  position: relative;
 }
 
 .sfa-hero-bg-media {
@@ -93,18 +93,7 @@
       transparent 1px
     );
   background-size: 64px 64px;
-  mask-image: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.85) 0%,
-    rgba(0, 0, 0, 0.55) 75%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.85) 0%,
-    rgba(0, 0, 0, 0.55) 75%,
-    transparent 100%
-  );
+  opacity: 0.72;
 }
 
 .sfa-hero-accent-tiles {
@@ -260,16 +249,14 @@
   margin-top: var(--space-1-2);
 }
 
-/* Right-Bottom Frosted HQ Badge Card (preserves clear view of SFA Building facade) */
+/* Right-Bottom HQ Badge Card (preserves clear view of SFA Building facade) */
 .sfa-hero-hq-badge {
   justify-self: start;
   width: 100%;
   max-width: 24rem;
   padding: var(--space-4-8) var(--space-5-4);
   border-radius: 1.15rem;
-  background-color: rgba(11, 13, 20, 0.74);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background-color: rgba(11, 13, 20, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow: 0 22px 45px -16px rgba(0, 0, 0, 0.55);
 }
@@ -845,20 +832,6 @@
   scrollbar-width: none;
   -ms-overflow-style: none;
   padding: var(--space-4) 0 var(--space-5);
-  -webkit-mask-image: linear-gradient(
-    180deg,
-    transparent 0%,
-    var(--black) 14%,
-    var(--black) 82%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    180deg,
-    transparent 0%,
-    var(--black) 14%,
-    var(--black) 82%,
-    transparent 100%
-  );
 }
 
 .sfa-sol-list-viewport::-webkit-scrollbar {
@@ -997,20 +970,6 @@
   margin-left: auto;
   overflow: hidden;
   padding: var(--space-3) var(--space-2) var(--space-4);
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--black) 1.2%,
-    var(--black) 98.8%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--black) 1.2%,
-    var(--black) 98.8%,
-    transparent 100%
-  );
 }
 
 @media (min-width: 640px) {
@@ -1034,7 +993,6 @@
   align-items: flex-end;
   gap: var(--sol-gap);
   width: max-content;
-  will-change: transform;
   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -2034,8 +1992,7 @@
   position: fixed;
   inset: 0;
   z-index: 90;
-  background-color: rgba(11, 13, 20, 0.72);
-  backdrop-filter: blur(8px);
+  background-color: rgba(11, 13, 20, 0.86);
   display: flex;
   align-items: center;
   justify-content: center;
