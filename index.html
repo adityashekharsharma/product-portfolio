@@ -15,8 +15,8 @@
   <link rel="stylesheet" href="./assets/css/product-base.css?v=23" />
   <link rel="stylesheet" href="./assets/css/header.css?v=23" />
   <link rel="stylesheet" href="./assets/css/footer.css?v=23" />
-  <link rel="stylesheet" href="./assets/css/sfa-pages.css?v=36" />
-  <link rel="stylesheet" href="./assets/css/animation.css?v=23" />
+  <link rel="stylesheet" href="./assets/css/sfa-pages.css?v=65" />
+  <link rel="stylesheet" href="./assets/css/animation.css?v=50" />
 </head>
 <body data-sfa-site="true">
   <div class="page-shell">
@@ -254,99 +254,118 @@
   </div>
 </section>
 
-<section class="sfa-section">
+<section class="sfa-section sfa-about-section">
   <div class="sfa-container">
-    <div class="sfa-section-header sfa-section-header--split">
-      <div>
-        <span class="mono-badge sfa-badge"><span class="sfa-badge-dot" aria-hidden="true"></span>Who We Are &amp; What We Build</span>
-        <h2 class="heading">About SFA &amp; Core Capabilities</h2>
+    <!-- Top Editorial Row: Aligned strictly to the same 2-column Swiss grid -->
+    <div class="sfa-about-editorial reveal-up">
+      <div class="sfa-about-rail">
+        <span class="mono-badge sfa-badge"><span class="sfa-badge-dot" aria-hidden="true"></span>About Us</span>
+        <h2 class="heading sfa-about-heading">About SFA<br>Technologies</h2>
+        <span class="sfa-about-rule" aria-hidden="true"></span>
       </div>
-      <a href="./about.html" class="btn-secondary-pill"><span>Read Full Story</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+
+      <div class="sfa-about-canvas">
+        <p class="sfa-about-lead">
+          SFA, established in 2015, carries the vision to deliver industry-driven solutions with modern technologies. We provide a reliable platform for entering the digital way of life through tailored software solutions, consultancy services, and resource training.
+        </p>
+        <p class="sfa-about-subcopy">
+          Through our expert team and integrated delivery model, we maximize operational output and readily embrace new challenges posed by government and enterprise clients.
+        </p>
+        <div class="sfa-about-actions">
+          <a href="./about.html" class="sfa-about-cta"><span>More About Us</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
     </div>
 
-    <div class="sfa-about-split">
-      <div class="sfa-story-cards reveal-up">
-        <div class="sfa-story-card sfa-story-card--accent">
-          <h3 class="sfa-story-heading"><i class="fa-solid fa-building" aria-hidden="true"></i><span>About SFA Technologies</span></h3>
-          <p class="sfa-story-text">
-            SFA, established in 2015, carries the vision to deliver industry-driven solutions with modern technologies. We provide a reliable platform for entering the digital way of life through tailored software solutions, consultancy services, and resource training.
-          </p>
-          <p class="sfa-story-text">
-            Through our expert team and integrated delivery model, we maximize operational output and readily embrace new challenges posed by government and enterprise clients.
-          </p>
+    <!-- Bottom Architectural Split: Deep Navy Our Vision + 2x3 Hairline Capabilities Matrix -->
+    <div class="sfa-about-bento reveal-up">
+      <aside class="sfa-vision-panel">
+        <div>
+          <div class="sfa-vision-head">
+            <span class="sfa-vision-icon" aria-hidden="true"><i class="fa-solid fa-bullseye"></i></span>
+            <h3 class="sfa-vision-title">Our Vision</h3>
+          </div>
+          <div class="sfa-vision-body">
+            <p class="sfa-vision-text">
+              Continuously strive to achieve excellence in solution development and IT service delivery through Process Optimization, Innovation, and Continuous Skill Enhancement.
+            </p>
+            <p class="sfa-vision-text">
+              To become a leading e-governance, software &amp; IT solutions provider—making customer operations simpler through constant technology upgrades and sustainable stakeholder value.
+            </p>
+          </div>
         </div>
-
-        <div class="sfa-story-card">
-          <h3 class="sfa-story-heading"><i class="fa-solid fa-eye" aria-hidden="true"></i><span>SFA Vision</span></h3>
-          <p class="sfa-story-text">
-            Continuously strive to achieve excellence in solution development and IT service delivery through Process Optimization, Innovation, and Continuous Skill Enhancement.
-          </p>
-          <p class="sfa-story-text">
-            To become a leading e-governance, software &amp; IT solutions provider—making customer operations simpler through constant technology upgrades and sustainable stakeholder value.
-          </p>
+        <div class="sfa-vision-foot" aria-label="Core Focus">
+          <span>Process Optimization</span>
+          <span>Innovation</span>
+          <span>Skill Enhancement</span>
         </div>
-      </div>
+      </aside>
 
-      <div class="sfa-services-stack reveal-up">
-        <a href="./system-integration.html" class="sfa-service-row">
-          <div class="sfa-service-row-left">
-            <span class="sfa-service-row-icon"><img src="./assets/images/sfa/overview/si.png" alt="System Integration" loading="lazy" /></span>
-            <div>
-              <div class="sfa-service-row-title">System Integration</div>
-              <div class="sfa-service-row-sub">End-to-End Solution for PPP, Turnkey or BOOT Models</div>
+      <div class="sfa-cap-bento">
+        <a href="./system-integration.html" class="sfa-cap-tile">
+          <span class="sfa-cap-tile-ico"><img src="./assets/images/sfa/overview/si.png" alt="System Integration" loading="lazy" /></span>
+          <div class="sfa-cap-tile-body">
+            <div class="sfa-cap-tile-head">
+              <h4 class="sfa-cap-tile-title">System Integration</h4>
+              <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </div>
+            <p class="sfa-cap-tile-sub">End-to-End Solution for PPP, Turnkey or BOOT Models</p>
           </div>
-          <span class="sfa-service-row-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
         </a>
-        <a href="./erp.html" class="sfa-service-row">
-          <div class="sfa-service-row-left">
-            <span class="sfa-service-row-icon"><img src="./assets/images/sfa/overview/erp.png" alt="Enterprise Resource Planning" loading="lazy" /></span>
-            <div>
-              <div class="sfa-service-row-title">Enterprise Resource Planning</div>
-              <div class="sfa-service-row-sub">Finance, HR, Payroll, Inventory, Projects, Procurement</div>
+
+        <a href="./erp.html" class="sfa-cap-tile">
+          <span class="sfa-cap-tile-ico"><img src="./assets/images/sfa/overview/erp.png" alt="Enterprise Resource Planning" loading="lazy" /></span>
+          <div class="sfa-cap-tile-body">
+            <div class="sfa-cap-tile-head">
+              <h4 class="sfa-cap-tile-title">Enterprise Resource Planning</h4>
+              <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </div>
+            <p class="sfa-cap-tile-sub">Finance, HR, Payroll, Inventory, Projects, Procurement</p>
           </div>
-          <span class="sfa-service-row-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
         </a>
-        <a href="./blockchain.html" class="sfa-service-row">
-          <div class="sfa-service-row-left">
-            <span class="sfa-service-row-icon"><img src="./assets/images/sfa/overview/blockchain.png" alt="Block Chain" loading="lazy" /></span>
-            <div>
-              <div class="sfa-service-row-title">Block Chain</div>
-              <div class="sfa-service-row-sub">Hyperledger Fabric, Ethereum, IBM Blockchain</div>
+
+        <a href="./blockchain.html" class="sfa-cap-tile">
+          <span class="sfa-cap-tile-ico"><img src="./assets/images/sfa/overview/blockchain.png" alt="Block Chain" loading="lazy" /></span>
+          <div class="sfa-cap-tile-body">
+            <div class="sfa-cap-tile-head">
+              <h4 class="sfa-cap-tile-title">Block Chain</h4>
+              <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </div>
+            <p class="sfa-cap-tile-sub">Hyperledger Fabric, Ethereum, IBM Blockchain</p>
           </div>
-          <span class="sfa-service-row-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
         </a>
-        <a href="./cloud.html" class="sfa-service-row">
-          <div class="sfa-service-row-left">
-            <span class="sfa-service-row-icon"><img src="./assets/images/sfa/overview/cloud_soluation.png" alt="Cloud Solutions" loading="lazy" /></span>
-            <div>
-              <div class="sfa-service-row-title">Cloud Solutions</div>
-              <div class="sfa-service-row-sub">SaaS, PaaS, IaaS, DaaS &amp; Hybrid Cloud Infrastructure</div>
+
+        <a href="./cloud.html" class="sfa-cap-tile">
+          <span class="sfa-cap-tile-ico"><img src="./assets/images/sfa/overview/cloud_soluation.png" alt="Cloud Solutions" loading="lazy" /></span>
+          <div class="sfa-cap-tile-body">
+            <div class="sfa-cap-tile-head">
+              <h4 class="sfa-cap-tile-title">Cloud Solutions</h4>
+              <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </div>
+            <p class="sfa-cap-tile-sub">SaaS, PaaS, IaaS, DaaS &amp; Hybrid Cloud Infrastructure</p>
           </div>
-          <span class="sfa-service-row-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
         </a>
-        <a href="./web-mobile.html" class="sfa-service-row">
-          <div class="sfa-service-row-left">
-            <span class="sfa-service-row-icon"><img src="./assets/images/sfa/overview/web_development.png" alt="Web &amp; Mobile Applications" loading="lazy" /></span>
-            <div>
-              <div class="sfa-service-row-title">Web &amp; Mobile Applications</div>
-              <div class="sfa-service-row-sub">.NET Core, JAVA, React, Node.js, Angular, Flutter, Laravel</div>
+
+        <a href="./web-mobile.html" class="sfa-cap-tile">
+          <span class="sfa-cap-tile-ico"><img src="./assets/images/sfa/overview/web_development.png" alt="Web &amp; Mobile Applications" loading="lazy" /></span>
+          <div class="sfa-cap-tile-body">
+            <div class="sfa-cap-tile-head">
+              <h4 class="sfa-cap-tile-title">Web &amp; Mobile Applications</h4>
+              <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </div>
+            <p class="sfa-cap-tile-sub">.NET Core, JAVA, React, Node.js, Angular, Flutter, Laravel</p>
           </div>
-          <span class="sfa-service-row-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
         </a>
-        <a href="./bi.html" class="sfa-service-row">
-          <div class="sfa-service-row-left">
-            <span class="sfa-service-row-icon"><img src="./assets/images/sfa/overview/ai.png" alt="Business Intelligence" loading="lazy" /></span>
-            <div>
-              <div class="sfa-service-row-title">Business Intelligence</div>
-              <div class="sfa-service-row-sub">AI Analytics, Data Warehousing, Tableau &amp; Power BI</div>
+
+        <a href="./bi.html" class="sfa-cap-tile">
+          <span class="sfa-cap-tile-ico"><img src="./assets/images/sfa/overview/ai.png" alt="Business Intelligence" loading="lazy" /></span>
+          <div class="sfa-cap-tile-body">
+            <div class="sfa-cap-tile-head">
+              <h4 class="sfa-cap-tile-title">Business Intelligence</h4>
+              <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </div>
+            <p class="sfa-cap-tile-sub">AI Analytics, Data Warehousing, Tableau &amp; Power BI</p>
           </div>
-          <span class="sfa-service-row-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
         </a>
       </div>
     </div>
@@ -358,43 +377,63 @@
     <div class="sfa-section-header sfa-section-header--split">
       <div>
         <span class="mono-badge sfa-badge"><span class="sfa-badge-dot" aria-hidden="true"></span>See What We Do</span>
-        <h2 class="heading">4-Stage Execution Lifecycle</h2>
+        <h2 class="heading">How We <span class="sfa-zig-accent">Build &amp; Deliver</span></h2>
       </div>
       <p class="subheading">Structured from discovery to enterprise-wide production rollout.</p>
     </div>
 
-    <div class="sfa-steps-grid">
-      <div class="sfa-step-card reveal-up">
-        <div class="sfa-step-thumb-wrap">
-          <img src="./assets/images/sfa/steps/step-thumb-1.png" alt="Process Study &amp; Re-engineering" loading="lazy" class="sfa-step-thumb" />
-          <span class="sfa-step-num">01</span>
+    <div class="sfa-zig-wrap reveal-up">
+      <div class="sfa-zig-line" aria-hidden="true">
+        <div class="sfa-zig-dash-mask">
+          <div class="sfa-zig-dash-flow anim-pipe-dash"></div>
         </div>
-        <h3 class="sfa-step-title">Process Study &amp; Re-engineering</h3>
-        <p class="sfa-step-desc">Thorough workflow analysis and operational re-engineering.</p>
+        <span class="sfa-zig-end"><span>Go-Live</span><i class="fa-solid fa-check"></i></span>
       </div>
-      <div class="sfa-step-card reveal-up">
-        <div class="sfa-step-thumb-wrap">
-          <img src="./assets/images/sfa/steps/step-thumb-2.png" alt="Solution Wireframe Designing" loading="lazy" class="sfa-step-thumb" />
-          <span class="sfa-step-num">02</span>
+
+      <div class="sfa-zig-grid">
+        <div class="sfa-zig-item">
+          <div class="sfa-zig-circle" aria-hidden="true">
+            <span class="sfa-zig-circle-inner"><i class="fa-solid fa-magnifying-glass-chart"></i></span>
+          </div>
+          <div class="sfa-zig-copy">
+            <span class="sfa-zig-step">01 &middot; Discovery</span>
+            <h3 class="sfa-zig-title">Process Study &amp; Re-engineering</h3>
+            <p class="sfa-zig-desc">Thorough workflow analysis and operational re-engineering.</p>
+          </div>
         </div>
-        <h3 class="sfa-step-title">Solution Wireframe Designing</h3>
-        <p class="sfa-step-desc">Architectural blueprinting, UX flows, and scalable schemas.</p>
-      </div>
-      <div class="sfa-step-card reveal-up">
-        <div class="sfa-step-thumb-wrap">
-          <img src="./assets/images/sfa/steps/step-thumb-3.png" alt="Customised Solution Development" loading="lazy" class="sfa-step-thumb" />
-          <span class="sfa-step-num">03</span>
+
+        <div class="sfa-zig-item">
+          <div class="sfa-zig-circle" aria-hidden="true">
+            <span class="sfa-zig-circle-inner"><i class="fa-solid fa-compass-drafting"></i></span>
+          </div>
+          <div class="sfa-zig-copy">
+            <span class="sfa-zig-step">02 &middot; Blueprint</span>
+            <h3 class="sfa-zig-title">Solution Wireframe Designing</h3>
+            <p class="sfa-zig-desc">Architectural blueprints, UX flows, and scalable schemas.</p>
+          </div>
         </div>
-        <h3 class="sfa-step-title">Customised Solution Development</h3>
-        <p class="sfa-step-desc">Agile engineering with APIs, security, and integrations.</p>
-      </div>
-      <div class="sfa-step-card reveal-up">
-        <div class="sfa-step-thumb-wrap">
-          <img src="./assets/images/sfa/steps/step-thumb-4.png" alt="Implementation &amp; IT Infra" loading="lazy" class="sfa-step-thumb" />
-          <span class="sfa-step-num">04</span>
+
+        <div class="sfa-zig-item">
+          <div class="sfa-zig-circle" aria-hidden="true">
+            <span class="sfa-zig-circle-inner"><i class="fa-solid fa-code-branch"></i></span>
+          </div>
+          <div class="sfa-zig-copy">
+            <span class="sfa-zig-step">03 &middot; Build</span>
+            <h3 class="sfa-zig-title">Customised Solution Development</h3>
+            <p class="sfa-zig-desc">Agile engineering with APIs, security, and integrations.</p>
+          </div>
         </div>
-        <h3 class="sfa-step-title">Implementation &amp; IT Infra</h3>
-        <p class="sfa-step-desc">Turnkey deployment, training, cloud hosting, and go-live.</p>
+
+        <div class="sfa-zig-item">
+          <div class="sfa-zig-circle" aria-hidden="true">
+            <span class="sfa-zig-circle-inner"><i class="fa-solid fa-rocket"></i></span>
+          </div>
+          <div class="sfa-zig-copy">
+            <span class="sfa-zig-step">04 &middot; Launch</span>
+            <h3 class="sfa-zig-title">Implementation &amp; IT Infra</h3>
+            <p class="sfa-zig-desc">Turnkey rollout, staff training, cloud hosting, and go-live.</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -407,217 +446,203 @@
       <h2 class="heading sfa-works-title">Digital Solutions <span class="sfa-works-accent">Across Core Sectors</span></h2>
       <p class="subheading sfa-works-sub">Built across universities, state departments, and enterprise operations for scale, auditability, and daily governance.</p>
     </div>
-  </div>
 
-  <div id="sfa-sol-showcase" class="sfa-works-wrap">
-    <div class="sfa-works-viewport" id="sfa-sol-carousel-viewport">
-      <div class="sfa-works-track" id="sfa-sol-carousel-track">
-        <a href="./products.html#product-card-school-erp" class="sfa-works-card sfa-works-card--photo is-active" data-sol-idx="0">
-          <div class="sfa-works-media">
-            <img src="./assets/images/showcase-school.jpg" alt="School Education Management" loading="lazy" class="sfa-works-img" />
-          </div>
-          <div class="sfa-works-scrim" aria-hidden="true"></div>
-          <div class="sfa-works-meta">
-            <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Flagship Suite &middot; 98+ Modules</span>
-            <h3 class="sfa-works-name">School Education Management</h3>
-          </div>
-          <div class="sfa-works-notch" aria-hidden="true">
-            <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
-          </div>
-        </a>
+    <div id="sfa-sol-showcase" class="sfa-works-wrap">
+      <div class="sfa-works-viewport" id="sfa-sol-carousel-viewport">
+        <div class="sfa-works-track" id="sfa-sol-carousel-track">
+          <a href="./products.html#product-card-school-erp" class="sfa-works-card sfa-works-card--photo is-active" data-sol-idx="0">
+            <div class="sfa-works-media">
+              <img src="./assets/images/sfa/project-products/school-management-system-ls.jpg" alt="School Education Management" loading="lazy" class="sfa-works-img" />
+            </div>
+            <div class="sfa-works-meta">
+              <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Flagship Suite &middot; 98+ Modules</span>
+              <h3 class="sfa-works-name">School Education Management</h3>
+            </div>
+            <div class="sfa-works-notch" aria-hidden="true">
+              <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
+            </div>
+          </a>
 
-        <a href="./products.html#product-card-iums" class="sfa-works-card sfa-works-card--photo" data-sol-idx="1">
-          <div class="sfa-works-media">
-            <img src="./assets/images/sfa/project-products/university_management_system-ls.jpg" alt="University Management (IUMS)" loading="lazy" class="sfa-works-img" />
-          </div>
-          <div class="sfa-works-scrim" aria-hidden="true"></div>
-          <div class="sfa-works-meta">
-            <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Flagship Suite &middot; 55+ Modules</span>
-            <h3 class="sfa-works-name">University Management (IUMS)</h3>
-          </div>
-          <div class="sfa-works-notch" aria-hidden="true">
-            <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
-          </div>
-        </a>
+          <a href="./products.html#product-card-iums" class="sfa-works-card sfa-works-card--photo" data-sol-idx="1">
+            <div class="sfa-works-media">
+              <img src="./assets/images/sfa/project-products/university_management_system-ls.jpg" alt="University Management (IUMS)" loading="lazy" class="sfa-works-img" />
+            </div>
+            <div class="sfa-works-meta">
+              <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Flagship Suite &middot; 55+ Modules</span>
+              <h3 class="sfa-works-name">University Management (IUMS)</h3>
+            </div>
+            <div class="sfa-works-notch" aria-hidden="true">
+              <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
+            </div>
+          </a>
 
-        <a href="./products.html#product-card-finance" class="sfa-works-card sfa-works-card--photo" data-sol-idx="2">
-          <div class="sfa-works-media">
-            <img src="./assets/images/sfa/project-products/finance_management_system-ls.jpg" alt="Finance Management System" loading="lazy" class="sfa-works-img" />
-          </div>
-          <div class="sfa-works-scrim" aria-hidden="true"></div>
-          <div class="sfa-works-meta">
-            <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Flagship Suite &middot; 64+ Modules</span>
-            <h3 class="sfa-works-name">Finance Management System</h3>
-          </div>
-          <div class="sfa-works-notch" aria-hidden="true">
-            <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
-          </div>
-        </a>
+          <a href="./products.html#product-card-finance" class="sfa-works-card sfa-works-card--photo" data-sol-idx="2">
+            <div class="sfa-works-media">
+              <img src="./assets/images/sfa/project-products/finance_management_system-ls.jpg" alt="Finance Management System" loading="lazy" class="sfa-works-img" />
+            </div>
+            <div class="sfa-works-meta">
+              <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Flagship Suite &middot; 64+ Modules</span>
+              <h3 class="sfa-works-name">Finance Management System</h3>
+            </div>
+            <div class="sfa-works-notch" aria-hidden="true">
+              <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
+            </div>
+          </a>
 
-        <a href="./products.html#product-card-hr-bridge" class="sfa-works-card sfa-works-card--photo" data-sol-idx="3">
-          <div class="sfa-works-media">
-            <img src="./assets/images/sfa/project-products/hrms_payroll_solutions-ls.jpg" alt="HRMS &amp; Payroll Solutions" loading="lazy" class="sfa-works-img" />
-          </div>
-          <div class="sfa-works-scrim" aria-hidden="true"></div>
-          <div class="sfa-works-meta">
-            <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Flagship Suite &middot; 25+ Modules</span>
-            <h3 class="sfa-works-name">HRMS &amp; Payroll Solutions</h3>
-          </div>
-          <div class="sfa-works-notch" aria-hidden="true">
-            <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
-          </div>
-        </a>
+          <a href="./products.html#product-card-hr-bridge" class="sfa-works-card sfa-works-card--photo" data-sol-idx="3">
+            <div class="sfa-works-media">
+              <img src="./assets/images/sfa/project-products/hrms_payroll_solutions-ls.jpg" alt="HRMS &amp; Payroll Solutions" loading="lazy" class="sfa-works-img" />
+            </div>
+            <div class="sfa-works-meta">
+              <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Flagship Suite &middot; 25+ Modules</span>
+              <h3 class="sfa-works-name">HRMS &amp; Payroll Solutions</h3>
+            </div>
+            <div class="sfa-works-notch" aria-hidden="true">
+              <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
+            </div>
+          </a>
 
-        <a href="./erp.html" class="sfa-works-card sfa-works-card--photo" data-sol-idx="4">
-          <div class="sfa-works-media">
-            <img src="./assets/images/sfa/project-products/forest_erp-ls.jpg" alt="Forest ERP" loading="lazy" class="sfa-works-img" />
-          </div>
-          <div class="sfa-works-scrim" aria-hidden="true"></div>
-          <div class="sfa-works-meta">
-            <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Environment &amp; State ERP</span>
-            <h3 class="sfa-works-name">Forest ERP</h3>
-          </div>
-          <div class="sfa-works-notch" aria-hidden="true">
-            <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
-          </div>
-        </a>
+          <a href="./erp.html" class="sfa-works-card sfa-works-card--photo" data-sol-idx="4">
+            <div class="sfa-works-media">
+              <img src="./assets/images/sfa/project-products/forest_erp-ls.jpg" alt="Forest ERP" loading="lazy" class="sfa-works-img" />
+            </div>
+            <div class="sfa-works-meta">
+              <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Environment &amp; State ERP</span>
+              <h3 class="sfa-works-name">Forest ERP</h3>
+            </div>
+            <div class="sfa-works-notch" aria-hidden="true">
+              <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
+            </div>
+          </a>
 
-        <a href="./erp.html" class="sfa-works-card sfa-works-card--photo" data-sol-idx="5">
-          <div class="sfa-works-media">
-            <img src="./assets/images/sfa/project-products/cooperative_dairy_erp-ls.jpg" alt="Cooperative Dairy ERP" loading="lazy" class="sfa-works-img" />
-          </div>
-          <div class="sfa-works-scrim" aria-hidden="true"></div>
-          <div class="sfa-works-meta">
-            <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Agri &amp; Cooperative</span>
-            <h3 class="sfa-works-name">Cooperative Dairy ERP</h3>
-          </div>
-          <div class="sfa-works-notch" aria-hidden="true">
-            <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
-          </div>
-        </a>
+          <a href="./erp.html" class="sfa-works-card sfa-works-card--photo" data-sol-idx="5">
+            <div class="sfa-works-media">
+              <img src="./assets/images/sfa/project-products/cooperative_dairy_erp-ls.jpg" alt="Cooperative Dairy ERP" loading="lazy" class="sfa-works-img" />
+            </div>
+            <div class="sfa-works-meta">
+              <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Agri &amp; Cooperative</span>
+              <h3 class="sfa-works-name">Cooperative Dairy ERP</h3>
+            </div>
+            <div class="sfa-works-notch" aria-hidden="true">
+              <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
+            </div>
+          </a>
 
-        <a href="./erp.html" class="sfa-works-card sfa-works-card--photo" data-sol-idx="6">
-          <div class="sfa-works-media">
-            <img src="./assets/images/sfa/project-products/nursery_management_system-ls.jpg" alt="e-Nursery Management" loading="lazy" class="sfa-works-img" />
-          </div>
-          <div class="sfa-works-scrim" aria-hidden="true"></div>
-          <div class="sfa-works-meta">
-            <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Environment &amp; Horticulture</span>
-            <h3 class="sfa-works-name">e-Nursery Management</h3>
-          </div>
-          <div class="sfa-works-notch" aria-hidden="true">
-            <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
-          </div>
-        </a>
+          <a href="./erp.html" class="sfa-works-card sfa-works-card--photo" data-sol-idx="6">
+            <div class="sfa-works-media">
+              <img src="./assets/images/sfa/project-products/nursery_management_system-ls.jpg" alt="e-Nursery Management" loading="lazy" class="sfa-works-img" />
+            </div>
+            <div class="sfa-works-meta">
+              <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Environment &amp; Horticulture</span>
+              <h3 class="sfa-works-name">e-Nursery Management</h3>
+            </div>
+            <div class="sfa-works-notch" aria-hidden="true">
+              <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
+            </div>
+          </a>
 
-        <a href="./erp.html" class="sfa-works-card sfa-works-card--photo" data-sol-idx="7">
-          <div class="sfa-works-media">
-            <img src="./assets/images/sfa/project-products/seed_trace_management_system-ls.jpg" alt="Seedtrace Management" loading="lazy" class="sfa-works-img" />
-          </div>
-          <div class="sfa-works-scrim" aria-hidden="true"></div>
-          <div class="sfa-works-meta">
-            <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Agri Traceability</span>
-            <h3 class="sfa-works-name">Seedtrace Management</h3>
-          </div>
-          <div class="sfa-works-notch" aria-hidden="true">
-            <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
-          </div>
-        </a>
+          <a href="./erp.html" class="sfa-works-card sfa-works-card--photo" data-sol-idx="7">
+            <div class="sfa-works-media">
+              <img src="./assets/images/sfa/project-products/seed_trace_management_system-ls.jpg" alt="Seedtrace Management" loading="lazy" class="sfa-works-img" />
+            </div>
+            <div class="sfa-works-meta">
+              <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Agri Traceability</span>
+              <h3 class="sfa-works-name">Seedtrace Management</h3>
+            </div>
+            <div class="sfa-works-notch" aria-hidden="true">
+              <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
+            </div>
+          </a>
 
-        <a href="./erp.html" class="sfa-works-card sfa-works-card--photo" data-sol-idx="8">
-          <div class="sfa-works-media">
-            <img src="./assets/images/sfa/project-products/agriculture-erp-ls.jpg" alt="Agri ERP" loading="lazy" class="sfa-works-img" />
-          </div>
-          <div class="sfa-works-scrim" aria-hidden="true"></div>
-          <div class="sfa-works-meta">
-            <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Agri &amp; Cooperative</span>
-            <h3 class="sfa-works-name">Agri ERP</h3>
-          </div>
-          <div class="sfa-works-notch" aria-hidden="true">
-            <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
-          </div>
-        </a>
+          <a href="./erp.html" class="sfa-works-card sfa-works-card--photo" data-sol-idx="8">
+            <div class="sfa-works-media">
+              <img src="./assets/images/sfa/project-products/agriculture-erp-ls.jpg" alt="Agri ERP" loading="lazy" class="sfa-works-img" />
+            </div>
+            <div class="sfa-works-meta">
+              <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Agri &amp; Cooperative</span>
+              <h3 class="sfa-works-name">Agri ERP</h3>
+            </div>
+            <div class="sfa-works-notch" aria-hidden="true">
+              <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
+            </div>
+          </a>
 
-        <a href="./erp.html" class="sfa-works-card sfa-works-card--photo" data-sol-idx="9">
-          <div class="sfa-works-media">
-            <img src="./assets/images/sfa/project-products/assat-management-system-ls.jpg" alt="Asset Management System" loading="lazy" class="sfa-works-img" />
-          </div>
-          <div class="sfa-works-scrim" aria-hidden="true"></div>
-          <div class="sfa-works-meta">
-            <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Governance &amp; Infra</span>
-            <h3 class="sfa-works-name">Asset Management System</h3>
-          </div>
-          <div class="sfa-works-notch" aria-hidden="true">
-            <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
-          </div>
-        </a>
+          <a href="./erp.html" class="sfa-works-card sfa-works-card--photo" data-sol-idx="9">
+            <div class="sfa-works-media">
+              <img src="./assets/images/sfa/project-products/assat-management-system-ls.jpg" alt="Asset Management System" loading="lazy" class="sfa-works-img" />
+            </div>
+            <div class="sfa-works-meta">
+              <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Governance &amp; Infra</span>
+              <h3 class="sfa-works-name">Asset Management System</h3>
+            </div>
+            <div class="sfa-works-notch" aria-hidden="true">
+              <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
+            </div>
+          </a>
 
-        <a href="./erp.html" class="sfa-works-card sfa-works-card--photo" data-sol-idx="10">
-          <div class="sfa-works-media">
-            <img src="./assets/images/sfa/project-products/e-work_permit_system-ls.jpg" alt="e-Work Permit System" loading="lazy" class="sfa-works-img" />
-          </div>
-          <div class="sfa-works-scrim" aria-hidden="true"></div>
-          <div class="sfa-works-meta">
-            <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Safety &amp; Compliance</span>
-            <h3 class="sfa-works-name">e-Work Permit System</h3>
-          </div>
-          <div class="sfa-works-notch" aria-hidden="true">
-            <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
-          </div>
-        </a>
+          <a href="./erp.html" class="sfa-works-card sfa-works-card--photo" data-sol-idx="10">
+            <div class="sfa-works-media">
+              <img src="./assets/images/sfa/project-products/e-work_permit_system-ls.jpg" alt="e-Work Permit System" loading="lazy" class="sfa-works-img" />
+            </div>
+            <div class="sfa-works-meta">
+              <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Safety &amp; Compliance</span>
+              <h3 class="sfa-works-name">e-Work Permit System</h3>
+            </div>
+            <div class="sfa-works-notch" aria-hidden="true">
+              <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
+            </div>
+          </a>
 
-        <a href="./erp.html" class="sfa-works-card sfa-works-card--photo" data-sol-idx="11">
-          <div class="sfa-works-media">
-            <img src="./assets/images/sfa/project-products/sports_management_system-ls.jpg" alt="Sports Management System" loading="lazy" class="sfa-works-img" />
-          </div>
-          <div class="sfa-works-scrim" aria-hidden="true"></div>
-          <div class="sfa-works-meta">
-            <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Youth &amp; Athletics</span>
-            <h3 class="sfa-works-name">Sports Management System</h3>
-          </div>
-          <div class="sfa-works-notch" aria-hidden="true">
-            <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
-          </div>
-        </a>
+          <a href="./erp.html" class="sfa-works-card sfa-works-card--photo" data-sol-idx="11">
+            <div class="sfa-works-media">
+              <img src="./assets/images/sfa/project-products/sports_management_system-ls.jpg" alt="Sports Management System" loading="lazy" class="sfa-works-img" />
+            </div>
+            <div class="sfa-works-meta">
+              <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Youth &amp; Athletics</span>
+              <h3 class="sfa-works-name">Sports Management System</h3>
+            </div>
+            <div class="sfa-works-notch" aria-hidden="true">
+              <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
+            </div>
+          </a>
 
-        <a href="./erp.html" class="sfa-works-card sfa-works-card--photo" data-sol-idx="12">
-          <div class="sfa-works-media">
-            <img src="./assets/images/sfa/project-products/legal_cases_monitoring_system-ls.jpg" alt="Legal Cases Monitoring" loading="lazy" class="sfa-works-img" />
-          </div>
-          <div class="sfa-works-scrim" aria-hidden="true"></div>
-          <div class="sfa-works-meta">
-            <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Legal &amp; Governance</span>
-            <h3 class="sfa-works-name">Legal Cases Monitoring</h3>
-          </div>
-          <div class="sfa-works-notch" aria-hidden="true">
-            <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
-          </div>
-        </a>
+          <a href="./erp.html" class="sfa-works-card sfa-works-card--photo" data-sol-idx="12">
+            <div class="sfa-works-media">
+              <img src="./assets/images/sfa/project-products/legal_cases_monitoring_system-ls.jpg" alt="Legal Cases Monitoring" loading="lazy" class="sfa-works-img" />
+            </div>
+            <div class="sfa-works-meta">
+              <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Legal &amp; Governance</span>
+              <h3 class="sfa-works-name">Legal Cases Monitoring</h3>
+            </div>
+            <div class="sfa-works-notch" aria-hidden="true">
+              <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
+            </div>
+          </a>
 
-        <a href="./erp.html" class="sfa-works-card sfa-works-card--photo" data-sol-idx="13">
-          <div class="sfa-works-media">
-            <img src="./assets/images/sfa/project-products/bankers_management_system-ls.jpg" alt="Bankers Management System" loading="lazy" class="sfa-works-img" />
-          </div>
-          <div class="sfa-works-scrim" aria-hidden="true"></div>
-          <div class="sfa-works-meta">
-            <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Banking &amp; Operations</span>
-            <h3 class="sfa-works-name">Bankers Management System</h3>
-          </div>
-          <div class="sfa-works-notch" aria-hidden="true">
-            <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
-          </div>
-        </a>
+          <a href="./erp.html" class="sfa-works-card sfa-works-card--photo" data-sol-idx="13">
+            <div class="sfa-works-media">
+              <img src="./assets/images/sfa/project-products/bankers_management_system-ls.jpg" alt="Bankers Management System" loading="lazy" class="sfa-works-img" />
+            </div>
+            <div class="sfa-works-meta">
+              <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Banking &amp; Operations</span>
+              <h3 class="sfa-works-name">Bankers Management System</h3>
+            </div>
+            <div class="sfa-works-notch" aria-hidden="true">
+              <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
+            </div>
+          </a>
+        </div>
       </div>
-    </div>
 
-    <div class="sfa-works-controls">
-      <button type="button" class="sfa-sol-nav-btn" id="sfa-sol-prev" aria-label="Previous solution">
-        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-      </button>
-      <span class="sfa-works-counter" id="sfa-works-counter">01 / 14</span>
-      <button type="button" class="sfa-sol-nav-btn" id="sfa-sol-next" aria-label="Next solution">
-        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-      </button>
+      <div class="sfa-works-controls">
+        <button type="button" class="sfa-sol-nav-btn" id="sfa-sol-prev" aria-label="Previous solution">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        </button>
+        <span class="sfa-works-counter" id="sfa-works-counter">01 / 14</span>
+        <button type="button" class="sfa-sol-nav-btn" id="sfa-sol-next" aria-label="Next solution">
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
   </div>
 </section>
@@ -811,7 +836,7 @@
   <span class="scroll-top-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up"></i></span>
 </button>
   </div>
-  <script src="./assets/js/animation.js?v=23" defer></script>
-  <script src="./assets/js/sfa-main.js?v=30" defer></script>
+  <script src="./assets/js/animation.js?v=50" defer></script>
+  <script src="./assets/js/sfa-main.js?v=54" defer></script>
 </body>
 </html>

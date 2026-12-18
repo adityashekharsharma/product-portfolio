@@ -59,6 +59,15 @@
   }
 }
 
+@keyframes animPipeDash {
+  from {
+    transform: translate3d(-24px, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 /* ── 2. Above-the-Fold Hero Entrances (Always finish visible) */
 .anim-hero-rise {
   animation: animHeroRise 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -91,6 +100,10 @@
 
 .anim-soft-fade {
   animation: animSoftFade 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-pipe-dash {
+  animation: animPipeDash 1.8s linear infinite;
 }
 
 /* ── 3. Below-Fold Scroll Reveals (Visible by default; anim-ready opt-in) */
@@ -199,7 +212,8 @@ html.anim-ready .anim-reason-card.is-dealt:hover {
   .anim-hero-card,
   .anim-float-soft,
   .anim-word-swap,
-  .anim-soft-fade {
+  .anim-soft-fade,
+  .anim-pipe-dash {
     animation: none !important;
   }
 

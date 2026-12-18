@@ -16,6 +16,7 @@
     '.pcard-highlights-list',
     '.faq-list',
     '.sfa-pillars-strip',
+    '.sfa-zig-grid',
     '.sfa-services-stack',
     '.sfa-process-grid',
     '.sfa-why-grid',
@@ -145,8 +146,151 @@
     };
   }
 
+  function setupSmoothScroll() {
+    if (prefersReduced) return;
+
+    var rafId = null;
+    var currentY = window.pageYOffset || window.scrollY || 0;
+    var targetY = currentY;
+    var lastWrittenY = Math.round(currentY);
+    var lastTime = 0;
+    var activeDecay = 7.5;
+
+    function maxScrollY() {
+      var doc = document.documentElement;
+      return Math.max(0, Math.max(doc.scrollHeight, document.body.scrollHeight) - window.innerHeight);
+    }
+
+    function stopGlide() {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      lastTime = 0;
+    }
+
+    function canScrollInner(target, deltaY) {
+      var el = target && target.nodeType === 1 ? target : (target ? target.parentElement : null);
+      while (el && el !== document.body && el !== document.documentElement) {
+        if (el.classList && el.classList.contains('sfa-modal') && el.classList.contains('is-open')) {
+          return true;
+        }
+        if (el.id === 'nav-drawer' && el.classList.contains('is-open')) {
+          return true;
+        }
+        var style = window.getComputedStyle(el);
+        var oy = style.overflowY;
+        if ((oy === 'auto' || oy === 'scroll') &&
+            el.scrollHeight > el.clientHeight + 16 &&
+            el.clientHeight < window.innerHeight * 0.9) {
+          if (deltaY > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 2) return true;
+          if (deltaY < 0 && el.scrollTop > 2) return true;
+        }
+        el = el.parentElement;
+      }
+      return false;
+    }
+
+    function step(now) {
+      var dtSec = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0.0167;
+      lastTime = now;
+
+      var maxY = maxScrollY();
+      if (targetY < 0) targetY = 0;
+      else if (targetY > maxY) targetY = maxY;
+
+      var diff = targetY - currentY;
+      if (Math.abs(diff) <= 0.5) {
+        currentY = targetY;
+        var finalY = Math.round(targetY);
+        if (finalY !== lastWrittenY) {
+          lastWrittenY = finalY;
+          window.scrollTo(0, finalY);
+        }
+        stopGlide();
+        return;
+      }
+
+      var factor = 1 - Math.exp(-activeDecay * dtSec);
+      currentY += diff * factor;
+      var nextY = Math.round(currentY);
+      if (nextY !== lastWrittenY) {
+        lastWrittenY = nextY;
+        window.scrollTo(0, nextY);
+      }
+      rafId = window.requestAnimationFrame(step);
+    }
+
+    function kickGlide(nextTarget) {
+      var maxY = maxScrollY();
+      targetY = Math.max(0, Math.min(maxY, nextTarget));
+      if (!rafId) {
+        currentY = window.pageYOffset || window.scrollY || 0;
+        lastWrittenY = Math.round(currentY);
+        lastTime = (window.performance ? performance.now() : Date.now()) - 16.67;
+        rafId = window.requestAnimationFrame(step);
+      }
+    }
+
+    window.addEventListener('wheel', function (e) {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (canScrollInner(e.target, e.deltaY)) return;
+
+      e.preventDefault();
+      var delta = e.deltaY;
+      if (e.deltaMode === 1) delta *= 32;
+      else if (e.deltaMode === 2) delta *= window.innerHeight;
+
+      var isTrackpad = !e.deltaMode && Math.abs(delta) < 42;
+      activeDecay = isTrackpad ? 14 : 7.5;
+      if (!isTrackpad) {
+        delta = Math.max(-240, Math.min(240, delta));
+      }
+
+      if (!rafId) {
+        currentY = window.pageYOffset || window.scrollY || 0;
+        targetY = currentY;
+      }
+      kickGlide(targetY + delta);
+    }, { passive: false });
+
+    window.addEventListener('touchstart', stopGlide, { passive: true });
+    window.addEventListener('mousedown', function (e) {
+      if (e.clientX >= document.documentElement.clientWidth) stopGlide();
+    }, { passive: true });
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'PageUp' ||
+          e.key === 'PageDown' || e.key === 'Home' || e.key === 'End' || e.key === ' ') {
+        stopGlide();
+      }
+    }, { passive: true });
+    document.addEventListener('click', function (e) {
+      var anchor = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (anchor) {
+        var href = anchor.getAttribute('href');
+        if (href && href.length > 1) {
+          var dest = document.getElementById(href.slice(1));
+          if (dest) {
+            e.preventDefault();
+            var rect = dest.getBoundingClientRect();
+            var destY = (window.pageYOffset || window.scrollY || 0) + rect.top - 88;
+            kickGlide(destY);
+            return;
+          }
+        }
+      }
+      if (e.target && e.target.closest && e.target.closest('button')) {
+        stopGlide();
+      }
+    });
+
+    window.SfaAnim.scrollTo = kickGlide;
+  }
+
   function initAnimations() {
     assignStaggers();
+    setupSmoothScroll();
     var reasonsCtrl = setupReasonsDeal();
 
     var targets = Array.prototype.slice.call(
@@ -214,14 +358,13 @@
       reasonsObserver.observe(reasonsCtrl.triggerEl);
     }
 
-    var scrollTick = false;
+    var scrollSweepTimer = null;
     window.addEventListener('scroll', function () {
-      if (!scrollTick) {
-        scrollTick = true;
-        window.requestAnimationFrame(function () {
-          scrollTick = false;
+      if (!scrollSweepTimer) {
+        scrollSweepTimer = window.setTimeout(function () {
+          scrollSweepTimer = null;
           revealInOrAboveViewport();
-        });
+        }, 160);
       }
     }, { passive: true });
 

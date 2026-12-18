@@ -63,7 +63,8 @@
       'About SFA Technologies': 'SFA टेक्नोलॉजीज़ के बारे में',
       'SFA Vision': 'SFA विज़न',
       'See What We Do': 'हमारी कार्यप्रणाली',
-      '4-Stage Execution Lifecycle': '4-चरणीय निष्पादन प्रक्रिया',
+      'How We': 'हम कैसे',
+      'Build & Deliver': 'बनाते और डिलीवर करते हैं',
       'Structured from discovery to enterprise-wide production rollout.': 'खोज से लेकर एंटरप्राइज़-व्यापी रोलआउट तक सुव्यवस्थित प्रक्रिया।',
       'Our Solutions · Our Strength': 'हमारे समाधान · हमारी शक्ति',
       'Digital Solutions Across Core Sectors': 'प्रमुख क्षेत्रों के लिए डिजिटल समाधान',
@@ -145,7 +146,8 @@
       'About SFA Technologies': 'Über SFA Technologies',
       'SFA Vision': 'SFA Vision',
       'See What We Do': 'Unsere Arbeitsweise',
-      '4-Stage Execution Lifecycle': '4-Phasen-Umsetzungsprozess',
+      'How We': 'Wie wir',
+      'Build & Deliver': 'entwickeln & liefern',
       'Structured from discovery to enterprise-wide production rollout.': 'Strukturiert von der Analyse bis zum unternehmensweiten Rollout.',
       'Our Solutions · Our Strength': 'Unsere Lösungen · Unsere Stärke',
       'Digital Solutions Across Core Sectors': 'Digitale Lösungen für zentrale Branchen',
@@ -812,7 +814,7 @@
 
   /* ── Home: NEXIN Staircase Showcase (Left Chhoti + Right Badi) */
 
-  /* Home: Full-Width Centered Peek Carousel Showcase */
+  /* Home: 4-Card Bright Grid Carousel Showcase */
   function initSolutionsShowcase() {
     var root = document.getElementById('sfa-sol-showcase');
     var viewport = document.getElementById('sfa-sol-carousel-viewport');
@@ -825,9 +827,9 @@
 
     var originals = Array.prototype.slice.call(track.querySelectorAll('.sfa-works-card[data-sol-idx]'));
     var count = originals.length;
-    if (count < 3) return;
+    if (count < 4) return;
 
-    var CLONE_COUNT = 2;
+    var CLONE_COUNT = 4;
 
     function buildClone(card) {
       var clone = card.cloneNode(true);
@@ -838,7 +840,7 @@
       return clone;
     }
 
-    // Prepend trailing clones and append leading clones so left & right peeks stay full seamlessly
+    // Prepend trailing clones and append leading clones so all 4 slots stay populated cleanly
     for (var p = CLONE_COUNT; p >= 1; p--) {
       track.insertBefore(buildClone(originals[count - p]), track.firstChild);
     }
@@ -848,7 +850,7 @@
 
     var allCards = Array.prototype.slice.call(track.querySelectorAll('.sfa-works-card'));
     var activeCanon = 0; // 0 .. count - 1
-    var domPos = CLONE_COUNT; // active DOM position in allCards
+    var domPos = CLONE_COUNT; // leading visible DOM position in allCards
     var paused = false;
     var wrapTimer = null;
 
@@ -871,8 +873,7 @@
         counterEl.textContent = padTwo(canonIdx + 1) + ' / ' + padTwo(count);
       }
 
-      var vpWidth = viewport.clientWidth;
-      var targetX = slideEl.offsetLeft - (vpWidth - slideEl.offsetWidth) / 2;
+      var targetX = slideEl.offsetLeft;
       track.style.transform = 'translate3d(' + (-targetX).toFixed(2) + 'px, 0, 0)';
 
       if (immediate) {
@@ -896,20 +897,9 @@
         wrapTimer = window.setTimeout(function () {
           domPos = settledPos;
           applyPosition(domPos, activeCanon, true);
-        }, 740);
+        }, 700);
       }
     }
-
-    // Clicking a side peek card smoothly centers it; clicking the active card opens its link
-    allCards.forEach(function (card, pos) {
-      card.addEventListener('click', function (e) {
-        if (pos !== domPos) {
-          e.preventDefault();
-          paused = true;
-          stepToDom(pos);
-        }
-      });
-    });
 
     if (prevBtn) {
       prevBtn.addEventListener('click', function () {
@@ -942,8 +932,40 @@
     }
   }
 
+  function initAboutTabs() {
+    var root = document.getElementById('sfa-about-tabs');
+    if (!root) return;
+    var tabs = root.querySelectorAll('[data-about-tab]');
+    var panels = root.querySelectorAll('[data-about-panel]');
+    if (!tabs.length || !panels.length) return;
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var target = tab.getAttribute('data-about-tab');
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach(function (p) {
+          var match = p.getAttribute('data-about-panel') === target;
+          p.classList.toggle('is-active', match);
+          if (match) {
+            p.removeAttribute('hidden');
+            if (window.SfaAnim && typeof window.SfaAnim.pulse === 'function') {
+              window.SfaAnim.pulse(p);
+            }
+          } else {
+            p.setAttribute('hidden', '');
+          }
+        });
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initSharedChrome();
+    initAboutTabs();
     initSolutionsShowcase();
     initTechFilter();
     initCareers();
