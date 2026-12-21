@@ -103,6 +103,43 @@
   }
 }
 
+@keyframes animCalendarFlipOut {
+  0% {
+    opacity: 1;
+    transform: rotateX(0deg) translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateX(78deg) translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes animCalendarFlipIn {
+  0% {
+    opacity: 0;
+    transform: rotateX(-78deg) translate3d(0, 10px, 0);
+  }
+  70% {
+    opacity: 1;
+    transform: rotateX(6deg) translate3d(0, -1px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateX(0deg) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes animPillarRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 72px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 /* ── 2. Above-the-Fold Hero Entrances (Always finish visible) */
 .anim-hero-rise {
   animation: animHeroRise 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -112,10 +149,18 @@
   animation: animHeroCard 0.54s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.anim-pillar-rise {
+  animation: animPillarRise 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .anim-delay-1 { animation-delay: 0.06s; }
 .anim-delay-2 { animation-delay: 0.14s; }
 .anim-delay-3 { animation-delay: 0.22s; }
 .anim-delay-4 { animation-delay: 0.30s; }
+
+.anim-pillar-delay-1 { animation-delay: 0.18s; }
+.anim-pillar-delay-2 { animation-delay: 0.32s; }
+.anim-pillar-delay-3 { animation-delay: 0.46s; }
 
 /* Gentle desktop float on Hero side chips (paused when offscreen) */
 @media (min-width: 1024px) {
@@ -143,6 +188,29 @@
 
 .sfa-zig-end i {
   animation: animLiveBeacon 2.2s ease-in-out infinite;
+}
+
+/* 3D Calendar-Page Flip (Hero Highlight Word) */
+.sfa-flip-stage {
+  display: inline-block;
+  perspective: 700px;
+  perspective-origin: 50% 45%;
+  vertical-align: baseline;
+}
+
+.sfa-flip-word {
+  display: inline-block;
+  padding-right: 0.08em;
+  transform-origin: 50% 25%;
+  backface-visibility: hidden;
+}
+
+.sfa-flip-word.is-flip-out {
+  animation: animCalendarFlipOut 0.38s ease-in both;
+}
+
+.sfa-flip-word.is-flip-in {
+  animation: animCalendarFlipIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Random-staggered Hero Grid Tile Blinking (index.html & products.html) */
@@ -320,11 +388,13 @@ html.anim-ready .anim-reason-card.is-dealt:hover {
 @media (prefers-reduced-motion: reduce) {
   .anim-hero-rise,
   .anim-hero-card,
+  .anim-pillar-rise,
   .anim-float-soft,
   .anim-word-swap,
   .anim-soft-fade,
   .anim-pipe-dash,
   .sfa-zig-end i,
+  .sfa-flip-word,
   .hero-grid-tile,
   .sfa-hero-tile {
     animation: none !important;

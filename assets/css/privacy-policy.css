@@ -1,0 +1,17 @@
+/* =========================================================
+   SFA TECHNOLOGIES — PRIVACY POLICY STYLES
+   ========================================================= */
+
+.sfa-privacy-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3-6);
+  font-size: var(--fs-sub);
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.sfa-privacy-body strong {
+  color: var(--ink);
+}
+

@@ -1,0 +1,148 @@
+/* =========================================================
+   SFA TECHNOLOGIES — CAREERS PAGE STYLES (careers.html)
+   ========================================================= */
+
+/* 14. Careers Open Positions & Apply Modal */
+.sfa-jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3-6);
+}
+
+.sfa-job-card {
+  border-radius: 1.25rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sfa-job-card.is-open {
+  border-color: var(--accent-border);
+  box-shadow: 0 16px 32px -22px rgba(220, 38, 38, 0.25);
+}
+
+.sfa-job-trigger {
+  width: 100%;
+  padding: var(--space-5-4) var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sfa-job-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4-4);
+}
+
+.sfa-job-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-bold);
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  padding: var(--space-1-4) var(--space-2-6);
+  border-radius: 0.6rem;
+}
+
+.sfa-job-title {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+}
+
+.sfa-job-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.sfa-job-count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: var(--fs-13);
+  font-weight: var(--fw-semibold);
+  color: var(--ink-muted);
+}
+
+.sfa-job-arrow {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.sfa-job-card.is-open .sfa-job-arrow {
+  transform: rotate(180deg);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+
+.sfa-job-body {
+  display: none;
+  padding: 0 var(--space-6) var(--space-6);
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-5);
+}
+
+.sfa-job-card.is-open .sfa-job-body {
+  display: block;
+}
+
+.sfa-job-desc {
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.sfa-culture-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .sfa-culture-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sfa-culture-card {
+  padding: var(--space-7);
+  border-radius: 1.35rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.sfa-culture-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.95rem;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-title);
+  flex-shrink: 0;
+}
+

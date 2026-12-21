@@ -1,0 +1,233 @@
+/* =========================================================
+   SFA TECHNOLOGIES — CONTACT PAGE STYLES (contact.html)
+   ========================================================= */
+
+/* 15. Contact Page Split & Office HQ Info Cards */
+.sfa-contact-head {
+  padding-bottom: var(--space-7);
+  margin-bottom: var(--space-9);
+  border-bottom: 1px solid var(--border);
+}
+
+.sfa-contact-head-lead {
+  max-width: 28rem;
+  font-size: var(--fs-md);
+}
+
+.sfa-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+  .sfa-contact-grid {
+    grid-template-columns: 0.86fr 1.14fr;
+    gap: var(--space-10);
+  }
+}
+
+.sfa-hq-card {
+  min-width: 0;
+  padding: var(--space-4);
+  border-radius: 1.35rem;
+  overflow: hidden;
+  background-color: #131d35;
+  color: var(--white);
+  border: 1px solid rgba(19, 29, 53, 0.14);
+  box-shadow: 0 22px 48px -24px rgba(19, 29, 53, 0.36);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+@media (min-width: 640px) {
+  .sfa-hq-card {
+    padding: var(--space-6);
+  }
+}
+
+[data-theme="dark"] .sfa-hq-card {
+  background-color: #0f172a;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.sfa-hq-media {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 15.5rem;
+  flex-shrink: 0;
+  border-radius: 0.95rem;
+  overflow: hidden;
+  background-color: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+@media (min-width: 640px) {
+  .sfa-hq-media {
+    height: 17rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sfa-hq-media {
+    height: 18.5rem;
+  }
+}
+
+.sfa-hq-map {
+  display: block;
+  width: 100%;
+  min-width: 100%;
+  height: 100%;
+  min-height: 100%;
+  border: 0;
+}
+
+.sfa-hq-body {
+  padding: var(--space-6) var(--space-1) 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.sfa-hq-head {
+  margin-bottom: var(--space-4);
+}
+
+.sfa-hq-title {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  line-height: 1.25;
+  color: var(--white);
+  margin-bottom: var(--space-2-4);
+}
+
+.sfa-hq-rule {
+  width: 2.25rem;
+  height: 2px;
+  background-color: var(--accent-bright);
+}
+
+.sfa-hq-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.sfa-hq-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3-4);
+  padding: var(--space-3-4) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
+  transition: background-color 0.2s ease;
+}
+
+.sfa-hq-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.sfa-hq-icon {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 0.55rem;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--crimson-tint);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: var(--fs-sm);
+  margin-top: 0.1rem;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.sfa-hq-value {
+  font-size: var(--fs-card);
+  font-weight: var(--fw-medium);
+  color: var(--slate-50);
+  line-height: 1.5;
+}
+
+.sfa-hq-link {
+  color: var(--white);
+  font-weight: var(--fw-semibold);
+  transition: color 0.2s ease;
+}
+
+.sfa-hq-row-arrow {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.36);
+  align-self: center;
+  transform: rotate(-45deg);
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sfa-hq-row--link:hover .sfa-hq-icon {
+  background-color: rgba(220, 38, 38, 0.25);
+  color: var(--white);
+}
+
+.sfa-hq-row--link:hover .sfa-hq-link {
+  color: var(--crimson-soft-ink);
+}
+
+.sfa-hq-row--link:hover .sfa-hq-row-arrow {
+  color: var(--white);
+  transform: rotate(-45deg) translateX(3px);
+}
+
+.sfa-form-card {
+  padding: var(--space-7);
+  border-radius: 1.35rem;
+  background-color: var(--surface-card);
+  border: 1px solid rgba(17, 18, 20, 0.11);
+  box-shadow:
+    0 24px 48px -24px rgba(17, 18, 20, 0.16),
+    0 4px 12px -4px rgba(17, 18, 20, 0.05);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+[data-theme="dark"] .sfa-form-card {
+  border-color: var(--border);
+}
+
+@media (min-width: 640px) {
+  .sfa-form-card {
+    padding: var(--space-8);
+  }
+}
+
+.sfa-form-head {
+  padding-bottom: var(--space-5);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border);
+}
+
+.sfa-form-title {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: var(--space-2-4);
+}
+
+.sfa-form-msg-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+

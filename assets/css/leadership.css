@@ -1,0 +1,119 @@
+/* =========================================================
+   SFA TECHNOLOGIES — LEADERSHIP & TEAM PROFILES
+   ========================================================= */
+
+/* 11. Leadership & Team Alternating Architectural Profiles */
+.sfa-leader-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-9);
+}
+
+.sfa-leader-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: center;
+  padding: var(--space-7);
+  border-radius: 1.65rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 40px -24px rgba(17, 18, 20, 0.14);
+}
+
+@media (min-width: 768px) {
+  .sfa-leader-card {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    padding: var(--space-9);
+    gap: var(--space-11);
+  }
+  .sfa-leader-card--reverse {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+  }
+  .sfa-leader-card--reverse .sfa-leader-photo-wrap {
+    order: 2;
+  }
+}
+
+.sfa-leader-photo-wrap {
+  width: 13.5rem;
+  height: 13.5rem;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 9999px;
+  padding: var(--space-1-6);
+  background: linear-gradient(
+    145deg,
+    rgba(220, 38, 38, 0.25),
+    rgba(17, 18, 20, 0.08)
+  );
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .sfa-leader-photo-wrap {
+    width: 15.5rem;
+    height: 15.5rem;
+  }
+}
+
+.sfa-leader-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  object-fit: cover;
+  object-position: top center;
+  border: 3px solid var(--surface-card);
+}
+
+.sfa-leader-name {
+  font-family: "Playfair Display", serif;
+  font-size: var(--fs-fluid-feature);
+  font-weight: var(--fw-semibold);
+  color: var(--ink);
+  margin-bottom: var(--space-1);
+}
+
+.sfa-leader-role {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-8);
+  font-family: "JetBrains Mono", monospace;
+  font-size: var(--fs-xs-plus);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: var(--space-4);
+}
+
+.sfa-leader-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-8);
+  margin-bottom: var(--space-4-6);
+}
+
+.sfa-leader-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2-4);
+  font-size: var(--fs-base);
+  color: var(--ink-secondary);
+}
+
+.sfa-leader-highlights i {
+  color: var(--accent);
+  font-size: var(--fs-xs-plus);
+  margin-top: var(--space-1-28);
+  flex-shrink: 0;
+}
+
+.sfa-leader-bio {
+  font-size: var(--fs-base);
+  line-height: 1.7;
+  color: var(--ink-muted);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+

@@ -49,8 +49,8 @@
       'Our Services': 'हमारी सेवाएं',
       'Flagship Projects': 'प्रमुख प्रोजेक्ट्स',
       'Custom ERPs': 'कस्टम ERP',
-      'Gov Departments': 'सरकारी विभाग',
-      'SFA Corporate Headquarters': 'SFA कॉर्पोरेट मुख्यालय',
+      'Government Departments': 'सरकारी विभाग',
+      'SFA Corporate Office': 'SFA कॉर्पोरेट कार्यालय',
       'Sector Empowerment': 'सेक्टर सशक्तिकरण',
       'Information Technology sector growing in India with the vision of “Make in India”.': '“मेक इन इंडिया” के विज़न के साथ भारत में तेज़ी से बढ़ता सूचना प्रौद्योगिकी क्षेत्र।',
       'Force for Digital Nation': 'डिजिटल राष्ट्र की शक्ति',
@@ -82,6 +82,8 @@
       'Why You Should Choose SFA Technologies': 'आपको SFA टेक्नोलॉजीज़ क्यों चुननी चाहिए',
       'Get In Touch': 'संपर्क करें',
       "Let's talk about your project": 'आइए आपके प्रोजेक्ट पर बात करें',
+      "Let's talk about": 'आइए बात करें',
+      'your project': 'आपके प्रोजेक्ट पर',
       'Tell us about your requirements across ERP, System Integration, Cloud, Blockchain or Enterprise Products.': 'ERP, सिस्टम इंटीग्रेशन, क्लाउड, ब्लॉकचेन या एंटरप्राइज़ प्रोडक्ट्स से जुड़ी अपनी आवश्यकताएं साझा करें।',
       'Full Name *': 'पूरा नाम *',
       'Work Email *': 'कार्य ईमेल *',
@@ -92,7 +94,7 @@
       'Submit Inquiry': 'पूछताछ भेजें',
       'Phone': 'फ़ोन',
       'Email': 'ईमेल',
-      'Headquarters': 'मुख्यालय'
+      'Corporate Office': 'कॉर्पोरेट कार्यालय'
     },
     de: {
       'Email:': 'E-Mail:',
@@ -132,8 +134,8 @@
       'Our Services': 'Unsere Leistungen',
       'Flagship Projects': 'Leitprojekte',
       'Custom ERPs': 'Individuelle ERPs',
-      'Gov Departments': 'Behörden',
-      'SFA Corporate Headquarters': 'SFA Unternehmenszentrale',
+      'Government Departments': 'Behörden',
+      'SFA Corporate Office': 'SFA Unternehmenssitz',
       'Sector Empowerment': 'Branchenstärkung',
       'Information Technology sector growing in India with the vision of “Make in India”.': 'Wachsender IT-Sektor in Indien mit der Vision von „Make in India“.',
       'Force for Digital Nation': 'Antrieb für digitale Infrastruktur',
@@ -165,6 +167,8 @@
       'Why You Should Choose SFA Technologies': 'Warum Sie sich für SFA Technologies entscheiden sollten',
       'Get In Touch': 'Kontakt aufnehmen',
       "Let's talk about your project": 'Sprechen wir über Ihr Projekt',
+      "Let's talk about": 'Sprechen wir über',
+      'your project': 'Ihr Projekt',
       'Tell us about your requirements across ERP, System Integration, Cloud, Blockchain or Enterprise Products.': 'Teilen Sie uns Ihre Anforderungen in den Bereichen ERP, Systemintegration, Cloud, Blockchain oder Enterprise-Produkte mit.',
       'Full Name *': 'Vollständiger Name *',
       'Work Email *': 'Geschäftliche E-Mail *',
@@ -175,7 +179,7 @@
       'Submit Inquiry': 'Anfrage senden',
       'Phone': 'Telefon',
       'Email': 'E-Mail',
-      'Headquarters': 'Hauptsitz'
+      'Corporate Office': 'Unternehmenssitz'
     }
   };
 
@@ -705,6 +709,153 @@
     }
   }
 
+  /* ── Custom Styled Select Dropdown (Contact Form) ──────── */
+  function initCustomSelects() {
+    var shells = document.querySelectorAll('.sfa-select-shell');
+    if (!shells.length) return;
+
+    var openShells = [];
+    function closeAll(except) {
+      openShells.forEach(function (s) {
+        if (s === except) return;
+        s.classList.remove('is-open');
+        var btn = s.querySelector('.sfa-dropdown-trigger');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    shells.forEach(function (shell) {
+      var select = shell.querySelector('select.sfa-select');
+      if (!select || shell.classList.contains('is-enhanced')) return;
+
+      openShells.push(shell);
+      shell.classList.add('is-enhanced');
+      select.setAttribute('tabindex', '-1');
+      select.setAttribute('aria-hidden', 'true');
+
+      var trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'sfa-dropdown-trigger';
+      trigger.setAttribute('aria-haspopup', 'listbox');
+      trigger.setAttribute('aria-expanded', 'false');
+
+      var labelSpan = document.createElement('span');
+      labelSpan.className = 'sfa-dropdown-text';
+      trigger.appendChild(labelSpan);
+
+      var chevron = document.createElement('i');
+      chevron.className = 'fa-solid fa-chevron-down sfa-dropdown-chevron';
+      chevron.setAttribute('aria-hidden', 'true');
+      trigger.appendChild(chevron);
+
+      var menu = document.createElement('div');
+      menu.className = 'sfa-dropdown-menu';
+      menu.setAttribute('role', 'listbox');
+
+      var optionBtns = [];
+      Array.prototype.forEach.call(select.options, function (opt, idx) {
+        var optBtn = document.createElement('button');
+        optBtn.type = 'button';
+        optBtn.className = 'sfa-dropdown-option';
+        optBtn.setAttribute('role', 'option');
+        optBtn.setAttribute('data-idx', String(idx));
+
+        var txt = document.createElement('span');
+        txt.textContent = opt.textContent;
+        optBtn.appendChild(txt);
+
+        var chk = document.createElement('i');
+        chk.className = 'fa-solid fa-check sfa-dropdown-check';
+        chk.setAttribute('aria-hidden', 'true');
+        optBtn.appendChild(chk);
+
+        optBtn.addEventListener('click', function () {
+          select.selectedIndex = idx;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+          syncSelection();
+          shell.classList.remove('is-open');
+          trigger.setAttribute('aria-expanded', 'false');
+          trigger.focus();
+        });
+
+        optionBtns.push(optBtn);
+        menu.appendChild(optBtn);
+      });
+
+      function syncSelection() {
+        var idx = select.selectedIndex >= 0 ? select.selectedIndex : 0;
+        var activeOpt = select.options[idx];
+        labelSpan.textContent = activeOpt ? activeOpt.textContent : '';
+        trigger.classList.toggle('has-value', idx > 0);
+        optionBtns.forEach(function (btn, i) {
+          btn.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+        });
+      }
+
+      trigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var willOpen = !shell.classList.contains('is-open');
+        closeAll(willOpen ? shell : null);
+        shell.classList.toggle('is-open', willOpen);
+        trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+
+      trigger.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          closeAll(shell);
+          shell.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+          var cur = optionBtns[select.selectedIndex] || optionBtns[0];
+          if (cur) cur.focus();
+        }
+      });
+
+      menu.addEventListener('keydown', function (e) {
+        var focused = document.activeElement;
+        var curIdx = optionBtns.indexOf(focused);
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          var next = optionBtns[Math.min(optionBtns.length - 1, curIdx + 1)];
+          if (next) next.focus();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          var prev = optionBtns[Math.max(0, curIdx - 1)];
+          if (prev) prev.focus();
+        } else if (e.key === 'Escape') {
+          shell.classList.remove('is-open');
+          trigger.setAttribute('aria-expanded', 'false');
+          trigger.focus();
+        }
+      });
+
+      var parentForm = select.closest('form');
+      if (parentForm) {
+        parentForm.addEventListener('reset', function () {
+          window.setTimeout(syncSelection, 0);
+        });
+      }
+
+      shell.appendChild(trigger);
+      shell.appendChild(menu);
+      syncSelection();
+    });
+
+    document.addEventListener('click', function (e) {
+      openShells.forEach(function (shell) {
+        if (!shell.contains(e.target)) {
+          shell.classList.remove('is-open');
+          var btn = shell.querySelector('.sfa-dropdown-trigger');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeAll(null);
+    });
+  }
+
   /* ── Shared Project Inquiry Form (About & Contact) ──────── */
   function initInquiryForm() {
     var form = document.getElementById('sfa-inquiry-form');
@@ -963,12 +1114,66 @@
     });
   }
 
+  function initAboutJourney() {
+    var rail = document.getElementById('sfa-journey-rail');
+    var viewport = document.getElementById('sfa-journey-viewport');
+    var prev = document.getElementById('sfa-journey-prev');
+    var next = document.getElementById('sfa-journey-next');
+    var progress = document.getElementById('sfa-journey-progress');
+    var counter = document.getElementById('sfa-journey-counter');
+    if (!rail || !viewport) return;
+
+    var cards = Array.prototype.slice.call(rail.querySelectorAll('.sfa-journey-card'));
+    if (!cards.length) return;
+    var index = 0;
+
+    function getPerView() {
+      if (window.innerWidth >= 1024) return 3;
+      if (window.innerWidth >= 640) return 2;
+      return 1;
+    }
+
+    function update() {
+      var perView = getPerView();
+      var maxIdx = Math.max(0, cards.length - perView);
+      if (index > maxIdx) index = maxIdx;
+      if (index < 0) index = 0;
+
+      var cardWidth = cards[0].getBoundingClientRect().width;
+      var gap = parseFloat(window.getComputedStyle(rail).columnGap || window.getComputedStyle(rail).gap) || 20;
+      rail.style.transform = 'translate3d(' + (-index * (cardWidth + gap)) + 'px, 0, 0)';
+
+      cards.forEach(function (c, i) {
+        c.classList.toggle('is-current', i === index);
+      });
+
+      if (prev) prev.disabled = index === 0;
+      if (next) next.disabled = index >= maxIdx;
+      if (counter) {
+        var stepStr = String(index + 1).padStart(2, '0');
+        var totalStr = String(maxIdx + 1).padStart(2, '0');
+        counter.textContent = stepStr + ' / ' + totalStr;
+      }
+      if (progress) {
+        var pct = maxIdx === 0 ? 100 : ((index + 1) / (maxIdx + 1)) * 100;
+        progress.style.width = pct + '%';
+      }
+    }
+
+    if (prev) prev.addEventListener('click', function () { index -= 1; update(); });
+    if (next) next.addEventListener('click', function () { index += 1; update(); });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initSharedChrome();
     initAboutTabs();
+    initAboutJourney();
     initSolutionsShowcase();
     initTechFilter();
     initCareers();
+    initCustomSelects();
     initInquiryForm();
     initGallery();
   });

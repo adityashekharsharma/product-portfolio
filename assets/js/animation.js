@@ -15,7 +15,6 @@
     '.ms-grid',
     '.pcard-highlights-list',
     '.faq-list',
-    '.sfa-pillars-strip',
     '.sfa-cap-bento',
     '.sfa-zig-grid',
     '.sfa-services-stack',
@@ -336,11 +335,47 @@
     obs.observe(heroEl);
   }
 
+  function setupCalendarFlip() {
+    if (prefersReduced) return;
+    var els = document.querySelectorAll('[data-flip-words]');
+    if (!els.length) return;
+
+    els.forEach(function (el) {
+      var list = (el.getAttribute('data-flip-words') || '')
+        .split('|')
+        .map(function (s) { return s.trim(); })
+        .filter(Boolean);
+      if (list.length < 2) return;
+
+      var idx = 0;
+      var heroContainer = el.closest('.sfa-home-hero, #hero-banner');
+
+      window.setInterval(function () {
+        if (document.hidden) return;
+        if (heroContainer && heroContainer.classList.contains('hero-banner--paused')) return;
+        var docLang = (document.documentElement.getAttribute('lang') || 'en').toLowerCase();
+        if (docLang !== 'en') return;
+
+        el.classList.remove('is-flip-in');
+        el.classList.add('is-flip-out');
+
+        window.setTimeout(function () {
+          idx = (idx + 1) % list.length;
+          el.textContent = list[idx];
+          el.classList.remove('is-flip-out');
+          void el.offsetWidth;
+          el.classList.add('is-flip-in');
+        }, 370);
+      }, 3600);
+    });
+  }
+
   function initAnimations() {
     assignStaggers();
     setupSmoothScroll();
     setupStatCounters();
     setupHeroVisibilityPause();
+    setupCalendarFlip();
     var reasonsCtrl = setupReasonsDeal();
 
     var targets = Array.prototype.slice.call(

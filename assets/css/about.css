@@ -1,0 +1,474 @@
+/* =========================================================
+   SFA TECHNOLOGIES — ABOUT PAGE STYLES (about.html)
+   ========================================================= */
+
+/* 1. Editorial Seal + Statement Overview (Section 2A) */
+.sfa-about-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: center;
+  padding-bottom: var(--space-12);
+  border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 1024px) {
+  .sfa-about-overview {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+}
+
+.sfa-about-seal-wrap {
+  display: flex;
+  justify-content: flex-start;
+}
+
+@media (min-width: 1024px) {
+  .sfa-about-seal-wrap {
+    justify-content: center;
+  }
+}
+
+.sfa-about-seal {
+  position: relative;
+  width: 11.75rem;
+  height: 11.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sfa-about-seal-svg {
+  width: 100%;
+  height: 100%;
+  animation: sfaSealSpin 28s linear infinite;
+}
+
+@keyframes sfaSealSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sfa-about-seal-svg {
+    animation: none;
+  }
+}
+
+.sfa-seal-ring {
+  stroke: var(--border-strong);
+  stroke-width: 1.2;
+}
+
+.sfa-seal-text {
+  font-family: "Outfit", "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  fill: #131d35;
+}
+
+.sfa-seal-dot {
+  font-size: 19px;
+  fill: var(--accent-bright);
+}
+
+[data-theme="dark"] .sfa-seal-text {
+  fill: var(--slate-200);
+}
+
+[data-theme="dark"] .sfa-seal-dot {
+  fill: var(--crimson-tint);
+}
+
+.sfa-about-seal-core {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.sfa-seal-hex--ink {
+  fill: #111214;
+  stroke: #c93438;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.sfa-seal-hex--red {
+  fill: #c93438;
+  stroke: #111214;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+[data-theme="dark"] .sfa-seal-hex--ink {
+  fill: #e2e8f0;
+  stroke: #ef4444;
+}
+
+[data-theme="dark"] .sfa-seal-hex--red {
+  fill: #ef4444;
+  stroke: #0f172a;
+}
+
+.sfa-about-statement {
+  font-size: var(--fs-2xl);
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  margin-bottom: var(--space-4);
+}
+
+.sfa-about-statement:last-child {
+  margin-bottom: 0;
+}
+
+/* 2. 2-Photo Split + How We Work Heading & Copy (Section 2B) */
+.sfa-about-principles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-10);
+  padding-top: var(--space-12);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .sfa-about-principles {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: var(--space-14);
+  }
+}
+
+.sfa-about-duophoto {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.sfa-about-slice {
+  position: relative;
+  aspect-ratio: 3 / 4.2;
+  overflow: hidden;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 40px -24px rgba(17, 18, 20, 0.18);
+}
+
+.sfa-about-slice--left {
+  border-radius: 1rem 1rem 1rem 3rem;
+}
+
+.sfa-about-slice--right {
+  border-radius: 1rem 3rem 1rem 1rem;
+  margin-top: var(--space-6);
+}
+
+.sfa-about-slice img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sfa-about-slice--left img {
+  object-position: 58% 60%;
+}
+
+.sfa-about-slice:hover img {
+  transform: scale(1.04);
+}
+
+.sfa-about-how {
+  display: flex;
+  flex-direction: column;
+}
+
+.sfa-how-title {
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  line-height: 1.2;
+  margin-bottom: var(--space-5);
+}
+
+.sfa-how-text {
+  font-size: var(--fs-lg);
+  line-height: 1.72;
+  color: var(--ink-secondary);
+}
+
+.sfa-how-text + .sfa-how-text {
+  margin-top: var(--space-4);
+}
+
+/* 3. Our Journey Milestone Slider & Progress Track (Section 3) */
+.sfa-journey-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sfa-journey-counter {
+  font-family: "JetBrains Mono", monospace;
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  color: var(--ink-muted);
+  margin-right: var(--space-2);
+}
+
+.sfa-journey-nav-btn {
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 9999px;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-xs);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.sfa-journey-nav-btn:hover:not(:disabled) {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+
+.sfa-journey-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sfa-journey-track-bar {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background-color: var(--border-strong);
+  margin-bottom: var(--space-7);
+  overflow: hidden;
+}
+
+.sfa-journey-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 33.333%;
+  background-color: var(--accent);
+  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sfa-journey-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.sfa-journey-rail {
+  display: flex;
+  gap: var(--space-5);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sfa-journey-card {
+  flex: 0 0 100%;
+  padding: var(--space-7);
+  border-radius: 1.25rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border);
+  box-shadow: 0 14px 32px -22px rgba(17, 18, 20, 0.14);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 16.5rem;
+  transition:
+    border-color 0.22s ease,
+    transform 0.22s ease;
+}
+
+@media (min-width: 640px) {
+  .sfa-journey-card {
+    flex: 0 0 calc((100% - var(--space-5)) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sfa-journey-card {
+    flex: 0 0 calc((100% - 2 * var(--space-5)) / 3);
+  }
+}
+
+.sfa-journey-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+}
+
+.sfa-journey-year {
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  font-weight: var(--fw-bold);
+  line-height: 1.1;
+  color: rgba(19, 29, 53, 0.22);
+  margin-bottom: var(--space-5);
+}
+
+[data-theme="dark"] .sfa-journey-year {
+  color: rgba(255, 255, 255, 0.24);
+}
+
+.sfa-journey-card.is-current .sfa-journey-year {
+  color: var(--accent);
+}
+
+.sfa-journey-title {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+  margin-bottom: var(--space-2);
+}
+
+.sfa-journey-desc {
+  font-size: var(--fs-card-sm);
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+/* 4. Office Photo Gallery Strip (Section 4) */
+.sfa-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .sfa-gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.sfa-gallery-item {
+  border-radius: 1.15rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  aspect-ratio: 4 / 3;
+  background-color: var(--surface);
+}
+
+.sfa-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transition: transform 0.35s ease;
+}
+
+.sfa-gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+/* 5. Framed Navy Let's Work Together Band (Section 5) */
+.sfa-cta-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  padding: var(--space-9) var(--space-6);
+  border-radius: 1.65rem;
+  background-color: #131d35;
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 40px 40px;
+  box-shadow: 0 26px 54px -26px rgba(19, 29, 53, 0.45);
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .sfa-cta-panel {
+    padding: var(--space-12) var(--space-11);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sfa-cta-panel {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--space-12);
+  }
+}
+
+[data-theme="dark"] .sfa-cta-panel {
+  background-color: #0f172a;
+}
+
+.sfa-cta-title {
+  margin-bottom: var(--space-4);
+}
+
+.sfa-cta-accent {
+  color: var(--crimson-tint);
+}
+
+.sfa-cta-sectors {
+  font-family: "JetBrains Mono", monospace;
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--slate-300);
+  margin-bottom: var(--space-7);
+}
+
+.sfa-cta-actions {
+  margin-bottom: 0;
+}
+
+.sfa-cta-quote-card {
+  padding: var(--space-7);
+  border-radius: 1.25rem;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sfa-cta-quote-mark {
+  font-family: "Playfair Display", serif;
+  font-size: 2.5rem;
+  line-height: 0.8;
+  color: var(--crimson-tint);
+  margin-bottom: var(--space-3);
+}
+
+.sfa-cta-quote-text {
+  font-size: var(--fs-md);
+  line-height: 1.65;
+  color: var(--slate-200);
+  margin-bottom: var(--space-5);
+}
+
+.sfa-cta-quote-author {
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--white);
+}
+
+.sfa-cta-quote-role {
+  font-family: "JetBrains Mono", monospace;
+  font-size: var(--fs-2xs-plus);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--slate-400);
+  margin-top: 0.25rem;
+}
