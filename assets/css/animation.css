@@ -68,6 +68,41 @@
   }
 }
 
+@keyframes animVisionRings {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes animGridTileTwinkle {
+  0%,
+  100% {
+    opacity: 0.06;
+    transform: scale(0.92);
+  }
+  40%,
+  60% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+}
+
+@keyframes animLiveBeacon {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
 /* ── 2. Above-the-Fold Hero Entrances (Always finish visible) */
 .anim-hero-rise {
   animation: animHeroRise 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -106,8 +141,48 @@
   animation: animPipeDash 1.8s linear infinite;
 }
 
+.sfa-zig-end i {
+  animation: animLiveBeacon 2.2s ease-in-out infinite;
+}
+
+/* Random-staggered Hero Grid Tile Blinking (index.html & products.html) */
+.hero-grid-tile,
+.sfa-hero-tile {
+  animation-name: animGridTileTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+.hero-grid-tile--1,  .sfa-hero-tile--1  { animation-duration: 3.6s; animation-delay: -0.4s; }
+.hero-grid-tile--2,  .sfa-hero-tile--2  { animation-duration: 4.8s; animation-delay: -2.1s; }
+.hero-grid-tile--3,  .sfa-hero-tile--3  { animation-duration: 3.3s; animation-delay: -1.2s; }
+.hero-grid-tile--4,  .sfa-hero-tile--4  { animation-duration: 5.2s; animation-delay: -3.4s; }
+.hero-grid-tile--5,  .sfa-hero-tile--5  { animation-duration: 4.1s; animation-delay: -0.9s; }
+.hero-grid-tile--6,  .sfa-hero-tile--6  { animation-duration: 4.6s; animation-delay: -2.8s; }
+.hero-grid-tile--7,  .sfa-hero-tile--7  { animation-duration: 3.5s; animation-delay: -1.7s; }
+.hero-grid-tile--8,  .sfa-hero-tile--8  { animation-duration: 5.4s; animation-delay: -3.9s; }
+.hero-grid-tile--9,  .sfa-hero-tile--9  { animation-duration: 3.9s; animation-delay: -2.3s; }
+.hero-grid-tile--10, .sfa-hero-tile--10 { animation-duration: 4.7s; animation-delay: -1.4s; }
+.hero-grid-tile--11, .sfa-hero-tile--11 { animation-duration: 3.7s; animation-delay: -2.9s; }
+.hero-grid-tile--12, .sfa-hero-tile--12 { animation-duration: 5.0s; animation-delay: -0.6s; }
+.hero-grid-tile--13, .sfa-hero-tile--13 { animation-duration: 4.3s; animation-delay: -2.0s; }
+.hero-grid-tile--14, .sfa-hero-tile--14 { animation-duration: 3.8s; animation-delay: -1.1s; }
+.sfa-hero-tile--15 { animation-duration: 4.9s; animation-delay: -3.2s; }
+.sfa-hero-tile--16 { animation-duration: 3.6s; animation-delay: -0.7s; }
+.sfa-hero-tile--17 { animation-duration: 5.1s; animation-delay: -2.6s; }
+.sfa-hero-tile--18 { animation-duration: 4.2s; animation-delay: -1.5s; }
+
+.hero-banner--paused .hero-grid-tile,
+.hero-banner--paused .sfa-hero-tile {
+  animation-play-state: paused;
+}
+
 /* ── 3. Below-Fold Scroll Reveals (Visible by default; anim-ready opt-in) */
 .reveal-up,
+.anim-slide-left,
+.anim-slide-right,
+.anim-rule-draw,
 .anim-stagger-item,
 .anim-mosaic-tile,
 .anim-reason-card {
@@ -120,15 +195,50 @@ html.anim-ready .reveal-up:not(.is-visible) {
   transform: translate3d(0, 16px, 0);
 }
 
-html.anim-ready .reveal-up {
-  transition:
-    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+html.anim-ready .anim-slide-left:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(-24px, 0, 0);
 }
 
-html.anim-ready .reveal-up.is-visible {
+html.anim-ready .anim-slide-right:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(24px, 0, 0);
+}
+
+html.anim-ready .anim-rule-draw:not(.is-visible) {
+  transform: scaleX(0);
+}
+
+html.anim-ready .reveal-up,
+html.anim-ready .anim-slide-left,
+html.anim-ready .anim-slide-right {
+  transition:
+    opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.anim-ready .anim-slide-right {
+  transition-delay: 0.08s;
+}
+
+html.anim-ready .anim-rule-draw {
+  transform-origin: left center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+}
+
+html.anim-ready .reveal-up.is-visible,
+html.anim-ready .anim-slide-left.is-visible,
+html.anim-ready .anim-slide-right.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+}
+
+html.anim-ready .anim-rule-draw.is-visible {
+  transform: scaleX(1);
+}
+
+.sfa-vision-panel.is-visible::after {
+  animation: animVisionRings 7s ease-in-out infinite;
 }
 
 /* Staggered Grid / List Items (4 Core Platforms, Highlights, 6 Reasons, FAQs, SFA Cards) */
@@ -213,20 +323,33 @@ html.anim-ready .anim-reason-card.is-dealt:hover {
   .anim-float-soft,
   .anim-word-swap,
   .anim-soft-fade,
-  .anim-pipe-dash {
+  .anim-pipe-dash,
+  .sfa-zig-end i,
+  .hero-grid-tile,
+  .sfa-hero-tile {
     animation: none !important;
   }
 
   .reveal-up,
+  .anim-slide-left,
+  .anim-slide-right,
+  .anim-rule-draw,
   .anim-stagger-item,
   .anim-mosaic-tile,
   .anim-reason-card,
   html.anim-ready .reveal-up:not(.is-visible),
+  html.anim-ready .anim-slide-left:not(.is-visible),
+  html.anim-ready .anim-slide-right:not(.is-visible),
+  html.anim-ready .anim-rule-draw:not(.is-visible),
   html.anim-ready .anim-stagger-item:not(.is-visible),
   html.anim-ready .anim-mosaic-tile:not(.is-visible),
   html.anim-ready .anim-reason-card:not(.is-visible) {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+
+  .sfa-vision-panel.is-visible::after {
+    animation: none !important;
   }
 }

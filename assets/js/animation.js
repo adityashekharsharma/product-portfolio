@@ -16,6 +16,7 @@
     '.pcard-highlights-list',
     '.faq-list',
     '.sfa-pillars-strip',
+    '.sfa-cap-bento',
     '.sfa-zig-grid',
     '.sfa-services-stack',
     '.sfa-process-grid',
@@ -26,7 +27,8 @@
     '.sfa-jobs-list',
     '.sfa-culture-grid',
     '.sfa-events-grid',
-    '.sfa-gallery-grid'
+    '.sfa-gallery-grid',
+    '.footer-sfa-top-grid'
   ];
 
   function pulse(node, cls) {
@@ -288,13 +290,63 @@
     window.SfaAnim.scrollTo = kickGlide;
   }
 
+  function setupStatCounters() {
+    if (prefersReduced) return;
+    var els = document.querySelectorAll('.sfa-hero-stat-val');
+    if (!els.length) return;
+
+    els.forEach(function (el) {
+      var raw = (el.textContent || '').trim();
+      var match = raw.match(/^(\d+)(.*)$/);
+      if (!match) return;
+      var target = parseInt(match[1], 10);
+      var suffix = match[2] || '';
+      if (!target || target <= 0) return;
+
+      var duration = 1100;
+      var startTime = null;
+      el.textContent = '0' + suffix;
+
+      function tick(now) {
+        if (!startTime) startTime = now;
+        var progress = Math.min((now - startTime) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = String(Math.round(target * eased)) + suffix;
+        if (progress < 1) {
+          window.requestAnimationFrame(tick);
+        } else {
+          el.textContent = target + suffix;
+        }
+      }
+
+      window.requestAnimationFrame(tick);
+    });
+  }
+
+  function setupHeroVisibilityPause() {
+    if (prefersReduced || !('IntersectionObserver' in window)) return;
+    var heroEl = document.querySelector('#hero-banner, .sfa-home-hero');
+    if (!heroEl) return;
+
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        heroEl.classList.toggle('hero-banner--paused', !entry.isIntersecting);
+      });
+    }, { threshold: 0.02 });
+    obs.observe(heroEl);
+  }
+
   function initAnimations() {
     assignStaggers();
     setupSmoothScroll();
+    setupStatCounters();
+    setupHeroVisibilityPause();
     var reasonsCtrl = setupReasonsDeal();
 
     var targets = Array.prototype.slice.call(
-      document.querySelectorAll('.reveal-up, .anim-stagger-item, .anim-mosaic-tile')
+      document.querySelectorAll(
+        '.reveal-up, .anim-slide-left, .anim-slide-right, .anim-rule-draw, .anim-stagger-item, .anim-mosaic-tile'
+      )
     );
     if (!targets.length && !reasonsCtrl) return;
 

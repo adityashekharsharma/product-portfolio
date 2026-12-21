@@ -15,8 +15,8 @@
   <link rel="stylesheet" href="./assets/css/product-base.css?v=23" />
   <link rel="stylesheet" href="./assets/css/header.css?v=23" />
   <link rel="stylesheet" href="./assets/css/footer.css?v=23" />
-  <link rel="stylesheet" href="./assets/css/sfa-pages.css?v=65" />
-  <link rel="stylesheet" href="./assets/css/animation.css?v=50" />
+  <link rel="stylesheet" href="./assets/css/sfa-pages.css?v=81" />
+  <link rel="stylesheet" href="./assets/css/animation.css?v=54" />
 </head>
 <body data-sfa-site="true">
   <div class="page-shell">
@@ -199,9 +199,16 @@
   <div class="sfa-hero-vignette" aria-hidden="true"></div>
   <div class="sfa-hero-grid-bg" aria-hidden="true"></div>
   <div class="sfa-hero-accent-tiles" aria-hidden="true">
-    <span class="sfa-hero-tile sfa-hero-tile--a"></span>
-    <span class="sfa-hero-tile sfa-hero-tile--b"></span>
-    <span class="sfa-hero-tile sfa-hero-tile--c"></span>
+    <span class="sfa-hero-tile sfa-hero-tile--1"></span>
+    <span class="sfa-hero-tile sfa-hero-tile--2"></span>
+    <span class="sfa-hero-tile sfa-hero-tile--3"></span>
+    <span class="sfa-hero-tile sfa-hero-tile--4"></span>
+    <span class="sfa-hero-tile sfa-hero-tile--5"></span>
+    <span class="sfa-hero-tile sfa-hero-tile--6"></span>
+    <span class="sfa-hero-tile sfa-hero-tile--7"></span>
+    <span class="sfa-hero-tile sfa-hero-tile--8"></span>
+    <span class="sfa-hero-tile sfa-hero-tile--9"></span>
+    <span class="sfa-hero-tile sfa-hero-tile--10"></span>
   </div>
 
   <div class="sfa-hero-main-grid">
@@ -257,14 +264,14 @@
 <section class="sfa-section sfa-about-section">
   <div class="sfa-container">
     <!-- Top Editorial Row: Aligned strictly to the same 2-column Swiss grid -->
-    <div class="sfa-about-editorial reveal-up">
-      <div class="sfa-about-rail">
-        <span class="mono-badge sfa-badge"><span class="sfa-badge-dot" aria-hidden="true"></span>About Us</span>
+    <div class="sfa-about-editorial">
+      <div class="sfa-about-rail anim-slide-left">
+        <span class="mono-badge sfa-badge"><span class="sfa-badge-dot" aria-hidden="true"></span>Who We Are</span>
         <h2 class="heading sfa-about-heading">About SFA<br>Technologies</h2>
-        <span class="sfa-about-rule" aria-hidden="true"></span>
+        <span class="sfa-about-rule anim-rule-draw" aria-hidden="true"></span>
       </div>
 
-      <div class="sfa-about-canvas">
+      <div class="sfa-about-canvas anim-slide-right">
         <p class="sfa-about-lead">
           SFA, established in 2015, carries the vision to deliver industry-driven solutions with modern technologies. We provide a reliable platform for entering the digital way of life through tailored software solutions, consultancy services, and resource training.
         </p>
@@ -272,18 +279,21 @@
           Through our expert team and integrated delivery model, we maximize operational output and readily embrace new challenges posed by government and enterprise clients.
         </p>
         <div class="sfa-about-actions">
-          <a href="./about.html" class="sfa-about-cta"><span>More About Us</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a href="./about.html" class="sfa-about-cta"><span>Explore Our Story</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
 
-    <!-- Bottom Architectural Split: Deep Navy Our Vision + 2x3 Hairline Capabilities Matrix -->
-    <div class="sfa-about-bento reveal-up">
-      <aside class="sfa-vision-panel">
-        <div>
+    <!-- Bottom Option B Split: Clean Navy Editorial Sidebar + Open 2x3 Hairline Capabilities Index -->
+    <div class="sfa-about-bento">
+      <aside class="sfa-vision-panel anim-slide-left">
+        <div class="sfa-vision-media">
+          <img src="./assets/images/sfa/events/sfa-office-team.jpg" alt="SFA Technologies Leadership and Engineering Team" loading="lazy" class="sfa-vision-bg-img" />
+        </div>
+        <div class="sfa-vision-content">
           <div class="sfa-vision-head">
-            <span class="sfa-vision-icon" aria-hidden="true"><i class="fa-solid fa-bullseye"></i></span>
             <h3 class="sfa-vision-title">Our Vision</h3>
+            <span class="sfa-about-rule anim-rule-draw" aria-hidden="true"></span>
           </div>
           <div class="sfa-vision-body">
             <p class="sfa-vision-text">
@@ -294,79 +304,80 @@
             </p>
           </div>
         </div>
-        <div class="sfa-vision-foot" aria-label="Core Focus">
-          <span>Process Optimization</span>
-          <span>Innovation</span>
-          <span>Skill Enhancement</span>
-        </div>
       </aside>
 
-      <div class="sfa-cap-bento">
+      <div class="sfa-cap-col">
+        <div class="sfa-cap-head reveal-up">
+          <span class="sfa-cap-kicker">Core Capabilities</span>
+        </div>
+
+        <div class="sfa-cap-bento">
         <a href="./system-integration.html" class="sfa-cap-tile">
-          <span class="sfa-cap-tile-ico"><img src="./assets/images/sfa/overview/si.png" alt="System Integration" loading="lazy" /></span>
-          <div class="sfa-cap-tile-body">
-            <div class="sfa-cap-tile-head">
+          <div class="sfa-cap-tile-head">
+            <span class="sfa-cap-tile-title-wrap">
+              <span class="sfa-cap-tile-num" aria-hidden="true"><i class="fa-solid fa-diagram-project"></i></span>
               <h4 class="sfa-cap-tile-title">System Integration</h4>
-              <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
-            </div>
-            <p class="sfa-cap-tile-sub">End-to-End Solution for PPP, Turnkey or BOOT Models</p>
+            </span>
+            <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
           </div>
+          <p class="sfa-cap-tile-sub">End-to-End Delivery via PPP (Public&ndash;Private Partnership), Turnkey &amp; BOOT Models</p>
         </a>
 
         <a href="./erp.html" class="sfa-cap-tile">
-          <span class="sfa-cap-tile-ico"><img src="./assets/images/sfa/overview/erp.png" alt="Enterprise Resource Planning" loading="lazy" /></span>
-          <div class="sfa-cap-tile-body">
-            <div class="sfa-cap-tile-head">
+          <div class="sfa-cap-tile-head">
+            <span class="sfa-cap-tile-title-wrap">
+              <span class="sfa-cap-tile-num" aria-hidden="true"><i class="fa-solid fa-cubes"></i></span>
               <h4 class="sfa-cap-tile-title">Enterprise Resource Planning</h4>
-              <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
-            </div>
-            <p class="sfa-cap-tile-sub">Finance, HR, Payroll, Inventory, Projects, Procurement</p>
+            </span>
+            <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
           </div>
+          <p class="sfa-cap-tile-sub">Unified Finance, HR, Payroll, Inventory, Projects &amp; Procurement Software</p>
         </a>
 
         <a href="./blockchain.html" class="sfa-cap-tile">
-          <span class="sfa-cap-tile-ico"><img src="./assets/images/sfa/overview/blockchain.png" alt="Block Chain" loading="lazy" /></span>
-          <div class="sfa-cap-tile-body">
-            <div class="sfa-cap-tile-head">
+          <div class="sfa-cap-tile-head">
+            <span class="sfa-cap-tile-title-wrap">
+              <span class="sfa-cap-tile-num" aria-hidden="true"><i class="fa-solid fa-link"></i></span>
               <h4 class="sfa-cap-tile-title">Block Chain</h4>
-              <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
-            </div>
-            <p class="sfa-cap-tile-sub">Hyperledger Fabric, Ethereum, IBM Blockchain</p>
+            </span>
+            <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
           </div>
+          <p class="sfa-cap-tile-sub">Tamper-Proof Digital Records, Smart Contracts &amp; Audit Trails</p>
         </a>
 
         <a href="./cloud.html" class="sfa-cap-tile">
-          <span class="sfa-cap-tile-ico"><img src="./assets/images/sfa/overview/cloud_soluation.png" alt="Cloud Solutions" loading="lazy" /></span>
-          <div class="sfa-cap-tile-body">
-            <div class="sfa-cap-tile-head">
+          <div class="sfa-cap-tile-head">
+            <span class="sfa-cap-tile-title-wrap">
+              <span class="sfa-cap-tile-num" aria-hidden="true"><i class="fa-solid fa-cloud"></i></span>
               <h4 class="sfa-cap-tile-title">Cloud Solutions</h4>
-              <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
-            </div>
-            <p class="sfa-cap-tile-sub">SaaS, PaaS, IaaS, DaaS &amp; Hybrid Cloud Infrastructure</p>
+            </span>
+            <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
           </div>
+          <p class="sfa-cap-tile-sub">Managed Cloud Hosting, Virtual Desktops &amp; Hybrid Servers (SaaS, PaaS, IaaS)</p>
         </a>
 
         <a href="./web-mobile.html" class="sfa-cap-tile">
-          <span class="sfa-cap-tile-ico"><img src="./assets/images/sfa/overview/web_development.png" alt="Web &amp; Mobile Applications" loading="lazy" /></span>
-          <div class="sfa-cap-tile-body">
-            <div class="sfa-cap-tile-head">
+          <div class="sfa-cap-tile-head">
+            <span class="sfa-cap-tile-title-wrap">
+              <span class="sfa-cap-tile-num" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i></span>
               <h4 class="sfa-cap-tile-title">Web &amp; Mobile Applications</h4>
-              <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
-            </div>
-            <p class="sfa-cap-tile-sub">.NET Core, JAVA, React, Node.js, Angular, Flutter, Laravel</p>
+            </span>
+            <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
           </div>
+          <p class="sfa-cap-tile-sub">Custom Web Portals, Android &amp; iOS Apps (.NET, Java, React, Flutter)</p>
         </a>
 
         <a href="./bi.html" class="sfa-cap-tile">
-          <span class="sfa-cap-tile-ico"><img src="./assets/images/sfa/overview/ai.png" alt="Business Intelligence" loading="lazy" /></span>
-          <div class="sfa-cap-tile-body">
-            <div class="sfa-cap-tile-head">
+          <div class="sfa-cap-tile-head">
+            <span class="sfa-cap-tile-title-wrap">
+              <span class="sfa-cap-tile-num" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span>
               <h4 class="sfa-cap-tile-title">Business Intelligence</h4>
-              <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
-            </div>
-            <p class="sfa-cap-tile-sub">AI Analytics, Data Warehousing, Tableau &amp; Power BI</p>
+            </span>
+            <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
           </div>
+          <p class="sfa-cap-tile-sub">Live Executive Dashboards, AI Insights &amp; Reporting (Power BI, Tableau)</p>
         </a>
+        </div>
       </div>
     </div>
   </div>
@@ -374,7 +385,7 @@
 
 <section class="sfa-section sfa-section--surface">
   <div class="sfa-container">
-    <div class="sfa-section-header sfa-section-header--split">
+    <div class="sfa-section-header sfa-section-header--split reveal-up">
       <div>
         <span class="mono-badge sfa-badge"><span class="sfa-badge-dot" aria-hidden="true"></span>See What We Do</span>
         <h2 class="heading">How We <span class="sfa-zig-accent">Build &amp; Deliver</span></h2>
@@ -441,13 +452,13 @@
 
 <section class="sfa-section sfa-works-section">
   <div class="sfa-container">
-    <div class="sfa-works-head">
+    <div class="sfa-works-head reveal-up">
       <span class="mono-badge sfa-badge"><span class="sfa-badge-dot" aria-hidden="true"></span>Our Solutions &middot; Our Strength</span>
       <h2 class="heading sfa-works-title">Digital Solutions <span class="sfa-works-accent">Across Core Sectors</span></h2>
       <p class="subheading sfa-works-sub">Built across universities, state departments, and enterprise operations for scale, auditability, and daily governance.</p>
     </div>
 
-    <div id="sfa-sol-showcase" class="sfa-works-wrap">
+    <div id="sfa-sol-showcase" class="sfa-works-wrap reveal-up">
       <div class="sfa-works-viewport" id="sfa-sol-carousel-viewport">
         <div class="sfa-works-track" id="sfa-sol-carousel-track">
           <a href="./products.html#product-card-school-erp" class="sfa-works-card sfa-works-card--photo is-active" data-sol-idx="0">
@@ -650,7 +661,7 @@
 <section class="sfa-section sfa-section--surface">
   <div class="sfa-container">
     <div id="sfa-tech-mosaic" class="sfa-tech-mosaic" data-tech-active-cat="all">
-      <div class="sfa-tech-mosaic-head">
+      <div class="sfa-tech-mosaic-head reveal-up">
         <span class="mono-badge sfa-badge"><span class="sfa-badge-dot" aria-hidden="true"></span>Technology Ecosystem</span>
         <h2 class="heading sfa-tech-mosaic-h2">Technologies That Shape Our Software</h2>
         <p class="subheading">Our 24+ core platforms across AI, Blockchain, Cloud, BI, and Mobile cycle live across this stack.</p>
@@ -812,7 +823,7 @@
       </div>
     </div>
 
-    <div class="footer-bottom">
+    <div class="footer-bottom reveal-up">
       <div class="footer-meta">
         <div class="footer-status">
           <span class="footer-status-dot animate-pulse-soft" aria-hidden="true"></span>
@@ -836,7 +847,7 @@
   <span class="scroll-top-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up"></i></span>
 </button>
   </div>
-  <script src="./assets/js/animation.js?v=50" defer></script>
+  <script src="./assets/js/animation.js?v=52" defer></script>
   <script src="./assets/js/sfa-main.js?v=54" defer></script>
 </body>
 </html>

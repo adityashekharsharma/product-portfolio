@@ -51,17 +51,18 @@
   background:
     linear-gradient(
       96deg,
-      rgba(8, 10, 16, 0.78) 0%,
-      rgba(10, 12, 20, 0.48) 38%,
-      rgba(10, 12, 20, 0.08) 65%,
-      rgba(8, 10, 16, 0.18) 100%
+      rgba(12, 16, 28, 0.84) 0%,
+      rgba(12, 16, 28, 0.56) 36%,
+      rgba(12, 16, 28, 0.06) 60%,
+      rgba(19, 29, 53, 0.16) 80%,
+      rgba(19, 29, 53, 0.34) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(8, 10, 16, 0.56) 0%,
-      rgba(8, 10, 16, 0) 24%,
-      rgba(8, 10, 16, 0.08) 68%,
-      rgba(8, 10, 16, 0.78) 100%
+      rgba(12, 16, 28, 0.44) 0%,
+      rgba(12, 16, 28, 0) 24%,
+      rgba(12, 16, 28, 0.04) 72%,
+      rgba(12, 16, 28, 0.6) 100%
     );
 }
 
@@ -69,36 +70,38 @@
   .sfa-hero-vignette {
     background: linear-gradient(
       180deg,
-      rgba(8, 10, 16, 0.68) 0%,
-      rgba(8, 10, 16, 0.62) 55%,
-      rgba(8, 10, 16, 0.84) 100%
+      rgba(12, 16, 28, 0.68) 0%,
+      rgba(12, 16, 28, 0.56) 55%,
+      rgba(12, 16, 28, 0.8) 100%
     );
   }
 }
 
 .sfa-hero-grid-bg {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 704px;
+  max-width: 100%;
   z-index: 2;
   pointer-events: none;
+  clip-path: polygon(16% 0, 100% 0, 100% 100%, 44% 100%);
   background-image:
-    linear-gradient(
-      to right,
-      var(--sfa-hero-grid-line, rgba(255, 255, 255, 0.065)) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      var(--sfa-hero-grid-line, rgba(255, 255, 255, 0.065)) 1px,
-      transparent 1px
-    );
+    linear-gradient(to left, rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.065) 1px, transparent 1px);
   background-size: 64px 64px;
+  background-position: right top;
   opacity: 0.72;
 }
 
 .sfa-hero-accent-tiles {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 704px;
+  max-width: 100%;
   z-index: 3;
   pointer-events: none;
   overflow: hidden;
@@ -108,32 +111,80 @@
   position: absolute;
   width: 64px;
   height: 64px;
-  background: rgba(201, 52, 56, 0.24);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(217, 45, 32, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 
-.sfa-hero-tile--a {
-  top: 128px;
-  right: 128px;
+/* Curated, breathable 10-tile inclined diagonal cascade (no checkerboard clutter) */
+.sfa-hero-tile--1 {
+  right: 448px;
+  top: 64px;
+  background: rgba(217, 45, 32, 0.2);
 }
-.sfa-hero-tile--b {
-  top: 192px;
+.sfa-hero-tile--2 {
   right: 192px;
-  background: rgba(201, 52, 56, 0.14);
+  top: 64px;
 }
-.sfa-hero-tile--c {
-  top: 256px;
+.sfa-hero-tile--3 {
+  right: 384px;
+  top: 128px;
+  background: rgba(217, 45, 32, 0.22);
+}
+.sfa-hero-tile--4 {
   right: 64px;
-  background: rgba(201, 52, 56, 0.16);
+  top: 128px;
+}
+.sfa-hero-tile--5 {
+  right: 256px;
+  top: 192px;
+  background: rgba(217, 45, 32, 0.2);
+}
+.sfa-hero-tile--6 {
+  right: 320px;
+  top: 256px;
+  background: rgba(217, 45, 32, 0.24);
+}
+.sfa-hero-tile--7 {
+  right: 128px;
+  top: 320px;
+  background: rgba(217, 45, 32, 0.22);
+}
+.sfa-hero-tile--8 {
+  right: 256px;
+  top: 448px;
+}
+.sfa-hero-tile--9 {
+  right: 64px;
+  top: 512px;
+  background: rgba(217, 45, 32, 0.22);
+}
+.sfa-hero-tile--10 {
+  right: 192px;
+  top: 640px;
 }
 
 @media (max-width: 1023px) {
-  .sfa-hero-tile--a {
-    top: 64px;
-    right: 0;
+  .sfa-hero-grid-bg,
+  .sfa-hero-accent-tiles {
+    width: 256px;
   }
-  .sfa-hero-tile--b,
-  .sfa-hero-tile--c {
+
+  .sfa-hero-tile--2 {
+    right: 0;
+    top: 64px;
+  }
+  .sfa-hero-tile--4 {
+    right: 64px;
+    top: 192px;
+  }
+  .sfa-hero-tile--1,
+  .sfa-hero-tile--3,
+  .sfa-hero-tile--5,
+  .sfa-hero-tile--6,
+  .sfa-hero-tile--7,
+  .sfa-hero-tile--8,
+  .sfa-hero-tile--9,
+  .sfa-hero-tile--10 {
     display: none;
   }
 }
@@ -203,7 +254,7 @@
 .sfa-hero-h1 em {
   font-family: var(--font-editorial);
   font-style: italic;
-  color: #e35d60;
+  color: #ff6b6b;
   font-weight: var(--fw-semibold);
 }
 
@@ -253,12 +304,13 @@
 .sfa-hero-hq-badge {
   justify-self: start;
   width: 100%;
-  max-width: 24rem;
-  padding: var(--space-4-8) var(--space-5-4);
-  border-radius: 1.15rem;
-  background-color: rgba(11, 13, 20, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 22px 45px -16px rgba(0, 0, 0, 0.55);
+  max-width: 23.5rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: 1rem;
+  background-color: rgba(19, 29, 53, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-left: 3px solid var(--accent);
+  box-shadow: 0 22px 45px -16px rgba(10, 16, 30, 0.62);
 }
 
 @media (min-width: 1024px) {
@@ -345,9 +397,9 @@
 }
 
 .sfa-badge--dark {
-  color: #f09c9e;
-  border-color: rgba(201, 52, 56, 0.36);
-  background-color: rgba(201, 52, 56, 0.14);
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.22);
+  background-color: rgba(19, 29, 53, 0.84);
 }
 
 .sfa-section-header {
@@ -420,9 +472,9 @@
   gap: var(--space-2-4);
   padding: var(--space-3-52) var(--space-6-2);
   border-radius: 9999px;
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(19, 29, 53, 0.72);
   color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   font-family: "JetBrains Mono", monospace;
   font-size: var(--fs-13);
   font-weight: var(--fw-semibold);
@@ -436,8 +488,8 @@
 }
 
 .sfa-btn-outline-light:hover {
-  background-color: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.48);
+  background-color: rgba(19, 29, 53, 0.94);
+  border-color: var(--accent);
   transform: translateY(-2px);
 }
 
@@ -487,6 +539,7 @@
 }
 
 .sfa-pillar-card {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: var(--space-4);
@@ -495,10 +548,12 @@
   background-color: var(--surface-card);
   color: var(--ink);
   border: 1px solid var(--border);
-  box-shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.32);
+  border-top: 2px solid transparent;
+  box-shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.28);
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+    background-color 0.24s ease,
+    border-top-color 0.24s ease,
+    box-shadow 0.24s ease;
 }
 
 @media (min-width: 768px) {
@@ -510,14 +565,15 @@
 }
 
 .sfa-pillar-card:hover {
-  transform: translateY(-4px);
+  border-top-color: var(--accent);
+  box-shadow: 0 20px 44px -16px rgba(19, 29, 53, 0.34);
 }
 
 .sfa-pillar-letter {
   width: 2.85rem;
   height: 2.85rem;
   border-radius: 0.85rem;
-  background-color: var(--ink-dark);
+  background-color: #131d35;
   color: var(--white);
   font-family: "Playfair Display", serif;
   font-size: var(--fs-pillar);
@@ -527,6 +583,14 @@
   justify-content: center;
   flex-shrink: 0;
   border-bottom: 3px solid var(--crimson);
+  transition:
+    background-color 0.24s ease,
+    transform 0.24s ease;
+}
+
+.sfa-pillar-card:hover .sfa-pillar-letter {
+  background-color: var(--accent);
+  transform: scale(1.06);
 }
 
 [data-theme="dark"] .sfa-pillar-letter {
@@ -541,7 +605,7 @@
 }
 
 .sfa-pillar-desc {
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-base);
   line-height: 1.5;
   color: var(--ink-secondary);
 }
@@ -712,7 +776,7 @@
   gap: 2.25rem;
   align-items: start;
   padding-bottom: 2.5rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 3rem;
   border-bottom: 1px solid var(--border);
 }
 
@@ -726,10 +790,7 @@
 .sfa-about-heading {
   margin: 0;
   text-align: left;
-  font-size: clamp(2.25rem, 3.3vw, 2.95rem);
   color: #131d35;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
 }
 
 .sfa-about-rule {
@@ -752,13 +813,13 @@
   line-height: 1.58;
   letter-spacing: -0.01em;
   color: #131d35;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .sfa-about-subcopy {
   margin: 0;
   max-width: 48rem;
-  font-size: 0.97rem;
+  font-size: var(--fs-md);
   line-height: 1.72;
   color: var(--text-muted);
 }
@@ -767,7 +828,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-top: 0.4rem;
+  margin-top: 0.6rem;
 }
 
 .sfa-about-cta {
@@ -777,7 +838,7 @@
   padding: 0.78rem 1.5rem;
   border-radius: 999px;
   background-color: #131d35;
-  color: #ffffff;
+  color: var(--white);
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -790,7 +851,7 @@
 
 .sfa-about-cta:hover {
   background-color: var(--accent);
-  color: #ffffff;
+  color: var(--white);
   transform: translateY(-1px);
   box-shadow: 0 8px 20px rgba(217, 45, 32, 0.22);
 }
@@ -801,20 +862,20 @@
 }
 
 [data-theme="dark"] .sfa-about-cta {
-  background-color: #ffffff;
+  background-color: var(--white);
   color: #131d35;
 }
 
 [data-theme="dark"] .sfa-about-cta:hover {
   background-color: var(--accent);
-  color: #ffffff;
+  color: var(--white);
 }
 
-/* Bottom Architectural Split: Our Vision + 2x3 Hairline Matrix */
+/* Bottom Option B Split: Clean Navy Editorial Sidebar + Open 2x3 Hairline Capabilities Index */
 .sfa-about-bento {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.65fr);
-  gap: 2.25rem;
+  gap: clamp(1.75rem, 3.2vw, 2.75rem);
   align-items: stretch;
 }
 
@@ -823,175 +884,195 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1.35rem;
-  padding: 2rem 1.9rem 1.75rem;
-  border-radius: 12px;
   background-color: #131d35;
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--white);
 }
 
-.sfa-vision-panel::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background-color: var(--accent);
+.sfa-vision-media {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  border-bottom: 3px solid var(--accent);
+  flex-shrink: 0;
+}
+
+.sfa-vision-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sfa-vision-panel:hover .sfa-vision-bg-img {
+  transform: scale(1.04);
+}
+
+.sfa-vision-content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 1.1rem;
+  padding: 1.55rem 1.85rem 1.8rem;
+  background-color: #131d35;
 }
 
 .sfa-vision-head {
   display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding-bottom: 1rem;
-  margin-bottom: 1.15rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.sfa-vision-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.35rem;
-  height: 2.35rem;
-  border-radius: 8px;
-  background-color: rgba(217, 45, 32, 0.18);
-  border: 1px solid rgba(240, 113, 116, 0.35);
-  color: #f07174;
-  font-size: 1rem;
-  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
 }
 
 .sfa-vision-title {
   margin: 0;
-  font-size: 1.45rem;
+  font-size: 1.48rem;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--white);
 }
 
 .sfa-vision-body {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.95rem;
 }
 
 .sfa-vision-text {
   margin: 0;
-  font-size: 0.93rem;
-  line-height: 1.68;
-  color: rgba(255, 255, 255, 0.84);
+  font-size: var(--fs-md);
+  line-height: 1.66;
+  color: rgba(255, 255, 255, 0.88);
 }
 
-.sfa-vision-foot {
+.sfa-cap-col {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.55rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
 }
 
-.sfa-vision-foot span {
+.sfa-cap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sfa-cap-kicker {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.72);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #131d35;
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
 }
 
-.sfa-vision-foot span + span::before {
-  content: "\00B7";
-  color: #f07174;
-  font-weight: 700;
+.sfa-cap-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+[data-theme="dark"] .sfa-cap-kicker {
+  color: var(--text-main);
 }
 
 .sfa-cap-bento {
+  flex: 1 1 auto;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
+  column-gap: clamp(1.5rem, 2.8vw, 2.4rem);
+  row-gap: 0;
+  align-content: space-between;
 }
 
 .sfa-cap-tile {
+  position: relative;
   display: flex;
-  align-items: center;
-  gap: 1.1rem;
-  padding: 1.4rem 1.55rem;
-  background-color: transparent;
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 1.25rem 0.65rem;
+  border-top: 1px solid var(--border);
   text-decoration: none;
-  transition: background-color 0.22s ease;
-}
-
-.sfa-cap-tile:nth-child(2n) {
-  border-right: none;
-}
-
-.sfa-cap-tile:nth-last-child(-n + 2) {
-  border-bottom: none;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease;
 }
 
 .sfa-cap-tile:hover {
-  background-color: var(--bg-surface);
+  background-color: rgba(19, 29, 53, 0.025);
 }
 
-.sfa-cap-tile-ico {
-  width: 46px;
-  height: 46px;
-  padding: 9px;
-  border-radius: 12px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition:
-    background-color 0.22s ease,
-    border-color 0.22s ease;
+[data-theme="dark"] .sfa-cap-tile:hover {
+  background-color: rgba(255, 255, 255, 0.03);
 }
 
-.sfa-cap-tile-ico img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.sfa-cap-tile:nth-last-child(-n + 2) {
+  border-bottom: 1px solid var(--border);
 }
 
-.sfa-cap-tile:hover .sfa-cap-tile-ico {
-  background-color: #ffffff;
-  border-color: var(--accent-border);
+.sfa-cap-tile::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
 }
 
-.sfa-cap-tile-body {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
+.sfa-cap-tile:hover::after {
+  transform: scaleX(1);
 }
 
 .sfa-cap-tile-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sfa-cap-tile-title-wrap {
+  display: flex;
+  align-items: center;
   gap: 0.65rem;
+  min-width: 0;
+}
+
+.sfa-cap-tile-num {
+  width: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.sfa-cap-tile:hover .sfa-cap-tile-num {
+  transform: scale(1.1);
 }
 
 .sfa-cap-tile-title {
   margin: 0;
-  font-size: 1.02rem;
+  font-size: var(--fs-lg);
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.32;
   color: #131d35;
   transition: color 0.22s ease;
 }
@@ -1001,49 +1082,34 @@
 }
 
 .sfa-cap-tile-arrow {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1px solid rgba(19, 29, 53, 0.12);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: rgba(19, 29, 53, 0.5);
-  font-size: 0.72rem;
+  color: rgba(19, 29, 53, 0.42);
+  font-size: 0.86rem;
   flex-shrink: 0;
   transform: rotate(-45deg);
   transition:
-    background-color 0.22s ease,
-    border-color 0.22s ease,
     color 0.22s ease,
     transform 0.22s ease;
 }
 
 .sfa-cap-tile:hover .sfa-cap-tile-arrow {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
-  transform: rotate(-45deg) translateX(1px);
+  color: var(--accent);
+  transform: rotate(-45deg) translateX(3px);
 }
 
 .sfa-cap-tile-sub {
   margin: 0;
-  font-size: 0.84rem;
-  line-height: 1.5;
+  padding-left: 0;
+  font-size: var(--fs-md);
+  line-height: 1.56;
   color: var(--text-muted);
+  font-weight: 500;
 }
 
 [data-theme="dark"] .sfa-vision-panel {
   background-color: #0f172a;
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-[data-theme="dark"] .sfa-cap-tile:hover .sfa-cap-tile-ico {
-  background-color: var(--bg-card);
-}
-
-[data-theme="dark"] .sfa-cap-tile-ico img {
-  filter: brightness(0) invert(1);
 }
 
 [data-theme="dark"] .sfa-cap-tile-title {
@@ -1051,7 +1117,6 @@
 }
 
 [data-theme="dark"] .sfa-cap-tile-arrow {
-  border-color: var(--border);
   color: var(--text-muted);
 }
 
@@ -1070,7 +1135,7 @@
 
 @media (max-width: 640px) {
   .sfa-vision-panel {
-    padding: 1.65rem 1.4rem;
+    padding: 1.75rem 1.45rem;
   }
 
   .sfa-cap-bento {
@@ -1078,16 +1143,15 @@
   }
 
   .sfa-cap-tile {
-    padding: 1.25rem 1.25rem;
-    border-right: none;
+    padding: 1.15rem 0;
   }
 
   .sfa-cap-tile:nth-last-child(-n + 2) {
-    border-bottom: 1px solid var(--border);
+    border-bottom: none;
   }
 
   .sfa-cap-tile:last-child {
-    border-bottom: none;
+    border-bottom: 1px solid var(--border);
   }
 }
 
@@ -1156,7 +1220,7 @@
   border-radius: var(--radius-pill);
   background-color: #131d35;
   border: 1px solid #131d35;
-  color: #ffffff;
+  color: var(--white);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
@@ -1170,7 +1234,7 @@
 
 [data-theme="dark"] .sfa-zig-end {
   border-color: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+  color: var(--white);
 }
 
 .sfa-zig-grid {
@@ -1271,7 +1335,7 @@
 .sfa-zig-item:hover .sfa-zig-circle-inner {
   background-color: var(--accent);
   border-color: var(--accent);
-  color: #ffffff;
+  color: var(--white);
 }
 
 .sfa-zig-copy {
@@ -1519,7 +1583,7 @@
   padding: 0.44rem 0.85rem;
   border-radius: 0 0.6rem 0.6rem 0.6rem;
   background-color: var(--accent);
-  color: #ffffff;
+  color: var(--white);
   font-family: var(--font-sans);
   font-size: var(--fs-sm);
   font-weight: var(--fw-bold);
@@ -1581,7 +1645,7 @@
   height: 48px;
   border-radius: 50%;
   background-color: #131d35;
-  color: #ffffff;
+  color: var(--white);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1694,12 +1758,17 @@
 }
 
 .sfa-tech-pill:hover:not(.is-active) {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .sfa-tech-pill.is-active {
-  background-color: var(--ink);
-  color: var(--bg);
+  background-color: #131d35;
+  color: var(--white);
+}
+
+[data-theme="dark"] .sfa-tech-pill.is-active {
+  background-color: var(--accent);
+  color: var(--white);
 }
 
 .sfa-tech-tile {
@@ -1758,6 +1827,14 @@
   justify-content: center;
   border: 1px solid rgba(17, 18, 20, 0.06);
   flex-shrink: 0;
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease;
+}
+
+.sfa-tech-tile:hover .sfa-tech-icon-box {
+  transform: scale(1.06) translateY(-2px);
+  border-color: var(--accent-border);
 }
 
 .sfa-tech-icon-box img {
