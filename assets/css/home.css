@@ -525,7 +525,6 @@
 
 .sfa-about-subcopy {
   margin: 0;
-  max-width: 48rem;
   font-size: var(--fs-md);
   line-height: 1.72;
   color: var(--text-muted);
@@ -1261,13 +1260,10 @@
   background-color: #f2f1ec;
   color: #111214;
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
   font-weight: var(--fw-bold);
   letter-spacing: 0.025em;
   max-width: 100%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 [data-theme="dark"] .sfa-works-cat {
@@ -1435,6 +1431,10 @@
 
 .sfa-tech-mosaic-h2 {
   max-width: 34rem;
+}
+
+.sfa-tech-mosaic-head .subheading {
+  max-width: none;
 }
 
 .sfa-tech-tile {
@@ -1611,4 +1611,3 @@
     padding-bottom: var(--space-6);
   }
 }
-

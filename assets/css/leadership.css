@@ -79,7 +79,7 @@
   align-items: center;
   gap: var(--space-1-8);
   font-family: "JetBrains Mono", monospace;
-  font-size: var(--fs-xs-plus);
+  font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -116,4 +116,3 @@
   padding-top: var(--space-4);
   border-top: 1px solid var(--border);
 }
-

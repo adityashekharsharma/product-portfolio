@@ -54,6 +54,7 @@
   }
   .footer-sfa-brand-col {
     grid-column: span 5 / span 5;
+    padding-right: var(--space-8);
   }
   .footer-sfa-nav-col {
     grid-column: span 2 / span 2;
@@ -74,6 +75,7 @@
 
 .footer-desc {
   margin-bottom: var(--space-6);
+  font-size: var(--fs-md);
 }
 
 .footer-sfa-contact-list {
@@ -87,7 +89,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--space-2-6);
-  font-size: var(--fs-card-sm);
+  font-size: var(--fs-base);
   line-height: 1.5;
   color: var(--slate-300);
 }
@@ -102,6 +104,16 @@
 .footer-sfa-contact-item a:hover {
   color: var(--white);
   text-decoration: underline;
+}
+
+.footer-addr-break {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .footer-addr-break {
+    display: inline;
+  }
 }
 
 .footer-cta-btn {
@@ -135,7 +147,7 @@
 
 .footer-links-heading {
   font-family: var(--font-mono);
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-base);
   font-weight: var(--fw-medium);
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -151,7 +163,7 @@
 
 .footer-link-btn {
   text-align: left;
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-base);
   color: var(--neutral-300);
   transition: color 0.2s ease;
   display: inline-flex;
@@ -204,7 +216,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-sm);
   color: var(--emerald-400);
   font-family: var(--font-mono);
   text-transform: uppercase;
@@ -227,7 +239,7 @@
 
 .footer-copy {
   font-family: var(--font-mono);
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-sm);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--neutral-500);
@@ -235,7 +247,7 @@
 
 .footer-privacy-btn {
   font-family: var(--font-mono);
-  font-size: var(--fs-13);
+  font-size: var(--fs-sm);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--neutral-400);

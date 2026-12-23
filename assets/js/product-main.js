@@ -1183,12 +1183,20 @@
     DATA.productMeta.forEach(function (pMeta) {
       var pid = pMeta.id;
 
-      // Hero Card Modules List
+      // Hero Card Modules List (populate full real module catalog instead of short summary)
       var heroList = document.getElementById('hero-modules-' + pid);
       if (heroList) {
-        var hMods = t('heroCardModules.' + pid, null, 'catalog') || [];
+        var modGroups = t('moduleCatalog.' + pid, null, 'catalog') || [];
+        var hMods = [];
+        modGroups.forEach(function (grp) {
+          (grp.items || []).forEach(function (it) {
+            if (it && it.name) hMods.push(it.name);
+          });
+        });
+        if (!hMods.length) hMods = t('heroCardModules.' + pid, null, 'catalog') || [];
         var loop = hMods.concat(hMods);
         heroList.textContent = '';
+        heroList.style.setProperty('--ticker-duration', Math.max(18, Math.round(hMods.length * 1.15)) + 's');
         loop.forEach(function (modName, mIdx) {
           var row = el('div', 'hero-module-row' + (mIdx >= hMods.length ? ' hero-module-row--dup' : ''));
           var dot = el('span', 'hero-module-dot');

@@ -128,7 +128,9 @@ h3,
   font-family: "Playfair Display", "Poppins", serif;
   font-weight: var(--fw-semibold);
   font-variant-ligatures: none;
-  font-feature-settings: "liga" 0, "clig" 0;
+  font-feature-settings:
+    "liga" 0,
+    "clig" 0;
 }
 
 html[lang="hi"] h1,
@@ -309,7 +311,7 @@ html[lang="hi"] .heading {
   gap: var(--space-2-2);
   padding: var(--space-3-3) var(--space-6-2);
   border-radius: 9999px;
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-base);
   font-weight: var(--fw-semibold);
   line-height: 1.25;
   background-color: var(--surface-card);
@@ -352,8 +354,16 @@ html[lang="hi"] .heading {
 /* 7. Atmospheric Section Washes */
 .section-wash-lavender {
   background-image:
-    radial-gradient(ellipse 48% 55% at 88% 20%, rgba(220, 38, 38, 0.06), transparent 70%),
-    radial-gradient(ellipse 42% 50% at 12% 85%, rgba(17, 18, 20, 0.045), transparent 70%);
+    radial-gradient(
+      ellipse 48% 55% at 88% 20%,
+      rgba(220, 38, 38, 0.06),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 42% 50% at 12% 85%,
+      rgba(17, 18, 20, 0.045),
+      transparent 70%
+    );
 }
 
 /* 8. Scroll & Entrance Animations live cleanly in assets/css/animation.css */

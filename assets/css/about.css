@@ -123,7 +123,7 @@
 .sfa-about-statement {
   font-size: var(--fs-2xl);
   line-height: 1.38;
-  letter-spacing: -0.015em;
+  letter-spacing: 0;
   margin-bottom: var(--space-4);
 }
 
@@ -340,7 +340,7 @@
 }
 
 .sfa-journey-desc {
-  font-size: var(--fs-card-sm);
+  font-size: var(--fs-md);
   line-height: 1.62;
   color: var(--ink-secondary);
 }
@@ -443,10 +443,9 @@
 
 .sfa-cta-quote-mark {
   font-family: "Playfair Display", serif;
-  font-size: 2.5rem;
+  font-size: 3rem;
   line-height: 0.8;
   color: var(--crimson-tint);
-  margin-bottom: var(--space-3);
 }
 
 .sfa-cta-quote-text {
@@ -459,14 +458,14 @@
 .sfa-cta-quote-author {
   padding-top: var(--space-4);
   border-top: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-base);
   font-weight: var(--fw-semibold);
   color: var(--white);
 }
 
 .sfa-cta-quote-role {
   font-family: "JetBrains Mono", monospace;
-  font-size: var(--fs-2xs-plus);
+  font-size: var(--fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--slate-400);
