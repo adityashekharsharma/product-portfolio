@@ -531,11 +531,6 @@
     width: 1.85rem;
     height: 1.85rem;
   }
-
-  .sfa-menu-trigger-btn {
-    height: 2.2rem;
-    padding: 0 var(--space-2-5);
-  }
 }
 
 /* Prominent ≡ MENU Button (Webrix Option A) */
@@ -561,6 +556,20 @@
     border-color 0.22s ease,
     transform 0.2s ease,
     box-shadow 0.22s ease;
+}
+
+@media (max-width: 639px) {
+  .sfa-menu-trigger-btn {
+    height: 2.2rem;
+    padding: 0 var(--space-2-6);
+  }
+}
+
+@media (max-width: 479px) {
+  .sfa-menu-trigger-btn {
+    width: 2.2rem;
+    padding: 0;
+  }
 }
 
 @media (min-width: 640px) {

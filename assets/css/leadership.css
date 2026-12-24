@@ -116,3 +116,179 @@
   padding-top: var(--space-4);
   border-top: 1px solid var(--border);
 }
+
+/* 11b. Management Editorial Showcase (management.html) */
+.sfa-mgmt-section {
+  background-color: var(--white);
+}
+
+[data-theme="dark"] .sfa-mgmt-section {
+  background-color: var(--bg);
+}
+
+.sfa-mgmt-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.sfa-mgmt-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.sfa-mgmt-row + .sfa-mgmt-row {
+  margin-top: var(--space-12);
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 900px) {
+  .sfa-mgmt-row {
+    grid-template-columns: minmax(0, 26.5rem) minmax(0, 1fr);
+    gap: var(--space-14);
+  }
+
+  .sfa-mgmt-row + .sfa-mgmt-row {
+    margin-top: var(--space-16);
+    padding-top: var(--space-16);
+  }
+
+  .sfa-mgmt-row--reverse {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26.5rem);
+  }
+
+  .sfa-mgmt-row--reverse .sfa-mgmt-media {
+    order: 2;
+  }
+}
+
+.sfa-mgmt-media {
+  position: relative;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border);
+  box-shadow: 0 22px 46px -26px rgba(17, 18, 20, 0.18);
+}
+
+.sfa-mgmt-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.sfa-mgmt-role-pill {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.9rem;
+  border-radius: 0.55rem;
+  background-color: var(--accent);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 24px -8px rgba(201, 52, 56, 0.55);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.02em;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.45s ease 0.35s,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+}
+
+html.anim-ready .img_reveal:not(.is-visible) .sfa-mgmt-role-pill {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+}
+
+[data-theme="dark"] .sfa-mgmt-role-pill {
+  background-color: var(--accent);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.sfa-mgmt-content {
+  min-width: 0;
+}
+
+.sfa-mgmt-name {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-weight: var(--fw-semibold);
+  color: var(--ink);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-3-5);
+}
+
+.sfa-mgmt-bio {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+}
+
+.sfa-mgmt-divider {
+  height: 1px;
+  background-color: var(--border);
+  margin: var(--space-6) 0;
+}
+
+.sfa-mgmt-exp-heading {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  color: var(--ink);
+  margin-bottom: var(--space-4);
+}
+
+.sfa-mgmt-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sfa-mgmt-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: var(--fs-md);
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+
+.sfa-mgmt-check-list i {
+  color: var(--accent);
+  font-size: 1rem;
+  margin-top: 0.22rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 639px) {
+  .sfa-mgmt-row {
+    gap: var(--space-6);
+  }
+
+  .sfa-mgmt-row + .sfa-mgmt-row {
+    margin-top: var(--space-10);
+    padding-top: var(--space-10);
+  }
+
+  .sfa-mgmt-role-pill {
+    bottom: 0.75rem;
+    left: 0.75rem;
+    padding: 0.35rem 0.75rem;
+  }
+
+  .sfa-mgmt-divider {
+    margin: var(--space-5) 0;
+  }
+}

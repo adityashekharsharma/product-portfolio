@@ -380,7 +380,7 @@
 
     var targets = Array.prototype.slice.call(
       document.querySelectorAll(
-        '.reveal-up, .anim-slide-left, .anim-slide-right, .anim-rule-draw, .anim-stagger-item, .anim-mosaic-tile'
+        '.reveal-up, .anim-slide-left, .anim-slide-right, .anim-rule-draw, .anim-stagger-item, .anim-mosaic-tile, .img_reveal, .anim-text-rise'
       )
     );
     if (!targets.length && !reasonsCtrl) return;

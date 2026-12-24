@@ -11,11 +11,11 @@
   <link rel="icon" type="image/png" href="./assets/images/sfa/favicon.png" />
   <link rel="stylesheet" href="./assets/css/product-fonts.css" />
   <link rel="stylesheet" href="./assets/css/fontawesome.min.css" />
-  <link rel="stylesheet" href="./assets/css/index.css?v=28" />
-  <link rel="stylesheet" href="./assets/css/product-base.css?v=23" />
-  <link rel="stylesheet" href="./assets/css/header.css?v=25" />
+  <link rel="stylesheet" href="./assets/css/index.css?v=33" />
+  <link rel="stylesheet" href="./assets/css/product-base.css?v=25" />
+  <link rel="stylesheet" href="./assets/css/header.css?v=26" />
   <link rel="stylesheet" href="./assets/css/footer.css?v=24" />
-  <link rel="stylesheet" href="./assets/css/product-sections.css?v=28" />
+  <link rel="stylesheet" href="./assets/css/product-sections.css?v=50" />
   <link rel="stylesheet" href="./assets/css/animation.css?v=57" />
 </head>
 <body data-products-page="true">
@@ -916,7 +916,7 @@
             </div>
 
             <div class="pcard-actions">
-              <a href="#contact" data-request-demo-product="school-erp" class="pcard-btn-primary">
+              <a href="./contact.html?product=school-erp" data-request-demo-product="school-erp" class="pcard-btn-primary">
                 <span data-i18n="productCard.requestDemo">Request Demo</span>
                 <i class="fa-solid fa-calendar-check pcard-btn-icon" aria-hidden="true"></i>
               </a>
@@ -1019,7 +1019,7 @@
             </div>
 
             <div class="pcard-actions">
-              <a href="#contact" data-request-demo-product="iums" class="pcard-btn-primary">
+              <a href="./contact.html?product=iums" data-request-demo-product="iums" class="pcard-btn-primary">
                 <span data-i18n="productCard.requestDemo">Request Demo</span>
                 <i class="fa-solid fa-calendar-check pcard-btn-icon" aria-hidden="true"></i>
               </a>
@@ -1031,7 +1031,7 @@
           </div>
 
           <div class="pcard-media-col">
-              <div class="pcard-native-wrap">
+              <div class="pcard-native-wrap pcard-native-wrap--has-mobile">
                 <video
                   muted
                   loop
@@ -1040,11 +1040,31 @@
                   preload="none"
                   poster="./assets/videos/iums-poster.jpg"
                   aria-label="University Management walkthrough video"
-                  class="pcard-video-native"
+                  class="pcard-video-native pcard-video-variant--desktop"
                 >
                   <source src="./assets/videos/iums-demo.mp4" type="video/mp4" />
                 </video>
-                
+                <button
+                  type="button"
+                  data-open-lightbox="iums"
+                  aria-label="Watch video in larger view"
+                  data-i18n-aria="productCard.watchFullView"
+                  class="pcard-mobile-preview"
+                >
+                  <img src="./assets/images/iums-mobile-img.jpg" alt="Integrated University Management System (IUMS) login and campus feature preview" loading="lazy" decoding="async" class="pcard-mobile-preview-img" />
+                  <span class="pcard-mobile-preview-scrim" aria-hidden="true"></span>
+                  <span class="pcard-mobile-preview-center">
+                    <span class="pcard-play-stage" aria-hidden="true">
+                      <span class="pcard-play-ripple"></span>
+                      <span class="pcard-play-ripple pcard-play-ripple--delay"></span>
+                      <span class="pcard-mobile-play-btn"><i class="fa-solid fa-play"></i></span>
+                    </span>
+                    <span class="pcard-mobile-preview-pill">
+                      <i class="fa-solid fa-video" aria-hidden="true"></i>
+                      <span data-i18n="productCard.watchDemo">Watch Demo</span>
+                    </span>
+                  </span>
+                </button>
                 <button
                   type="button"
                   data-open-lightbox="iums"
@@ -1122,7 +1142,7 @@
             </div>
 
             <div class="pcard-actions">
-              <a href="#contact" data-request-demo-product="finance" class="pcard-btn-primary">
+              <a href="./contact.html?product=finance" data-request-demo-product="finance" class="pcard-btn-primary">
                 <span data-i18n="productCard.requestDemo">Request Demo</span>
                 <i class="fa-solid fa-calendar-check pcard-btn-icon" aria-hidden="true"></i>
               </a>
@@ -1245,7 +1265,7 @@
             </div>
 
             <div class="pcard-actions">
-              <a href="#contact" data-request-demo-product="hr-bridge" class="pcard-btn-primary">
+              <a href="./contact.html?product=hr-bridge" data-request-demo-product="hr-bridge" class="pcard-btn-primary">
                 <span data-i18n="productCard.requestDemo">Request Demo</span>
                 <i class="fa-solid fa-calendar-check pcard-btn-icon" aria-hidden="true"></i>
               </a>
@@ -1360,8 +1380,8 @@
             <span class="testimonials-badge-dot" aria-hidden="true"></span>
             <span data-i18n="about.testimonialsBadge">What Clients Say</span>
           </span>
-          <h2 class="heading about-testimonials-heading" data-i18n="about.testimonialsTitle">Built for teams that can't afford downtime.</h2>
-          <p class="subheading about-testimonials-subtitle" data-i18n="about.testimonialsSubtitle">Schools, universities, finance teams, and HR departments use SFA to get daily work done without chasing multiple vendors.</p>
+          <h2 class="heading about-testimonials-heading" data-i18n="about.testimonialsTitle">Less Paperwork. Faster Approvals.</h2>
+          <p class="subheading about-testimonials-subtitle" data-i18n="about.testimonialsSubtitle">Hear directly from businesses, campuses, and accounting teams running their daily operations on SFA software.</p>
           <a href="#contact" class="btn-primary-pill testimonials-cta-btn">
             <span data-i18n="about.testimonialsCta">Talk to Our Team</span>
             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
@@ -1466,163 +1486,55 @@
     </div>
   </div>
 </section>
-        <section id="contact" class="contact-section contact-section-wash">
-  <div class="contact-grid">
-    <div class="contact-left reveal-up">
-      <span class="mono-badge contact-badge">
-        <span class="contact-badge-dot" aria-hidden="true"></span>
-        <span data-i18n="contact.badge">Get Started</span>
-      </span>
-      <h2 class="heading contact-heading">
-        <span class="split-heading">
-          <span class="split-heading-line" data-i18n="contact.titleLine1">Ready to see it in</span>
-          <span class="split-heading-line" data-i18n="contact.titleLine2">action?</span>
+        <section id="contact" class="contact-section">
+  <div class="products-cta-container">
+    <div class="products-cta-panel reveal-up">
+      <div class="products-cta-left">
+        <span class="mono-badge sfa-badge sfa-badge--dark">
+          <span class="sfa-badge-dot" aria-hidden="true"></span>
+          <span data-i18n="contact.badge">Get Started</span>
         </span>
-      </h2>
-      <p class="subheading contact-subtitle" data-i18n="contact.subtitle">Tell us which product you're looking at, and our team will walk you through a live setup.</p>
-      <div class="contact-dot-grid" aria-hidden="true"></div>
-    </div>
+        <h2 class="heading heading--light products-cta-heading">
+          <span class="split-heading">
+            <span class="split-heading-line" data-i18n="contact.titleLine1">Find the Right Software</span>
+            <span class="split-heading-line products-cta-accent" data-i18n="contact.titleLine2">for Your Organization.</span>
+          </span>
+        </h2>
+      </div>
 
-    <div class="contact-right reveal-up">
-      <form id="contact-form" class="card-box contact-form">
-        <div class="contact-form-row">
-          <input
-            id="contact-name"
-            name="name"
-            type="text"
-            autocomplete="name"
-            required
-            placeholder="Your Name *"
-            aria-label="Your Name *"
-            data-i18n-placeholder="contact.namePlaceholder"
-            class="contact-input"
-          />
-          <input
-            id="contact-email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            required
-            placeholder="Work Email *"
-            aria-label="Work Email *"
-            data-i18n-placeholder="contact.emailPlaceholder"
-            class="contact-input"
-          />
+      <div class="products-cta-right">
+        <div class="products-cta-desc-row">
+          <span class="products-cta-rule" aria-hidden="true"></span>
+          <p class="subheading subheading--light products-cta-subtitle" data-i18n="contact.subtitle">See how SFA Technologies simplifies operations, cuts manual work, and grows with your team. Connect for a personalized product walkthrough.</p>
         </div>
 
-        <div class="contact-form-row">
-          <input
-            id="contact-organization"
-            name="organization"
-            type="text"
-            autocomplete="organization"
-            required
-            placeholder="Institution Name *"
-            aria-label="Institution Name *"
-            data-i18n-placeholder="contact.orgPlaceholder"
-            class="contact-input"
-          />
-          <div id="contact-select-wrap" class="contact-select-wrap">
-            <button
-              type="button"
-              id="contact-select-btn"
-              aria-haspopup="listbox"
-              aria-expanded="false"
-              aria-label="Select Interest"
-              data-i18n-aria="contact.selectInterest"
-              class="contact-input contact-select-btn"
-            >
-              <span id="contact-select-label" class="contact-select-label">Select Interest</span>
-              <i class="fa-solid fa-chevron-down contact-select-chevron" aria-hidden="true"></i>
-            </button>
-            <div id="contact-select-menu" role="listbox" aria-label="Select Interest" class="contact-select-menu">
-              <button
-                type="button"
-                role="option"
-                aria-selected="true"
-                data-interest-val=""
-                data-interest-label="Select Interest"
-                data-selected="true"
-                class="contact-dropdown-option"
-              >
-                <span>Select Interest</span>
-                <i class="fa-solid fa-check contact-opt-check is-hidden" aria-hidden="true"></i>
-              </button>
-              <button
-                type="button"
-                role="option"
-                aria-selected="false"
-                data-interest-val="Full Suite"
-                data-interest-label="Full Enterprise Suite"
-                data-selected="false"
-                class="contact-dropdown-option"
-              >
-                <span>Full Enterprise Suite</span>
-                <i class="fa-solid fa-check contact-opt-check is-hidden" aria-hidden="true"></i>
-              </button>
-              <button
-                type="button"
-                role="option"
-                aria-selected="false"
-                data-interest-val="School Education Management System"
-                data-interest-label="School Education Management System"
-                data-selected="false"
-                class="contact-dropdown-option"
-              >
-                <span>School Education Management System</span>
-                <i class="fa-solid fa-check contact-opt-check is-hidden" aria-hidden="true"></i>
-              </button>
-              <button
-                type="button"
-                role="option"
-                aria-selected="false"
-                data-interest-val="Integrated University Management System (IUMS)"
-                data-interest-label="Integrated University Management System (IUMS)"
-                data-selected="false"
-                class="contact-dropdown-option"
-              >
-                <span>Integrated University Management System (IUMS)</span>
-                <i class="fa-solid fa-check contact-opt-check is-hidden" aria-hidden="true"></i>
-              </button>
-              <button
-                type="button"
-                role="option"
-                aria-selected="false"
-                data-interest-val="Budget &amp; Finance Management System"
-                data-interest-label="Budget &amp; Finance Management System"
-                data-selected="false"
-                class="contact-dropdown-option"
-              >
-                <span>Budget &amp; Finance Management System</span>
-                <i class="fa-solid fa-check contact-opt-check is-hidden" aria-hidden="true"></i>
-              </button>
-              <button
-                type="button"
-                role="option"
-                aria-selected="false"
-                data-interest-val="HR Bridge (HR &amp; Payroll Management)"
-                data-interest-label="HR Bridge (HR &amp; Payroll Management)"
-                data-selected="false"
-                class="contact-dropdown-option"
-              >
-                <span>HR Bridge (HR &amp; Payroll Management)</span>
-                <i class="fa-solid fa-check contact-opt-check is-hidden" aria-hidden="true"></i>
-              </button>
-            </div>
+        <div class="products-cta-bottom-row">
+          <div class="products-cta-actions">
+            <a href="./contact.html" class="sfa-btn-crimson">
+              <span data-i18n="contact.cta">Start a Conversation</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="./services.html" class="sfa-btn-outline-light" data-i18n="contact.secondaryCta">Explore Services</a>
           </div>
-        </div>
 
-        <div class="contact-submit-wrap">
-          <div id="contact-success-pill" class="contact-success-pill is-hidden">
-            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-            <span data-i18n="contact.success">Demo request received! Our team will reach out shortly.</span>
-          </div>
-          <button type="submit" id="contact-submit-btn" class="btn-primary-pill contact-submit-btn">
-            <span data-i18n="contact.submit">Request Demo</span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </button>
+          <a href="./contact.html" class="products-cta-stamp" aria-label="Book a demo or start a conversation">
+            <svg class="products-cta-stamp-ring" viewBox="0 0 140 140" aria-hidden="true">
+              <defs>
+                <path id="sfa-cta-stamp-circle" d="M 70, 70 m -47, 0 a 47,47 0 1,1 94,0 a 47,47 0 1,1 -94,0" />
+              </defs>
+              <text class="products-cta-stamp-text">
+                <textPath href="#sfa-cta-stamp-circle">BOOK A DEMO <tspan class="products-cta-stamp-dot">&bull;</tspan> START A PROJECT <tspan class="products-cta-stamp-dot">&bull;</tspan></textPath>
+              </text>
+            </svg>
+            <span class="products-cta-stamp-core" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17L17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </span>
+          </a>
         </div>
-      </form>
+      </div>
     </div>
   </div>
 </section>
@@ -1731,8 +1643,8 @@
 </div>
   </div>
   <script src="./assets/js/animation.js?v=55" defer></script>
-  <script src="./assets/js/product-i18n-data.js?v=32" defer></script>
-  <script src="./assets/js/product-main.js?v=24" defer></script>
-  <script src="./assets/js/sfa-main.js?v=64" defer></script>
+  <script src="./assets/js/product-i18n-data.js?v=39" defer></script>
+  <script src="./assets/js/product-main.js?v=27" defer></script>
+  <script src="./assets/js/sfa-main.js?v=66" defer></script>
 </body>
 </html>

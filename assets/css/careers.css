@@ -66,7 +66,7 @@
 
 .sfa-job-count {
   font-family: "JetBrains Mono", monospace;
-  font-size: var(--fs-13);
+  font-size: var(--fs-base);
   font-weight: var(--fw-semibold);
   color: var(--ink-muted);
 }
@@ -100,12 +100,39 @@
   padding-top: var(--space-5);
 }
 
+@media (max-width: 639px) {
+  .sfa-job-trigger {
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .sfa-job-left {
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .sfa-job-meta {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sfa-job-arrow {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: var(--fs-xs);
+  }
+
+  .sfa-job-body {
+    padding: var(--space-4);
+  }
+}
+
 .sfa-job-card.is-open .sfa-job-body {
   display: block;
 }
 
 .sfa-job-desc {
-  font-size: var(--fs-base);
+  font-size: var(--fs-md);
   line-height: 1.65;
   color: var(--ink-secondary);
   margin-bottom: var(--space-4);
@@ -124,25 +151,38 @@
 }
 
 .sfa-culture-card {
-  padding: var(--space-7);
+  padding: var(--space-4);
   border-radius: 1.35rem;
   background-color: var(--surface-card);
   border: 1px solid var(--border);
   display: flex;
   align-items: flex-start;
-  gap: var(--space-5);
+  gap: var(--space-3-5);
 }
 
 .sfa-culture-icon {
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 0.95rem;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 0.85rem;
   background-color: var(--accent-soft);
   color: var(--accent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--fs-title);
+  font-size: var(--fs-xl);
   flex-shrink: 0;
 }
 
+@media (min-width: 640px) {
+  .sfa-culture-card {
+    padding: var(--space-7);
+    gap: var(--space-5);
+  }
+
+  .sfa-culture-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 0.95rem;
+    font-size: var(--fs-title);
+  }
+}

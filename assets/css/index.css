@@ -289,8 +289,6 @@
 }
 
 /* =========================================================
-
-/* =========================================================
    COMMON SFA LAYOUT, INNER HERO, MODALS, FORMS & SHARED UI
    ========================================================= */
 
@@ -386,10 +384,6 @@
   margin-right: auto;
 }
 
-.sfa-container--wide {
-  max-width: 90rem;
-}
-
 .mono-badge.sfa-badge,
 .sfa-badge {
   align-self: flex-start;
@@ -418,8 +412,15 @@
 .sfa-section-header {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  margin-bottom: var(--space-11);
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+@media (min-width: 640px) {
+  .sfa-section-header {
+    gap: var(--space-4);
+    margin-bottom: var(--space-11);
+  }
 }
 
 @media (min-width: 1024px) {
@@ -510,16 +511,6 @@
   transform: translateY(0);
 }
 
-[data-sfa-site="true"] .btn-secondary-pill:hover {
-  border-color: rgba(220, 38, 38, 0.45);
-  color: var(--accent-bright);
-}
-
-[data-theme="dark"][data-sfa-site="true"] .btn-secondary-pill:hover {
-  color: var(--crimson-soft-ink);
-  border-color: rgba(248, 113, 113, 0.45);
-}
-
 /* Shared Pillar Title & Metadata Label */
 .sfa-pillar-title {
   font-size: var(--fs-lg);
@@ -529,15 +520,14 @@
 }
 .sfa-hq-label {
   font-family: "JetBrains Mono", monospace;
-  font-size: var(--fs-caption);
+  font-size: var(--fs-sm);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--slate-400);
   margin-bottom: 0.2rem;
 }
 
-/* Shared Split & Story Blocks */
-/* 6. Home: About SFA & 6 Core Services Directory Split */
+/* 6. Shared Story Cards & Filter Pills */
 .sfa-about-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -559,30 +549,21 @@
 }
 
 .sfa-story-card {
-  padding: var(--space-7);
+  padding: var(--space-4);
   border-radius: 1.35rem;
   background-color: var(--surface-card);
   border: 1px solid var(--border);
   box-shadow: 0 12px 30px -18px rgba(17, 18, 20, 0.12);
 }
 
+@media (min-width: 640px) {
+  .sfa-story-card {
+    padding: var(--space-7);
+  }
+}
+
 .sfa-story-card--accent {
   border-left: 3px solid var(--accent);
-}
-
-.sfa-story-heading {
-  font-size: var(--fs-lg-plus);
-  font-weight: var(--fw-bold);
-  color: var(--ink);
-  margin-bottom: var(--space-2-6);
-  display: flex;
-  align-items: center;
-  gap: var(--space-2-4);
-}
-
-.sfa-story-heading i {
-  color: var(--accent);
-  font-size: var(--fs-md);
 }
 
 .sfa-story-text {
@@ -911,7 +892,65 @@
   cursor: pointer;
 }
 
-/* Shared Form Stack, Inputs & Select Controls */
+/* Shared Inquiry Form Card & Controls (form.html, contact.html, products.html) */
+.sfa-form-card {
+  padding: var(--space-5) var(--space-4);
+  border-radius: 1.35rem;
+  background-color: var(--surface-card);
+  border: 1px solid rgba(17, 18, 20, 0.11);
+  box-shadow:
+    0 24px 48px -24px rgba(17, 18, 20, 0.16),
+    0 4px 12px -4px rgba(17, 18, 20, 0.05);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+[data-theme="dark"] .sfa-form-card {
+  border-color: var(--border);
+}
+
+.sfa-form-head {
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.sfa-form-title {
+  font-size: clamp(1.2rem, 5.6vw, 1.35rem);
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: var(--space-2-4);
+}
+
+@media (min-width: 640px) {
+  .sfa-form-card {
+    padding: var(--space-8);
+  }
+
+  .sfa-form-head {
+    padding-bottom: var(--space-5);
+    margin-bottom: var(--space-6);
+  }
+
+  .sfa-form-title {
+    font-size: var(--fs-2xl);
+  }
+}
+
+.sfa-form-rule {
+  width: 2.25rem;
+  height: 2px;
+  background-color: var(--accent-bright);
+}
+
+.sfa-form-msg-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 .sfa-form-stack {
   display: flex;
   flex-direction: column;

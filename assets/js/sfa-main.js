@@ -84,13 +84,15 @@
       "Let's talk about": 'आइए बात करें',
       'your project': 'आपके प्रोजेक्ट पर',
       'Tell us about your requirements across ERP, System Integration, Cloud, Blockchain or Enterprise Products.': 'ERP, सिस्टम इंटीग्रेशन, क्लाउड, ब्लॉकचेन या एंटरप्राइज़ प्रोडक्ट्स से जुड़ी अपनी आवश्यकताएं साझा करें।',
+      'We’ve been waiting for you !': 'हमें आपका इंतज़ार था!',
       'Full Name *': 'पूरा नाम *',
       'Work Email *': 'कार्य ईमेल *',
       'Mobile Number *': 'मोबाइल नंबर *',
-      'Company / Department *': 'कंपनी / विभाग *',
+      'Company / Organization *': 'कंपनी / संगठन *',
       'Service / Product Interest': 'सेवा / प्रोडक्ट चुनें',
       'Project Details *': 'प्रोजेक्ट विवरण *',
       'Submit Inquiry': 'पूछताछ भेजें',
+      'Thank you! Your inquiry has been received. Our team will connect with you shortly.': 'धन्यवाद! आपकी पूछताछ प्राप्त हो गई है। हमारी टीम शीघ्र ही आपसे संपर्क करेगी।',
       'Phone': 'फ़ोन',
       'Email': 'ईमेल',
       'Corporate Office': 'कॉर्पोरेट कार्यालय'
@@ -168,13 +170,15 @@
       "Let's talk about": 'Sprechen wir über',
       'your project': 'Ihr Projekt',
       'Tell us about your requirements across ERP, System Integration, Cloud, Blockchain or Enterprise Products.': 'Teilen Sie uns Ihre Anforderungen in den Bereichen ERP, Systemintegration, Cloud, Blockchain oder Enterprise-Produkte mit.',
+      'We’ve been waiting for you !': 'Wir freuen uns auf Ihre Anfrage!',
       'Full Name *': 'Vollständiger Name *',
       'Work Email *': 'Geschäftliche E-Mail *',
       'Mobile Number *': 'Mobilnummer *',
-      'Company / Department *': 'Unternehmen / Abteilung *',
+      'Company / Organization *': 'Unternehmen / Organisation *',
       'Service / Product Interest': 'Gewünschter Bereich',
       'Project Details *': 'Projektdetails *',
       'Submit Inquiry': 'Anfrage senden',
+      'Thank you! Your inquiry has been received. Our team will connect with you shortly.': 'Vielen Dank! Ihre Anfrage ist eingegangen. Unser Team meldet sich in Kürze bei Ihnen.',
       'Phone': 'Telefon',
       'Email': 'E-Mail',
       'Corporate Office': 'Unternehmenssitz'
@@ -836,6 +840,7 @@
 
       shell.appendChild(trigger);
       shell.appendChild(menu);
+      shell._sfaSyncSelection = syncSelection;
       syncSelection();
     });
 
@@ -854,11 +859,318 @@
     });
   }
 
-  /* ── Shared Project Inquiry Form (About & Contact) ──────── */
+  /* ── Shared Reusable Inquiry Form (form.html / contact.html / products.html) ── */
+  var SFA_INQUIRY_OPTIONS = [
+    { val: 'General Inquiry', label: 'Select Service or Product' },
+    { val: 'All 4 Core Products', label: 'All 4 Core Products' },
+    { val: 'School Education Management System', label: 'School Education Management System' },
+    { val: 'Integrated University Management System (IUMS)', label: 'Integrated University Management System (IUMS)' },
+    { val: 'Budget & Finance Management System', label: 'Budget & Finance Management System' },
+    { val: 'HR Bridge (HR & Payroll Management)', label: 'HR Bridge (HR & Payroll Management)' },
+    { val: 'System Integration', label: 'System Integration (Turnkey / PPP / BOOT)' },
+    { val: 'Custom ERP Solutions', label: 'Custom ERP Solutions' },
+    { val: 'Block Chain Solutions', label: 'Block Chain Solutions' },
+    { val: 'Cloud Solutions', label: 'Cloud Solutions (SaaS / PaaS / IaaS / Hybrid)' },
+    { val: 'Web & Mobile App Development', label: 'Web & Mobile App Development' },
+    { val: 'Business Intelligence', label: 'Business Intelligence & AI Analytics' }
+  ];
+
+  var SFA_INQUIRY_LOCALE = {
+    en: {
+      title: 'We\u2019ve been waiting for you !',
+      nameLabel: 'Full Name *',
+      namePh: 'Your Name',
+      emailLabel: 'Work Email *',
+      emailPh: 'name@organization.com',
+      mobileLabel: 'Mobile Number *',
+      mobilePh: '+91 98XXXXXXXX',
+      companyLabel: 'Company / Organization *',
+      companyPh: 'Ex: SFA Technologies Pvt. Ltd.',
+      serviceLabel: 'Service / Product Interest',
+      defaultOption: 'Select Service or Product',
+      allProductsOption: 'All 4 Core Products',
+      detailsLabel: 'Project Details *',
+      detailsPh: 'Share your project scope, timelines, or demo request...',
+      statusText: 'Thank you! Your inquiry has been received. Our team will connect with you shortly.',
+      submitText: 'Submit Inquiry'
+    },
+    hi: {
+      title: 'हमें आपका इंतज़ार था!',
+      nameLabel: 'पूरा नाम *',
+      namePh: 'आपका नाम',
+      emailLabel: 'कार्य ईमेल *',
+      emailPh: 'name@organization.com',
+      mobileLabel: 'मोबाइल नंबर *',
+      mobilePh: '+91 98XXXXXXXX',
+      companyLabel: 'कंपनी / संगठन *',
+      companyPh: 'उदाहरण: SFA टेक्नोलॉजीज़ प्रा. लि.',
+      serviceLabel: 'सेवा / प्रोडक्ट चुनें',
+      defaultOption: 'सेवा या प्रोडक्ट चुनें',
+      allProductsOption: 'सभी 4 मुख्य प्रोडक्ट्स',
+      detailsLabel: 'प्रोजेक्ट विवरण *',
+      detailsPh: 'अपनी प्रोजेक्ट आवश्यकताएं, समय-सीमा या डेमो अनुरोध साझा करें...',
+      statusText: 'धन्यवाद! आपकी पूछताछ प्राप्त हो गई है। हमारी टीम शीघ्र ही आपसे संपर्क करेगी।',
+      submitText: 'पूछताछ भेजें'
+    },
+    de: {
+      title: 'Wir freuen uns auf Ihre Anfrage!',
+      nameLabel: 'Vollständiger Name *',
+      namePh: 'Ihr Name',
+      emailLabel: 'Geschäftliche E-Mail *',
+      emailPh: 'name@organization.com',
+      mobileLabel: 'Mobilnummer *',
+      mobilePh: '+91 98XXXXXXXX',
+      companyLabel: 'Unternehmen / Organisation *',
+      companyPh: 'z. B. SFA Technologies Pvt. Ltd.',
+      serviceLabel: 'Gewünschter Bereich',
+      defaultOption: 'Leistung oder Produkt wählen',
+      allProductsOption: 'Alle 4 Kernprodukte',
+      detailsLabel: 'Projektdetails *',
+      detailsPh: 'Teilen Sie uns Projektumfang, Zeitplan oder Demo-Wunsch mit...',
+      statusText: 'Vielen Dank! Ihre Anfrage ist eingegangen. Unser Team meldet sich in Kürze bei Ihnen.',
+      submitText: 'Anfrage senden'
+    }
+  };
+
+  function makeFormField(labelText, id, name, type, autocomplete, placeholder, required) {
+    var wrap = document.createElement('div');
+    var lbl = document.createElement('label');
+    lbl.className = 'sfa-field-label';
+    lbl.setAttribute('for', id);
+    lbl.textContent = labelText;
+
+    var input = document.createElement('input');
+    input.id = id;
+    input.name = name;
+    input.type = type;
+    if (autocomplete) input.setAttribute('autocomplete', autocomplete);
+    if (required) input.required = true;
+    input.placeholder = placeholder;
+    input.className = 'sfa-input';
+
+    wrap.appendChild(lbl);
+    wrap.appendChild(input);
+    return wrap;
+  }
+
+  function renderSharedInquiryForm() {
+    var hosts = document.querySelectorAll('[data-sfa-inquiry-form]');
+    if (!hosts.length) return;
+
+    hosts.forEach(function (host, hostIdx) {
+      if (host.getAttribute('data-form-mounted') === '1') return;
+      host.setAttribute('data-form-mounted', '1');
+      var suffix = hostIdx === 0 ? '' : '-' + (hostIdx + 1);
+
+      var card = document.createElement('div');
+      card.className = 'sfa-form-card';
+
+      var head = document.createElement('div');
+      head.className = 'sfa-form-head';
+      var headInner = document.createElement('div');
+      var title = document.createElement('h3');
+      title.className = 'sfa-form-title font-editorial';
+      title.textContent = SFA_INQUIRY_LOCALE.en.title;
+      var rule = document.createElement('div');
+      rule.className = 'sfa-form-rule';
+      rule.setAttribute('aria-hidden', 'true');
+      headInner.appendChild(title);
+      headInner.appendChild(rule);
+      head.appendChild(headInner);
+
+      var form = document.createElement('form');
+      form.id = 'sfa-inquiry-form' + suffix;
+      form.className = 'sfa-form-stack';
+
+      var row1 = document.createElement('div');
+      row1.className = 'sfa-form-row-2';
+      row1.appendChild(makeFormField(SFA_INQUIRY_LOCALE.en.nameLabel, 'inq-name' + suffix, 'name', 'text', 'name', SFA_INQUIRY_LOCALE.en.namePh, true));
+      row1.appendChild(makeFormField(SFA_INQUIRY_LOCALE.en.emailLabel, 'inq-email' + suffix, 'email', 'email', 'email', SFA_INQUIRY_LOCALE.en.emailPh, true));
+
+      var row2 = document.createElement('div');
+      row2.className = 'sfa-form-row-2';
+      row2.appendChild(makeFormField(SFA_INQUIRY_LOCALE.en.mobileLabel, 'inq-mobile' + suffix, 'mobile', 'tel', 'tel', SFA_INQUIRY_LOCALE.en.mobilePh, true));
+      row2.appendChild(makeFormField(SFA_INQUIRY_LOCALE.en.companyLabel, 'inq-company' + suffix, 'company', 'text', 'organization', SFA_INQUIRY_LOCALE.en.companyPh, true));
+
+      var serviceGroup = document.createElement('div');
+      var serviceLbl = document.createElement('label');
+      serviceLbl.className = 'sfa-field-label';
+      serviceLbl.setAttribute('for', 'inq-service' + suffix);
+      serviceLbl.textContent = SFA_INQUIRY_LOCALE.en.serviceLabel;
+      var shell = document.createElement('div');
+      shell.className = 'sfa-select-shell';
+      var select = document.createElement('select');
+      select.id = 'inq-service' + suffix;
+      select.name = 'service';
+      select.className = 'sfa-input sfa-select';
+      SFA_INQUIRY_OPTIONS.forEach(function (opt) {
+        var o = document.createElement('option');
+        o.value = opt.val;
+        o.textContent = opt.label;
+        select.appendChild(o);
+      });
+      var arrow = document.createElement('i');
+      arrow.className = 'fa-solid fa-chevron-down sfa-select-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      shell.appendChild(select);
+      shell.appendChild(arrow);
+      serviceGroup.appendChild(serviceLbl);
+      serviceGroup.appendChild(shell);
+
+      var msgGroup = document.createElement('div');
+      msgGroup.className = 'sfa-form-msg-group';
+      var msgLbl = document.createElement('label');
+      msgLbl.className = 'sfa-field-label';
+      msgLbl.setAttribute('for', 'inq-message' + suffix);
+      msgLbl.textContent = SFA_INQUIRY_LOCALE.en.detailsLabel;
+      var msgArea = document.createElement('textarea');
+      msgArea.id = 'inq-message' + suffix;
+      msgArea.name = 'message';
+      msgArea.required = true;
+      msgArea.placeholder = SFA_INQUIRY_LOCALE.en.detailsPh;
+      msgArea.className = 'sfa-input sfa-textarea';
+      msgGroup.appendChild(msgLbl);
+      msgGroup.appendChild(msgArea);
+
+      var statusBox = document.createElement('div');
+      statusBox.id = 'sfa-inquiry-status' + suffix;
+      statusBox.className = 'sfa-form-status is-hidden';
+      var statusIcon = document.createElement('i');
+      statusIcon.className = 'fa-solid fa-circle-check';
+      statusIcon.setAttribute('aria-hidden', 'true');
+      var statusSpan = document.createElement('span');
+      statusSpan.textContent = SFA_INQUIRY_LOCALE.en.statusText;
+      statusBox.appendChild(statusIcon);
+      statusBox.appendChild(statusSpan);
+
+      var submitBtn = document.createElement('button');
+      submitBtn.type = 'submit';
+      submitBtn.className = 'btn-primary-pill';
+      var submitSpan = document.createElement('span');
+      submitSpan.textContent = SFA_INQUIRY_LOCALE.en.submitText;
+      var submitIcon = document.createElement('i');
+      submitIcon.className = 'fa-solid fa-arrow-right';
+      submitIcon.setAttribute('aria-hidden', 'true');
+      submitBtn.appendChild(submitSpan);
+      submitBtn.appendChild(submitIcon);
+
+      form.appendChild(row1);
+      form.appendChild(row2);
+      form.appendChild(serviceGroup);
+      form.appendChild(msgGroup);
+      form.appendChild(statusBox);
+      form.appendChild(submitBtn);
+
+      card.appendChild(head);
+      card.appendChild(form);
+      host.textContent = '';
+      host.appendChild(card);
+    });
+  }
+
+  function syncInquiryFormLocale(langCode) {
+    var code = (langCode === 'hi' || langCode === 'de') ? langCode : 'en';
+    var copy = SFA_INQUIRY_LOCALE[code] || SFA_INQUIRY_LOCALE.en;
+    document.querySelectorAll('[data-sfa-inquiry-form]').forEach(function (host) {
+      var tEl = host.querySelector('.sfa-form-title');
+      if (tEl) tEl.textContent = copy.title;
+
+      var pairs = [
+        ['[name="name"]', copy.nameLabel, copy.namePh],
+        ['[name="email"]', copy.emailLabel, copy.emailPh],
+        ['[name="mobile"]', copy.mobileLabel, copy.mobilePh],
+        ['[name="company"]', copy.companyLabel, copy.companyPh],
+        ['[name="message"]', copy.detailsLabel, copy.detailsPh]
+      ];
+      pairs.forEach(function (p) {
+        var inp = host.querySelector(p[0]);
+        if (!inp) return;
+        inp.placeholder = p[2];
+        var lbl = host.querySelector('label[for="' + inp.id + '"]');
+        if (lbl) lbl.textContent = p[1];
+      });
+
+      var sel = host.querySelector('select[name="service"]');
+      if (sel) {
+        var svcLbl = host.querySelector('label[for="' + sel.id + '"]');
+        if (svcLbl) svcLbl.textContent = copy.serviceLabel;
+        if (sel.options[0]) sel.options[0].textContent = copy.defaultOption;
+        if (sel.options[1]) sel.options[1].textContent = copy.allProductsOption;
+
+        var shell = sel.closest('.sfa-select-shell');
+        if (shell) {
+          var menuBtns = shell.querySelectorAll('.sfa-dropdown-option');
+          if (menuBtns[0]) {
+            var sp0 = menuBtns[0].querySelector('span');
+            if (sp0) sp0.textContent = copy.defaultOption;
+          }
+          if (menuBtns[1]) {
+            var sp1 = menuBtns[1].querySelector('span');
+            if (sp1) sp1.textContent = copy.allProductsOption;
+          }
+          if (typeof shell._sfaSyncSelection === 'function') shell._sfaSyncSelection();
+        }
+      }
+
+      var statusSpan = host.querySelector('.sfa-form-status span');
+      if (statusSpan) statusSpan.textContent = copy.statusText;
+      var submitSpan = host.querySelector('button[type="submit"] span');
+      if (submitSpan) submitSpan.textContent = copy.submitText;
+    });
+  }
+
+  function setSharedInquiryInterest(keyOrValue) {
+    var select = document.getElementById('inq-service');
+    if (!select) return;
+    var map = {
+      'school-erp': 'School Education Management System',
+      'iums': 'Integrated University Management System (IUMS)',
+      'finance': 'Budget & Finance Management System',
+      'hr-bridge': 'HR Bridge (HR & Payroll Management)',
+      'all': 'All 4 Core Products',
+      'Full Suite': 'All 4 Core Products'
+    };
+    var targetVal = map[keyOrValue] || keyOrValue || '';
+    var matchIdx = -1;
+    Array.prototype.forEach.call(select.options, function (opt, i) {
+      if (opt.value === targetVal || opt.textContent === targetVal) matchIdx = i;
+    });
+    if (matchIdx >= 0) {
+      select.selectedIndex = matchIdx;
+      var shell = select.closest('.sfa-select-shell');
+      if (shell && typeof shell._sfaSyncSelection === 'function') shell._sfaSyncSelection();
+    }
+  }
+
+  /* ── Shared Project Inquiry Form (Contact & Products) ──── */
   function initInquiryForm() {
     var form = document.getElementById('sfa-inquiry-form');
     if (!form) return;
     var status = document.getElementById('sfa-inquiry-status');
+
+    // Sync initial locale & observe <html lang="..."> changes across all pages
+    syncInquiryFormLocale(document.documentElement.lang);
+    if (window.MutationObserver) {
+      var langObserver = new MutationObserver(function () {
+        syncInquiryFormLocale(document.documentElement.lang);
+      });
+      langObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    }
+
+    // Support URL ?product=... and "Request Demo" product buttons
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var urlProduct = params.get('product');
+      if (urlProduct) setSharedInquiryInterest(urlProduct);
+    } catch (_) {}
+
+    document.querySelectorAll('[data-request-demo-product]').forEach(function (cta) {
+      cta.addEventListener('click', function () {
+        var pid = cta.getAttribute('data-request-demo-product');
+        if (pid) setSharedInquiryInterest(pid);
+      });
+    });
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (status) status.classList.remove('is-hidden');
@@ -1165,6 +1477,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    renderSharedInquiryForm();
     initSharedChrome();
     initAboutTabs();
     initAboutJourney();

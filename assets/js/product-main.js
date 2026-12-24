@@ -421,6 +421,12 @@
       btn.setAttribute('aria-selected', active ? 'true' : 'false');
     });
 
+    var prevBtn = document.getElementById('trust-prev-btn');
+    var nextBtn = document.getElementById('trust-next-btn');
+    var maxClusterIdx = Math.max(0, tabButtons.length - 1);
+    if (prevBtn) prevBtn.disabled = state.activeCluster <= 0;
+    if (nextBtn) nextBtn.disabled = state.activeCluster >= maxClusterIdx;
+
     var tabsRow = document.getElementById('trust-tabs-row');
     if (tabsRow && tabsRow.scrollWidth > tabsRow.clientWidth + 4 && tabButtons[state.activeCluster]) {
       var activeBtn = tabButtons[state.activeCluster];
@@ -704,6 +710,9 @@
         });
         pillsWrap.appendChild(gBtn);
       });
+      if (typeof drawer._syncArrows === 'function') {
+        window.requestAnimationFrame(drawer._syncArrows);
+      }
     }
 
     var content = drawer.querySelector('.pcard-drawer-grid-mount');
@@ -794,6 +803,7 @@
         mobileVid.classList.toggle('is-hidden', !hasMobile);
         if (hasMobile) {
           mobileVid.className = 'pcard-lightbox-video pcard-video-variant--mobile';
+          mobileVid.poster = vCfg.mobilePoster || '';
           mobileVid.src = vCfg.mobileMp4;
           mobileVid.currentTime = 0;
           mobileVid.play().catch(function () {});
@@ -913,8 +923,16 @@
         var prev = drawer.querySelector('.pcard-scroll-prev');
         var next = drawer.querySelector('.pcard-scroll-next');
         if (pills && prev && next) {
+          var syncDrawerArrows = function () {
+            prev.disabled = pills.scrollLeft <= 2;
+            next.disabled = pills.scrollLeft + pills.clientWidth >= pills.scrollWidth - 2;
+          };
+          drawer._syncArrows = syncDrawerArrows;
           prev.addEventListener('click', function () { pills.scrollBy({ left: -220, behavior: 'smooth' }); });
           next.addEventListener('click', function () { pills.scrollBy({ left: 220, behavior: 'smooth' }); });
+          pills.addEventListener('scroll', syncDrawerArrows, { passive: true });
+          window.addEventListener('resize', syncDrawerArrows, { passive: true });
+          syncDrawerArrows();
         }
       }
     });
@@ -995,88 +1013,6 @@
           if (b) b.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         });
       });
-    });
-  }
-
-  function initContactForm() {
-    var form = document.getElementById('contact-form');
-    if (!form) return;
-
-    var wrap = document.getElementById('contact-select-wrap');
-    var btn = document.getElementById('contact-select-btn');
-    var labelEl = document.getElementById('contact-select-label');
-    var menu = document.getElementById('contact-select-menu');
-    var successPill = document.getElementById('contact-success-pill');
-    var submitBtn = document.getElementById('contact-submit-btn');
-
-    function setInterest(val, text) {
-      state.selectedProductInterest = val;
-      if (labelEl) labelEl.textContent = text;
-      if (btn) btn.classList.toggle('has-value', val !== '');
-      if (menu) {
-        menu.querySelectorAll('[data-interest-val]').forEach(function (opt) {
-          var isSel = opt.getAttribute('data-interest-val') === val;
-          opt.setAttribute('data-selected', isSel ? 'true' : 'false');
-          opt.setAttribute('aria-selected', isSel ? 'true' : 'false');
-          var chk = opt.querySelector('.contact-opt-check');
-          if (chk) chk.classList.toggle('is-hidden', !isSel || val === '');
-        });
-      }
-    }
-
-    var params = new URLSearchParams(window.location.search);
-    var urlProduct = params.get('product');
-    if (urlProduct) setInterest(urlProduct, urlProduct);
-
-    document.querySelectorAll('[data-request-demo-product]').forEach(function (cta) {
-      cta.addEventListener('click', function () {
-        var pid = cta.getAttribute('data-request-demo-product');
-        if (!pid) return;
-        var enProdName = DATA.locales.en.products.items[pid] ? DATA.locales.en.products.items[pid].name : pid;
-        var locProdName = getLocalizedProduct(pid).name;
-        setInterest(enProdName, locProdName);
-      });
-    });
-
-    if (btn && wrap && menu) {
-      btn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var open = wrap.classList.toggle('is-open');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-
-      menu.addEventListener('click', function (e) {
-        var opt = e.target.closest('[data-interest-val]');
-        if (!opt) return;
-        setInterest(opt.getAttribute('data-interest-val') || '', opt.getAttribute('data-interest-label') || opt.textContent.trim());
-        wrap.classList.remove('is-open');
-        btn.setAttribute('aria-expanded', 'false');
-      });
-
-      document.addEventListener('mousedown', function (e) {
-        if (!wrap.contains(e.target)) {
-          wrap.classList.remove('is-open');
-          btn.setAttribute('aria-expanded', 'false');
-        }
-      });
-    }
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var nameInput = document.getElementById('contact-name');
-      var emailInput = document.getElementById('contact-email');
-      var orgInput = document.getElementById('contact-organization');
-      if (!nameInput.value.trim() || !emailInput.value.trim() || !orgInput.value.trim()) return;
-
-      if (submitBtn) submitBtn.classList.add('is-hidden');
-      if (successPill) successPill.classList.remove('is-hidden');
-      form.reset();
-      setInterest('', t('contact.selectInterest'));
-
-      window.setTimeout(function () {
-        if (successPill) successPill.classList.add('is-hidden');
-        if (submitBtn) submitBtn.classList.remove('is-hidden');
-      }, 5000);
     });
   }
 
@@ -1220,29 +1156,6 @@
       renderDrawerForProduct(pid);
     });
 
-    // Contact Select Dropdown Options
-    var selectMenu = document.getElementById('contact-select-menu');
-    var selectBtnLabel = document.getElementById('contact-select-label');
-    if (selectMenu) {
-      var opts = [
-        { val: '', label: t('contact.selectInterest') },
-        { val: 'Full Suite', label: t('contact.fullSuite') },
-        { val: 'School Education Management System', label: getLocalizedProduct('school-erp').name },
-        { val: 'Integrated University Management System (IUMS)', label: getLocalizedProduct('iums').name },
-        { val: 'Budget & Finance Management System', label: getLocalizedProduct('finance').name },
-        { val: 'HR Bridge (HR & Payroll Management)', label: getLocalizedProduct('hr-bridge').name }
-      ];
-      selectMenu.querySelectorAll('[data-interest-val]').forEach(function (node, idx) {
-        if (!opts[idx]) return;
-        node.setAttribute('data-interest-label', opts[idx].label);
-        var sp = node.querySelector('span');
-        if (sp) sp.textContent = opts[idx].label;
-      });
-      if (selectBtnLabel && !state.selectedProductInterest) {
-        selectBtnLabel.textContent = t('contact.selectInterest');
-      }
-    }
-
     renderTrustCluster();
     renderTestimonial();
 
@@ -1258,7 +1171,6 @@
     initProductAnchors();
     initProductsSection();
     initTestimonialsAndFaq();
-    initContactForm();
     initScrollProgressAndReveal();
 
     if (state.lang !== 'en') {

@@ -59,6 +59,48 @@
   }
 }
 
+@keyframes animImgCurtain {
+  from {
+    opacity: 0.25;
+    clip-path: inset(0 100% 0 0);
+    transform: translate3d(-16px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes animImgScale {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes animTextRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes animRuleDrawKey {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @keyframes animPipeDash {
   from {
     transform: translate3d(-24px, 0, 0);
@@ -305,6 +347,49 @@ html.anim-ready .anim-rule-draw.is-visible {
   transform: scaleX(1);
 }
 
+/* Smooth Image Left-to-Right Curtain + Scale Reveal */
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.img_reveal,
+.anim-text-rise {
+  opacity: 1;
+  transform: none;
+}
+
+html.anim-ready .img_reveal:not(.is-visible) {
+  opacity: 0.25;
+  clip-path: inset(0 100% 0 0);
+  transform: translate3d(-16px, 0, 0);
+}
+
+html.anim-ready .img_reveal:not(.is-visible) img {
+  transform: scale(1.12);
+}
+
+.img_reveal.is-visible {
+  animation: animImgCurtain 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.img_reveal.is-visible img {
+  animation: animImgScale 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.anim-ready .anim-text-rise:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+.anim-text-rise.is-visible {
+  animation: animTextRise 0.62s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--anim-i, 0) * 85ms) both;
+}
+
+.anim-rule-draw.is-visible {
+  transform-origin: left center;
+  animation: animRuleDrawKey 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
 .sfa-vision-panel.is-visible::after {
   animation: animVisionRings 7s ease-in-out infinite;
 }
@@ -407,16 +492,26 @@ html.anim-ready .anim-reason-card.is-dealt:hover {
   .anim-stagger-item,
   .anim-mosaic-tile,
   .anim-reason-card,
+  .img_reveal,
+  .img_reveal.is-visible,
+  .img_reveal.is-visible img,
+  .anim-text-rise,
+  .anim-text-rise.is-visible,
   html.anim-ready .reveal-up:not(.is-visible),
   html.anim-ready .anim-slide-left:not(.is-visible),
   html.anim-ready .anim-slide-right:not(.is-visible),
   html.anim-ready .anim-rule-draw:not(.is-visible),
   html.anim-ready .anim-stagger-item:not(.is-visible),
   html.anim-ready .anim-mosaic-tile:not(.is-visible),
-  html.anim-ready .anim-reason-card:not(.is-visible) {
+  html.anim-ready .anim-reason-card:not(.is-visible),
+  html.anim-ready .img_reveal:not(.is-visible),
+  html.anim-ready .img_reveal:not(.is-visible) img,
+  html.anim-ready .anim-text-rise:not(.is-visible) {
     opacity: 1 !important;
+    clip-path: none !important;
     transform: none !important;
     transition: none !important;
+    animation: none !important;
   }
 
   .sfa-vision-panel.is-visible::after {

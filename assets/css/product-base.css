@@ -142,10 +142,6 @@ html[lang="hi"] .font-editorial {
   line-height: 1.34 !important;
 }
 
-.font-mono-tag {
-  font-family: "JetBrains Mono", monospace;
-}
-
 .heading {
   font-family: "Playfair Display", "Poppins", serif;
   font-weight: var(--fw-semibold);
@@ -183,6 +179,16 @@ html[lang="hi"] .heading {
 
 .subheading--light {
   color: #a3a3a3;
+}
+
+@media (max-width: 639px) {
+  .heading {
+    font-size: clamp(1.625rem, 7.45vw, 1.75rem);
+  }
+
+  html[lang="hi"] .heading {
+    font-size: clamp(1.5rem, 6.8vw, 1.65rem);
+  }
 }
 
 @media (min-width: 640px) and (max-width: 1023px) {
@@ -234,11 +240,6 @@ html[lang="hi"] .heading {
 .card-box:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
-}
-
-.nav-pill {
-  background-color: var(--surface-nav);
-  border: 1px solid var(--border);
 }
 
 .mono-badge {
@@ -367,15 +368,6 @@ html[lang="hi"] .heading {
 }
 
 /* 8. Scroll & Entrance Animations live cleanly in assets/css/animation.css */
-
-.sfa-anim-word {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.sfa-anim-char {
-  display: inline-block;
-}
 
 @keyframes saralPulse {
   0%,

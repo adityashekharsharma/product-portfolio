@@ -11,11 +11,11 @@
   <link rel="icon" type="image/png" href="./assets/images/sfa/favicon.png" />
   <link rel="stylesheet" href="./assets/css/product-fonts.css" />
   <link rel="stylesheet" href="./assets/css/fontawesome.min.css" />
-  <link rel="stylesheet" href="./assets/css/index.css?v=28" />
-  <link rel="stylesheet" href="./assets/css/product-base.css?v=23" />
-  <link rel="stylesheet" href="./assets/css/header.css?v=25" />
+  <link rel="stylesheet" href="./assets/css/index.css?v=33" />
+  <link rel="stylesheet" href="./assets/css/product-base.css?v=25" />
+  <link rel="stylesheet" href="./assets/css/header.css?v=26" />
   <link rel="stylesheet" href="./assets/css/footer.css?v=24" />
-  <link rel="stylesheet" href="./assets/css/contact.css?v=2" />
+  <link rel="stylesheet" href="./assets/css/contact.css?v=3" />
   <link rel="stylesheet" href="./assets/css/animation.css?v=57" />
 </head>
 <body data-sfa-site="true">
@@ -261,64 +261,7 @@
         </div>
       </article>
 
-      <div class="sfa-form-card">
-        <div class="sfa-form-head">
-          <div>
-            <h3 class="sfa-form-title font-editorial">We&rsquo;ve been waiting for you !</h3>
-            <div class="sfa-hq-rule" aria-hidden="true"></div>
-          </div>
-        </div>
-        <form id="sfa-inquiry-form" class="sfa-form-stack">
-          <div class="sfa-form-row-2">
-            <div>
-              <label for="inq-name" class="sfa-field-label">Full Name *</label>
-              <input id="inq-name" type="text" required placeholder="Your Name" class="sfa-input" />
-            </div>
-            <div>
-              <label for="inq-email" class="sfa-field-label">Work Email *</label>
-              <input id="inq-email" type="email" required placeholder="name@organization.com" class="sfa-input" />
-            </div>
-          </div>
-          <div class="sfa-form-row-2">
-            <div>
-              <label for="inq-mobile" class="sfa-field-label">Mobile Number *</label>
-              <input id="inq-mobile" type="tel" required placeholder="+91 98XXXXXXXX" class="sfa-input" />
-            </div>
-            <div>
-              <label for="inq-company" class="sfa-field-label">Company / Department *</label>
-              <input id="inq-company" type="text" required placeholder="Ex: SFA Technologies Pvt. Ltd." class="sfa-input" />
-            </div>
-          </div>
-          <div>
-            <label for="inq-service" class="sfa-field-label">Service / Product Interest</label>
-            <div class="sfa-select-shell">
-              <select id="inq-service" name="service" class="sfa-input sfa-select">
-                <option value="General Inquiry">Select Service or Product Suite</option>
-                <option value="Enterprise Products (School / IUMS / Finance / HR)">Enterprise Products (School ERP, IUMS, Finance, HR Bridge)</option>
-                <option value="System Integration">System Integration (Turnkey / PPP / BOOT)</option>
-                <option value="Custom ERP Solutions">Custom ERP Solutions</option>
-                <option value="Block Chain Solutions">Block Chain Solutions</option>
-                <option value="Cloud Solutions">Cloud Solutions (SaaS / PaaS / IaaS / Hybrid)</option>
-                <option value="Web & Mobile App Development">Web &amp; Mobile App Development</option>
-                <option value="Business Intelligence">Business Intelligence &amp; AI Analytics</option>
-              </select>
-              <i class="fa-solid fa-chevron-down sfa-select-arrow" aria-hidden="true"></i>
-            </div>
-          </div>
-          <div class="sfa-form-msg-group">
-            <label for="inq-message" class="sfa-field-label">Project Details *</label>
-            <textarea id="inq-message" required placeholder="Share your project scope, timelines, or demo request..." class="sfa-input sfa-textarea"></textarea>
-          </div>
-          <div id="sfa-inquiry-status" class="sfa-form-status is-hidden">
-            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-            <span>Thank you! Your inquiry has been received. Our advisory team will connect with you shortly.</span>
-          </div>
-          <button type="submit" class="btn-primary-pill">
-            <span>Submit Inquiry</span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </button>
-        </form>
-      </div>
+      <div data-sfa-inquiry-form></div>
     </div>
   </div>
 </section>
@@ -415,6 +358,6 @@
 </button>
   </div>
   <script src="./assets/js/animation.js?v=55" defer></script>
-  <script src="./assets/js/sfa-main.js?v=64" defer></script>
+  <script src="./assets/js/sfa-main.js?v=66" defer></script>
 </body>
 </html>
