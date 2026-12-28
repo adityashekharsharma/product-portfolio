@@ -453,14 +453,14 @@
 }
 
 .navbar-lang-native {
-  font-size: var(--fs-14px);
+  font-size: var(--fs-base);
   font-weight: var(--fw-semibold);
   line-height: 1.25;
   color: var(--ink);
 }
 
 .navbar-lang-region {
-  font-size: var(--fs-11-5px);
+  font-size: var(--fs-sm);
   line-height: 1.25;
   color: var(--ink-muted);
 }

@@ -7,6 +7,7 @@
 
   var THEME_KEY = 'saral_theme';
   var LANG_KEY = 'saral_lang';
+  var SFA_SITE_UPDATED_ISO = '2026-12-28';
   var isProductsPage = document.body.hasAttribute('data-products-page');
   var prefersReducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -43,7 +44,7 @@
       'View All Product Suites': 'सभी प्रोडक्ट सुइट्स देखें',
       'We Build Technologies That Reach': 'हम बनाते हैं ऐसी तकनीक जो पहुँचे',
       'Worldwide Scale': 'वैश्विक स्तर तक',
-      'SFA Technologies delivers end-to-end IT solutions, custom enterprise software, and digital transformation—partnering with businesses and government organizations across India and globally.': 'SFA टेक्नोलॉजीज़ एंड-टू-एंड IT समाधान, कस्टम एंटरप्राइज़ सॉफ्टवेयर और डिजिटल ट्रांसफॉर्मेशन प्रदान करती है—भारत और विश्व स्तर पर व्यवसायों व सरकारी संगठनों के साथ साझेदारी करते हुए।',
+      'SFA Technologies delivers end-to-end IT solutions, custom enterprise software, and digital transformation—partnering with businesses and government organizations across India and globally.': 'SFA Technologies एंड-टू-एंड IT समाधान, कस्टम एंटरप्राइज़ सॉफ्टवेयर और डिजिटल ट्रांसफॉर्मेशन प्रदान करती है—भारत और विश्व स्तर पर व्यवसायों व सरकारी संगठनों के साथ साझेदारी करते हुए।',
       'Explore Our Products': 'हमारे प्रोडक्ट्स देखें',
       'Our Services': 'हमारी सेवाएं',
       'Projects Delivered': 'सफल प्रोजेक्ट्स',
@@ -59,7 +60,7 @@
       'Who We Are & What We Build': 'हम कौन हैं और क्या बनाते हैं',
       'About SFA & Core Capabilities': 'SFA परिचय और मुख्य क्षमताएं',
       'Read Full Story': 'पूरी कहानी पढ़ें',
-      'About SFA Technologies': 'SFA टेक्नोलॉजीज़ के बारे में',
+      'About SFA Technologies': 'SFA Technologies के बारे में',
       'SFA Vision': 'SFA विज़न',
       'See What We Do': 'हमारी कार्यप्रणाली',
       'How We': 'हम कैसे',
@@ -78,7 +79,7 @@
       'All (24)': 'सभी (24)',
       'Technologies We Master': 'हमारी तकनीकी विशेषज्ञता',
       'Why Choose Us': 'हमें क्यों चुनें',
-      'Why You Should Choose SFA Technologies': 'आपको SFA टेक्नोलॉजीज़ क्यों चुननी चाहिए',
+      'Why You Should Choose SFA Technologies': 'आपको SFA Technologies क्यों चुननी चाहिए',
       'Get In Touch': 'संपर्क करें',
       "Let's talk about your project": 'आइए आपके प्रोजेक्ट पर बात करें',
       "Let's talk about": 'आइए बात करें',
@@ -95,7 +96,33 @@
       'Thank you! Your inquiry has been received. Our team will connect with you shortly.': 'धन्यवाद! आपकी पूछताछ प्राप्त हो गई है। हमारी टीम शीघ्र ही आपसे संपर्क करेगी।',
       'Phone': 'फ़ोन',
       'Email': 'ईमेल',
-      'Corporate Office': 'कॉर्पोरेट कार्यालय'
+      'Corporate Office': 'कॉर्पोरेट कार्यालय',
+      'Explore Our Services': 'हमारी सेवाएं देखें',
+      'How SFA Technologies Pvt. Ltd. handles, safeguards, and respects your information.': 'SFA Technologies Pvt. Ltd. आपकी व्यक्तिगत जानकारी का उपयोग कैसे करती है, उसे कैसे सुरक्षित रखती है और उसकी गोपनीयता का सम्मान कैसे करती है।',
+      'Privacy Notice Overview': 'गोपनीयता सूचना – एक नज़र में',
+      'This privacy notice from SFA Technologies Pvt. Ltd. (SFA) explains how and why we collect, store, use, and share your information when you use our services—such as when you:': 'SFA Technologies Pvt. Ltd. (जिसे आगे SFA कहा गया है) की यह गोपनीयता सूचना बताती है कि जब आप हमारी सेवाओं का इस्तेमाल करते हैं, तो हम आपकी जानकारी क्यों और कैसे इकट्ठा करते हैं, उसे सुरक्षित रखते हैं, इस्तेमाल करते हैं और साझा करते हैं — उदाहरण के लिए, जब आप:',
+      'Visit our websites at https://sfatechnologies.com or https://sfatechgroup.com, or any linked SFA portal.': 'हमारी वेबसाइट https://sfatechnologies.com या https://sfatechgroup.com पर जाते हैं, या इससे जुड़े किसी भी SFA पोर्टल का इस्तेमाल करते हैं।',
+      'Connect with us for project inquiries, product demos, job applications, sales, marketing, or events.': 'किसी प्रोजेक्ट के बारे में जानकारी लेने, प्रोडक्ट डेमो देखने, नौकरी के लिए आवेदन करने, बिक्री, मार्केटिंग या किसी इवेंट के लिए हमसे संपर्क करते हैं।',
+      'Reading this notice helps you understand your privacy rights and choices. If you do not agree with our policies and practices, please do not use our services.': 'इस गोपनीयता सूचना को पढ़ने से आपको अपने डेटा से जुड़े अधिकारों और उपलब्ध विकल्पों को समझने में मदद मिलेगी। अगर आप हमारी नीतियों और काम करने के तरीकों से सहमत नहीं हैं, तो कृपया हमारी सेवाओं का इस्तेमाल न करें।',
+      'Questions or concerns? Please contact us at': 'कोई सवाल है या कोई चिंता है? हमसे इस ईमेल पर संपर्क करें:',
+      'Summary of Key Points': 'मुख्य बातें',
+      'How We Protect & Process Information': 'हम आपकी जानकारी को कैसे सुरक्षित रखते हैं और उसका इस्तेमाल कैसे करते हैं',
+      'What personal information do we process?': 'हम आपकी कौन-सी जानकारी लेते हैं?',
+      'When you visit, use, or navigate our Services, we may process personal information depending on how you interact with us and the Services, the choices you make, and the products and features you use—primarily personal details you voluntarily disclose through contact or career inquiry forms.': 'जब आप हमारी वेबसाइट देखते हैं या संपर्क और करियर फॉर्म भरते हैं, तो हम केवल वही सामान्य जानकारी लेते हैं जो आप अपनी मर्ज़ी से हमसे साझा करते हैं।',
+      'Do we process any sensitive personal information?': 'क्या हम कोई संवेदनशील निजी जानकारी लेते हैं?',
+      'We do not process sensitive personal information.': 'नहीं, हम कोई भी संवेदनशील निजी जानकारी नहीं लेते।',
+      'Do we receive any information from third parties?': 'क्या हम किसी तीसरे व्यक्ति या कंपनी से आपकी जानकारी लेते हैं?',
+      'We do not receive any information from third parties.': 'नहीं, हम किसी तीसरे पक्ष से आपकी कोई जानकारी नहीं लेते।',
+      'How do we process your information?': 'हम आपकी जानकारी का उपयोग किस काम के लिए करते हैं?',
+      'We process your information to provide, improve, and administer our Services, communicate with you, for security and fraud prevention, and to comply with law. We may also process your information for other purposes with your consent, and only when we have a valid legal reason to do so.': 'हम आपकी जानकारी का उपयोग अपनी सेवाएं देने और बेहतर बनाने, आपसे बात करने, सुरक्षा और धोखाधड़ी रोकने, और कानून का पालन करने के लिए करते हैं। किसी अन्य काम के लिए आपकी सहमति होने पर ही जानकारी उपयोग की जाती है।',
+      'In what situations do we share your personal information, and with whom?': 'हम आपकी व्यक्तिगत जानकारी कब और किनके साथ साझा करते हैं?',
+      'We share your personal information only when necessary to provide our services or meet legal and regulatory requirements. When needed, we share it only with trusted and authorized third parties.': 'हम आपकी व्यक्तिगत जानकारी केवल तभी साझा करते हैं, जब हमारी सेवाएँ देने या कानूनी और सरकारी नियमों का पालन करने के लिए इसकी ज़रूरत हो। ऐसी स्थिति में भी, जानकारी केवल भरोसेमंद और अधिकृत संस्थाओं के साथ ही साझा की जाती है।',
+      'How do we keep your information safe?': 'हम आपकी जानकारी को सुरक्षित कैसे रखते हैं?',
+      'We have organizational and technical processes and procedures in place (guided by ISO 27001:2013 practices) to protect your personal information. However, no electronic transmission over the internet or information storage technology can be guaranteed to be 100% secure, so we cannot promise or guarantee that hackers, cybercriminals, or unauthorized third parties will not be able to defeat security and improperly access your information.': 'हमने आपकी जानकारी सुरक्षित रखने के लिए ISO 27001:2013 के अनुसार मज़बूत सुरक्षा इंतज़ाम किए हैं। लेकिन इंटरनेट पर कोई भी सिस्टम 100% सुरक्षित होने का दावा नहीं कर सकता, इसलिए हम यह पक्की गारंटी नहीं दे सकते कि कोई हैकर या बाहरी व्यक्ति कभी सुरक्षा नहीं तोड़ पाएगा।',
+      'What are your rights?': 'आपके अधिकार क्या हैं?',
+      'Depending on where you are located geographically, applicable privacy law may mean you have certain rights regarding your personal information, including the right to review, update, or request deletion of stored contact details.': 'आपके क्षेत्र के कानून के अनुसार, आपको हमारे पास सेव अपनी जानकारी देखने, उसमें सुधार करने या उसे हटवाने का अनुरोध करने का अधिकार मिलता है।',
+      'How do you exercise your rights?': 'आप अपने अधिकारों का उपयोग कैसे कर सकते हैं?',
+      'The easiest way to exercise your rights is by submitting a data subject access request or by contacting us directly at info@sfatechgroup.com or 0755-4279933. We will consider and act upon any request in accordance with applicable data protection laws.': 'इसका सबसे आसान तरीका है कि आप हमें सीधे info@sfatechgroup.com पर ईमेल करें या 0755-4279933 पर कॉल करें। लागू डेटा सुरक्षा नियमों के अनुसार हम आपके हर अनुरोध पर कार्रवाई करेंगे।'
     },
     de: {
       'Email:': 'E-Mail:',
@@ -181,7 +208,46 @@
       'Thank you! Your inquiry has been received. Our team will connect with you shortly.': 'Vielen Dank! Ihre Anfrage ist eingegangen. Unser Team meldet sich in Kürze bei Ihnen.',
       'Phone': 'Telefon',
       'Email': 'E-Mail',
-      'Corporate Office': 'Unternehmenssitz'
+      'Corporate Office': 'Unternehmenssitz',
+      'Explore Our Services': 'Unsere Leistungen ansehen',
+      'How SFA Technologies Pvt. Ltd. handles, safeguards, and respects your information.': 'Erfahren Sie, wie SFA Technologies Pvt. Ltd. mit Ihren Daten umgeht, diese schützt und Ihre Privatsphäre respektiert.',
+      'Privacy Notice Overview': 'Datenschutzhinweis im Überblick',
+      'This privacy notice from SFA Technologies Pvt. Ltd. (SFA) explains how and why we collect, store, use, and share your information when you use our services—such as when you:': 'Dieser Datenschutzhinweis der SFA Technologies Pvt. Ltd. (nachfolgend „SFA“) erläutert, wie und warum wir Ihre personenbezogenen Daten erfassen, speichern, verwenden und weitergeben, wenn Sie unsere Dienste nutzen – beispielsweise, wenn Sie:',
+      'Visit our websites at https://sfatechnologies.com or https://sfatechgroup.com, or any linked SFA portal.': 'unsere Websites unter https://sfatechnologies.com oder https://sfatechgroup.com oder ein damit verknüpftes SFA-Portal besuchen.',
+      'Connect with us for project inquiries, product demos, job applications, sales, marketing, or events.': 'für Projektanfragen, Produktvorführungen, Bewerbungen, Vertrieb, Marketing oder Veranstaltungen mit uns in Kontakt treten.',
+      'Reading this notice helps you understand your privacy rights and choices. If you do not agree with our policies and practices, please do not use our services.': 'Wenn Sie diesen Datenschutzhinweis lesen, erfahren Sie mehr über Ihre Datenschutzrechte und die Möglichkeiten, die Ihnen zur Verfügung stehen. Wenn Sie mit unseren Datenschutzrichtlinien und Vorgehensweisen nicht einverstanden sind, nutzen Sie bitte unsere Dienste nicht.',
+      'Questions or concerns? Please contact us at': 'Haben Sie Fragen oder Bedenken? Kontaktieren Sie uns gerne unter',
+      'Summary of Key Points': 'Wichtige Punkte im Überblick',
+      'How We Protect & Process Information': 'Wie wir Ihre Daten schützen und verarbeiten',
+      'What personal information do we process?': 'Welche persönlichen Daten erfassen wir?',
+      'When you visit, use, or navigate our Services, we may process personal information depending on how you interact with us and the Services, the choices you make, and the products and features you use—primarily personal details you voluntarily disclose through contact or career inquiry forms.': 'Wenn Sie unsere Website nutzen oder unser Kontakt- bzw. Bewerbungsformular ausfüllen, erfassen wir nur die Angaben, die Sie uns dabei freiwillig mitteilen.',
+      'Do we process any sensitive personal information?': 'Verarbeiten wir besonders sensible persönliche Daten?',
+      'We do not process sensitive personal information.': 'Nein, wir verarbeiten keine besonders sensiblen persönlichen Daten.',
+      'Do we receive any information from third parties?': 'Erhalten wir Informationen über Sie von Dritten?',
+      'We do not receive any information from third parties.': 'Nein, wir erhalten keine Daten über Sie von Dritten.',
+      'How do we process your information?': 'Wofür nutzen wir Ihre Informationen?',
+      'We process your information to provide, improve, and administer our Services, communicate with you, for security and fraud prevention, and to comply with law. We may also process your information for other purposes with your consent, and only when we have a valid legal reason to do so.': 'Wir nutzen Ihre Angaben, um unsere Dienste bereitzustellen und zu verbessern, mit Ihnen zu kommunizieren, Betrug und Sicherheitsrisiken zu verhindern und gesetzliche Vorgaben einzuhalten. Für weitere Zwecke nutzen wir Ihre Daten nur mit Ihrer Zustimmung.',
+      'In what situations do we share your personal information, and with whom?': 'Wann geben wir Ihre personenbezogenen Daten weiter und an wen?',
+      'We share your personal information only when necessary to provide our services or meet legal and regulatory requirements. When needed, we share it only with trusted and authorized third parties.': 'Wir geben Ihre personenbezogenen Daten nur dann weiter, wenn dies für die Bereitstellung unserer Dienstleistungen oder zur Erfüllung gesetzlicher und behördlicher Anforderungen erforderlich ist. Dabei arbeiten wir ausschließlich mit vertrauenswürdigen und autorisierten Dritten zusammen.',
+      'How do we keep your information safe?': 'Wie schützen wir Ihre Daten?',
+      'We have organizational and technical processes and procedures in place (guided by ISO 27001:2013 practices) to protect your personal information. However, no electronic transmission over the internet or information storage technology can be guaranteed to be 100% secure, so we cannot promise or guarantee that hackers, cybercriminals, or unauthorized third parties will not be able to defeat security and improperly access your information.': 'Wir schützen Ihre Daten durch technische und organisatorische Maßnahmen nach ISO 27001:2013. Da jedoch keine Datenübertragung im Internet zu 100 % sicher ist, können wir keinen absoluten Schutz vor unbefugtem Zugriff garantieren.',
+      'What are your rights?': 'Welche Rechte haben Sie?',
+      'Depending on where you are located geographically, applicable privacy law may mean you have certain rights regarding your personal information, including the right to review, update, or request deletion of stored contact details.': 'Je nach geltendem Recht an Ihrem Standort können Sie Auskunft über Ihre gespeicherten Kontaktdaten verlangen sowie deren Berichtigung oder Löschung anfordern.',
+      'How do you exercise your rights?': 'Wie können Sie Ihre Rechte wahrnehmen?',
+      'The easiest way to exercise your rights is by submitting a data subject access request or by contacting us directly at info@sfatechgroup.com or 0755-4279933. We will consider and act upon any request in accordance with applicable data protection laws.': 'Am einfachsten erreichen Sie uns direkt per E-Mail an info@sfatechgroup.com oder telefonisch unter 0755-4279933. Wir prüfen und bearbeiten jedes Anliegen gemäß den geltenden Datenschutzgesetzen.'
+    }
+  };
+
+  var SFA_RICH_I18N = {
+    'privacy.visit': {
+      en: 'Visit our websites at <strong class="sfa-privacy-domain">https://sfatechnologies.com</strong> or <strong class="sfa-privacy-domain">https://sfatechgroup.com</strong>, or any linked SFA portal.',
+      hi: 'हमारी वेबसाइट <strong class="sfa-privacy-domain">https://sfatechnologies.com</strong> या <strong class="sfa-privacy-domain">https://sfatechgroup.com</strong> पर जाते हैं, या इससे जुड़े किसी भी SFA पोर्टल का इस्तेमाल करते हैं।',
+      de: 'unsere Websites unter <strong class="sfa-privacy-domain">https://sfatechnologies.com</strong> oder <strong class="sfa-privacy-domain">https://sfatechgroup.com</strong> oder ein damit verknüpftes SFA-Portal besuchen.'
+    },
+    'privacy.exercise': {
+      en: 'The easiest way to exercise your rights is by submitting a data subject access request or by contacting us directly at <a href="mailto:info@sfatechgroup.com" class="sfa-privacy-mail">info@sfatechgroup.com</a> or <a href="tel:07554279933" class="sfa-privacy-mail">0755-4279933</a>. We will consider and act upon any request in accordance with applicable data protection laws.',
+      hi: 'इसका सबसे आसान तरीका है कि आप हमें सीधे <a href="mailto:info@sfatechgroup.com" class="sfa-privacy-mail">info@sfatechgroup.com</a> पर ईमेल करें या <a href="tel:07554279933" class="sfa-privacy-mail">0755-4279933</a> पर कॉल करें। लागू डेटा सुरक्षा नियमों के अनुसार हम आपके हर अनुरोध पर कार्रवाई करेंगे।',
+      de: 'Am einfachsten erreichen Sie uns direkt per E-Mail an <a href="mailto:info@sfatechgroup.com" class="sfa-privacy-mail">info@sfatechgroup.com</a> oder telefonisch unter <a href="tel:07554279933" class="sfa-privacy-mail">0755-4279933</a>. Wir prüfen und bearbeiten jedes Anliegen gemäß den geltenden Datenschutzgesetzen.'
     }
   };
 
@@ -215,7 +281,7 @@
     var tn;
     while ((tn = walker.nextNode())) {
       if (!tn.parentElement) continue;
-      if (tn.parentElement.closest('script, style, #nav-lang-menu')) continue;
+      if (tn.parentElement.closest('script, style, #nav-lang-menu, [data-i18n-rich]')) continue;
       var raw = tn.nodeValue;
       var norm = raw.replace(/\s+/g, ' ').trim();
       if (!norm) continue;
@@ -230,6 +296,38 @@
         tn.nodeValue = lead + dict[enKey] + trail;
       }
     }
+    document.querySelectorAll('[data-i18n-rich]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-rich');
+      var entry = SFA_RICH_I18N[key];
+      if (entry && entry[next]) {
+        el.innerHTML = entry[next];
+      }
+    });
+    updateDynamicLastUpdated(next);
+  }
+
+  function updateDynamicLastUpdated(lang) {
+    var nodes = document.querySelectorAll('[data-sfa-last-updated]');
+    if (!nodes.length) return;
+    var iso = SFA_SITE_UPDATED_ISO;
+    if (document.lastModified) {
+      var parsed = new Date(document.lastModified);
+      if (!isNaN(parsed.getTime()) && parsed.getFullYear() >= 2025) {
+        var modIso = parsed.getFullYear() + '-' + String(parsed.getMonth() + 1).padStart(2, '0') + '-' + String(parsed.getDate()).padStart(2, '0');
+        if (modIso > iso) iso = modIso;
+      }
+    }
+    var parts = iso.split('-');
+    var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    var locale = lang === 'hi' ? 'hi-IN' : lang === 'de' ? 'de-DE' : 'en-US';
+    var prefix = lang === 'hi' ? 'अंतिम अपडेट: ' : lang === 'de' ? 'Zuletzt aktualisiert: ' : 'Last updated ';
+    var formatted = iso;
+    try {
+      formatted = new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric' }).format(dt);
+    } catch (_) {}
+    nodes.forEach(function (el) {
+      el.textContent = prefix + formatted;
+    });
   }
 
   function pulseAnim(node, cls) {
@@ -490,7 +588,7 @@
     { name: 'NLP', role: 'AI Engine', cats: 'ai', img: './assets/images/sfa/blog/ai1.png' },
     { name: 'Generative AI', role: 'AI & Automation', cats: 'ai', img: './assets/images/sfa/blog/ai5.png' },
     { name: 'Node.js', role: 'Web & API', cats: 'web', img: './assets/images/sfa/blog/web1.png' },
-    { name: 'React Native', role: 'Mobile UI', cats: 'web', img: './assets/images/sfa/blog/web2.png' },
+    { name: 'React & Native', role: 'Web & Mobile UI', cats: 'web', img: './assets/images/sfa/blog/web2.png' },
     { name: '.NET Core', role: 'Enterprise Web', cats: 'web', img: './assets/images/sfa/blog/web3.png' },
     { name: 'Meteor', role: 'Full Stack', cats: 'web', img: './assets/images/sfa/blog/web4.png' },
     { name: 'Flutter', role: 'Cross-Platform', cats: 'web', img: './assets/images/sfa/blog/web5.png' },
@@ -903,7 +1001,7 @@
       mobileLabel: 'मोबाइल नंबर *',
       mobilePh: '+91 98XXXXXXXX',
       companyLabel: 'कंपनी / संगठन *',
-      companyPh: 'उदाहरण: SFA टेक्नोलॉजीज़ प्रा. लि.',
+      companyPh: 'उदाहरण: SFA Technologies Pvt. Ltd.',
       serviceLabel: 'सेवा / प्रोडक्ट चुनें',
       defaultOption: 'सेवा या प्रोडक्ट चुनें',
       allProductsOption: 'सभी 4 मुख्य प्रोडक्ट्स',
@@ -1476,6 +1574,31 @@
     update();
   }
 
+  function initServiceFaq() {
+    var items = document.querySelectorAll('[data-srv-faq-item]');
+    if (!items.length) return;
+    items.forEach(function (item) {
+      var btn = item.querySelector('[data-srv-faq-btn]');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var willOpen = !item.classList.contains('is-open');
+        items.forEach(function (other) {
+          other.classList.remove('is-open');
+          var ob = other.querySelector('[data-srv-faq-btn]');
+          var oi = ob ? ob.querySelector('i') : null;
+          if (ob) ob.setAttribute('aria-expanded', 'false');
+          if (oi) oi.className = 'fa-solid fa-plus';
+        });
+        if (willOpen) {
+          item.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+          var icon = btn.querySelector('i');
+          if (icon) icon.className = 'fa-solid fa-minus';
+        }
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     renderSharedInquiryForm();
     initSharedChrome();
@@ -1484,6 +1607,7 @@
     initSolutionsShowcase();
     initTechFilter();
     initCareers();
+    initServiceFaq();
     initCustomSelects();
     initInquiryForm();
     initGallery();

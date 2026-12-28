@@ -15,3 +15,28 @@
   color: var(--ink);
 }
 
+.sfa-privacy-domain {
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+}
+
+.sfa-privacy-mail {
+  color: var(--accent);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.sfa-privacy-mail:hover {
+  color: var(--accent-hover);
+}
+
+[data-theme="dark"] .sfa-privacy-mail {
+  color: var(--crimson-tint);
+}
+
+[data-theme="dark"] .sfa-privacy-mail:hover {
+  color: var(--crimson-soft-ink);
+}
+
