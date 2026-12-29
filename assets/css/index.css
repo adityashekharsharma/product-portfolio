@@ -1018,6 +1018,16 @@
   margin-bottom: var(--space-1-4);
 }
 
+.sfa-required-star {
+  color: var(--accent-bright);
+  font-weight: var(--fw-bold);
+  margin-left: 0.14em;
+}
+
+[data-theme="dark"] .sfa-required-star {
+  color: var(--crimson-tint);
+}
+
 .sfa-textarea {
   min-height: 8.5rem;
   flex: 1;

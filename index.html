@@ -11,8 +11,8 @@
   <link rel="icon" type="image/png" href="./assets/images/sfa/favicon.png" />
   <link rel="stylesheet" href="./assets/css/product-fonts.css" />
   <link rel="stylesheet" href="./assets/css/fontawesome.min.css" />
-  <link rel="stylesheet" href="./assets/css/index.css?v=35" />
-  <link rel="stylesheet" href="./assets/css/product-base.css?v=25" />
+  <link rel="stylesheet" href="./assets/css/index.css?v=36" />
+  <link rel="stylesheet" href="./assets/css/product-base.css?v=26" />
   <link rel="stylesheet" href="./assets/css/header.css?v=26" />
   <link rel="stylesheet" href="./assets/css/footer.css?v=24" />
   <link rel="stylesheet" href="./assets/css/home.css?v=2" />
@@ -20,173 +20,7 @@
 </head>
 <body data-sfa-site="true">
   <div class="page-shell">
-    <header id="site-navbar" class="sfa-header">
-  <div class="sfa-header-inner">
-    <div class="sfa-header-left">
-      <a href="mailto:info@sfatechgroup.com" class="sfa-header-email-pill" aria-label="Email info@sfatechgroup.com">
-        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-        <span class="sfa-header-email-prefix">Email:</span>
-        <span class="sfa-header-email-addr">info@sfatechgroup.com</span>
-      </a>
-    </div>
-
-    <div class="sfa-header-center">
-      <a href="./index.html" class="sfa-header-logo-link" aria-label="SFA Technologies Home">
-        <img src="./assets/images/sfa/logo.png" alt="SFA Technologies" class="sfa-header-logo-img sfa-header-logo-img--dark-ink" />
-        <img src="./assets/images/sfa/logo-light.png" alt="SFA Technologies" class="sfa-header-logo-img sfa-header-logo-img--light-ink" />
-      </a>
-    </div>
-
-    <div class="sfa-header-right">
-      <div id="nav-lang-wrap" class="navbar-lang-wrap">
-        <div class="navbar-utility-dock">
-          <button type="button" id="nav-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Change language" title="Change language" class="navbar-lang-trigger">
-            <i class="fa-solid fa-globe navbar-lang-globe-icon" aria-hidden="true"></i>
-            <span id="nav-lang-code" class="navbar-lang-code">EN</span>
-            <i class="fa-solid fa-chevron-down navbar-lang-chevron" aria-hidden="true"></i>
-          </button>
-          <span class="navbar-utility-sep" aria-hidden="true"></span>
-          <button type="button" id="theme-toggle-btn" aria-label="Switch to Dark Mode" title="Dark" class="navbar-theme-btn">
-            <i id="theme-toggle-icon" class="fa-solid fa-moon navbar-theme-icon" aria-hidden="true"></i>
-          </button>
-        </div>
-        <div id="nav-lang-menu" role="listbox" aria-label="Language" class="navbar-lang-menu is-hidden">
-          <div class="navbar-lang-menu-header">
-            <span class="navbar-lang-menu-header-left"><i class="fa-solid fa-globe" aria-hidden="true"></i><span data-i18n="nav.languageLabel">Language</span></span>
-            <span class="navbar-lang-menu-count">3</span>
-          </div>
-          <div class="navbar-lang-options-list">
-            <button type="button" role="option" aria-selected="true" data-lang-option="en" class="navbar-lang-option navbar-lang-option--active">
-              <span class="navbar-lang-option-left"><span class="navbar-lang-badge">EN</span><span class="navbar-lang-option-text"><span class="navbar-lang-native">English</span><span class="navbar-lang-region">International</span></span></span>
-              <span class="navbar-lang-status" aria-hidden="true"><i class="fa-solid fa-check navbar-lang-check"></i></span>
-            </button>
-            <button type="button" role="option" aria-selected="false" data-lang-option="hi" class="navbar-lang-option">
-              <span class="navbar-lang-option-left"><span class="navbar-lang-badge">&#2361;&#2367;&#2306;</span><span class="navbar-lang-option-text"><span class="navbar-lang-native">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</span><span class="navbar-lang-region">Hindi &middot; &#2349;&#2366;&#2352;&#2340;</span></span></span>
-              <span class="navbar-lang-status" aria-hidden="true"><i class="fa-solid fa-arrow-right navbar-lang-hover-arrow"></i></span>
-            </button>
-            <button type="button" role="option" aria-selected="false" data-lang-option="de" class="navbar-lang-option">
-              <span class="navbar-lang-option-left"><span class="navbar-lang-badge">DE</span><span class="navbar-lang-option-text"><span class="navbar-lang-native">Deutsch</span><span class="navbar-lang-region">German &middot; DACH</span></span></span>
-              <span class="navbar-lang-status" aria-hidden="true"><i class="fa-solid fa-arrow-right navbar-lang-hover-arrow"></i></span>
-            </button>
-          </div>
-        </div>
-      </div>
-      <button type="button" id="nav-mobile-toggle" class="sfa-menu-trigger-btn" aria-label="Open Navigation Menu" aria-controls="nav-mobile-drawer" aria-expanded="false">
-        <span class="sfa-menu-trigger-bars" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </span>
-        <span class="sfa-menu-trigger-label">MENU</span>
-      </button>
-    </div>
-  </div>
-</header>
-
-<div id="nav-drawer-backdrop" class="sfa-drawer-backdrop" aria-hidden="true"></div>
-
-<aside id="nav-mobile-drawer" class="sfa-slide-drawer" role="dialog" aria-modal="true" aria-label="Site Navigation" aria-hidden="true">
-  <div class="sfa-drawer-top">
-    <a href="./index.html" class="sfa-drawer-brand" aria-label="SFA Technologies Home">
-      <img src="./assets/images/sfa/logo.png" alt="SFA Technologies" class="sfa-drawer-logo-img sfa-drawer-logo-img--light" />
-      <img src="./assets/images/sfa/logo-light.png" alt="SFA Technologies" class="sfa-drawer-logo-img sfa-drawer-logo-img--dark" />
-    </a>
-    <button type="button" id="nav-drawer-close" class="sfa-drawer-close-btn" aria-label="Close Navigation Menu">
-      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-    </button>
-  </div>
-
-  <div class="sfa-drawer-scroll">
-    <nav class="sfa-drawer-nav-list" aria-label="Primary Slide Navigation">
-      <div class="sfa-drawer-nav-item">
-        <a href="./index.html" class="sfa-drawer-nav-link" data-nav-route="index.html">
-          <span>Home</span>
-        </a>
-      </div>
-
-      <div class="sfa-drawer-nav-item">
-        <button type="button" data-drawer-toggle="drawer-sub-about" aria-expanded="false" class="sfa-drawer-nav-link">
-          <span>About Us</span>
-          <i class="fa-solid fa-plus sfa-drawer-plus-icon" aria-hidden="true"></i>
-        </button>
-        <div id="drawer-sub-about" class="sfa-drawer-subpanel is-hidden">
-          <a href="./about.html" class="sfa-drawer-subanchor" data-nav-route="about.html">About SFA</a>
-          <a href="./management.html" class="sfa-drawer-subanchor" data-nav-route="management.html">Our Management</a>
-          <a href="./team.html" class="sfa-drawer-subanchor" data-nav-route="team.html">Core Team</a>
-          <a href="./gallery.html" class="sfa-drawer-subanchor" data-nav-route="gallery.html">Gallery</a>
-        </div>
-      </div>
-
-      <div class="sfa-drawer-nav-item">
-        <button type="button" data-drawer-toggle="drawer-sub-services" aria-expanded="false" class="sfa-drawer-nav-link">
-          <span>Services</span>
-          <i class="fa-solid fa-plus sfa-drawer-plus-icon" aria-hidden="true"></i>
-        </button>
-        <div id="drawer-sub-services" class="sfa-drawer-subpanel is-hidden">
-          <a href="./services.html" class="sfa-drawer-subanchor" data-nav-route="services.html">Services Overview</a>
-          <a href="./system-integration.html" class="sfa-drawer-subanchor" data-nav-route="system-integration.html">System Integration</a>
-          <a href="./erp.html" class="sfa-drawer-subanchor" data-nav-route="erp.html">ERP Solutions</a>
-          <a href="./blockchain.html" class="sfa-drawer-subanchor" data-nav-route="blockchain.html">Block Chain</a>
-          <a href="./cloud.html" class="sfa-drawer-subanchor" data-nav-route="cloud.html">Cloud Solutions</a>
-          <a href="./web-mobile.html" class="sfa-drawer-subanchor" data-nav-route="web-mobile.html">Web &amp; Mobile Apps</a>
-          <a href="./bi.html" class="sfa-drawer-subanchor" data-nav-route="bi.html">Business Intelligence</a>
-        </div>
-      </div>
-
-      <div class="sfa-drawer-nav-item">
-        <a href="./products.html" class="sfa-drawer-nav-link" data-nav-route="products.html">
-          <span>Products</span>
-        </a>
-      </div>
-
-      <div class="sfa-drawer-nav-item">
-        <a href="./careers.html" class="sfa-drawer-nav-link" data-nav-route="careers.html">
-          <span>Careers</span>
-        </a>
-      </div>
-
-      <div class="sfa-drawer-nav-item">
-        <a href="./contact.html" class="sfa-drawer-nav-link" data-nav-route="contact.html">
-          <span>Contact Us</span>
-        </a>
-      </div>
-
-      <div class="sfa-drawer-nav-item">
-        <a href="./privacy-policy.html" class="sfa-drawer-nav-link" data-nav-route="privacy-policy.html">
-          <span>Privacy Policy</span>
-        </a>
-      </div>
-    </nav>
-
-    <div class="sfa-drawer-contact-box">
-      <h2 class="sfa-drawer-contact-heading">Contact Us</h2>
-      <div class="sfa-drawer-contact-row">
-        <span class="sfa-drawer-contact-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
-        <span>28-Sector A, Kasturba Nagar, Chetak Bridge, Bhopal - 462023, India</span>
-      </div>
-      <div class="sfa-drawer-contact-row">
-        <span class="sfa-drawer-contact-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
-        <a href="tel:07554279933">0755-4279933</a>
-      </div>
-      <div class="sfa-drawer-contact-row">
-        <span class="sfa-drawer-contact-icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
-        <a href="mailto:info@sfatechgroup.com">info@sfatechgroup.com</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="sfa-drawer-bottom-bar">
-    <a href="./contact.html" class="sfa-drawer-bottom-cta">
-      <span>Let's Talk</span>
-      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-    </a>
-    <div class="sfa-drawer-socials">
-      <a href="tel:07554279933" class="sfa-drawer-social-link" aria-label="Call SFA Technologies"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
-      <a href="mailto:info@sfatechgroup.com" class="sfa-drawer-social-link" aria-label="Email SFA Technologies"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
-      <a href="./products.html" class="sfa-drawer-social-link" aria-label="Explore Enterprise Products"><i class="fa-solid fa-cubes" aria-hidden="true"></i></a>
-    </div>
-  </div>
-</aside>
+    <div data-sfa-header></div>
     <div class="page-canvas">
       <main>
         <section class="sfa-home-hero sfa-home-hero--fullbleed">
@@ -211,7 +45,7 @@
   <div class="sfa-hero-main-grid">
     <div>
       <span class="mono-badge sfa-badge sfa-badge--dark anim-hero-rise"><span class="sfa-badge-dot" aria-hidden="true"></span>ISO 9001:2008 &amp; ISO 27001:2013 Certified &middot; Est. 2015</span>
-      <h1 class="sfa-hero-h1 font-editorial anim-hero-rise anim-delay-1">We Build Technologies That Reach <span class="sfa-flip-stage"><em class="sfa-flip-word" data-flip-words="Worldwide Scale|Client Success|Peak Excellence|Every Citizen">Worldwide Scale</em></span>.</h1>
+      <h1 class="sfa-hero-h1 font-editorial anim-hero-rise anim-delay-1">We Build Technologies That Reach <span class="sfa-flip-stage"><em class="sfa-flip-word" data-flip-words="Worldwide Scale|Client Success|Peak Excellence|Every Citizen" data-flip-words-hi="वैश्विक स्तर तक|हर ग्राहक की सफलता तक|सर्वोच्च गुणवत्ता तक|हर नागरिक तक" data-flip-words-de="weltweite Skalierung|nachhaltigen Kundenerfolg|höchste Exzellenz|jeden Bürger">Worldwide Scale</em></span>.</h1>
       <p class="sfa-hero-sub anim-hero-rise anim-delay-2">
         SFA Technologies delivers end-to-end IT solutions, custom enterprise software, and digital transformation&mdash;partnering with businesses and government organizations across India and globally.
       </p>
@@ -264,16 +98,16 @@
     <div class="sfa-about-editorial">
       <div class="sfa-about-rail anim-slide-left">
         <span class="mono-badge sfa-badge"><span class="sfa-badge-dot" aria-hidden="true"></span>Who We Are</span>
-        <h2 class="heading sfa-about-heading">About SFA<br>Technologies</h2>
+        <h2 class="heading sfa-about-heading" data-i18n-rich="home.aboutHeading">About SFA<br>Technologies</h2>
         <span class="sfa-about-rule anim-rule-draw" aria-hidden="true"></span>
       </div>
 
       <div class="sfa-about-canvas anim-slide-right">
         <p class="sfa-about-lead">
-          SFA, established in 2015, carries the vision to deliver industry-driven solutions with modern technologies. We provide a reliable platform for entering the digital way of life through tailored software solutions, consultancy services, and resource training.
+          Established in 2015, SFA Technologies is driven by a vision to deliver industry-focused solutions using modern technologies. We help businesses and public institutions embrace digital transformation through customized software solutions, consulting services, and professional training.
         </p>
         <p class="sfa-about-subcopy">
-          With our skilled team and end-to-end delivery approach, we simplify daily operations and build reliable technology solutions tailored to the evolving needs of businesses and government institutions.
+          With an experienced team and an end-to-end delivery approach, we simplify everyday operations and develop reliable technology solutions that adapt to the evolving needs of our clients.
         </p>
         <div class="sfa-about-actions">
           <a href="./about.html" class="sfa-about-cta"><span>Explore Our Story</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -285,7 +119,7 @@
     <div class="sfa-about-bento">
       <aside class="sfa-vision-panel anim-slide-left">
         <div class="sfa-vision-media">
-          <img src="./assets/images/sfa/events/sfa-office-team.jpg" alt="SFA Technologies Leadership and Engineering Team" loading="lazy" class="sfa-vision-bg-img" />
+          <img src="./assets/images/sfa/events/sfa-office-team.jpg" alt="SFA Technologies &ndash; Leadership &amp; Engineering Team" loading="lazy" class="sfa-vision-bg-img" />
         </div>
         <div class="sfa-vision-content">
           <div class="sfa-vision-head">
@@ -294,10 +128,10 @@
           </div>
           <div class="sfa-vision-body">
             <p class="sfa-vision-text">
-              Continuously strive to achieve excellence in solution development and IT service delivery through Process Optimization, Innovation, and Continuous Skill Enhancement.
+              We continuously strive for excellence in solution development and IT service delivery through process optimization, innovation, and continuous skill enhancement.
             </p>
             <p class="sfa-vision-text">
-              To become a leading e-governance, software &amp; IT solutions provider—making customer operations simpler through constant technology upgrades and sustainable stakeholder value.
+              To become a leading provider of e-governance, software, and IT solutions by simplifying customer operations through continuous technological advancements and creating sustainable value for our stakeholders.
             </p>
           </div>
         </div>
@@ -317,29 +151,29 @@
             </span>
             <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
           </div>
-          <p class="sfa-cap-tile-sub">End-to-End Delivery via PPP (Public&ndash;Private Partnership), Turnkey &amp; BOOT (Build&ndash;Own&ndash;Operate&ndash;Transfer) Models</p>
+          <p class="sfa-cap-tile-sub">End-to-end project delivery through PPP (Public&ndash;Private Partnership), Turnkey, and BOOT (Build&ndash;Own&ndash;Operate&ndash;Transfer) models.</p>
         </a>
 
         <a href="./erp.html" class="sfa-cap-tile">
           <div class="sfa-cap-tile-head">
             <span class="sfa-cap-tile-title-wrap">
               <span class="sfa-cap-tile-num" aria-hidden="true"><i class="fa-solid fa-cubes"></i></span>
-              <h4 class="sfa-cap-tile-title">Enterprise Resource Planning</h4>
+              <h4 class="sfa-cap-tile-title">Enterprise Resource Planning (ERP)</h4>
             </span>
             <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
           </div>
-          <p class="sfa-cap-tile-sub">Unified Finance, HR, Payroll, Inventory, Projects &amp; Procurement Software</p>
+          <p class="sfa-cap-tile-sub">Integrated software for Finance, HR, Payroll, Inventory, Projects, and Procurement.</p>
         </a>
 
         <a href="./blockchain.html" class="sfa-cap-tile">
           <div class="sfa-cap-tile-head">
             <span class="sfa-cap-tile-title-wrap">
               <span class="sfa-cap-tile-num" aria-hidden="true"><i class="fa-solid fa-link"></i></span>
-              <h4 class="sfa-cap-tile-title">Block Chain</h4>
+              <h4 class="sfa-cap-tile-title">Blockchain</h4>
             </span>
             <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
           </div>
-          <p class="sfa-cap-tile-sub">Tamper-Proof Digital Records, Smart Contracts &amp; Audit Trails</p>
+          <p class="sfa-cap-tile-sub">Secure digital records, smart contracts, and reliable audit trails.</p>
         </a>
 
         <a href="./cloud.html" class="sfa-cap-tile">
@@ -350,7 +184,7 @@
             </span>
             <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
           </div>
-          <p class="sfa-cap-tile-sub">Managed Cloud Hosting, Virtual Desktops &amp; Hybrid Servers (SaaS, PaaS, IaaS)</p>
+          <p class="sfa-cap-tile-sub">Managed cloud hosting, virtual desktops, and hybrid server infrastructure (SaaS, PaaS, IaaS).</p>
         </a>
 
         <a href="./web-mobile.html" class="sfa-cap-tile">
@@ -361,7 +195,7 @@
             </span>
             <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
           </div>
-          <p class="sfa-cap-tile-sub">Custom Web Portals, Android &amp; iOS Apps (.NET, Java, React, Flutter)</p>
+          <p class="sfa-cap-tile-sub">Custom web portals and Android and iOS applications built using technologies such as .NET, Java, React, and Flutter.</p>
         </a>
 
         <a href="./bi.html" class="sfa-cap-tile">
@@ -372,7 +206,7 @@
             </span>
             <span class="sfa-cap-tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
           </div>
-          <p class="sfa-cap-tile-sub">Live Executive Dashboards, AI Insights &amp; Reporting (Power BI, Tableau)</p>
+          <p class="sfa-cap-tile-sub">Real-time executive dashboards, AI-powered insights, and data reporting using tools such as Power BI and Tableau.</p>
         </a>
         </div>
       </div>
@@ -385,9 +219,9 @@
     <div class="sfa-section-header sfa-section-header--split reveal-up">
       <div>
         <span class="mono-badge sfa-badge"><span class="sfa-badge-dot" aria-hidden="true"></span>See What We Do</span>
-        <h2 class="heading">How We <span class="sfa-zig-accent">Build &amp; Deliver</span></h2>
+        <h2 class="heading" data-i18n-rich="home.zigTitle">How We <span class="sfa-zig-accent">Build &amp; Deliver</span></h2>
       </div>
-      <p class="subheading">Every project follows a clear roadmap&mdash;from understanding your needs to a smooth live launch.</p>
+      <p class="subheading">Every project follows a structured process&mdash;from understanding your requirements and designing the right solution to development, testing, and a successful launch.</p>
     </div>
 
     <div class="sfa-zig-wrap reveal-up">
@@ -405,8 +239,8 @@
           </div>
           <div class="sfa-zig-copy">
             <span class="sfa-zig-step">01 &middot; Plan</span>
-            <h3 class="sfa-zig-title">Requirement &amp; Workflow Study</h3>
-            <p class="sfa-zig-desc">Understanding your business goals, daily workflows, and improvement areas.</p>
+            <h3 class="sfa-zig-title">Requirements &amp; Workflow Analysis</h3>
+            <p class="sfa-zig-desc">Understanding your business goals, everyday operations, and areas for improvement.</p>
           </div>
         </div>
 
@@ -417,7 +251,7 @@
           <div class="sfa-zig-copy">
             <span class="sfa-zig-step">02 &middot; Design</span>
             <h3 class="sfa-zig-title">UI/UX &amp; System Architecture</h3>
-            <p class="sfa-zig-desc">User-friendly screen designs, prototypes, and scalable system planning.</p>
+            <p class="sfa-zig-desc">Creating user-friendly interfaces, interactive prototypes, and scalable system architectures.</p>
           </div>
         </div>
 
@@ -428,7 +262,7 @@
           <div class="sfa-zig-copy">
             <span class="sfa-zig-step">03 &middot; Build</span>
             <h3 class="sfa-zig-title">Custom Software Development</h3>
-            <p class="sfa-zig-desc">Secure coding, third-party API integrations, and thorough quality testing.</p>
+            <p class="sfa-zig-desc">Secure coding, third-party API integration, and thorough quality testing.</p>
           </div>
         </div>
 
@@ -439,7 +273,7 @@
           <div class="sfa-zig-copy">
             <span class="sfa-zig-step">04 &middot; Launch</span>
             <h3 class="sfa-zig-title">Deployment, Cloud &amp; Support</h3>
-            <p class="sfa-zig-desc">Smooth live launch, cloud hosting setup, staff training, and ongoing support.</p>
+            <p class="sfa-zig-desc">Smooth deployment, cloud hosting setup, staff training, and ongoing technical support.</p>
           </div>
         </div>
       </div>
@@ -451,8 +285,8 @@
   <div class="sfa-container">
     <div class="sfa-works-head reveal-up">
       <span class="mono-badge sfa-badge"><span class="sfa-badge-dot" aria-hidden="true"></span>Our Solutions &middot; Our Strength</span>
-      <h2 class="heading sfa-works-title">Digital Solutions <span class="sfa-works-accent">Across Core Sectors</span></h2>
-      <p class="subheading sfa-works-sub">Built across universities, state departments, and enterprise operations for scale, auditability, and daily governance.</p>
+      <h2 class="heading sfa-works-title" data-i18n-rich="home.worksTitle">Digital Solutions <span class="sfa-works-accent">Across Key Sectors</span></h2>
+      <p class="subheading sfa-works-sub">Built for universities, public institutions, and enterprise operations, our solutions support scalability, transparency, and efficient day-to-day management.</p>
     </div>
 
     <div id="sfa-sol-showcase" class="sfa-works-wrap reveal-up">
@@ -471,26 +305,26 @@
             </div>
           </a>
 
-          <a href="./products.html#product-card-iums" class="sfa-works-card sfa-works-card--photo" data-sol-idx="1">
-            <div class="sfa-works-media">
-              <img src="./assets/images/sfa/project-products/university_management_system-ls.jpg" alt="University Management (IUMS)" loading="lazy" class="sfa-works-img" />
-            </div>
-            <div class="sfa-works-meta">
-              <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Higher Education ERP</span>
-              <h3 class="sfa-works-name">University Management (IUMS)</h3>
-            </div>
-            <div class="sfa-works-notch" aria-hidden="true">
-              <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
-            </div>
-          </a>
-
-          <a href="./products.html#product-card-finance" class="sfa-works-card sfa-works-card--photo" data-sol-idx="2">
+          <a href="./products.html#product-card-finance" class="sfa-works-card sfa-works-card--photo" data-sol-idx="1">
             <div class="sfa-works-media">
               <img src="./assets/images/sfa/project-products/finance_management_system-ls.jpg" alt="Finance Management System" loading="lazy" class="sfa-works-img" />
             </div>
             <div class="sfa-works-meta">
               <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Finance &amp; Accounting</span>
               <h3 class="sfa-works-name">Finance Management System</h3>
+            </div>
+            <div class="sfa-works-notch" aria-hidden="true">
+              <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
+            </div>
+          </a>
+
+          <a href="./products.html#product-card-iums" class="sfa-works-card sfa-works-card--photo" data-sol-idx="2">
+            <div class="sfa-works-media">
+              <img src="./assets/images/sfa/project-products/university_management_system-ls.jpg" alt="University Management (IUMS)" loading="lazy" class="sfa-works-img" />
+            </div>
+            <div class="sfa-works-meta">
+              <span class="sfa-works-cat"><span class="sfa-works-cat-dot" aria-hidden="true"></span>Higher Education ERP</span>
+              <h3 class="sfa-works-name">University Management (IUMS)</h3>
             </div>
             <div class="sfa-works-notch" aria-hidden="true">
               <span class="sfa-works-circle"><i class="fa-solid fa-arrow-right sfa-works-diag"></i></span>
@@ -660,8 +494,8 @@
     <div id="sfa-tech-mosaic" class="sfa-tech-mosaic" data-tech-active-cat="all">
       <div class="sfa-tech-mosaic-head reveal-up">
         <span class="mono-badge sfa-badge"><span class="sfa-badge-dot" aria-hidden="true"></span>Technology Ecosystem</span>
-        <h2 class="heading sfa-tech-mosaic-h2">Technologies That Shape Our Software</h2>
-        <p class="subheading">Enterprise-grade tools across AI, Cloud, Blockchain, Analytics, and Mobile&mdash;chosen for performance, security, and seamless integration.</p>
+        <h2 class="heading sfa-tech-mosaic-h2">The Technologies We Use in Our Software</h2>
+        <p class="subheading">We use modern technologies like AI, Cloud, Blockchain, Analytics, and Web &amp; Mobile Frameworks to build software that is reliable, secure, high-performing, and easy to integrate.</p>
         <div class="sfa-tech-filter-bar" role="group" aria-label="Filter technologies">
           <button type="button" data-tech-filter="all" aria-pressed="true" class="sfa-tech-pill is-active">All (24)</button>
           <button type="button" data-tech-filter="blockchain" aria-pressed="false" class="sfa-tech-pill">Blockchain</button>
@@ -754,97 +588,10 @@
 </section>
       </main>
     </div>
-    <footer class="footer-dotted-bg">
-  <div class="footer-container">
-    <div class="footer-sfa-top-grid">
-      <div class="footer-sfa-brand-col">
-        <img src="./assets/images/sfa/logo/logo-red-2.png" alt="SFA Technologies" class="footer-sfa-logo" />
-        <p class="subheading subheading--light footer-desc">
-          ISO 9001:2008 &amp; ISO 27001:2013 certified IT Services, System Integration &amp; Enterprise Software partner established in 2015.
-        </p>
-        <div class="footer-sfa-contact-list">
-          <div class="footer-sfa-contact-item">
-            <i class="fa-solid fa-phone" aria-hidden="true"></i>
-            <a href="tel:07554279933">0755-4279933</a>
-          </div>
-          <div class="footer-sfa-contact-item">
-            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-            <a href="mailto:info@sfatechgroup.com">info@sfatechgroup.com</a>
-          </div>
-          <div class="footer-sfa-contact-item">
-            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-            <span>SFA Technologies Pvt. Ltd., 28-Sector A, Kasturba Nagar,<br class="footer-addr-break" /> Chetak Bridge, Bhopal - 462023, India</span>
-          </div>
-        </div>
-        <a href="./contact.html" class="footer-cta-btn">
-          <span>Contact Us</span>
-          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </a>
-      </div>
-
-      <div class="footer-sfa-nav-col">
-        <h3 class="footer-links-heading">Company</h3>
-        <ul class="footer-links-list">
-          <li><a href="./index.html" class="footer-link-btn"><span>Home</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li><a href="./about.html" class="footer-link-btn"><span>About Us</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li><a href="./management.html" class="footer-link-btn"><span>Our Management</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li><a href="./team.html" class="footer-link-btn"><span>Core Team</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li><a href="./gallery.html" class="footer-link-btn"><span>Gallery</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li><a href="./careers.html" class="footer-link-btn"><span>Careers</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li><a href="./contact.html" class="footer-link-btn"><span>Contact Us</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
-        </ul>
-      </div>
-
-      <div class="footer-sfa-services-col">
-        <h3 class="footer-links-heading">Services</h3>
-        <ul class="footer-links-list">
-          <li><a href="./services.html" class="footer-link-btn"><span>Services Overview</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li><a href="./system-integration.html" class="footer-link-btn"><span>System Integration</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li><a href="./erp.html" class="footer-link-btn"><span>ERP Solutions</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li><a href="./blockchain.html" class="footer-link-btn"><span>Block Chain</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li><a href="./cloud.html" class="footer-link-btn"><span>Cloud Solutions</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li><a href="./web-mobile.html" class="footer-link-btn"><span>Web &amp; Mobile</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li><a href="./bi.html" class="footer-link-btn"><span>Business Intelligence</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
-        </ul>
-      </div>
-
-      <div class="footer-sfa-products-col">
-        <h3 class="footer-links-heading">Product Suites</h3>
-        <ul class="footer-links-list">
-          <li><a href="./products.html#product-card-school-erp" class="footer-link-btn"><span>School Management System</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li><a href="./products.html#product-card-iums" class="footer-link-btn"><span>University Management (IUMS)</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li><a href="./products.html#product-card-finance" class="footer-link-btn"><span>Budget &amp; Finance System</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li><a href="./products.html#product-card-hr-bridge" class="footer-link-btn"><span>HR Bridge &amp; Payroll</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li><a href="./products.html" class="footer-link-btn"><span>View All Product Suites</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom reveal-up">
-      <div class="footer-meta">
-        <div class="footer-status">
-          <span class="footer-status-dot animate-pulse-soft" aria-hidden="true"></span>
-          <span>ISO 9001:2008 &amp; ISO 27001:2013 Certified</span>
-        </div>
-        <div class="footer-sfa-bottom-links">
-          <p class="footer-copy">&copy; 2026 SFA Technologies Pvt. Ltd. All Rights Reserved.</p>
-          <a href="./privacy-policy.html" class="footer-privacy-btn">Privacy Policy</a>
-        </div>
-      </div>
-      <div class="footer-wordmark" aria-hidden="true">SFA<span class="footer-wordmark-dot">.</span></div>
-    </div>
+    <div data-sfa-footer></div>
   </div>
-</footer>
-
-<button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Scroll back to top" title="Back to Top">
-  <svg class="scroll-top-svg" viewBox="0 0 52 52" aria-hidden="true">
-    <circle cx="26" cy="26" r="20" fill="none" stroke="var(--border)" stroke-width="2.5"></circle>
-    <circle id="scroll-top-circle" cx="26" cy="26" r="20" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"></circle>
-  </svg>
-  <span class="scroll-top-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up"></i></span>
-</button>
-  </div>
-  <script src="./assets/js/animation.js?v=55" defer></script>
-  <script src="./assets/js/sfa-main.js?v=78" defer></script>
+  <script src="./assets/js/sfa-layout.js?v=2" defer></script>
+  <script src="./assets/js/animation.js?v=59" defer></script>
+  <script src="./assets/js/sfa-main.js?v=100" defer></script>
 </body>
 </html>

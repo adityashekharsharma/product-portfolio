@@ -17,11 +17,10 @@
     '.faq-list',
     '.sfa-cap-bento',
     '.sfa-zig-grid',
-    '.sfa-services-stack',
-    '.sfa-process-grid',
-    '.sfa-why-grid',
-    '.sfa-service-chapter-list',
-    '.sfa-leader-stack',
+    '.sfa-srv-cards-grid',
+    '.sfa-srv-trust-badges',
+    '.sfa-srv-steps-grid',
+    '.sfa-srv-outcomes-grid',
     '.sfa-modules-grid',
     '.sfa-jobs-list',
     '.sfa-culture-grid',
@@ -324,7 +323,7 @@
 
   function setupHeroVisibilityPause() {
     if (prefersReduced || !('IntersectionObserver' in window)) return;
-    var heroEl = document.querySelector('#hero-banner, .sfa-home-hero');
+    var heroEl = document.querySelector('#hero-banner, .sfa-home-hero, .sfa-inner-hero');
     if (!heroEl) return;
 
     var obs = new IntersectionObserver(function (entries) {
@@ -340,28 +339,40 @@
     var els = document.querySelectorAll('[data-flip-words]');
     if (!els.length) return;
 
-    els.forEach(function (el) {
-      var list = (el.getAttribute('data-flip-words') || '')
+    function getWords(el, docLang) {
+      var attr = docLang === 'en' ? 'data-flip-words' : ('data-flip-words-' + docLang);
+      var raw = el.getAttribute(attr) || el.getAttribute('data-flip-words') || '';
+      return raw
         .split('|')
         .map(function (s) { return s.trim(); })
         .filter(Boolean);
-      if (list.length < 2) return;
+    }
 
+    els.forEach(function (el) {
       var idx = 0;
+      var lastLang = (document.documentElement.getAttribute('lang') || 'en').toLowerCase();
       var heroContainer = el.closest('.sfa-home-hero, #hero-banner');
 
       window.setInterval(function () {
         if (document.hidden) return;
         if (heroContainer && heroContainer.classList.contains('hero-banner--paused')) return;
         var docLang = (document.documentElement.getAttribute('lang') || 'en').toLowerCase();
-        if (docLang !== 'en') return;
+        var list = getWords(el, docLang);
+        if (list.length < 2) return;
+        if (docLang !== lastLang) {
+          lastLang = docLang;
+          idx = 0;
+        }
 
         el.classList.remove('is-flip-in');
         el.classList.add('is-flip-out');
 
         window.setTimeout(function () {
-          idx = (idx + 1) % list.length;
-          el.textContent = list[idx];
+          var activeLang = (document.documentElement.getAttribute('lang') || 'en').toLowerCase();
+          var activeList = getWords(el, activeLang);
+          if (!activeList.length) return;
+          idx = (idx + 1) % activeList.length;
+          el.textContent = activeList[idx];
           el.classList.remove('is-flip-out');
           void el.offsetWidth;
           el.classList.add('is-flip-in');
@@ -386,16 +397,26 @@
     if (!targets.length && !reasonsCtrl) return;
 
     function revealInOrAboveViewport() {
-      var cutoff = window.innerHeight * 1.1;
+      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      var scrollTop = window.pageYOffset || window.scrollY || 0;
+      var docHeight = Math.max(
+        document.documentElement.scrollHeight || 0,
+        document.body ? document.body.scrollHeight : 0
+      );
+      var atBottom = scrollTop + vh >= docHeight - 24;
+      var cutoff = atBottom ? vh + 40 : vh * 0.96;
+
       targets.forEach(function (node) {
         if (node.classList.contains('is-visible')) return;
-        if (node.getBoundingClientRect().top <= cutoff) {
+        var rect = node.getBoundingClientRect();
+        if (rect.height === 0 && rect.width === 0) return;
+        if (rect.top <= cutoff) {
           node.classList.add('is-visible');
         }
       });
       if (reasonsCtrl) {
         var r = reasonsCtrl.triggerEl.getBoundingClientRect();
-        if (r.top <= window.innerHeight * 0.82) {
+        if (r.top <= vh * 0.85) {
           reasonsCtrl.trigger();
         }
       }
@@ -421,7 +442,7 @@
           }
         });
       },
-      { rootMargin: '80px 0px', threshold: 0.01 }
+      { rootMargin: '0px 0px -24px 0px', threshold: 0.01 }
     );
 
     targets.forEach(function (node) {
@@ -451,17 +472,13 @@
         scrollSweepTimer = window.setTimeout(function () {
           scrollSweepTimer = null;
           revealInOrAboveViewport();
-        }, 160);
+        }, 120);
       }
     }, { passive: true });
 
+    window.addEventListener('resize', revealInOrAboveViewport, { passive: true });
     window.addEventListener('hashchange', revealInOrAboveViewport, { passive: true });
     window.addEventListener('load', revealInOrAboveViewport, { passive: true });
-
-    // Safety net for regular reveal targets
-    window.setTimeout(function () {
-      targets.forEach(function (node) { node.classList.add('is-visible'); });
-    }, 3000);
 
     window.SfaAnim.revealVisible = revealInOrAboveViewport;
   }

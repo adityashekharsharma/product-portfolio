@@ -483,13 +483,6 @@ html[lang="hi"] .hero-rotating-line {
   }
 }
 
-/* Matches Hero's 4-card container width (90rem) for vertical edge alignment */
-.trust-container {
-  max-width: 90rem;
-  margin-left: auto;
-  margin-right: auto;
-}
-
 /* Dark Theme Overrides */
 [data-theme="dark"] .trust-section {
   --trust-eyebrow-bg: rgba(239, 68, 68, 0.14);
@@ -1267,13 +1260,9 @@ html[lang="hi"] .hero-rotating-line {
   }
 }
 
-/* Matches Hero & TrustBar 90rem container width */
-.ms-container {
+.ms-section > .sfa-container {
   position: relative;
   z-index: 1;
-  max-width: 90rem;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 /* Dark Theme Overrides */
@@ -1573,12 +1562,6 @@ html[lang="hi"] .hero-rotating-line {
   .psection {
     padding: var(--space-24) var(--space-8);
   }
-}
-
-.psection-container {
-  max-width: 90rem;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 /* 2. Top Header Row & Filter Pills */
@@ -3162,12 +3145,6 @@ html[lang="hi"] .pcard-title {
   }
 }
 
-.faq-container {
-  max-width: 90rem;
-  margin-left: auto;
-  margin-right: auto;
-}
-
 .faq-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -3644,12 +3621,6 @@ html[lang="hi"] .pcard-title {
 }
 
 /* About Section Extensions */
-.about-container {
-  max-width: 90rem;
-  margin-left: auto;
-  margin-right: auto;
-}
-
 .about-dark-block {
   border-radius: 2rem;
   color: var(--white);

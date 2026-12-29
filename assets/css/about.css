@@ -127,6 +127,11 @@
   margin-bottom: var(--space-4);
 }
 
+html[lang="hi"] .sfa-about-statement {
+  font-size: clamp(1.2rem, 1.55vw, 1.38rem);
+  line-height: 1.52 !important;
+}
+
 .sfa-about-statement:last-child {
   margin-bottom: 0;
 }
